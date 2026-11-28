@@ -1,0 +1,221 @@
+{
+  "analysis_source": {
+    "path": "scripts/analyze_targeted_crop_coverage_r72.py",
+    "sha256": "27e762ce19add13917004e8a855aa5f62f8be3ea5273eb750953db7603470907"
+  },
+  "checks": {
+    "all_1316_reference_coverage_rows_recomputed": true,
+    "all_components_and_crop_windows_exactly_reconstructed": true,
+    "all_inventory_member_hashes_verified": true,
+    "all_prediction_pair_triggers_recomputed": true,
+    "all_saved_summary_fields_recomputed": true,
+    "native_final_prediction_identity_preserved": true,
+    "no_repository_imports": true,
+    "source_and_protocol_hashes_match_execution": true
+  },
+  "independent_source_sha256": "074d83e4df7781a770a36c041e52d6090e629ab0ef33cdaa4b75d6d66ff9b391",
+  "inputs": {
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/current-proposals-r69/target-stages.json.gz": {
+      "bytes": 4226103,
+      "sha256": "e2fe817402f9427b6c54a94592a70ab6c9477aeb613cb721e86513630b93a5cc"
+    },
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/targeted-crop-r72/current-cases.json.gz": {
+      "bytes": 261168,
+      "sha256": "d0ee23b7f0f05b842b2f8a7b3ced82f28b17b9c18384e180f5f9855e2b90df67"
+    },
+    "/workspace/scratch/be67d3adbd23/r71-independent-extracted/reference-lineage.json.gz": {
+      "bytes": 34602,
+      "sha256": "12d4be23daac4c1df3cfd82ed25962402fe224cd571261c696eeb6363f673daf"
+    },
+    "/workspace/scratch/be67d3adbd23/r72-coverage-final/coverage-groups.json.gz": {
+      "bytes": 2487,
+      "sha256": "4a3b8289eadc6dbe47461dceefce9eec831752f858edb1ae37f340ae471ae8d1"
+    },
+    "/workspace/scratch/be67d3adbd23/r72-coverage-final/coverage-inventory.json": {
+      "bytes": 538,
+      "sha256": "9e728fcf0b712f93c3c3e416a2503332c44c30a5a0fe034fae2feab19cd23af3"
+    },
+    "/workspace/scratch/be67d3adbd23/r72-coverage-final/coverage-summary.json": {
+      "bytes": 42030,
+      "sha256": "76474889d48a8b340ed7293698bda4f07580edc32b094d7b38cea383c81dd13d"
+    },
+    "/workspace/scratch/be67d3adbd23/r72-coverage-final/coverage-targets.json.gz": {
+      "bytes": 42206,
+      "sha256": "c027a93329db8fb7522a175cac34fa902dd4ecf0a3ed1780d9b2985f81979f95"
+    },
+    "/workspace/scratch/be67d3adbd23/r72-coverage-final/protocol.json": {
+      "bytes": 4303,
+      "sha256": "7e85bc4c0e0dd96629e629f48ea0ce8e884ee2dc829b9e44db0f59ae47a5cb3b"
+    }
+  },
+  "interpretation": [
+    "Coverage measures which existing-image regions are requested. It is not a crop-inference accuracy or recovery result.",
+    "Summed crop area includes overlap between requests. Union crop area counts each original-image pixel at most once per photograph. Neither is an inference latency estimate.",
+    "Duplicate membership, crop containment, and both competitor predictions in one group are separately reported."
+  ],
+  "maximum_pair_statistic_absolute_difference": 2.220446049250313e-16,
+  "schema_version": "r72-independent-coverage-verification-v1",
+  "status": "passed",
+  "triggers": {
+    "box_and_corner_agreement": {
+      "crop_area_sum_fraction_of_all_20_photographs": 0.023386827256944444,
+      "crop_area_sum_fraction_of_triggered_photographs": 0.09354730902777778,
+      "crop_union_area_fraction_of_all_20_photographs": 0.023386827256944444,
+      "crop_union_area_fraction_of_triggered_photographs": 0.09354730902777778,
+      "crop_union_area_px": 431066,
+      "duplicate_competition_ids_with_both_predictions_in_same_group": [
+        "baseline/new_000009/P055",
+        "baseline/new_000090/P049"
+      ],
+      "duplicate_competitions_with_both_predictions_in_same_group": 2,
+      "duplicate_output_ids_fully_contained_in_any_crop": [
+        "baseline/new_000009/P055",
+        "baseline/new_000009/P060",
+        "baseline/new_000009/P064",
+        "baseline/new_000090/P049",
+        "baseline/new_000090/P050",
+        "baseline/new_000090/P054",
+        "baseline/new_000090/P057"
+      ],
+      "duplicate_output_ids_in_trigger_groups": [
+        "baseline/new_000009/P055",
+        "baseline/new_000090/P049"
+      ],
+      "duplicate_outputs_fully_contained_in_any_crop": 7,
+      "duplicate_outputs_in_trigger_groups": 2,
+      "trigger_edge_status_composition": {
+        "duplicate + matched": 2,
+        "matched + other_extra": 1,
+        "other_extra + other_extra": 3
+      },
+      "verified_totals": {
+        "centre_contained": 83,
+        "crop_area_sum_px": 431066,
+        "fronts": 658,
+        "fully_contained": 65,
+        "group_member_predictions": 12,
+        "groups": 6,
+        "missed_centre_contained": 8,
+        "missed_fronts": 18,
+        "missed_fully_contained": 8,
+        "missed_fully_contained_ids": [
+          "r67/new_000009/R054",
+          "r67/new_000009/R056",
+          "r67/new_000010/R030",
+          "r67/new_000011/R055",
+          "r67/new_000011/R056",
+          "r67/new_000011/R057",
+          "r67/new_000011/R060",
+          "r67/new_000090/R039"
+        ],
+        "missed_outside_centres_ids": [
+          "r67/new_000008/R007",
+          "r67/new_000008/R033",
+          "r67/new_000008/R034",
+          "r67/new_000009/R055",
+          "r67/new_000010/R014",
+          "r67/new_000010/R032",
+          "r67/new_000010/R033",
+          "r67/new_000011/R059",
+          "r67/new_000053/R022",
+          "r67/new_000088/R051"
+        ],
+        "photographs_with_groups": 5,
+        "triggering_edges": 6
+      }
+    },
+    "box_overlap": {
+      "crop_area_sum_fraction_of_all_20_photographs": 0.0777345920138889,
+      "crop_area_sum_fraction_of_triggered_photographs": 0.1554691840277778,
+      "crop_union_area_fraction_of_all_20_photographs": 0.06242550998263889,
+      "crop_union_area_fraction_of_triggered_photographs": 0.12485101996527778,
+      "crop_union_area_px": 1150627,
+      "duplicate_competition_ids_with_both_predictions_in_same_group": [
+        "baseline/new_000008/P032",
+        "baseline/new_000009/P055",
+        "baseline/new_000009/P060",
+        "baseline/new_000009/P064",
+        "baseline/new_000059/P019",
+        "baseline/new_000059/P020",
+        "baseline/new_000087/P057",
+        "baseline/new_000087/P058",
+        "baseline/new_000088/P058",
+        "baseline/new_000090/P049",
+        "baseline/new_000090/P050",
+        "baseline/new_000090/P054"
+      ],
+      "duplicate_competitions_with_both_predictions_in_same_group": 12,
+      "duplicate_output_ids_fully_contained_in_any_crop": [
+        "baseline/new_000008/P032",
+        "baseline/new_000009/P055",
+        "baseline/new_000009/P060",
+        "baseline/new_000009/P064",
+        "baseline/new_000059/P019",
+        "baseline/new_000059/P020",
+        "baseline/new_000087/P057",
+        "baseline/new_000087/P058",
+        "baseline/new_000088/P058",
+        "baseline/new_000090/P049",
+        "baseline/new_000090/P050",
+        "baseline/new_000090/P054",
+        "baseline/new_000090/P057"
+      ],
+      "duplicate_output_ids_in_trigger_groups": [
+        "baseline/new_000008/P032",
+        "baseline/new_000009/P055",
+        "baseline/new_000009/P060",
+        "baseline/new_000009/P064",
+        "baseline/new_000059/P019",
+        "baseline/new_000059/P020",
+        "baseline/new_000087/P057",
+        "baseline/new_000087/P058",
+        "baseline/new_000088/P058",
+        "baseline/new_000090/P049",
+        "baseline/new_000090/P050",
+        "baseline/new_000090/P054"
+      ],
+      "duplicate_outputs_fully_contained_in_any_crop": 13,
+      "duplicate_outputs_in_trigger_groups": 12,
+      "trigger_edge_status_composition": {
+        "duplicate + matched": 12,
+        "matched + other_extra": 2,
+        "other_extra + other_extra": 6
+      },
+      "verified_totals": {
+        "centre_contained": 131,
+        "crop_area_sum_px": 1432804,
+        "fronts": 658,
+        "fully_contained": 102,
+        "group_member_predictions": 36,
+        "groups": 16,
+        "missed_centre_contained": 9,
+        "missed_fronts": 18,
+        "missed_fully_contained": 9,
+        "missed_fully_contained_ids": [
+          "r67/new_000009/R054",
+          "r67/new_000009/R056",
+          "r67/new_000010/R030",
+          "r67/new_000011/R055",
+          "r67/new_000011/R056",
+          "r67/new_000011/R057",
+          "r67/new_000011/R060",
+          "r67/new_000088/R051",
+          "r67/new_000090/R039"
+        ],
+        "missed_outside_centres_ids": [
+          "r67/new_000008/R007",
+          "r67/new_000008/R033",
+          "r67/new_000008/R034",
+          "r67/new_000009/R055",
+          "r67/new_000010/R014",
+          "r67/new_000010/R032",
+          "r67/new_000010/R033",
+          "r67/new_000011/R059",
+          "r67/new_000053/R022"
+        ],
+        "photographs_with_groups": 10,
+        "triggering_edges": 20
+      }
+    }
+  }
+}

@@ -2,10 +2,11 @@
 
 28 November 2026, Asia/Hong_Kong.
 
-Both paired GPU experiments have returned. Their saved outputs and training receipts have been independently verified, so there is no need to rerun them merely to obtain the reported comparisons. The score-target, duplicate-audit and partial-front inclusion analyses have also completed. The latest R71 notebook tests fixed overlapping crops with the reviewed-label checkpoint. All four actual cells completed on CPU, and independent replay verifies the results. Neither crop arm preserves the control's corner accuracy, so no GPU run is needed to obtain this comparison.
+Both paired GPU experiments have returned. Their saved outputs and training receipts have been independently verified, so there is no need to rerun them merely to obtain the reported comparisons. The score-target, duplicate-audit and partial-front inclusion analyses have also completed. The latest R72 notebook tests crops requested around competing predictions in both PR158 checkpoints. All four actual cells completed on CPU, with independent reconstruction of the controls, local decisions and evaluation. No user GPU run is needed for this result.
 
 | Role | Notebook | Question | Runtime and status |
 | --- | --- | --- | --- |
+| Completed targeted crop confirmation | [Targeted crop notebook](../../notebooks/baomai_targeted_crop_r72.ipynb) | Can a local view confirm proposed duplicate removal while retaining baseline corners? | All four actual CPU cells completed from source 4727cc4da8b131bcb9277ca1fa334c395b4a4c4b. [Evidence](evidence/targeted-crop-r72/README.md) and [interpretation](research-targeted-crop-r72.md). |
 | Completed frozen crop comparison | [Crop context and scale](../../notebooks/baomai_crop_context_r71.ipynb) | Do two local views recover partial fronts while preserving detections and corners? | All four actual CPU cells completed from source 5da7aa4f903dceb1e8300234ff98aebbdff06c17. [Evidence](evidence/crop-context-r71/README.md) and [interpretation](research-crop-context-r71.md). |
 | Completed current-model trace and corner comparison | [Current proposals and corner suppression](../../notebooks/baomai_current_proposals_r69.ipynb) | Where does the reviewed-label model lose eligible boxes, and can corner agreement remove extras while keeping matches? | All four actual CPU cells completed from source 41d0e6937c695377373cc55071ffb780345870ee. [Trace evidence](evidence/current-proposals-r69/README.md) and [corner results](evidence/corner-suppression-r69/README.md). |
 | Completed diagnosis and fixed output comparison | [Partial-front detection](../../notebooks/baomai_partial_detection_r68.ipynb) | Where do the three restored misses lose eligible boxes, and what does adding unused reflected outputs recover or add? | CPU analysis and independent verification complete. [Research and interpretation](research-partial-detection-r68.md), [full results](evidence/partial-detection-r68/results.md). |
@@ -18,6 +19,16 @@ Both paired GPU experiments have returned. Their saved outputs and training rece
 | Completed diagnostic | [Training-augmentation audit](../../notebooks/baomai_augmentation_audit_r63.ipynb) | How do the existing transforms affect target retention and corner availability? | CPU; all four unchanged cells completed from published source; [evidence](evidence/augmentation-audit/README.md). |
 
 ## Latest completed experiment
+
+The [targeted crop notebook](../../notebooks/baomai_targeted_crop_r72.ipynb) runs fresh full-image controls for both PR158 checkpoints. The existing corner rule proposes removals. A crop around each relevant overlap group can confirm removal only through one local detection that overlaps both original records and agrees with both corner pairs. Survivor records and coordinates are retained.
+
+For reviewed-label training, six crops confirm one of six proposals. Misses remain 18, extras fall from 50 to 49 and duplicates from 14 to 13, with unchanged 572/583 five-pixel and 583/583 ten-pixel results. The cheaper corner rule removes six extras. For supplied-label training, three crops confirm none of four proposals, preserving the partial front lost by the simple rule. The added stage is not selected.
+
+The [coverage audit](evidence/targeted-crop-r72/coverage-summary.json) separately evaluates all 16 broad overlap-group windows, finding nine of the 18 reviewed-model misses inside. The [complete evidence](evidence/targeted-crop-r72/README.md) includes the 3,847,775-byte result ZIP, both source revisions, failed runtime-guard attempt, successful four-cell execution and independent replay of all 24 matrix rows. The current case PDF uses the full-image reviewed-label control and includes every miss plus the complete unmatched-output index.
+
+Reproduction is optional. Run all four cells on CPU if needed. The completed execution used locally preseeded, hash-verified source and inputs. It did not exercise hosted Colab or live downloads. Existing photographs support the development comparison while new captures are unavailable.
+
+## Completed fixed crop comparison
 
 The [crop notebook](../../notebooks/baomai_crop_context_r71.ipynb) reproduces the existing two-view control, then adds two fixed full-height crops at their original scale and at enlargement 5/3. It rejects boxes at artificial crop boundaries, maps whole pose records back to the photograph and applies the existing merge suppression. The [protocol](evidence/crop-context-r71/protocol.json) was published before inference.
 

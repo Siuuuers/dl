@@ -210,6 +210,8 @@ A further rule uses corner agreement to guide removal. RMPE compares estimated h
 
 AutoFocus identifies false detections caused by objects cut at crop boundaries [18]. A fixed cassette comparison adds two overlapping full-height crops, first at their original scale and then enlarged. Boxes within one pixel of an artificial cut are rejected. Valid crop coordinates are mapped back to the photograph, and score-ranked suppression selects complete box-and-corner records from the pooled predictions. This tests local image presentation while keeping the detector fixed.
 
+A targeted variant requests a crop around a group containing a removal proposed by the corner rule. The crop can approve removal only when exactly one local detection overlaps either original box, overlaps both sufficiently and agrees with both corner pairs. Surviving full-image coordinates are retained. Appendix 11.2 records the crop and agreement settings.
+
 ## 6 Simulation Results
 
 A numerical check asks whether the heatmap grid can represent corners accurately enough for the five-pixel criterion. A 64 by 64 map on a 256 by 256 canvas spaces grid locations four canvas pixels apart. For every matched complete target, ideal Gaussian heatmaps centred on the reference corners pass through the same crop and decoder as learned outputs. The decoder selects the highest valid response, shifts it by a quarter cell towards larger neighbouring responses in each direction and converts it back using the actual rounded resize scales.
@@ -385,6 +387,8 @@ Crops at the original scale recover one partial front, but two previously succes
 
 A higher detection score can select worse corners during merging. For one front, the maximum corner error rises from 8.88 pixels to 12.54 with original-scale crops and 13.42 with enlarged crops, despite increasing detection confidence. The small detection gain comes with worse corner accuracy, so the method retains full-image inference.
 
+Targeted crops offer little added benefit. Six local views confirm one of six proposed removals for the reviewed-label model, reducing extras from 50 to 49 and duplicates from 14 to 13. Misses and corner results stay unchanged. The existing corner rule removes six extras without local inference. For the supplied-label model, three crops confirm none of four proposed removals and preserve the partial front lost by the simpler rule. The added crop stage is therefore not selected.
+
 ## 8 Discussions
 
 ### 8.1 Findings and interpretation
@@ -403,17 +407,11 @@ The proposed method produces no detections on the three evaluation photographs w
 
 ### 8.2 Further work
 
-The frozen classification-loss models assign all their training fronts and show that corner agreement can raise targets for one-corner fronts. The output audit shows that stricter selection loses some detected incomplete fronts. The next change should therefore address an observed separation, box-geometry or score-ordering problem and measure its cost across all these outcomes.
+The reviewed-label trace identifies low confidence and box extent as the main sources of remaining misses. Changing suppression within its above-threshold original-view candidate pool can recover at most one further front. Windows around all 16 overlapping output groups contain nine of the 18 misses. The available photographs therefore support a focused comparison of partial-front box extent and score ordering. Training comparisons should match optimizer updates and image presentations.
 
-The reviewed-label proposal trace now identifies confidence and box geometry as the main sources of remaining misses. Its original-view candidates above the existing cutoff support at most 641 reference matches, compared with 640 after suppression. Changing only suppression within that fixed pool can therefore recover at most one further front. A focused comparison of representative partial-front training examples would address the larger group of low-scoring or poorly bounded fronts. The training-label size counts help identify which small, narrow examples to examine.
+Soft-NMS reduces overlapping proposals' scores gradually [19]. An earlier cassette test, at confidence above 0.13 and suppression IoU 0.70, recovered no missed fronts and removed one final unmatched output. IoU-Net instead predicts localization quality to guide which competing box survives [20]. That mechanism addresses a poorly placed box outranking a useful alternative. Any added ranker should improve detection while preserving corner accuracy.
 
-Soft-NMS reduces overlapping proposals' scores instead of deleting them immediately [19]. An earlier cassette test of linear Soft-NMS, at confidence above 0.13 and suppression IoU 0.70, recovered no missed fronts and removed one final unmatched output. Its outputs before the common post-clipping filter also recovered no fronts. At those settings, the remaining suppression conflicts point towards the ordering of competing boxes.
-
-IoU-Net predicts localization quality to guide which competing box survives [20]. This is relevant when a higher-scoring but poorly placed box suppresses an eligible alternative. A cassette adaptation would add a learned ranking component. It would need to improve detection while preserving corner accuracy to earn that complexity.
-
-The crop comparison finds little useful recovery and worsens corner accuracy. The five supplementary photographs mainly add complete fronts, with only eight one-corner examples and none without known corners. More representative real partial fronts and confusing background examples are therefore the next data priority. A controlled training comparison should hold optimizer updates and image presentations fixed, then measure gains on photographs from a separate capture session.
-
-For local refinement, comparing detector errors on training photographs with errors on new captures would help choose representative correction examples. Proposals from detectors whose full training histories exclude the refiner's photographs would supply errors on unseen images, including exclusion from the starting checkpoint's data. PoseFix offers another approach through synthetic errors derived from measured patterns [7]. Both approaches focus the training inputs on the mistakes the refiner is intended to correct.
+For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
 ## 9 Conclusions
 
@@ -421,7 +419,7 @@ The developed method combines reviewed training annotations, detector fine-tunin
 
 None of the three learned local corner models exceeds the proposed method. Coordinate correction slightly lowers mean error but reduces five-pixel success relative to its input. Quality Focal Loss recovers six fronts over its paired native control while adding 34 extras, with almost unchanged AP50.
 
-Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. Restoring four identifiable partial fronts in a separate reference adds three misses and removes one extra for every method, preserving their relative differences. The fixed-model replay assigns every training front. Stricter box suppression loses incomplete fronts, while adding reflected detections increases coverage and extras. Requiring corner agreement before stricter suppression removes six extras, including two duplicates, from the reviewed-label model without changing its matches or corner results. This model-specific improvement uses already available predictions. Adding overlapping crops gives little net detection recovery while reducing corner accuracy. The comparisons establish a practical selection rule: judge each change by misses, extras, duplicates and corner accuracy together.
+Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the reviewed-label model while preserving matches and corners. Crop comparisons provide little added benefit. These findings support a simple selection rule: judge each change by misses, extras, duplicates and corner accuracy together.
 
 ## 10 References
 
@@ -485,19 +483,21 @@ The proposed method loses seven five-pixel successes under supplied labels and n
 
 The common inference rerun used Python 3.12.14, PyTorch 2.9.0+cpu, and Ultralytics 8.4.182.
 
-The later reviewed-label proposal trace and crop comparison used PyTorch 2.10.0+cpu with the same Ultralytics version and 32-bit inference. Compared with its archived L4 outputs, matched-front status, corner availability and five- and ten-pixel outcomes agree under all four references. One extra changes category to a duplicate under the reviewed references, giving 14 instead of 13 duplicates. The fixed corner condition removes six outputs in each runtime, leaving 44 extras and respectively 12 or 11 duplicates. The recorded environment therefore accompanies each result.
+The later reviewed-label trace and crop comparisons used PyTorch 2.10.0+cpu, the same Ultralytics version and 32-bit inference. All four references preserve the archived L4 matched-front, corner-availability and five- and ten-pixel outcomes. One reviewed-reference extra becomes a duplicate, giving 14 instead of 13 duplicates. The corner rule removes six outputs in either runtime, leaving 44 extras and respectively 12 or 11 duplicates.
 
-The crop windows span x = 0–768 and x = 512–1280 over the full 720-pixel height. Their 256-pixel overlap retains local context around each artificial cut. The two arms use inputs of 768 and 1280, giving crop scale factors of 1 and 5/3. Corner coordinates outside a crop before native clipping become unavailable. The comparison changes context and candidate exposure, with enlargement adding interpolation and more candidate locations. It reuses the existing photograph.
+The fixed windows span x = 0–768 and x = 512–1280 over the full 720-pixel height, retaining 256 pixels of overlap. Inputs of 768 and 1280 give scale factors of 1 and 5/3. Corners outside a crop before native clipping become unavailable. Cropping changes context and candidate exposure. Enlargement adds interpolation and candidate locations using the same photograph.
 
-The paired classification-loss experiment used one NVIDIA A100-SXM4-40GB. The paired training-label experiment used one NVIDIA L4. Both used Python 3.13.16, PyTorch 2.14.1+cu130 and Ultralytics 8.4.182, with the same recorded runtime for both arms of each pair. Mixed-precision training was disabled. Classification inference explicitly disabled TensorFloat32. These settings document the matched computing conditions used for the comparisons [16].
+Targeted crops enclose connected output groups with box IoU above 0.60. The requested square side is the greater of 256 pixels and three times the group's larger dimension, bounded by the photograph. Input size is 768. Exactly one local output must overlap either original box by IoU at least 0.50, overlap both by that amount and place both corresponding corners within five pixels of each original estimate. All four artificial boundaries use the one-pixel exclusion rule.
 
-The adapted detector uses AdamW with initial learning rate 0.0001, final learning-rate factor 0.01, weight decay 0.0005 and three warmup epochs. Training applies rotations up to five degrees, translation fraction 0.05, scale fraction 0.15 and horizontal reflection probability 0.50. Mosaic, mixup, vertical reflection, shear and perspective transforms are disabled. Gradient accumulation combines several batches per parameter update, giving 1080 batches and 80 updates. The supplied 664-front validation labels monitor training. Final evaluation uses the separately reviewed references.
+The classification-loss pair used one NVIDIA A100-SXM4-40GB and the training-label pair one NVIDIA L4. Both used Python 3.13.16, PyTorch 2.14.1+cu130 and Ultralytics 8.4.182, with matched runtimes within each pair [16]. Mixed-precision training was disabled, as was TensorFloat32 for classification inference.
 
-The heatmap models share an NVIDIA Tesla T4 and use batch size 32, AdamW learning rate 0.0001, weight decay 0.0001 and cosine decay to 0.000001 over 30 epochs. Each sees 3815 crops per epoch, or 114450 presentations. Colour augmentation is disabled. Gaussian hints have standard deviation eight canvas pixels, with position noise of standard deviation four pixels during training only. Target peaks have standard deviation two heatmap cells. Grid locations are four canvas pixels apart, and padding is excluded from loss and decoding.
+The adapted detector uses AdamW with learning rate 0.0001, final factor 0.01, weight decay 0.0005 and three warmup epochs. Augmentation uses rotations up to five degrees, translation 0.05, scale 0.15 and horizontal reflection probability 0.50. Mosaic, mixup, vertical reflection, shear and perspective are disabled. Gradient accumulation combines 1080 batches into 80 updates. Supplied 664-front labels monitor training, with reviewed references used for final evaluation.
 
-If a heatmap yields no valid point inside the crop, that corner is recorded as unavailable. The correction model instead updates only usable initial points.
+Both heatmap models use an NVIDIA Tesla T4, batch size 32 and AdamW with learning rate 0.0001, weight decay 0.0001 and cosine decay to 0.000001 over 30 epochs. Each receives 3815 crops per epoch, totalling 114450 presentations. Colour augmentation is disabled. Hint and training-only position-noise standard deviations are eight and four canvas pixels. Target standard deviation is two heatmap cells, spaced four canvas pixels apart. Loss and decoding exclude padding.
 
-The correction model uses an NVIDIA L4 with the same optimizer, learning-rate schedule, batch size and epoch budget, and no hint noise. Its 7204 eligible endpoint targets produce 114270 crop presentations and 3600 updates. Eight known reference corners lack a usable initial estimate and are excluded. Nonfinite corrections and points outside the image become unavailable. Training uses PyTorch 2.14.1+cu130, and selected CPU replay uses PyTorch 2.9.0+cpu.
+If a heatmap yields no valid point inside the crop, the corner is unavailable. Coordinate correction updates only usable initial points.
+
+The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size and epoch budget, and no hint noise. Its 7204 eligible endpoints produce 114270 presentations and 3600 updates. Eight known corners lack usable initial estimates and are excluded. Nonfinite corrections and out-of-image points become unavailable. Training uses PyTorch 2.14.1+cu130, and selected CPU replay uses PyTorch 2.9.0+cpu.
 
 ### 11.3 Training-label results under all references
 
