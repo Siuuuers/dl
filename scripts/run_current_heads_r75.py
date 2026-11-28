@@ -189,9 +189,12 @@ def stage_output(array, end2end):
     import torch
     import torchvision  # Select the same pinned native NMS operator as the previous CPU controls.
     from ultralytics.utils import nms
-    return nms.non_max_suppression(torch.as_tensor(array).clone(), conf_thres=.25, iou_thres=.7,
-                                  classes=None, agnostic=False, max_det=300, nc=1,
-                                  end2end=end2end, rotated=False, return_idxs=True)
+    rows, indices = nms.non_max_suppression(torch.as_tensor(array).clone(), conf_thres=.25, iou_thres=.7,
+                                          classes=None, agnostic=False, max_det=300, nc=1,
+                                          end2end=end2end, rotated=False, return_idxs=True)
+    # Native ordinary NMS creates float-typed empty index tensors. Preserve all
+    # rows and index values while making empty and nonempty identities indexable.
+    return rows, [index.to(dtype=torch.long) for index in indices]
 
 
 def collect(root, work, source):
