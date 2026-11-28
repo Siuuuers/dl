@@ -42,6 +42,7 @@ A final suppression rule uses agreement between predicted corners to remove six 
   - [7.7 Remaining misses and reflected detections](#77-remaining-misses-and-reflected-detections)
   - [7.8 Using corner agreement in suppression](#78-using-corner-agreement-in-suppression)
   - [7.9 Effect of overlapping crops](#79-effect-of-overlapping-crops)
+  - [7.10 Comparing the prediction heads](#710-comparing-the-prediction-heads)
 - [8 Discussions](#8-discussions)
   - [8.1 Findings and interpretation](#81-findings-and-interpretation)
   - [8.2 Further work](#82-further-work)
@@ -190,7 +191,7 @@ Evaluation uses input size 1280, object confidence strictly above 0.25, corner c
 
 The supplied and proposed methods were run on all 20 photographs in the same environment using 32-bit tensors. Both views are filtered before association. The proposed method averages corners for 648 of 687 original-view detections. The local models use the same detector outputs and evaluation thresholds.
 
-The main comparisons use the 654-front reviewed annotations. Sections 7.6–7.9 use the 658-front extension. The appendices report results under the earlier annotation versions and give the computing settings.
+The main comparisons use the 654-front reviewed annotations. Sections 7.6–7.10 use the 658-front extension. The appendices report results under the earlier annotation versions and give the computing settings.
 
 ### 5.5 Controlled comparisons
 
@@ -211,6 +212,8 @@ A further rule uses corner agreement to guide removal. RMPE compares estimated h
 AutoFocus identifies false detections caused by objects cut at crop boundaries [18]. A fixed cassette comparison adds two overlapping full-height crops, first at their original scale and then enlarged. Boxes within one pixel of an artificial cut are rejected. Valid crop coordinates are mapped back to the photograph, and score-ranked suppression selects complete box-and-corner records from the pooled predictions. This tests local image presentation while keeping the detector fixed.
 
 A targeted variant requests a crop around a group containing a removal proposed by the corner rule. The crop can approve removal only when exactly one local detection overlaps either original box, overlaps both sufficiently and agrees with both corner pairs. Surviving full-image coordinates are retained. Appendix 11.2 records the crop and agreement settings.
+
+A final frozen comparison selects either trained prediction head from the same checkpoint. YOLOv10 uses one-to-many supervision during training and a one-to-one head for inference [19]. Here, a fresh CPU comparison evaluates both native pose heads from shared unfused forwards of the original and reflected image tensors. One-to-many predictions receive ordinary suppression, while one-to-one predictions use the native top-300 selection. Both retain the same subsequent suppression, box association and corner averaging, so the comparison changes only the native prediction path.
 
 ## 6 Simulation Results
 
@@ -337,9 +340,11 @@ Every method detects one added front and misses the other three. One former extr
 
 ### 7.7 Remaining misses and reflected detections
 
-Candidate boxes are the detector's predictions before confidence filtering and suppression. Their reference overlap is measured after mapping and clipping them to the image. A later review narrows one gripper-adjacent reference box to its visible front extent. Detection counts and corner outcomes stay the same, but this miss moves from suppression to confidence filtering. Its best-scoring eligible candidate scores 0.2462, below the 0.25 cutoff.
+Candidate boxes are the detector's predictions before confidence filtering and suppression. On the corrected 658-front reference, thirteen of the reviewed-label model's 18 original-view misses have an eligible box but no eligible score above 0.25. Five have no candidate box reaching IoU 0.50. The fixed above-threshold pool covers only the 640 already matched fronts, so changing suppression cannot recover another front from that pool.
 
-With that correction, thirteen of the reviewed-label model's 18 original-view misses have eligible boxes below the confidence cutoff. Five have no candidate box reaching IoU 0.50. This makes confidence and box extent the main sources of remaining misses.
+The 50 unmatched outputs contain 14 duplicates and 36 other extras. For 29 of the latter, the greatest-overlap reference has one known corner, representing 16 fronts in seven photographs. Twenty-seven return that corner within five pixels, although their boxes fail the overlap requirement. Their median width is 1.98 times the reference width, with the larger horizontal edge error opposite the known corner in every case. This descriptive association motivates testing visible-front extent and its supervision.
+
+A frozen diagnostic evaluates the current checkpoint on its 137 training photographs and 3784 fronts. Every front receives an assignment with a positive supervision weight. A separate diagnostic using the 658 development references also assigns every front. For twelve of the thirteen confidence-filter misses, the highest-scoring eligible candidate is assigned to its intended reference but scores below its constructed target. The remaining selected candidate is unassigned, although its reference receives other assignments. Missing reference assignment therefore does not explain these misses as a group. The development targets describe the current loss response, not historical training supervision.
 
 Table 8 tests adding reflected detections without an existing box partner. Each method finds more fronts while also producing more extras and duplicates. The three newly included missed fronts remain undetected.
 
@@ -391,6 +396,23 @@ A higher detection score can select worse corners during merging. For one front,
 
 Targeted crops offer little added benefit. Six local views confirm one of six proposed removals for the reviewed-label model, reducing extras from 50 to 49 and duplicates from 14 to 13. Misses and corner results stay unchanged. Three supplied-label crops confirm none of four proposed removals and preserve the partial front lost by the simpler rule. Reducing the requested padding to ten percent per side, with a 256-pixel minimum, confirms no removals for either model. The existing corner rule removes six extras from the reviewed-label outputs without local inference. Full-image inference remains the selected approach.
 
+### 7.10 Comparing the prediction heads
+
+Table 11 compares the two trained heads from the current reviewed-label checkpoint on identical full-image inputs. Each uses its native output path, followed by the same clipping, suppression and optional corner averaging. The complete candidate pipeline therefore retains suppression.
+
+Table 11. Prediction-head comparison on the corrected 658-front reference. Each corner column counts successes among 583 complete pairs. Duplicates are included in extras.
+
+| Prediction head and output | Misses | Extras | Duplicates | Within 5 pixels | Within 10 pixels |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One-to-many, original | 18 | 50 | 14 | 570 | 582 |
+| One-to-many, averaged | 18 | 50 | 14 | 572 | 583 |
+| One-to-one, original | 22 | 17 | 2 | 572 | 581 |
+| One-to-one, averaged | 22 | 17 | 2 | 570 | 582 |
+
+The one-to-one path reduces extras by 33, including twelve duplicates. It recovers two missed fronts but loses six previous matches, giving four more misses. All eight changed matches have fewer than two known corners. Both heads still detect every front with two known corners, and neither returns detections on the three empty photographs.
+
+With averaging, the one-to-one path loses two five-pixel and one ten-pixel pair successes. Its original-view five-pixel gain therefore does not carry over to the existing two-view method. The result is a trade-off between extra outputs, partial-front coverage and corner accuracy on these development photographs. The established one-to-many path remains the control for further training.
+
 ## 8 Discussions
 
 ### 8.1 Findings and interpretation
@@ -411,7 +433,13 @@ The proposed method produces no detections on the three evaluation photographs w
 
 After the visible-boundary correction, the above-threshold original-view pool supports at most 640 reference matches, equal to the final count. Changing only suppression cannot recover another front from that pool. The available photographs support a focused comparison of partial-front box extent and confidence learning. Training comparisons should match optimizer updates and image presentations.
 
-Soft-NMS reduces overlapping proposals' scores gradually [19]. An earlier cassette test, at confidence above 0.13 and suppression IoU 0.70, recovered no missed fronts and removed one final unmatched output. IoU-Net predicts localization quality to guide which competing box survives [20]. The corrected candidate-pool result places confidence learning ahead of an additional suppression ranker.
+Soft-NMS reduces overlapping proposals' scores gradually [20]. An earlier cassette test, at confidence above 0.13 and suppression IoU 0.70, recovered no missed fronts and removed one final unmatched output. IoU-Net predicts localization quality to guide which competing box survives [21]. The corrected candidate-pool result places confidence learning ahead of an additional suppression ranker.
+
+Normalized Wasserstein distance compares Gaussian representations of boxes [22]. A fixed candidate replaces half of the existing CIoU overlap loss with this distance and retains normalized L1 edge loss. On cached assigned boxes, it improves gradient direction but reduces mean correction at the side opposite the known corner by 15.2% in training and 15.4% in development. Every assigned missed-case selector also has a weaker total corrective projection. These are local box-coordinate derivatives, rather than measured training outcomes. The fixed mixture is not selected.
+
+A prepared training comparison changes the allocation of supervision between the two existing heads. Native training reduces the one-to-many loss weight from 0.8 to 0.1 while increasing the one-to-one weight from 0.2 to 0.9. The candidate retains weights of 0.8 and 0.2. The one-to-one head receives detached shared features, so this change also alters the learning signal reaching the shared feature extractor. Equal weight sums do not imply equal gradient magnitudes.
+
+Both arms use the same reviewed labels, starting weights, seed, augmented inputs and training budget. Final checkpoints will use the established one-to-many inference path and the same detection and corner measurements. Implementation checks have passed, but full training and recognition results remain pending. This is a test of training allocation, with no assumed improvement.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -421,7 +449,7 @@ The developed method combines reviewed training annotations, detector fine-tunin
 
 None of the three learned local corner models exceeds the proposed method. Coordinate correction slightly lowers mean error but reduces five-pixel success relative to its input. Quality Focal Loss recovers six fronts over its paired native control while adding 34 extras, with almost unchanged AP50.
 
-Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the reviewed-label model while preserving matches and corners. Crop comparisons provide little added benefit.
+Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the reviewed-label model while preserving matches and corners. Crop comparisons provide little added benefit. Selecting the alternative prediction head reduces extras but loses partial fronts, motivating a controlled training comparison while retaining the existing inference procedure.
 
 ## 10 References
 
@@ -461,17 +489,21 @@ Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extr
 
 [18] M. Najibi, B. Singh, and L. S. Davis, “AutoFocus: Efficient multi-scale inference,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2019, pp. 9745–9755. [Online]. Available: https://openaccess.thecvf.com/content_ICCV_2019/papers/Najibi_AutoFocus_Efficient_Multi-Scale_Inference_ICCV_2019_paper.pdf
 
-[19] N. Bodla, B. Singh, R. Chellappa, and L. S. Davis, “Soft-NMS — Improving object detection with one line of code,” in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2017, pp. 5562–5570, doi: 10.1109/ICCV.2017.593.
+[19] A. Wang et al., “YOLOv10: Real-time end-to-end object detection,” in Advances in Neural Information Processing Systems, vol. 37, 2024, pp. 107984–108011, doi: 10.52202/079017-3429.
 
-[20] B. Jiang, R. Luo, J. Mao, T. Xiao, and Y. Jiang, “Acquisition of localization confidence for accurate object detection,” in Computer Vision – ECCV 2018, Lecture Notes in Computer Science, vol. 11218. Springer, 2018, pp. 816–832, doi: 10.1007/978-3-030-01264-9_48.
+[20] N. Bodla, B. Singh, R. Chellappa, and L. S. Davis, “Soft-NMS — Improving object detection with one line of code,” in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2017, pp. 5562–5570, doi: 10.1109/ICCV.2017.593.
+
+[21] B. Jiang, R. Luo, J. Mao, T. Xiao, and Y. Jiang, “Acquisition of localization confidence for accurate object detection,” in Computer Vision – ECCV 2018, Lecture Notes in Computer Science, vol. 11218. Springer, 2018, pp. 816–832, doi: 10.1007/978-3-030-01264-9_48.
+
+[22] J. Wang, C. Xu, W. Yang, and L. Yu, “A normalized Gaussian Wasserstein distance for tiny object detection,” arXiv:2110.13389v2, 2022, doi: 10.48550/arXiv.2110.13389.
 
 ## 11 Appendices
 
 ### 11.1 Sensitivity to the annotation reference
 
-All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 11 gives complete-pair counts.
+All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 12 gives complete-pair counts.
 
-Table 11. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
+Table 12. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
 
 | Annotation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
@@ -503,9 +535,9 @@ The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size
 
 ### 11.3 Training-label results under all references
 
-Table 12 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
+Table 13 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
 
-Table 12. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
+Table 13. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
 
 | Evaluation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |

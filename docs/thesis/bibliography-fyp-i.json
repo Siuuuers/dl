@@ -1,6 +1,6 @@
 {
   "schema": "cassette-fyp-i-bibliography-v6",
-  "revised_on": "2026-11-28",
+  "revised_on": "2026-11-29",
   "numbering": "IEEE first appearance in the explanatory report",
   "scope": "External academic and professional sources. The supplied model is the main benchmark; the adapted single-view control isolates added corner processing.",
   "entries": [
@@ -768,6 +768,57 @@
       "ieee_entry": "M. Najibi, B. Singh, and L. S. Davis, “AutoFocus: Efficient multi-scale inference,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2019, pp. 9745–9755. [Online]. Available: https://openaccess.thecvf.com/content_ICCV_2019/papers/Najibi_AutoFocus_Efficient_Multi-Scale_Inference_ICCV_2019_paper.pdf"
     },
     {
+      "key": "yolov10_2024",
+      "type": "conference_paper",
+      "authors": [
+        "Ao Wang",
+        "Hui Chen",
+        "Lihao Liu",
+        "Kai Chen",
+        "Zijia Lin",
+        "Jungong Han",
+        "Guiguang Ding"
+      ],
+      "title": "YOLOv10: Real-Time End-to-End Object Detection",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems",
+      "volume": "37",
+      "pages": "107984–108011",
+      "doi": "10.52202/079017-3429",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c34ddd05eb089991f06f3c5dc36836e0-Abstract-Conference.html",
+      "supported_claim": "Section 3.1 combines one-to-many supervision with a one-to-one inference head using consistent matching metrics. The current experiment compares the two already-trained pose heads under identical downstream processing.",
+      "limitation": "The pinned Pose26 pose assignment and branch-weight schedule are project implementation facts rather than a claim to reproduce all YOLOv10 components. One-to-one training does not guarantee zero cassette duplicates. Common downstream suppression is retained.",
+      "reference_number": 19,
+      "verification": [
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c34ddd05eb089991f06f3c5dc36836e0-Abstract-Conference.html",
+          "accessed": "2026-11-29",
+          "supports": [
+            "authors",
+            "title",
+            "venue",
+            "year",
+            "DOI"
+          ]
+        },
+        {
+          "url": "https://www.proceedings.com/079017-3429.html",
+          "accessed": "2026-11-29",
+          "supports": [
+            "publisher pagination"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/html/2405.14458v2",
+          "accessed": "2026-11-29",
+          "supports": [
+            "Section 3.1 dual assignments and inference scope"
+          ]
+        }
+      ],
+      "ieee_entry": "A. Wang et al., “YOLOv10: Real-time end-to-end object detection,” in Advances in Neural Information Processing Systems, vol. 37, 2024, pp. 107984–108011, doi: 10.52202/079017-3429."
+    },
+    {
       "key": "soft_nms2017",
       "type": "conference_paper",
       "authors": [
@@ -784,7 +835,7 @@
       "url": "https://openaccess.thecvf.com/content_iccv_2017/html/Bodla_Soft-NMS_--_Improving_ICCV_2017_paper.html",
       "supported_claim": "Soft-NMS decays competing proposal scores as a function of overlap instead of immediately deleting all proposals above a hard overlap threshold.",
       "limitation": "The completed cassette Soft-NMS check uses confidence above 0.13 and overlap 0.70. It differs from additional hard suppression and corner-conditioned suppression. Its result applies to that recorded candidate pool and operating point.",
-      "reference_number": 19,
+      "reference_number": 20,
       "ieee_entry": "N. Bodla, B. Singh, R. Chellappa, and L. S. Davis, “Soft-NMS — Improving object detection with one line of code,” in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2017, pp. 5562–5570, doi: 10.1109/ICCV.2017.593.",
       "verification": [
         {
@@ -825,7 +876,7 @@
       "url": "https://link.springer.com/chapter/10.1007/978-3-030-01264-9_48",
       "supported_claim": "IoU-Net predicts box localization quality and uses it to guide NMS; the paper separately proposes optimization-based box refinement.",
       "limitation": "A cassette quality ranker is unimplemented and conditional. The current native targets already include box/pose quality. A box-quality estimate does not establish corner accuracy, and the complete paper gains are not solely a suppression result.",
-      "reference_number": 20,
+      "reference_number": 21,
       "ieee_entry": "B. Jiang, R. Luo, J. Mao, T. Xiao, and Y. Jiang, “Acquisition of localization confidence for accurate object detection,” in Computer Vision – ECCV 2018, Lecture Notes in Computer Science, vol. 11218. Springer, 2018, pp. 816–832, doi: 10.1007/978-3-030-01264-9_48.",
       "verification": [
         {
@@ -841,6 +892,49 @@
         "Publisher pagination retained with DOI; CVF accepted-version pagination is 784–799."
       ],
       "volume": "11218"
+    },
+    {
+      "key": "nwd2022v2",
+      "type": "preprint",
+      "authors": [
+        "Jinwang Wang",
+        "Chang Xu",
+        "Wen Yang",
+        "Lei Yu"
+      ],
+      "title": "A Normalized Gaussian Wasserstein Distance for Tiny Object Detection",
+      "year": 2022,
+      "version": "arXiv:2110.13389v2",
+      "doi": "10.48550/arXiv.2110.13389",
+      "url": "https://arxiv.org/abs/2110.13389v2",
+      "reference_number": 22,
+      "supported_claim": "Boxes are represented as Gaussian distributions and their Wasserstein distance is normalized exponentially. Assignment, suppression and regression are distinct applications and ablations in the paper.",
+      "limitation": "The project tests a fixed half-CIoU half-NWD coordinate-gradient mixture with a training-derived scale, retaining native assignment and normalized L1. It does not reproduce the full detector or establish a trained accuracy result.",
+      "metadata_notes": [
+        "Cites the 14 June 2022 version 2 of the preprint first submitted in 2021. The expanded ISPRS article is a separate work."
+      ],
+      "verification": [
+        {
+          "url": "https://arxiv.org/abs/2110.13389",
+          "accessed": "2026-11-29",
+          "supports": [
+            "authors",
+            "title",
+            "version dates",
+            "DOI"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/pdf/2110.13389",
+          "accessed": "2026-11-29",
+          "supports": [
+            "Gaussian box representation",
+            "normalized distance",
+            "regression and assignment ablations"
+          ]
+        }
+      ],
+      "ieee_entry": "J. Wang, C. Xu, W. Yang, and L. Yu, “A normalized Gaussian Wasserstein distance for tiny object detection,” arXiv:2110.13389v2, 2022, doi: 10.48550/arXiv.2110.13389."
     }
   ],
   "style_guide": {

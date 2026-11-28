@@ -2,10 +2,15 @@
 
 29 November 2026, Asia/Hong_Kong.
 
-Both paired GPU experiments have returned. Their saved outputs and training receipts have been independently verified, so there is no need to rerun them merely to obtain the reported comparisons. The score-target, duplicate-audit and partial-front inclusion analyses have also completed. The latest R73 notebook compares a smaller context margin around the same competing predictions. All four actual cells completed on CPU, with two exact old-window controls before three changed views. Six unchanged windows reuse saved outputs. No user GPU run is needed.
+**Next run: [paired branch-weight training](branch-schedule-r76.md), using the [R76 GPU notebook](../../notebooks/baomai_branch_schedule_r76.ipynb).** The published protocol changes one native training scalar while keeping labels, training budget and inference fixed. Source and CPU implementation checks passed. The GPU trial and two full training arms remain pending.
+
+The earlier paired GPU experiments have returned and their evidence is verified. The current-checkpoint assignment diagnostic and prediction-head comparison have also completed on CPU. They need no user rerun. Crop comparisons remain recorded below as completed experiments, and cropped inference is not selected.
 
 | Role | Notebook | Question | Runtime and status |
 | --- | --- | --- | --- |
+| Prepared next GPU experiment | [Branch-weight comparison](../../notebooks/baomai_branch_schedule_r76.ipynb) | Does keeping one-to-many supervision at 0.8 improve recognition over its native decay to 0.1? | Immutable source `0d1987eabac059ae740fa4bb0ccc3dd0a0cdbbed`; [protocol and run guide](branch-schedule-r76.md), CPU guard and independent contract review passed. Full training pending. |
+| Completed current-head comparison | [Prediction heads](../../notebooks/baomai_current_heads_r75.ipynb) | Does the already trained one-to-one head reduce errors on the current checkpoint and reference? | Four actual CPU cells complete from `ee95e65c2dbe9e6e8a65bceccc707b1a22781898`. [Results and execution evidence](evidence/current-heads-r75/results.md), independent downstream replay passed. |
+| Completed current assignment diagnostic | [Assignments and box gradients](../../notebooks/baomai_current_assignment_r74.ipynb) | Do present assignments, score targets or fixed box-loss gradients explain the partial-front pattern? | Four actual CPU cells complete from `1b830a895493aace746188552b12e83d9948f18b`. [Results](current-assignment-results-r74.md) and [execution evidence](evidence/current-assignment-r74/README.md), 157 forwards with no optimizer. |
 | Completed smaller-context comparison | [Crop-margin notebook](../../notebooks/baomai_crop_margin_r73.ipynb) | Does 10% padding per side improve the existing confirmation rule when the 256-pixel square minimum is retained? | Four actual CPU cells completed from source f6c5728afa2ee13ed07e123fce87b0263ba71e14. [Evidence and all 16 rows](evidence/boundary-context-r73/README.md), [execution receipt](evidence/boundary-context-r73/crop-margin/notebook-execution.json). |
 | Completed targeted crop confirmation | [Targeted crop notebook](../../notebooks/baomai_targeted_crop_r72.ipynb) | Can a local view confirm proposed duplicate removal while retaining baseline corners? | All four actual CPU cells completed from source 4727cc4da8b131bcb9277ca1fa334c395b4a4c4b. [Evidence](evidence/targeted-crop-r72/README.md) and [interpretation](research-targeted-crop-r72.md). |
 | Completed frozen crop comparison | [Crop context and scale](../../notebooks/baomai_crop_context_r71.ipynb) | Do two local views recover partial fronts while preserving detections and corners? | All four actual CPU cells completed from source 5da7aa4f903dceb1e8300234ff98aebbdff06c17. [Evidence](evidence/crop-context-r71/README.md) and [interpretation](research-crop-context-r71.md). |
@@ -19,7 +24,7 @@ Both paired GPU experiments have returned. Their saved outputs and training rece
 | Completed diagnostic | [Proposal-stage and box-geometry audit](../../notebooks/baomai_proposal_audit_r63.ipynb) | Where do the historical candidate's misses lose eligible proposals? | CPU; all four unchanged cells completed from published source; [evidence](evidence/proposal-stages/README.md). |
 | Completed diagnostic | [Training-augmentation audit](../../notebooks/baomai_augmentation_audit_r63.ipynb) | How do the existing transforms affect target retention and corner availability? | CPU; all four unchanged cells completed from published source; [evidence](evidence/augmentation-audit/README.md). |
 
-## Latest completed experiment
+## Completed smaller-context experiment
 
 The [crop-margin notebook](../../notebooks/baomai_crop_margin_r73.ipynb) retains both R72 checkpoints, full-image baselines, trigger groups, proposed removals and confirmation rule. The new requested square side is `ceil(max(256, 1.2 × union width, 1.2 × union height))`. This represents 10% on each side before the square and minimum-size constraints. All nine resulting windows are 256 by 256 pixels, so six are identical to R72 and only three change.
 
