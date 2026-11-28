@@ -59,7 +59,7 @@ A final suppression rule uses agreement between predicted corners to remove six 
 
 The system detects tissue cassette fronts and locates their lower-left and lower-right corners. These points describe the lower edge's position and orientation in the image. The implemented vision stage returns boxes and corner coordinates in image pixels for subsequent robotic-arm integration.
 
-Cassettes are closely arranged in a rack. Another cassette or a gripper may cover part of a front, and the image boundary may cut it off. The target rectangle follows the cassette's own visible front material, excluding the rack and gripper. Figure 1 illustrates this definition.
+Cassettes are closely arranged in a rack. Another cassette or a gripper may cover part of a front, and the image boundary may cut it off. The target rectangle encloses the cassette's visible front material. Figure 1 illustrates this definition.
 
 ![A cassette front and its two lower corners](figures-r57/figure-1-target.png)
 
@@ -134,7 +134,7 @@ Table 1. Image and annotation counts. Controlled comparisons use the 654-front r
 | Reviewed evaluation reference | 20 | 654 | 1220 |
 | Extended reference after inclusion review | 20 | 658 | 1223 |
 
-Boxes follow the cassette's visible front material, including a continuous rim or tab, and exclude the rack, gripper and neighbouring cassettes. Points mark the actual lower corners. An identifiable partial front receives a box even when both corners are hidden. A corner that cannot be located reliably is marked unavailable and supplies no coordinate target during training.
+Boxes enclose the cassette's visible front material, including its own rim or tab. Visible target material determines each outer extent. A sloping occlusion boundary can leave gripper pixels inside the rectangle. Points mark the actual lower corners. An identifiable partial front receives a box even when both corners are hidden. An unavailable corner supplies no coordinate target during training.
 
 The completed review corrected omitted fronts, repeated entries and inaccurate boxes or points using the original photographs, assisted by prediction overlays. The reviewed training set contains 3397 fronts with two known corners, 465 with one and 137 with neither. The 654-front evaluation reference contains 583, 54 and 17 in these groups.
 
@@ -337,7 +337,9 @@ Every method detects one added front and misses the other three. One former extr
 
 ### 7.7 Remaining misses and reflected detections
 
-Candidate boxes are the detector's predictions before confidence filtering and suppression. Their reference overlap is measured after mapping and clipping them to the image. The reviewed-label model's 18 original-view misses arise at three stages. Twelve fronts have candidate boxes that meet the matching requirement but fall below the confidence cutoff. Five have no candidate box reaching IoU 0.50. One loses its eligible box during suppression. This makes confidence and box placement the main sources of remaining misses.
+Candidate boxes are the detector's predictions before confidence filtering and suppression. Their reference overlap is measured after mapping and clipping them to the image. A later review narrows one gripper-adjacent reference box to its visible front extent. Detection counts and corner outcomes stay the same, but this miss moves from suppression to confidence filtering. Its best-scoring eligible candidate scores 0.2462, below the 0.25 cutoff.
+
+With that correction, thirteen of the reviewed-label model's 18 original-view misses have eligible boxes below the confidence cutoff. Five have no candidate box reaching IoU 0.50. This makes confidence and box extent the main sources of remaining misses.
 
 Table 8 tests adding reflected detections without an existing box partner. Each method finds more fronts while also producing more extras and duplicates. The three newly included missed fronts remain undetected.
 
@@ -387,7 +389,7 @@ Crops at the original scale recover one partial front, but two previously succes
 
 A higher detection score can select worse corners during merging. For one front, the maximum corner error rises from 8.88 pixels to 12.54 with original-scale crops and 13.42 with enlarged crops, despite increasing detection confidence. The small detection gain comes with worse corner accuracy, so the method retains full-image inference.
 
-Targeted crops offer little added benefit. Six local views confirm one of six proposed removals for the reviewed-label model, reducing extras from 50 to 49 and duplicates from 14 to 13. Misses and corner results stay unchanged. The existing corner rule removes six extras without local inference. For the supplied-label model, three crops confirm none of four proposed removals and preserve the partial front lost by the simpler rule. The added crop stage is therefore not selected.
+Targeted crops offer little added benefit. Six local views confirm one of six proposed removals for the reviewed-label model, reducing extras from 50 to 49 and duplicates from 14 to 13. Misses and corner results stay unchanged. Three supplied-label crops confirm none of four proposed removals and preserve the partial front lost by the simpler rule. Reducing the requested padding to ten percent per side, with a 256-pixel minimum, confirms no removals for either model. The existing corner rule removes six extras from the reviewed-label outputs without local inference. Full-image inference remains the selected approach.
 
 ## 8 Discussions
 
@@ -407,9 +409,9 @@ The proposed method produces no detections on the three evaluation photographs w
 
 ### 8.2 Further work
 
-The reviewed-label trace identifies low confidence and box extent as the main sources of remaining misses. Changing suppression within its above-threshold original-view candidate pool can recover at most one further front. Windows around all 16 overlapping output groups contain nine of the 18 misses. The available photographs therefore support a focused comparison of partial-front box extent and score ordering. Training comparisons should match optimizer updates and image presentations.
+After the visible-boundary correction, the above-threshold original-view pool supports at most 640 reference matches, equal to the final count. Changing only suppression cannot recover another front from that pool. The available photographs support a focused comparison of partial-front box extent and confidence learning. Training comparisons should match optimizer updates and image presentations.
 
-Soft-NMS reduces overlapping proposals' scores gradually [19]. An earlier cassette test, at confidence above 0.13 and suppression IoU 0.70, recovered no missed fronts and removed one final unmatched output. IoU-Net instead predicts localization quality to guide which competing box survives [20]. That mechanism addresses a poorly placed box outranking a useful alternative. Any added ranker should improve detection while preserving corner accuracy.
+Soft-NMS reduces overlapping proposals' scores gradually [19]. An earlier cassette test, at confidence above 0.13 and suppression IoU 0.70, recovered no missed fronts and removed one final unmatched output. IoU-Net predicts localization quality to guide which competing box survives [20]. The corrected candidate-pool result places confidence learning ahead of an additional suppression ranker.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -419,7 +421,7 @@ The developed method combines reviewed training annotations, detector fine-tunin
 
 None of the three learned local corner models exceeds the proposed method. Coordinate correction slightly lowers mean error but reduces five-pixel success relative to its input. Quality Focal Loss recovers six fronts over its paired native control while adding 34 extras, with almost unchanged AP50.
 
-Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the reviewed-label model while preserving matches and corners. Crop comparisons provide little added benefit. These findings support a simple selection rule: judge each change by misses, extras, duplicates and corner accuracy together.
+Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the reviewed-label model while preserving matches and corners. Crop comparisons provide little added benefit.
 
 ## 10 References
 
@@ -487,7 +489,7 @@ The later reviewed-label trace and crop comparisons used PyTorch 2.10.0+cpu, the
 
 The fixed windows span x = 0–768 and x = 512–1280 over the full 720-pixel height, retaining 256 pixels of overlap. Inputs of 768 and 1280 give scale factors of 1 and 5/3. Corners outside a crop before native clipping become unavailable. Cropping changes context and candidate exposure. Enlargement adds interpolation and candidate locations using the same photograph.
 
-Targeted crops enclose connected output groups with box IoU above 0.60. The requested square side is the greater of 256 pixels and three times the group's larger dimension, bounded by the photograph. Input size is 768. Exactly one local output must overlap either original box by IoU at least 0.50, overlap both by that amount and place both corresponding corners within five pixels of each original estimate. All four artificial boundaries use the one-pixel exclusion rule.
+Targeted crops enclose connected output groups with box IoU above 0.60. The requested square side is the greater of 256 pixels and three times the group's larger dimension, bounded by the photograph. The smaller-padding comparison replaces the factor of three with 1.2. Its 256-pixel minimum leaves six of nine windows unchanged. Input size is 768. Exactly one local output must overlap either original box by IoU at least 0.50, overlap both by that amount and place both corresponding corners within five pixels of each original estimate. All four artificial boundaries use the one-pixel exclusion rule.
 
 The classification-loss pair used one NVIDIA A100-SXM4-40GB and the training-label pair one NVIDIA L4. Both used Python 3.13.16, PyTorch 2.14.1+cu130 and Ultralytics 8.4.182, with matched runtimes within each pair [16]. Mixed-precision training was disabled, as was TensorFloat32 for classification inference.
 

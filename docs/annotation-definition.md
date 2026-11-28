@@ -20,6 +20,8 @@ One physical front receives one row, even if an occluder separates its visible p
 
 **Box:** find the leftmost, topmost, rightmost and bottommost visible material belonging to this front. These four extrema define the smallest axis-aligned enclosing rectangle. Stop at observed extent or the image boundary; do not extend to an imagined hidden outline. The rectangle may contain background or an occluder between the visible parts. Extra context belongs in an input crop, not in the target box.
 
+The [29 November boundary review](../data/reviews/fronts-2026-11-29-r73/README.md) illustrates this at `new_000090/R039`. Its upper frontal rim remains visible to approximately x = 615 while the gripper slopes left across the lower portion. The box ends at the visible rim's extent. Moving the entire right edge to x = 611 would cut off that rim to remove gripper pixels elsewhere inside the rectangle. The hidden lower-right corner remains unavailable.
+
 **Corners:** follow this front's lower contour to its actual junction with each side. These junctions need not coincide with the rectangle's lower corners. Do not substitute the upper lip, tray, internal groove, highlight, cast-shadow boundary or an occluder's edge. A rounded but identifiable junction can have a nominal location; do not extrapolate ideal straight sides to manufacture a hidden sharp corner.
 
 Left and right mean **image-left and image-right**. Decide each slot independently. If both are available, their X coordinates must be ordered. If one is missing, keep the surviving point in its physical slot.

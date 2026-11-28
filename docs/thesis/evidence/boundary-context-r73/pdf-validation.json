@@ -1,0 +1,79 @@
+{
+  "schema": "cassette-boundary-r73-pdf-validation-v1",
+  "status": "pass",
+  "reviewer": "current_case_audit",
+  "validated_at_utc": "2026-11-28T16:43:12.755311+00:00",
+  "scope": "One changed photograph and one amended right box side. Original source pixels with vector annotation overlays.",
+  "pdf": {
+    "path": "output/pdf/cassette-boundary-amendment-r73.pdf",
+    "sha256": "52b8bc032c06ab40035c5c5b18a7904f389e3b25c0d799da117299f089cfa578",
+    "bytes": 1227488,
+    "pages": 1,
+    "page_size_points": [
+      841.8898,
+      595.2756
+    ],
+    "versioned_in_git": false
+  },
+  "builder": {
+    "path": "scripts/build_boundary_amendment_r73_pdf.py",
+    "sha256": "d0f2fde01a516b3f85fa3920ada32114994cb042e1a108693f8370c65cc9ee51"
+  },
+  "physical_review": {
+    "path": "docs/thesis/evidence/boundary-context-r73/independent-physical-review.json",
+    "sha256": "41e72890e2a699a3fb33979282eff0833dca1352d7c201e101a6747b0bf922b2"
+  },
+  "source_image": {
+    "path": "/workspace/scratch/be67d3adbd23/r69-inputs/images/new_000090.png",
+    "sha256": "2cc846318c2d6e7e0154e231477ea6919c137cc84b721d12249eb3b22f3bfba5"
+  },
+  "reference": {
+    "manifest": {
+      "path": "/workspace/scratch/be67d3adbd23/dl/data/reviews/fronts-2026-11-29-r73/manifest.json",
+      "sha256": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c"
+    },
+    "amendment": {
+      "path": "/workspace/scratch/be67d3adbd23/dl/data/reviews/fronts-2026-11-29-r73/amendment.json",
+      "sha256": "ded863befccdc872fa3c8d23b6c3b695c1a093da12f6a44750171499ec42eb85"
+    },
+    "labels": {
+      "path": "/workspace/scratch/be67d3adbd23/dl/data/reviews/fronts-2026-11-29-r73/labels/new_000090.txt",
+      "sha256": "794d4cdcc7962f5ead3e8430051bed8abff5153f5e5d8cb2a747e14041a4e35b"
+    }
+  },
+  "build_receipt": {
+    "path": "docs/thesis/evidence/boundary-context-r73/pdf-build-receipt.json",
+    "sha256": "0ce3f9518003fa6ed065f88597cd6c42e940aed6864f340085c62fb5761f48c2"
+  },
+  "visual_receipt": {
+    "path": "docs/thesis/evidence/boundary-context-r73/pdf-visual-review.json",
+    "sha256": "ddb3d645fad912ef179e84d53f0a1f66f6f77bb933b5fea6c296f0f5b7dc05d3"
+  },
+  "render": {
+    "path": "qa/r73-boundary-pdf/page-1.png",
+    "sha256": "a3ba4c71679d20e101ca751a7ae6956fd4a27fdc623ac836f9cbadc41ced035e",
+    "dimensions": [
+      1754,
+      1241
+    ],
+    "dpi": 150,
+    "tool": "pdftoppm"
+  },
+  "checks": {
+    "source_image_hash_matches_review": true,
+    "r73_manifest_amendment_and_row_hashes_match": true,
+    "unchanged_corner_tokens_verified": true,
+    "right_corner_remains_canonical_missing": true,
+    "single_page_landscape_a4": true,
+    "displayed_before_and_after_boxes_match_amendment": true,
+    "final_page_visually_inspected": true,
+    "no_material_visual_issues": true,
+    "second_build_byte_identical": true,
+    "no_inference_results_included": true
+  },
+  "reproduce": [
+    "python scripts/build_boundary_amendment_r73_pdf.py --image /path/to/verified/new_000090.png --output /path/to/cassette-boundary-amendment-r73.pdf --receipt /path/to/build-receipt.json",
+    "pdftoppm -r 150 -singlefile -png /path/to/cassette-boundary-amendment-r73.pdf /path/to/page-1"
+  ],
+  "visual_review_note": "The separate completed visual receipt supersedes the pre-render build receipt visual_review.completed=false field."
+}

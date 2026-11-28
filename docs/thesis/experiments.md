@@ -1,11 +1,12 @@
 # Which notebook to run
 
-28 November 2026, Asia/Hong_Kong.
+29 November 2026, Asia/Hong_Kong.
 
-Both paired GPU experiments have returned. Their saved outputs and training receipts have been independently verified, so there is no need to rerun them merely to obtain the reported comparisons. The score-target, duplicate-audit and partial-front inclusion analyses have also completed. The latest R72 notebook tests crops requested around competing predictions in both PR158 checkpoints. All four actual cells completed on CPU, with independent reconstruction of the controls, local decisions and evaluation. No user GPU run is needed for this result.
+Both paired GPU experiments have returned. Their saved outputs and training receipts have been independently verified, so there is no need to rerun them merely to obtain the reported comparisons. The score-target, duplicate-audit and partial-front inclusion analyses have also completed. The latest R73 notebook compares a smaller context margin around the same competing predictions. All four actual cells completed on CPU, with two exact old-window controls before three changed views. Six unchanged windows reuse saved outputs. No user GPU run is needed.
 
 | Role | Notebook | Question | Runtime and status |
 | --- | --- | --- | --- |
+| Completed smaller-context comparison | [Crop-margin notebook](../../notebooks/baomai_crop_margin_r73.ipynb) | Does 10% padding per side improve the existing confirmation rule when the 256-pixel square minimum is retained? | Four actual CPU cells completed from source f6c5728afa2ee13ed07e123fce87b0263ba71e14. [Evidence and all 16 rows](evidence/boundary-context-r73/README.md), [execution receipt](evidence/boundary-context-r73/crop-margin/notebook-execution.json). |
 | Completed targeted crop confirmation | [Targeted crop notebook](../../notebooks/baomai_targeted_crop_r72.ipynb) | Can a local view confirm proposed duplicate removal while retaining baseline corners? | All four actual CPU cells completed from source 4727cc4da8b131bcb9277ca1fa334c395b4a4c4b. [Evidence](evidence/targeted-crop-r72/README.md) and [interpretation](research-targeted-crop-r72.md). |
 | Completed frozen crop comparison | [Crop context and scale](../../notebooks/baomai_crop_context_r71.ipynb) | Do two local views recover partial fronts while preserving detections and corners? | All four actual CPU cells completed from source 5da7aa4f903dceb1e8300234ff98aebbdff06c17. [Evidence](evidence/crop-context-r71/README.md) and [interpretation](research-crop-context-r71.md). |
 | Completed current-model trace and corner comparison | [Current proposals and corner suppression](../../notebooks/baomai_current_proposals_r69.ipynb) | Where does the reviewed-label model lose eligible boxes, and can corner agreement remove extras while keeping matches? | All four actual CPU cells completed from source 41d0e6937c695377373cc55071ffb780345870ee. [Trace evidence](evidence/current-proposals-r69/README.md) and [corner results](evidence/corner-suppression-r69/README.md). |
@@ -20,11 +21,23 @@ Both paired GPU experiments have returned. Their saved outputs and training rece
 
 ## Latest completed experiment
 
+The [crop-margin notebook](../../notebooks/baomai_crop_margin_r73.ipynb) retains both R72 checkpoints, full-image baselines, trigger groups, proposed removals and confirmation rule. The new requested square side is `ceil(max(256, 1.2 × union width, 1.2 × union height))`. This represents 10% on each side before the square and minimum-size constraints. All nine resulting windows are 256 by 256 pixels, so six are identical to R72 and only three change.
+
+The published [protocol](evidence/boundary-context-r73/crop-protocol.json) fixes the comparison before inference. Two repeated old windows match the R72 input tensors, unclipped points and mapped records exactly. Three new-window calls follow those gates. Two zero-image setup calls are recorded separately. Input size stays at 768, so the changed windows alter context and object magnification together.
+
+The smaller windows confirm no proposed removals for either model. Under both r67 and the corrected r73 reference, reviewed-label output remains 18 misses, 50 extras and 14 duplicates with 572/583 and 583/583 pair successes. The wider R72 confirmation arm gives 18/49/13, while the cheaper corner rule gives 18/44/12. Supplied-label output remains 50/84/6 with 542/583 and 566/583 pair successes. The [complete 16-row matrix](evidence/boundary-context-r73/crop-margin/matrix.csv) and [2,183,510-byte archive](evidence/boundary-context-r73/crop-margin/baomai-crop-margin-r73-results.zip) preserve every arm and reference. The crop stage is not selected.
+
+The accompanying [boundary replay](evidence/boundary-context-r73/README.md) changes only `new_000090/R039`'s right edge from 620 to 615 pixels. All 30 audited saved configurations retain their fixed-threshold detection and corner outcomes. The current original-view miss stages become **13 confidence, five geometry and zero native suppression**. The above-cutoff candidate pool has maximum one-to-one matching 640, already attained by the retained outputs. This updates the older r67 one-match bound without a training run.
+
+Optional reproduction uses all four CPU cells from source `f6c5728afa2ee13ed07e123fce87b0263ba71e14`. The [execution receipt](evidence/boundary-context-r73/crop-margin/notebook-execution.json) records the clean pinned checkout, verified cached assets and exact cell logs. Existing photographs remain the basis of this development comparison.
+
+## Completed targeted crop confirmation
+
 The [targeted crop notebook](../../notebooks/baomai_targeted_crop_r72.ipynb) runs fresh full-image controls for both PR158 checkpoints. The existing corner rule proposes removals. A crop around each relevant overlap group can confirm removal only through one local detection that overlaps both original records and agrees with both corner pairs. Survivor records and coordinates are retained.
 
 For reviewed-label training, six crops confirm one of six proposals. Misses remain 18, extras fall from 50 to 49 and duplicates from 14 to 13, with unchanged 572/583 five-pixel and 583/583 ten-pixel results. The cheaper corner rule removes six extras. For supplied-label training, three crops confirm none of four proposals, preserving the partial front lost by the simple rule. The added stage is not selected.
 
-The [coverage audit](evidence/targeted-crop-r72/coverage-summary.json) separately evaluates all 16 broad overlap-group windows, finding nine of the 18 reviewed-model misses inside. The [complete evidence](evidence/targeted-crop-r72/README.md) includes the 3,847,775-byte result ZIP, both source revisions, failed runtime-guard attempt, successful four-cell execution and independent replay of all 24 matrix rows. The current case PDF uses the full-image reviewed-label control and includes every miss plus the complete unmatched-output index.
+The [coverage audit](evidence/targeted-crop-r72/coverage-summary.json) separately evaluates all 16 broad overlap-group windows, finding nine of the 18 reviewed-model misses inside. The [complete evidence](evidence/targeted-crop-r72/README.md) includes the 3,847,775-byte result ZIP, both source revisions, failed runtime-guard attempt, successful four-cell execution and independent replay of all 24 matrix rows. Its case PDF records the earlier r67 full-image control with every miss and the complete unmatched-output index. The later [one-photo amendment](evidence/boundary-context-r73/README.md) supplies the corrected R039 boundary.
 
 Reproduction is optional. Run all four cells on CPU if needed. The completed execution used locally preseeded, hash-verified source and inputs. It did not exercise hosted Colab or live downloads. Existing photographs support the development comparison while new captures are unavailable.
 
@@ -40,7 +53,7 @@ The [independent verification](evidence/crop-context-r71/independent-verificatio
 
 The [R69 notebook](../../notebooks/baomai_current_proposals_r69.ipynb) uses one frozen reviewed-label checkpoint and the same 20 photographs. It captures all decoded FP32 proposals in both views, verifies their native reconstruction, and records the first stage that removes each front's eligible support. A separate companion compares one fixed corner condition on five saved methods and four references.
 
-Under r67, the current original view has 12 confidence-gate misses, five without an eligible decoded box and one native-suppression loss. Its candidates above the fixed 0.25 cutoff support at most 641 matches, compared with 640 after suppression. This gives a one-match upper bound for changing only suppression within that pool.
+Under its historical r67 reference, the original view has 12 confidence-gate misses, five without an eligible decoded box and one native-suppression loss. Its candidates above the fixed 0.25 cutoff support at most 641 matches, compared with 640 after suppression. That historical one-match bound becomes zero under the [r73 visible-boundary correction](evidence/boundary-context-r73/README.md), which changes the stage partition to 13/5/0 while retaining all 640 matches.
 
 On the archived reviewed-label outputs, requiring two accepted corresponding corners within five pixels before additional suppression at IoU 0.60 changes extras from 50 to 44 and duplicates from 13 to 11. Misses stay at 18, complete-pair scores stay at 572/583 and 583/583, and every target's matched output and known-corner outcome is preserved under all four references. The supplied-label checkpoint loses one partial front under the same rule.
 
@@ -77,6 +90,8 @@ On the same 137 photographs, changing supplied training labels to frozen reviewe
 The returned notebooks execute source `acaf5d4b4043583fdd81f5ea848b3a6a68ada728`, pinned in notebook commit `587514e557db13be287a5483eaf952dfd5e14761`. This incorporates PR156's clipped-box accounting: finite non-positive-area predictions stay in extra-output totals and cannot match. The same repair is retained in this branch. Existing thresholds, training budgets and final-epoch selection are unchanged.
 
 ## Choose the next change from evidence
+
+The [latest raw-stage replay](evidence/boundary-context-r73/independent-reference-stage.json) makes partial-front confidence and box extent the immediate priorities. Under r73, none of the 18 original-view misses has an eligible candidate above the current confidence cutoff. The bounded margin comparison also supplies no extra benefit for local crop confirmation. The [R73 research note](research-boundary-context-r73.md) connects these results to the next analysis on the existing collection.
 
 The [duplicate and unmatched audit](duplicate-audit-r66.md) compares unchanged final outputs, an existing reflected-partner requirement, and separate additional hard-suppression cutoffs of 0.60 and 0.50. It preserves surviving corner coordinates and reruns the original evaluator. The reviewed-label candidate loses four partial matches under either the reflected-support rule or the 0.50 rule, despite unchanged complete-pair scores. The maximum-cardinality diagnostic finds no reviewed-reference match gain available merely by replacing the greedy matcher on the five audited baseline sets. The [literature addendum](research-duplicates-r66.md#retrospective-addendum-28-november-2026) records the already completed pre-NMS linear Soft-NMS comparison, which recovered no missed fronts. A learned-quality intervention remains conditional.
 

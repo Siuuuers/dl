@@ -16,6 +16,8 @@ Use the smallest axis-aligned rectangle containing the identifiable visible mate
 
 An axis-aligned rectangle cannot trace a sloping or curved outline exactly. Some background can therefore lie inside a correctly fitted box. If two visible patches belong to one front, the box can also span a gripper or rack between them. Those interior pixels do not themselves make the box incorrect: the box's outer extents must come from the target, and the patches must belong to the same instance.
 
+For `new_000090/R039`, the upper visible frontal material reaches approximately x = 615, farther right than the main lower patch beside the sloping gripper. The [boundary correction](../data/reviews/fronts-2026-11-29-r73/amendment.json) moves the old x = 620 edge to 615. An inner edge at approximately 611 would omit visible target material. The right physical lower corner is covered and remains `0 0 0`.
+
 Do not split one cassette into two labels solely to remove an occluder from its rectangle. A pixel mask could describe the visible surface more precisely, but that would introduce a different output and annotation task. The present box-and-two-corner task is retained.
 
 ## The points mark physical lower-front corners
