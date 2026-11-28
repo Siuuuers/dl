@@ -1,0 +1,85 @@
+{
+  "checks": {
+    "criterion_installation_and_ema": "Native trainer creates separate EMA before first on_train_epoch_start. Training callback installs only model criterion and rejects aliasing to EMA criterion.",
+    "criterion_routing": "PoseModel.init_criterion selects E2ELoss by one2one_cv2 presence. check_loaded_pose_model only reads task/classes/keypoint shape.",
+    "gradient_scope": "One2one inputs are detached from shared feature tensors. Changing branch weights changes backbone/one2many gradient scale and one2one-head emphasis; constant total scalar does not hold gradient norm constant.",
+    "guard_evidence": "Read and hash-bound successful existing CPU guard: native/control/candidate initially bitwise equal, assignments unchanged at fixed predictions, final leaf ratios 8 and 2/9, finite full-network backward, 0 optimizer updates.",
+    "outputs": "Existing score_native matching retains finite zero-area clipped boxes as unmatched outputs. Known-corner strata, invalid/empty outputs and paired R73 match changes included.",
+    "paired_controls": "Exact PR158 reviewed roles/labels, initializer, recipe and budget. Final checkpoints only. Receipts enforce same initial state, sample order and actual augmented tensor hashes for full arms.",
+    "single_treatment": "Fresh native criterion is used in both arms. Only final_o2m differs, 0.1 versus 0.8. Native assignments and branch loss bodies remain intact.",
+    "update_and_consumed_weight": "Native update at epoch end matches epoch-minus-one weight records; every preprocessed batch checks the actual criterion object and weights.",
+    "validation": "Trainer retains original supplied664 validation labels. Final inference is ordinary one2many FP32 with fixed confidence and all 4 declared references, both original and corner-averaged outputs."
+  },
+  "execution": {
+    "GPU_experiment_executed": false,
+    "guard_executed_by_this_reviewer": false,
+    "reviewer_model_forwards": 0,
+    "reviewer_optimizer_updates": 0
+  },
+  "independent_arithmetic": {
+    "counts": {
+      "constant_many": {
+        "train": {
+          "empty_images": 13,
+          "images": 137,
+          "known_corners": 6837,
+          "objects": 3784,
+          "unavailable_corners": 731
+        },
+        "val": {
+          "empty_images": 3,
+          "images": 20,
+          "known_corners": 1227,
+          "objects": 664,
+          "unavailable_corners": 101
+        }
+      },
+      "native_decay": {
+        "train": {
+          "empty_images": 13,
+          "images": 137,
+          "known_corners": 6837,
+          "objects": 3784,
+          "unavailable_corners": 731
+        },
+        "val": {
+          "empty_images": 3,
+          "images": 20,
+          "known_corners": 1227,
+          "objects": 664,
+          "unavailable_corners": 101
+        }
+      }
+    },
+    "epoch_weight_records": 60,
+    "exact_shared_PR158_roles": true,
+    "initializer_bytes_verified": true,
+    "staged_label_files_checked": 314
+  },
+  "inputs_sha256": {
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/branch-schedule-r76/cpu-guard.json": "6fc57a718cf93ef1ded053d5db00b9094617f688967f4a38a773c8b4ce808853",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/branch-schedule-r76/protocol.json": "8fba5bcfdccc033bfc882c58fa8b0a3b6b5c49954e6d9c76c658bc841ac023cc",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/branch_schedule_r76.py": "537368c48a9398069f36e13812ac15414e85883409cd727ba63be133ef69ab3b",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/build_branch_schedule_r76_notebook.py": "73c6029b339489d97bdb42851ffad3c5ef5c8ad1fdc9371050682868276ec0fc",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/check_branch_schedule_r76.py": "57a32cbeab572a07c78ce3a60e92096cba04bdc268ce17d217beb2b5414cbdfc",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/evaluate_pose.py": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/pose_checkpoint.py": "c1311307fd49b37e60f2939c9b084bc36690c1d13b6b31b9e4c51ea9353562d4",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/run_branch_schedule_r76.py": "42d069c48407fe42d46fd65e8d6f95c0a04f334bc23b871fc42bcb397fa0eef8",
+    "/workspace/scratch/be67d3adbd23/dl/scripts/run_training_label_comparison_r61.py": "0dc8d5dfdd344f590f88d17ea7ced76f3fc018026fae221a4df6e25d7c807a9c",
+    "/workspace/scratch/f5388ec04e55/r63-audit-venv/lib/python3.12/site-packages/ultralytics/engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+    "/workspace/scratch/f5388ec04e55/r63-audit-venv/lib/python3.12/site-packages/ultralytics/nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+    "/workspace/scratch/f5388ec04e55/r63-audit-venv/lib/python3.12/site-packages/ultralytics/nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+    "/workspace/scratch/f5388ec04e55/r63-audit-venv/lib/python3.12/site-packages/ultralytics/utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+    "/workspace/scratch/feca962dcc27/r76-preflight/work/inputs/training-labels-pr158.zip": "33dbf73b0d8e145fb0aa74184b16a306d148f0b177787349b13465e7b77c3974",
+    "/workspace/scratch/feca962dcc27/r76-preflight/work/plan.json": "fbd84b7e461644afbf31198ee1e6ad964984f81afa4c2b6496232c14cad0aabc"
+  },
+  "limits": [
+    "Static driver review and prior CPU guard do not prove a successful GPU resource trial or full training run.",
+    "One paired seed and repeatedly used development photographs do not establish independent generalization.",
+    "No missed-front or duplicate reduction is established by schedule inspection."
+  ],
+  "reviewer": "thesis_review",
+  "schema": "branch-schedule-r76-independent-contract-review-v1",
+  "scope": "Read-only code and native-source review, independent reconstruction of all 60 epoch schedule records, exact archived/staged label-byte and count verification. This reviewer did not execute training, inference, or the CPU guard.",
+  "status": "passed_with_execution_limits"
+}
