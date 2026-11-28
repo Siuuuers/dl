@@ -47,6 +47,8 @@ The completed model and training-label comparisons retain their frozen protocols
 
 The user clarified that new photographs are currently unavailable, with no acquisition date. Continue bounded development comparisons on the existing collection. Treat later independent captures as an extension when available, rather than a prerequisite for the present work. The requested current-case PDF should show missed reference fronts and unmatched predictions with original-image context, clear overlays and complete case indexes.
 
+On 29 November 2026, the user chose to set aside crop-based inference after the completed comparisons. Retain those findings in the thesis and focus the next investigation on missed fronts and unmatched predictions in the existing full-image outputs. Use their measured error patterns and relevant primary research to choose a specific hypothesis and a bounded experiment.
+
 ## Reporting hardware and interpreting results
 
 The user prioritizes recognition findings and simplicity, with no latency or hardware constraint. Record GPU models and relevant software and precision settings briefly in the reproducibility appendix. Use matched arms for scientific comparisons. Equal seeds alone do not establish identical training across platforms. CPU model details become relevant if a timing benchmark is added. Keep total extras and their duplicate subset visible alongside improvements in other measures.

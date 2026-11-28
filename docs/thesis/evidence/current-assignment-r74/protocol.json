@@ -1,0 +1,129 @@
+{
+  "E2E_combination_weights_applied": false,
+  "annotation_edits": false,
+  "batch_size": 1,
+  "border_contact": "nominal reference edge within1e-4pixel of corresponding image border",
+  "box_gradient_comparison": {
+    "C": "arithmetic mean sqrt(box area) of exact 3784 unique nominal training boxes only",
+    "CIoU": "pinned native bbox_iou on xyxy_input_px/stride, native detached alpha and eps",
+    "NWD": "exp(-norm(pred_xyxy-target_xyxy)/(sqrt(2)*C))",
+    "aggregation_units": "per assigned anchor and per reference target within each photograph, neither is an independent capture",
+    "branch_scope": "conditional one-image one2many box objective before E2ELoss scheduled branch multiplier, not the historical batch-training gradient",
+    "candidate": "q/normalizer * (7.5*(0.5*(1-CIoU)+0.5*(1-NWD)) + 1.5*normalized_L1)",
+    "case_projection": "actual assigned-owner gradient projected onto separately stored descriptive-reference error",
+    "corrective_projection": "dot(loss_gradient, error/norm(error)), positive means local gradient descent reduces error",
+    "equivalence": {
+      "NWD_analytic_FP64_atol": 1e-12,
+      "NWD_analytic_FP64_rtol": 1e-10,
+      "native_FP32_gradient_atol": 2e-06,
+      "native_FP32_gradient_rtol": 0.0002,
+      "native_FP32_value_atol": 2e-06,
+      "native_FP32_value_rtol": 2e-05
+    },
+    "gradient_coordinates": "decoded xyxy in input-image pixels",
+    "gradient_dtype": "float64 after conversion of cached native float32 boxes",
+    "groups": [
+      "training",
+      "development",
+      "known corners 0/1/2",
+      "all development miss cases",
+      "all development unmatched cases"
+    ],
+    "interpretation": "gradient potential at fixed boxes and fixed assignment, not a training or accuracy outcome",
+    "invalid_box_policy": "retain the input and stop if any assigned predicted or target box has nonpositive width or height",
+    "known_side": "horizontal box edge on the side of the one known lower corner, not an assertion that corner equals box edge",
+    "mixture": 0.5,
+    "native": "q/normalizer * (7.5*(1-CIoU) + 1.5*normalized_L1)",
+    "native_aux_gain": 1.5,
+    "native_box_gain": 7.5,
+    "native_sources_sha256": {
+      "loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+      "metrics.py": "e2f216964bb0d89ac26efecb4e0a76750b554d2e670a27e6ed4a8f42d998b2a0",
+      "tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "nearly_aligned_edge_px": 1.0,
+    "no_descriptive_reference": "retain the case and actual owner loss/gradient, with reference errors and geometric projections null",
+    "normalized_L1": "mean(abs(pred_xyxy-target_xyxy)/[input_width,input_height,input_width,input_height])",
+    "per_target_geometry": "concatenate each target's assigned-box errors and gradients for joint L2 norm, projection and cosine, sum its assigned losses",
+    "schema": "cassette-box-gradient-r74-v1",
+    "scope": "cached one2many assigned foreground boxes, no image forwards or model backward",
+    "target_weight": "detached q / max(sum(all assigned foreground q in its image),1), native FP32 normalizer retained",
+    "unassigned_case": "native box gradient is zero, no nearest-reference target or q is substituted",
+    "zero_NWD_error": "torch vector_norm zero subgradient"
+  },
+  "case_owner": "actual native foreground owner and q retained, descriptive reference is separate and may be null",
+  "case_selection": "fixed R73 original-view18miss selectors and50unmatched original anchor IDs from independent saved-pool audit",
+  "checkpoint_sha256": "c749fcff2126467cbc770f75a71fd79da51ebd08308ba909a448c3dd8cb5b372",
+  "comparison_thresholds": {
+    "saved_box_matching_iou": 0.5,
+    "saved_score_strictly_above": 0.25
+  },
+  "development_continuity": "input tensor hash must equal R69; report all continuous fused/unfused output differences without equivalence assumption",
+  "geometry_guards": "all157 source images1280x720, native tensor736x1280, nominal +8pixel vertical padding agrees with native transformed GT within0.001pixel",
+  "heads": {
+    "primary": "one2many: current ordinary-NMS inference head",
+    "secondary": "one2one: diagnostic only"
+  },
+  "image_forwards": 157,
+  "input": "native LetterBox(new_shape=(1280,1280),auto=True,stride=32,scaleup=False), RGB CHW /255",
+  "input_shape": [
+    1,
+    3,
+    736,
+    1280
+  ],
+  "model_mode": "eval, unfused, FP32, CPU, all parameters require_grad=False",
+  "native_assignment": "unchanged PoseTaskAlignedAssigner with exact native inputs and returned output guards on all314 branch-images",
+  "native_class_gain": 0.5,
+  "native_sources_sha256": {
+    "cfg/default.yaml": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f",
+    "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+    "nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+    "nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+    "utils/instance.py": "ebc8b6337f4636c1457473c079d007693b3d8766c4891e2b5dd521c22c2e5527",
+    "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+    "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+  },
+  "normalization": "native per-target alignment normalization after conflict and topk2 selection, independently reconstructed exactly",
+  "optimizer_updates": 0,
+  "quality": "clamped CIoU when no corner is known, mean(clamped CIoU, known-only OKS) otherwise",
+  "random_augmentation": false,
+  "raw_cache": "all eligible/foreground/case anchors with exact primitives and full19320 class logits per branch",
+  "recognition_accuracy_measurement": false,
+  "schema": "current-assignment-r74-protocol-v1",
+  "score_proxy": "cls_gain*(sigmoid(logit)-detached_q)/max(sum(q),1), conditional BCE logit derivative only",
+  "snapshot_not_historical_training": true,
+  "source_archives": {
+    "PR158": "33dbf73b0d8e145fb0aa74184b16a306d148f0b177787349b13465e7b77c3974",
+    "PR158_plan": "2eb13bd2cb4b7741ea6825da58158f1f43bd0ca6660098b2de1707434146d642",
+    "R69_decoded": "c26ccba90d28a6dab9c2f6bd1049b19374d0ddbf60594377ab9e81332454e2b6",
+    "development_join": "9340405302363c550e0cb42ebbe2c8d02edd347b4285fb18854328fe29f6745b",
+    "r73_manifest": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c",
+    "return_manifest": "fdba6b57af71eac70484a08dfb7654dd3823261e2165cbd1c8b54a1f7fc59204"
+  },
+  "source_scope": "unaugmented training/development photographs at inference letterbox geometry",
+  "splits": {
+    "development": {
+      "fronts": 658,
+      "known_corner_strata": [
+        18,
+        57,
+        583
+      ],
+      "photos": 20,
+      "reference": "r73"
+    },
+    "training": {
+      "fronts": 3784,
+      "known_corner_strata": [
+        137,
+        457,
+        3190
+      ],
+      "photos": 137
+    }
+  },
+  "target_score_summaries": "assigned per-target max/mean p and q, grouped separately from anchor-weighted summaries",
+  "training": false,
+  "warmup_image_forwards": 0
+}
