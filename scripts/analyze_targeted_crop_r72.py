@@ -160,7 +160,10 @@ def confirmation(records, removal, crop_rows):
 def initialize_second(weights, predictor_type):
     import torch
     from ultralytics import YOLO
-    need(torch.get_num_threads() == 2 and torch.get_num_interop_threads() == 1, "CPU thread configuration changed")
+    from ultralytics.utils import NUM_THREADS
+    # Native select_device replaces the requested pre-setup intra-op count.
+    need(torch.get_num_threads() == NUM_THREADS and torch.get_num_interop_threads() == 1,
+         "Effective native CPU thread configuration changed")
     model = YOLO(str(weights))
     check_loaded_pose_model(model)
     model.model.requires_grad_(False)
@@ -266,6 +269,8 @@ def evaluate(references, outputs, selected, lineage):
 
 def analyze(root, inputs, output, plan):
     import cv2
+    import torch
+    from ultralytics.utils import NUM_THREADS, torch_utils
     root, inputs, output = Path(root), Path(inputs), Path(output)
     _, protocol_sha = protocol(root)
     need(not output.exists() or not any(output.iterdir()), "Existing R72 output preserved. Choose a fresh output directory.")
@@ -288,6 +293,10 @@ def analyze(root, inputs, output, plan):
             model, runtime, state = crop.initialize_predictor(weights)
         else:
             model, runtime, state = initialize_second(weights, type(models[ROLES[0]].predictor))
+        runtime.update(cpu_threads=torch.get_num_threads(), cpu_interop_threads=torch.get_num_interop_threads(),
+            requested_cpu_threads=2, requested_cpu_interop_threads=1, native_cpu_thread_default=NUM_THREADS,
+            native_thread_setup_source_sha256=digest(Path(torch_utils.__file__).read_bytes()),
+            cpu_thread_note="Ultralytics select_device resets the requested intra-op count to its native NUM_THREADS during CPU setup.")
         models[role], runtimes[role], frozen_states[role] = model, runtime, state
         native[role] = {"original": {}, "reflected": {}}
         for image, raster in images.items():
@@ -345,9 +354,12 @@ def analyze(root, inputs, output, plan):
                 outputs[role][variant][image] = [deepcopy(records[i]) for i in ids]
                 need(all(value == records[i] for i, value in zip(ids, outputs[role][variant][image])), "A surviving whole record changed")
         need(current.state_hash(model.model) == frozen_states[role], "Frozen model state changed")
+        need(torch.get_num_interop_threads() == 1, "CPU inter-op thread count changed")
         current.checked(inputs / plan["checkpoints"][role]["filename"], MODEL_HASHES[role], current.MODEL_BYTES)
         runtimes[role].update(frozen_fused_state_sha256=frozen_states[role], frozen_fused_state_unchanged=True,
-                              checkpoint_file_unchanged=True, optimizer_updates=0)
+            checkpoint_file_unchanged=True, optimizer_updates=0,
+            cpu_threads_after_inference=torch.get_num_threads(),
+            cpu_interop_threads_after_inference=torch.get_num_interop_threads())
     matrix, paired, counterexample, evaluated = evaluate(references, outputs, selected, lineage)
     counts = {}
     for role in ROLES:
