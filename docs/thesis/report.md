@@ -509,6 +509,14 @@ Gain 1.2 clips at least one channel in 1.71% of pixels across the equal-sized ph
 
 Eleven fronts remain missed across all twelve checkpoint and gain combinations. Neither altered gain improves detection and corners jointly, so the recognition method retains the original image values. The result concerns these fixed global gains, leaving other tone, contrast and noise treatments as separate hypotheses.
 
+### 7.14 Training transformations on the current photographs
+
+The current 137 training photographs form an exact image-and-label subset of an earlier 142-photograph augmentation diagnostic, with identical transformation settings. Reusing its three recorded passes gives 411 transformed views and 11,352 source-front presentations. A presentation counts one labelled front in one transformed image. The original random seeds are retained. These views are diagnostic draws, not reconstructions of historical training batches.
+
+Native filtering retains 11,240 front presentations and removes 112. Of those removed, 103 have zero clipped box area, while the other nine retain thin edge slivers. Among retained fronts, 363 boxes are clipped. Cropping changes 99 retained source-complete presentations to incomplete ones, leaving 78 with one known corner and 21 with neither. No source-unavailable corner becomes known, and all 39 empty-image presentations remain empty. The counts describe ordinary changes in training supervision and do not establish that augmentation caused the detector's remaining errors.
+
+Before clipping, the median ratio of enclosing-box area to transformed source-rectangle area is 1.143, 1.135 and 1.165 for zero, one and two known corners respectively. The corresponding maxima are 3.807, 3.070 and 3.216, each occurring in a retained, unclipped presentation. These ratios measure rectangle geometry, not visible cassette material or recognition accuracy.
+
 ## 8 Discussions
 
 ### 8.1 Findings and interpretation
@@ -545,9 +553,11 @@ Liu et al. jointly train differentiable image filters and a detector in IA-YOLO 
 
 Occlusion-aware R-CNN combines visibility-weighted part features with more compact proposals [28]. Its human-body structure and part supervision do not transfer directly to two cassette landmarks. Here, identifying a visible front and observing its lower corners remain separate tasks. A hidden corner requires an assumption about unseen geometry, while the current labels record only identifiable physical corners. Adding a hidden-shape target would require a new annotation definition and validation.
 
-Feature Pyramid Networks combines spatially detailed and semantically stronger features at several scales [29]. The present detector already assigns fronts to candidates at strides of eight, sixteen and thirty-two pixels. An additional finer feature level is an architecture hypothesis, and the successful detection of six thin complete fronts prevents attributing every partial-front miss to stride alone. SNIP studies which instance scales supply training gradients [30]. Its relevant next question here is how the current 137-photograph training transformations change the dimensions and survival of partial fronts. A replay would measure that policy on the current labels, without reconstructing every historical training input.
+Feature Pyramid Networks combines spatially detailed and semantically stronger features at several scales [29]. The present detector already assigns fronts to candidates at strides of eight, sixteen and thirty-two pixels. An additional finer feature level is an architecture hypothesis, and the successful detection of six thin complete fronts prevents attributing every partial-front miss to stride alone. SNIP studies which instance scales supply training gradients [30]. The current-cohort transformation audit follows that motivation by measuring the actual recorded dimensions and survival of fronts under the present labels and settings.
 
 Repulsion Loss discourages a box from moving toward a different target, and excludes same-target pairs from its prediction-pair repulsion term [31]. A cached diagnostic of the earlier reviewed-label checkpoint tests whether that mechanism addresses the observed width error. It retains actual assigned owners and selects the competing reference by decoded-box overlap, a declared adaptation because the original pre-regression proposals are unavailable. Among 455 training candidates for one-corner targets with predicted width over 1.5 times the reference width, the term corrects the opposite horizontal side in 117 and pushes it the wrong way in two, using a fixed derivative tolerance of 10⁻¹². The remaining 336 fall below this tolerance, including 335 exactly zero gradients. Among 25 assigned one-corner candidates selected from other extras, only six receive corrective signal at that side. All three assigned candidates selected for one-corner geometry misses receive exactly zero signal there. These local coordinate derivatives do not establish training behaviour, and the term is not selected as a general remedy for overwide fronts or same-front duplicates.
+
+Kalra et al. show that rotating an axis-aligned box without an object silhouette creates uncertainty about the tight box around the transformed object [32]. This motivates separating geometric enclosure growth from physical annotation error. A long thin rectangle can require a much taller enclosing box after a small rotation, even when the box is mathematically correct. The saved transformation matrices permit that growth to be measured without another model run. An elliptical shape prior from that paper cannot be assumed for cassette fronts. A future rotation-only training comparison should therefore depend on both the measured transformed geometry and the camera orientations required by the application.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -624,6 +634,8 @@ Keeping the one-to-many training weight constant reduces duplicate counts in two
 [30] B. Singh and L. S. Davis, “An analysis of scale invariance in object detection – SNIP,” in Proc. IEEE/CVF CVPR, 2018, pp. 3578–3587, doi: 10.1109/CVPR.2018.00377.
 
 [31] X. Wang, T. Xiao, Y. Jiang, S. Shao, J. Sun, and C. Shen, “Repulsion loss: Detecting pedestrians in a crowd,” in Proc. IEEE/CVF CVPR, 2018, pp. 7774–7783, doi: 10.1109/CVPR.2018.00811.
+
+[32] A. Kalra, G. Stoppi, B. Brown, R. Agarwal, and A. Kadambi, “Towards rotation invariance in object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3530–3540. [Online]. Available: https://openaccess.thecvf.com/content/ICCV2021/papers/Kalra_Towards_Rotation_Invariance_in_Object_Detection_ICCV_2021_paper.pdf
 
 ## 11 Appendices
 

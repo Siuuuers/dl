@@ -2,12 +2,15 @@
 
 29 November 2026, Asia/Hong_Kong.
 
+**The current training-cohort audit is complete.** Its [four-cell CPU notebook](../../notebooks/baomai_current_augmentation_r80.ipynb) ran from a clean published source download, and the [independent result](evidence/current-augmentation-r80/independent-validation.json) verifies all 11,352 recorded front presentations. No rerun is needed. [Findings and next decision](research-current-augmentation-r80.md).
+
 **The R78 intensity run is complete in PR161.** Its [independently verified result](evidence/intensity-probe-r78-return/README.md) gives no joint improvement from either altered global gain. The [research synthesis](research-next-errors-r79.md) records the completed cached geometry check and the remaining hypotheses. No notebook rerun or new GPU training run is required for this completed work.
 
 The earlier paired GPU experiments have returned and their evidence is verified. The current-checkpoint assignment diagnostic and prediction-head comparison have also completed on CPU. They need no user rerun. Crop comparisons remain recorded below as completed experiments, and cropped inference is not selected.
 
 | Role | Notebook | Question | Runtime and status |
 | --- | --- | --- | --- |
+| Completed cached cohort diagnostic | [Current training augmentation](../../notebooks/baomai_current_augmentation_r80.ipynb) | What do existing transformed records show for the exact current 137-photo training cohort, including thin rectangle growth? | All four actual CPU cells complete from source `fcdb313b99bf7927214ce9c0a3bd133a40147af5`. No fresh transformations, images, model weights or package installation. [Execution receipt](evidence/current-augmentation-r80/notebook-execution.json), [independent verification](evidence/current-augmentation-r80/independent-validation.json). |
 | Completed inference diagnostic | [Intensity probe](../../notebooks/baomai_intensity_probe_r78.ipynb) | How do fixed digital gains alter the same checkpoints' detection and corner results? | PR161 returns all 480 calls and four exact identity controls. [Independent result](evidence/intensity-probe-r78-return/README.md). The published notebook remains an unexecuted template, while the returned archive records the completed run. No rerun needed. |
 | Completed cached geometry diagnostic | [Intrusion and repulsion check](evidence/occlusion-intrusion-r79/README.md) | Does different-target repulsion correct the overwide side? | All 44,086 cached foreground assignments and 81 selected cases inspected. Zero model forwards or optimizer updates. The tested mechanism is not selected for training. |
 | Completed image diagnostic | [Size and brightness analysis](size-brightness-r78.md) | Do error groups differ in size or pixel appearance within comparable photographs? | CPU analysis and independent pixel/arithmetic checks complete on all four runs. No inference or rerun needed. |

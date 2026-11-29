@@ -17,6 +17,7 @@ SPARSE = [
     '/docs/thesis/evidence/augmentation-audit/results/summary.json',
     '/docs/thesis/evidence/branch-schedule-r76-return/plan.json',
     '/data/reviews/fronts-2026-11-26-r37/labels/train/',
+    '/data/labels/train/',
 ]
 
 
