@@ -12,7 +12,7 @@ On 20 development photographs with 654 reviewed fronts, the proposed method redu
 
 Controlled comparisons separate training changes. Quality Focal Loss recovers six fronts but adds 34 extras over its paired native control. Changing only training labels on 137 photographs reduces misses from 47 to 15 and extras from 85 to 51 under reviewed annotations. Older references favour supplied-label training. Classification-strength changes do not repeat their detection benefit across two paired runs.
 
-Replaying existing output rules under the corrected 658-front reference identifies a useful complete recipe. Quality Focal Loss followed by additional suppression reduces misses from 21 to 19 and extras from 48 to 41 compared with unchanged native output, with duplicates falling from four to zero. Four detections are gained and two are lost, while known-corner regressions remain visible. A frozen assignment diagnostic distinguishes background rejection, positive score targets and visible-box extent as directions for further improvement.
+Replaying existing output rules under the corrected 658-front reference identifies a useful complete recipe. Quality Focal Loss followed by additional suppression reduces misses from 21 to 19 and extras from 48 to 41 compared with unchanged native output, with duplicates falling from four to zero. Four detections are gained and two are lost. A completed frozen assignment diagnostic separates background rejection from positive targets that reward poor front extent. Reusing the existing alternative output head reduces other extras further but introduces detection losses.
 
 ## 2 Table of Contents
 
@@ -54,6 +54,7 @@ Replaying existing output rules under the corrected 658-front reference identifi
   - [7.19 Effect of classification strength](#719-effect-of-classification-strength)
   - [7.20 Confirmation of classification strength](#720-confirmation-of-classification-strength)
   - [7.21 Comparing recipes by detection outcomes](#721-comparing-recipes-by-detection-outcomes)
+  - [7.22 Current assignments and output heads](#722-current-assignments-and-output-heads)
 - [8 Discussions](#8-discussions)
   - [8.1 Findings and interpretation](#81-findings-and-interpretation)
   - [8.2 Further work](#82-further-work)
@@ -453,9 +454,9 @@ Table 12. Branch-weight training comparison with seed 46 on the corrected 658-fr
 
 The candidate recovers two partial fronts without losing an existing match. One recovered front has one known corner, with an error of 8.68 pixels. The other has no known corners, so its recovery establishes detection coverage without a corner-accuracy claim. Extras fall by five, including three duplicates. Neither arm returns outputs on the three empty photographs.
 
-With averaging, two complete pairs gain five-pixel success and five lose it. All seven retain matched boxes, accepted endpoints and unambiguous reflected-view partners. Their changed outcomes come from coordinates crossing the tolerance. Across all 583 complete pairs, mean maximum-corner error improves slightly from 2.120 to 2.112 pixels, while every pair remains within ten pixels. The small average improvement does not overturn the loss at the declared five-pixel threshold.
+With averaging, two complete pairs gain five-pixel success and five lose it. All seven retain matched boxes, accepted endpoints and unambiguous reflected-view partners. Their changed outcomes come from coordinates crossing the tolerance. Across all 583 complete pairs, mean maximum-corner error improves slightly from 2.120 to 2.112 pixels, while every pair remains within ten pixels. The small average improvement and the loss at the declared five-pixel threshold describe different aspects of corner accuracy.
 
-Under supplied and earlier fixed annotations, detection coverage is unchanged, extras fall by three, and averaged five- and ten-pixel successes decrease by five and one respectively. The first pair therefore offers a detection–tolerance trade-off on the corrected reference.
+Under supplied and earlier fixed annotations, detection coverage is unchanged, extras fall by three, and averaged five- and ten-pixel successes decrease by five and one respectively. Under the detection-first priorities, the first pair improves all three primary counts on the corrected reference. Its three fewer five-pixel successes remain a secondary result.
 
 Table 13. Second paired branch-weight comparison, using seed 47 and the same corrected 658-front reference. Corner columns again count successes among 583 complete pairs. Duplicates are included in extras.
 
@@ -684,6 +685,45 @@ The complete recipe gains four fronts and loses two relative to unchanged native
 
 Other recipes retain different trade-offs. The corner-qualified native recipe has 21 misses, four duplicates and forty other extras. The filtered Quality Focal Loss recipe improves its miss and duplicate counts but has one more other extra. Under supplied and earlier fixed annotations, the filtered Quality Focal Loss recipe has two more misses than unchanged native output. No single recipe is better on every primary count across every comparison. The new result supports focused investigation of detection quality while retaining case identities and reference sensitivity.
 
+### 7.22 Current assignments and output heads
+
+Forty frozen model calls inspect the native and Quality Focal Loss checkpoints on the same twenty original photographs. Both heads are observed in each call, and the two reviewed references reuse those predictions. The diagnostic records the actual foreground assignment flag, assigned front and continuous classification target for every candidate. It changes no model parameters. Independent calculations reproduce the saved targets, case associations and scalar loss derivatives.
+
+Table 23 separates two mechanisms among the Quality Focal Loss extras. Background assignments have a zero target, while a foreground assignment can reward an output that remains unmatched by the evaluation rule. Classification loss changes therefore need to consider the native target as well as the final error category.
+
+Table 23. Native assignments of Quality Focal Loss extras under the corrected 658-front reference. The last column counts foreground outputs with a target greater than the operating confidence cutoff of 0.25. Rows describe different output pools and must not be added.
+
+| Output pool and category | Outputs | Foreground | Background | Target above 0.25 |
+| --- | ---: | ---: | ---: | ---: |
+| Before additional suppression, duplicates | 17 | 10 | 7 | 8 |
+| Before additional suppression, other extras | 65 | 36 | 29 | 18 |
+| After additional IoU 0.50, other extras | 41 | 22 | 19 | 11 |
+
+Two retained predictions originally classified as duplicates become valid matches after another prediction is suppressed. Fresh evaluation therefore gives zero final duplicates, as in Table 22. Removing those two predictions using their old category would remove useful detections. The same suppression step loses four fronts relative to unchanged Quality Focal Loss. No alternative assignment of the remaining boxes can restore these four matches.
+
+All eleven remaining foreground extras with targets above 0.25 are assigned to one-corner fronts. Their known-corner agreement ranges from 0.9758 to 0.9989, while their clamped box CIoU ranges from 0.2078 to 0.4610. Their assigned owner is also the reference with greatest box overlap. The discrepancy concerns quality within the same owner rather than confusion between owners. The native arithmetic mean of box and known-corner quality allows a good endpoint to support a poor visible-front rectangle.
+
+A fixed-owner calculation replaces that combined quality with box CIoU and recomputes normalized targets without changing foreground membership. Nine of the eleven unwanted targets fall below 0.25, but three of 41 currently matched one-corner foreground outputs also fall below it. All six earlier recovered outputs retain targets above 0.25, although one changes from upward to downward score pressure. This calculation supports studying box extent while identifying risks in simply removing corner quality. It neither reruns assignment nor changes recognition outputs.
+
+An equal background-only BCE and QFL mixture strengthens downward direct score pressure on seventeen of the nineteen remaining background extras and weakens it on two. All four matched outputs assigned as background fall in the latter group. For a zero target, exponent-two QFL has a larger derivative than BCE above a score of approximately 0.7024. This crossover describes the loss and is not a new detection threshold.
+
+Across all one-to-many background candidates, the per-image normalized downward derivative sum changes from 0.4196 to 3.3376. The three empty photographs account for 89.06 percent of this increase because their target-sum normalizers are clamped at one. Pooling the same saved targets in fixed groups of four changes the mixture-to-QFL ratio from 7.95 to 2.06. This denominator calculation does not repeat training. Actual training inputs, batch normalization and native batch-level normalization are needed before interpreting these sums as a gradient on shared parameters.
+
+The saved raw predictions also permit a new comparison of the existing heads for these checkpoints. Table 24 uses the original-view decoded coordinates, strict confidence above 0.25 and the same existing suppression settings. No selected one-to-one pool reaches the 300-output cap or has tied scores above the cutoff. This reconstruction uses no additional model calls.
+
+Table 24. Current checkpoint and head recipes under the corrected 658-front reference. The one-to-many rows include their original native suppression. One-to-one rows select the highest scores before the stated additional postclip rule. Extras include duplicates.
+
+| Checkpoint and output recipe | Misses | Extras | Duplicates | Other extras |
+| --- | ---: | ---: | ---: | ---: |
+| Native, one-to-many, existing output | 21 | 48 | 4 | 44 |
+| Quality Focal Loss, one-to-many, existing output | 15 | 82 | 17 | 65 |
+| Quality Focal Loss, one-to-many, IoU 0.50 | 19 | 41 | 0 | 41 |
+| Quality Focal Loss, one-to-one, no suppression | 20 | 83 | 50 | 33 |
+| Quality Focal Loss, one-to-one, IoU 0.70 | 20 | 39 | 9 | 30 |
+| Quality Focal Loss, one-to-one, IoU 0.50 | 21 | 28 | 1 | 27 |
+
+With IoU 0.50 suppression, the Quality Focal Loss one-to-one recipe has the same miss count as unchanged native output, three fewer duplicates and seventeen fewer other extras. Four fronts are gained and four different fronts are lost. Against Quality Focal Loss one-to-many with the same additional threshold, it has two more misses and one more duplicate, but fourteen fewer other extras. These recipes offer different detection trade-offs. A head called one-to-one does not guarantee duplicate-free predictions after finite training.
+
 ## 8 Discussions
 
 ### 8.1 Findings and interpretation
@@ -736,13 +776,13 @@ VarifocalNet gives positive predictions a quality-weighted classification term a
 
 Increasing this coefficient preserves each fixed score target and its correction direction. Downward score pressure on an extra does not mean that the output will fall below the detection cutoff. If its fixed target remains above that cutoff, minimizing this classification term alone still favours a score above the detection cutoff. Targets and assignments change as the network learns, so the frozen comparison diagnoses a current learning signal without predicting the full training trajectory.
 
-Focal Loss reduces the contribution of well-classified examples to address dense detection's foreground-background imbalance [37]. The implemented Quality Focal Loss adaptation also changes gradient magnitude. For a fixed zero target and score 0.25, its exponent-two logit derivative is 0.1704 times native BCE, including differentiation of the modulation. A fixed equal mixture of BCE and QFL raises that ratio to 0.5852. These scalar values motivate connecting the actual QFL extras and recoveries to their native assignments, scores and targets before another training comparison. Reconstructed development targets describe the frozen model rather than its historical supervision. Stronger correction can also increase scores of positively assigned extras.
+Focal Loss reduces the contribution of well-classified examples to address dense detection's foreground-background imbalance [37]. The implemented Quality Focal Loss adaptation also changes gradient magnitude. For a fixed zero target and score 0.25, its exponent-two logit derivative is 0.1704 times native BCE, including differentiation of the modulation. A fixed equal mixture of BCE and QFL raises that ratio to 0.5852. The completed case diagnostic connects these scalar effects to actual assignments. The full background budget is strongly affected by empty-image normalization, so the next comparison should preserve native training batches and measure gradients before any optimizer update. Reconstructed development targets describe the frozen model rather than its historical supervision.
 
-A narrower hypothesis applies that mixture only to anchors marked unassigned by the native training procedure, keeping QFL on assigned anchors. A synthetic scalar check verifies the derivative formula and exact preservation of direct foreground logit gradients at fixed predictions, targets and assignment flags. Foreground membership must be read from the assignment mask, as a zero target alone does not define the treatment. The hypothesis does not preserve future shared-parameter updates or guarantee that useful detections survive training. An evaluation match may be unassigned, and two positively assigned duplicate outputs can still favour the same above-cutoff target. The actual case diagnostic should decide whether this conditional alternative addresses the observed errors.
+A narrower hypothesis applies that mixture only to anchors marked unassigned by the native training procedure, keeping QFL on assigned anchors. A synthetic scalar check verifies the derivative formula and exact preservation of direct foreground logit gradients at fixed predictions, targets and assignment flags. Foreground membership must be read from the assignment mask, as a zero target alone does not define the treatment. The hypothesis does not preserve future shared-parameter updates or guarantee that useful detections survive training. An evaluation match may be unassigned, and two positively assigned duplicate outputs can still favour the same above-cutoff target. The completed diagnostic finds both relevant background extras and useful matched background outputs. A frozen training-mode batch comparison can now measure the intervention with actual batch normalization, batch-level target sums and both native branches. Loss magnitude and gradient alignment remain local measurements rather than predictions of trained recognition quality.
 
 Yu et al. study interference between task gradients and propose projecting away conflicting components [38]. The second classification-strength pair reverses the first pair's detection and corner pattern, so these counts do not provide a repeated reason to prioritise gradient surgery. If direct evidence later motivates it, a separate diagnostic can measure classification, box and corner gradient norms and cosine similarities on shared parameters. The one-to-one branch receives detached shared features, so its head gradients must be distinguished from gradients reaching the common feature extractor. A frozen measurement would not establish the historical cause of a learned error.
 
-Hosang, Benenson and Schiele train a network to rescore neighbouring detections jointly, with one-to-one matching producing the positive and negative labels [39]. Their method makes uniqueness depend on the competing outputs, while changing a pointwise classification weight leaves each fixed target unchanged. This distinction motivates inspecting assignment and duplicate relationships before adding another loss. Their learned suppression network is not implemented here. With fixed boxes that remain above the score cutoff, changing score order cannot make two boxes suppress each other when their mutual IoU stays below the suppression threshold. The existing corner rule adds a modest identity cue, but prediction agreement alone cannot establish hidden-corner truth or justify removing a separate partial front.
+Hosang, Benenson and Schiele train a network to rescore neighbouring detections jointly, with score-ordered evaluation matching producing positive and negative labels [39]. Their method makes uniqueness depend on the competing outputs, while changing a pointwise classification weight leaves each fixed target unchanged. This distinction motivates inspecting assignment and duplicate relationships before adding another loss. Their learned suppression network is not implemented here. With fixed boxes that remain above the score cutoff, changing score order cannot make two boxes suppress each other when their mutual IoU stays below the suppression threshold. The existing corner rule adds a modest identity cue, but prediction agreement alone cannot establish hidden-corner truth or justify removing a separate partial front.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -754,7 +794,7 @@ None of three learned local corner models exceeds the method. Coordinate correct
 
 Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. Corner agreement removes six extras from the earlier reviewed-label model and four to seven from each of four later checkpoints, preserving matches and corners. Crops add little benefit, and the alternative prediction head reduces extras but loses partial fronts.
 
-Branch weighting reduces duplicates but reverses miss and five-pixel effects across pairs. Overwide boxes remain a limitation. Intensity changes give no joint improvement, and repulsion supplies little corrective gradient. Stronger classification gives no repeated detection benefit. The established settings are retained. With detection prioritized, Quality Focal Loss plus additional suppression improves all three detection counts over unchanged native output under both reviewed references. Four gained and two lost fronts, reference sensitivity and larger corner regressions guide the next comparison.
+Branch weighting repeatedly reduces duplicates but has mixed effects on misses and corner precision. Intensity changes, repulsion and stronger classification give no repeated joint benefit. Overwide boxes remain a limitation. Quality Focal Loss plus additional suppression improves all three detection counts over unchanged native output under both reviewed references, with four gains and two losses. Reference sensitivity and corner regressions remain material. The assignment audit identifies background extras and one-corner targets that reward poor front extent. Alternative heads reduce extras further while changing the missed fronts.
 
 ## 10 References
 
@@ -840,9 +880,9 @@ Branch weighting reduces duplicates but reverses miss and five-pixel effects acr
 
 ### 11.1 Sensitivity to the annotation reference
 
-All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 23 gives complete-pair counts.
+All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 25 gives complete-pair counts.
 
-Table 23. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
+Table 25. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
 
 | Annotation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
@@ -870,6 +910,8 @@ Both branch-weight pairs use an NVIDIA Tesla T4, Python 3.13.16, PyTorch 2.14.1+
 
 The classification-strength pairs use an NVIDIA L4 for seed 46 and an NVIDIA Tesla T4 for seed 47, with Python 3.13.16, PyTorch 2.14.1+cu130, CUDA 13.0 and Ultralytics 8.4.182. Each arm uses 137 reviewed training photographs with 3784 fronts, 4110 presentations, 1050 batches and 78 optimizer updates over 30 epochs. All four start from the same parameter state. Photograph-order and consumed-input hashes agree for all thirty epochs within each pair, while the new seed changes those sequences. Mixed precision is disabled, and inference uses 32-bit values. Only the classification coefficient differs numerically within a pair. Hardware and seed vary together between pairs, so the comparison tests transfer of the treatment direction without isolating either source of variation. The earlier classification-loss experiment used 142 photographs, so its outcomes are not a paired comparison with these models.
 
+The frozen assignment diagnostic used Python 3.13.18, PyTorch 2.14.1+cpu, torchvision 0.29.1+cpu and Ultralytics 8.4.182. Both unfused checkpoints ran in 32-bit evaluation mode, with forty original-image forwards, no backward passes and no optimizer updates.
+
 Both heatmap models use an NVIDIA Tesla T4, batch size 32 and AdamW with learning rate 0.0001, weight decay 0.0001 and cosine decay to 0.000001 over 30 epochs. Each receives 3815 crops per epoch, totalling 114450 presentations. Colour augmentation is disabled. Hint and training-only position-noise standard deviations are eight and four canvas pixels. Target standard deviation is two heatmap cells, spaced four canvas pixels apart. Loss and decoding exclude padding.
 
 If a heatmap yields no valid point inside the crop, the corner is unavailable. Coordinate correction updates only usable initial points.
@@ -878,9 +920,9 @@ The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size
 
 ### 11.3 Training-label results under all references
 
-Table 24 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
+Table 26 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
 
-Table 24. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
+Table 26. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
 
 | Evaluation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
