@@ -1,0 +1,85 @@
+{
+  "changes": [
+    "Compare both corner coordinate arrays after the same original-image clipping. Preserve raw snapshot values separately.",
+    "Require exact native FP32 BCE/denominator/probability replay, fixed-case ownership, and complete image/branch record membership.",
+    "Assert the native Pose26/E2ELoss/PoseLoss26 architecture and transformed-reference geometry."
+  ],
+  "corrected_driver_sha256": "eee4da950f9c3ba61b9722be98a8c3dd27eaa80390ba545dc3931b8f302871c0",
+  "corrected_protocol_sha256": "60fea4f2948f713b4cfa140b3d8a8f1bb54a8a01c310be8612eb927b973e9985",
+  "full_run_status": "prepared_not_executed",
+  "image_forwards": 0,
+  "prior_authoring_driver_sha256": "fc51f69dfb69a42c3c5c4b496aa146dbce938655bc854179aed94b7b61909e0f",
+  "prior_authoring_protocol_sha256": "5f5d17aeca82bb89941a29d9c06426e81ff079485c5486ae130fd7f0ccd7c613",
+  "reviewed_utc": "2026-11-29T12:29:00.171306+00:00",
+  "schema": "classification-gradients-r84-preexecution-review-v1",
+  "scope_preserved": {
+    "branch_images": 1256,
+    "checkpoints": 4,
+    "image_forwards": 628,
+    "target_records": 35536
+  },
+  "selectors_sha256": "0ee120d1dd76640324e966a50a15113d330334686f7aef916dfd6b421ba93bad",
+  "selectors_unchanged": true,
+  "source_publication": "Pending; authoring notebook still refuses execution until rebuilt at an immutable published commit.",
+  "status": "passed_preexecution",
+  "synthetic_preflight": {
+    "autograd": {
+      "atol": 1e-12,
+      "model_loaded": false,
+      "negative_weight_derivative_present": true,
+      "objectives": {
+        "native_bce": {
+          "max_gradient_absolute_difference": 1.1102230246251565e-16,
+          "max_loss_absolute_difference": 5.843048522407885e-15
+        },
+        "qfl_beta2": {
+          "max_gradient_absolute_difference": 4.218847493575595e-15,
+          "max_loss_absolute_difference": 7.105427357601002e-15
+        },
+        "varifocal_a075_g2": {
+          "max_gradient_absolute_difference": 3.219646771412954e-15,
+          "max_loss_absolute_difference": 1.7763568394002505e-15
+        }
+      },
+      "real_points": 3,
+      "rtol": 1e-10,
+      "status": "passed",
+      "synthetic_and_real_points": 80,
+      "target_requires_grad": false,
+      "torch_version": "2.14.1+cpu"
+    },
+    "clipped_coordinate_continuity_fixture": true,
+    "foreground_zero_q_fixture": true,
+    "image_forwards": 0,
+    "native_observer": {
+      "checkpoint_loaded": false,
+      "checks": [
+        {
+          "branch": "one2many",
+          "empty_guard": true,
+          "known_groups": [
+            0,
+            1,
+            2
+          ],
+          "native_inputs_exact": true,
+          "normalized_q_exact": true
+        },
+        {
+          "branch": "one2one",
+          "empty_guard": true,
+          "known_groups": [
+            0,
+            1,
+            2
+          ],
+          "native_inputs_exact": true,
+          "normalized_q_exact": true
+        }
+      ],
+      "image_forwards": 0
+    },
+    "status": "passed",
+    "torch": "2.14.1+cpu"
+  }
+}
