@@ -1,0 +1,39 @@
+{
+  "checkpoint": "qfl",
+  "created_at_utc": "2026-11-29T23:11:22.400812+00:00",
+  "endpoint_confidence": 0.5,
+  "evaluation": "Recompute official matching separately for r50 and r73. Report misses, duplicate extras, other extras, candidate row retention, gained/lost front identities, current useful-background protections and all six original QFL recovery identities. Include maximum-cardinality bounds as diagnostic oracles only. Count cross-head association ambiguity and reference-conditioned owner disagreement without using labels in any runtime rule. Known-corner metrics are secondary.",
+  "images": 20,
+  "input_pools": {
+    "one2many": "one2many_existing_050",
+    "one2one": "one2one_postclip_050"
+  },
+  "interpretation": "Same-checkpoint head outputs are dependent. Equal coordinate weights do not assert equal uncertainty or calibrated scores. Spatial or anchor association is not physical identity. These are cached development experiments, not independent-capture generalization or trained improvements.",
+  "new_model_forwards": 0,
+  "new_optimizer_updates": 0,
+  "primary_reference": "r73",
+  "recipes": [
+    {
+      "id": "score_union_nms050",
+      "rule": "Concatenate both existing filtered pools. Sort by descending confidence, then prefer one2one, then ascending native anchor. Greedily retain a row iff its box IoU with every previously retained row is <=0.50. Keep all original scores, boxes and keypoints."
+    },
+    {
+      "id": "one2one_priority_union050",
+      "rule": "Retain every one2one baseline row in its original order. Visit one2many baseline rows in descending confidence then ascending anchor. Append a row iff box IoU with every already retained row is <=0.50. Keep original scores, boxes and keypoints. Fresh evaluation matching is still required and retained rows do not imply preserved matched identities."
+    },
+    {
+      "id": "paired_box_average050",
+      "rule": "For each cross-head pair from the two existing filtered pools with box IoU>0.50, sort by descending IoU then ascending one2one anchor then ascending one2many anchor. Greedily associate one-to-one without reusing either candidate. Replace only the associated one2one box coordinates by the equal arithmetic mean of the two source boxes. Retain the one2one confidence, keypoints, row order and all unpaired one2one rows. Ignore unpaired one2many rows. No further NMS. This is a geometry-only paired-head adaptation, not WBF."
+    }
+  ],
+  "reference_matching_iou_inclusive": 0.5,
+  "schema": "head-fusion-r93-preregistration-v1",
+  "sensitivity_reference": "r50",
+  "source_return": "PR165",
+  "source_return_commit": "49a46bbc1d41c6a7e7c4c8cb64124079e70878e1",
+  "status": "declared_before_candidate_scoring",
+  "strict_pairing_iou": 0.5,
+  "strict_score_cutoff": 0.25,
+  "strict_suppression_iou": 0.5,
+  "sweep": false
+}

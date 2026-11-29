@@ -1,5 +1,7 @@
 # Final Year Project I report requirements
 
+Updated 30 November 2026, Asia/Hong_Kong.
+
 The report is for undergraduate Final Year Project I in the Department of Electronic Engineering, followed by Project II next semester. It introduces the vision task to an unfamiliar reader. Acknowledgements are omitted at the user's request. An institution-specific cover template, word limit and page limit remain unspecified.
 
 | Requirement | Current report |
@@ -36,6 +38,8 @@ The user's 28 November citation clarification requires a source's idea, mechanis
 Physical units are metric, and image errors use pixels. Use Letter portrait, 25 mm margins, Times New Roman 12-point body text and 1.15 line spacing. Front matter, Introduction, References and Appendices start on fresh pages. The main body flows between sections.
 
 The [validation record](report-validation-fyp-i.json) records final page and word counts, headings, references, artifact hashes, contents page map, equation geometry and all-page visual inspection. An institutional template can be applied later.
+
+The current manuscript adds Sections 7.24–7.25 and Tables 26–27, with appendix tables numbered 28–29. Preserve all preceding scientific content while maintaining 29 tables, fifty headings, six equations, one explanatory figure and 41 references. Verify the final rendered page count and abstract length rather than inferring them from earlier editions. Technical return identities and audit procedures belong in the [source map](report-source-map.md) and evidence companions, not the manuscript narrative.
 
 ## Available requirements and downstream scope
 
@@ -84,3 +88,7 @@ On 30 November 2026, the user clarified that missed fronts, duplicates and other
 On 30 November 2026, the user returned PR165 and requested deeper research and a reassessment of previous PR findings. Verify the wrapped return and distinguish original-category retained subsets from freshly matched final output categories. Preserve all useful recovery cases, corrected-reference sensitivity, and adverse target or output changes. Revisit earlier methods under the existing detection-first priorities without presenting completed experiments as new ideas. The frozen training-batch diagnostic proposed from the new evidence is separate from the completed evaluation-mode return. Existing photographs are sufficient to continue bounded development experiments. No new training result is implied by scalar derivatives, saved-head selection or fixed-owner counterfactual targets.
 
 On 30 November 2026, the user favored QFL one-to-one with IoU 0.50 suppression and requested deeper research and a focused next experiment. Audit that head's actual missed, duplicate and other-extra identities before transferring one-to-many conclusions. Preserve useful background-assigned matches, the two-versus-six original recovery distinction and changed fronts. Prepare a four-cell frozen native TRAIN-mode diagnostic comparing QFL, background mixture in both heads and the same mixture only in one-to-one, with no optimizer updates. Distinguish completed cached case analysis, local notebook preparation, native batch gradients and any later trained recognition result. Keep the simple full-image runtime and existing annotation definition. No new paper or user clarification is required to execute this diagnostic.
+
+On 30 November 2026, the user returned [PR166](https://github.com/Siuuuers/dl/pull/166), requested further analysis and authorized a fusion experiment. The R92 notebook is now complete and needs no rerun. The [combined result](training-batch-and-fusion-results-r93.md) must distinguish its four returned frozen TRAIN-mode graphs and zero updates from the [independent saved-record audit](evidence/training-batch-r93/README.md), which performs no new model forward or backward pass. The [three preregistered cached fusion recipes](evidence/head-fusion-r93/README.md) also perform no new model calls. Report the unions' recall–extra trade-offs, the adverse averaging result, and all gained or lost front identities. Do not claim a joint improvement or a live-default change.
+
+The [next training protocol](research-fusion-r93.md#6-the-next-experiment-and-its-stopping-rule) is proposed only. No new training runner or notebook is prepared or executed in this turn. Its intended comparison is fresh paired QFL versus a one-to-one-only background half BCE/QFL mixture on the same original 142-photo cohort, seed 46 and thirty epochs, with the native schedule and fixed output policies. Preserve useful background matches and previous recoveries, use the actual assignment mask even when a foreground target is zero, and keep a fusion change out of the same first training contrast. The earlier preparation requirements and receipts retain their historical meaning and are superseded as current execution status by the completed PR166 return.
