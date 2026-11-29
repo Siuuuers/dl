@@ -1,0 +1,178 @@
+{
+  "schema": "fyp-i-report-technical-review-v1",
+  "status": "pass",
+  "reviewer": "thesis_review",
+  "report_source_sha256": "4fb6a20ad08d052a282cbef24765c73c4f457795fe1f45a11c2363faa13d20a4",
+  "prior_source_commit": "b5eda4701c784156bce2092ae450804c8f563073",
+  "prior_source_sha256": "023c96d4a9af48a252df0cadf778a3dc70071246a9809180d32076f128425f6e",
+  "material_corrections_remaining": [],
+  "checks": {
+    "metric_definitions": {
+      "status": "pass",
+      "finding": "Sections 4.1–4.2 define confidence-ordered one-to-one reference matching, IoU 0.50, misses, extras, duplicate subset and complete-pair success. All 583 complete references remain in the pair denominators."
+    },
+    "confidence_and_availability": {
+      "status": "pass",
+      "finding": "Annotation availability is distinguished from predicted endpoint acceptance. Object threshold is strictly above 0.25, endpoint threshold at least 0.50, with finite and in-image coordinate checks."
+    },
+    "coordinate_decoding": {
+      "status": "pass",
+      "finding": "Continuous reflection uses W−x with corner-slot exchange. Heatmap and correction scale conversions remain explicit, with invalid-point handling in Appendix 11.2."
+    },
+    "reference_versions": {
+      "status": "pass",
+      "finding": "Supplied 664, earlier 666, reviewed 654 and extended 658 references remain separately named. Sections 5.4 and 7.10 consistently identify the extended reference. Pair denominators remain 583 or the explicitly named earlier 584."
+    },
+    "controls_and_comparison_conditions": {
+      "status": "pass",
+      "finding": "The supplied benchmark and adapted single-view control remain visible. Main 142-image adaptation, classification pair and later 137-image label pair are distinguished. Same seed, optimizer budget and final epoch within pairs, plus development status, are retained."
+    },
+    "qfl_loss_scale": {
+      "status": "pass",
+      "finding": "Section 5.5 says squared score–target weighting also changes classification-loss strength. Section 7.3 retains AP50 and adverse extra/duplicate outcomes."
+    },
+    "current_and_earlier_proposal_traces": {
+      "status": "pass",
+      "finding": "The 3999-front assignment result stays attached to the earlier classification-loss models. The new 3784-front diagnostic refers to the later reviewed-label checkpoint, with its own thirteen confidence and five geometry misses."
+    },
+    "corner_rule_conditions_and_counterexample": {
+      "status": "pass",
+      "finding": "The rule requires both accepted corner pairs, box IoU above 0.60 and corresponding distance within five pixels. Its six-extra/two-duplicate benefit and the supplied-label useful-partial-front deletion remain explicit."
+    },
+    "equation_purpose_and_units": {
+      "status": "pass",
+      "finding": "All six displayed source equations exactly match R73 and retain nearby project purposes and image-coordinate interpretations. No physical positioning tolerance is claimed."
+    },
+    "crop_protocol_and_source_scope": {
+      "status": "pass",
+      "finding": "The AutoFocus contribution is scoped to crop-boundary false detections. Fixed and targeted cassette choices are separately described without transferring a paper's recognition results."
+    },
+    "crop_results_and_counterexamples": {
+      "status": "pass",
+      "finding": "Original-scale and enlarged crop recoveries, extras and deteriorated complete-pair results remain unchanged in Table 10 and its counterexample."
+    },
+    "cpu_control_and_archived_result_distinction": {
+      "status": "pass",
+      "finding": "Appendix 11.2 retains CPU fourteen versus L4 thirteen duplicates. Section 5.5 now explicitly specifies fresh CPU shared unfused forwards. Table 11 does not claim historical fused-array identity."
+    },
+    "targeted_crop_protocol_and_results": {
+      "status": "pass",
+      "finding": "Exactly-one crop confirmation, both-box/corner agreement and retained full-image coordinates remain clear, alongside the one-of-six and zero-of-four proposed-removal results."
+    },
+    "prediction_only_trigger_coverage": {
+      "status": "pass",
+      "finding": "Crop triggers and output rules use predictions. Annotations enter fresh matching and diagnostic analysis, not live crop requests or head selection inputs."
+    },
+    "visible_boundary_amendment_and_stage_change": {
+      "status": "pass",
+      "finding": "The visible-front definition remains in Section 5.1. Section 7.7 uses corrected 658 references, thirteen confidence failures, five absent eligible boxes and no extra coverage from changing suppression within the fixed above-cutoff pool."
+    },
+    "context_margin_protocol_and_results": {
+      "status": "pass",
+      "finding": "Ten-percent-per-side context is implemented as 1.2 times group extent with a 256-pixel minimum. Six of nine unchanged windows and zero confirmed removals are retained."
+    },
+    "supplied_model_counterexample_and_runtime": {
+      "status": "pass",
+      "finding": "The useful partial front removed by the corner rule on supplied-label outputs remains explicit. Native runtime distinctions and the full-image operating point are retained."
+    },
+    "existing_collection_scope": {
+      "status": "pass",
+      "finding": "Section 8.1 states that the twenty photographs informed annotation and development, and targets share photograph-level conditions. New captures are a later extension, not a prerequisite for bounded current work."
+    },
+    "current_checkpoint_training_contract": {
+      "status": "pass",
+      "finding": "The current diagnostic uses 137 photographs and 3784 reviewed fronts. The prepared experiment retains exact PR158 labels and initializer without conflating this with the 142-image proposed method."
+    },
+    "native_assignment_and_target_components": {
+      "status": "pass",
+      "finding": "Section 7.7 says every training and development reference receives positive assignment. Twelve selected confidence-failure candidates score below their actual native targets. The remaining selected candidate is background while its reference has other assignments."
+    },
+    "development_output_owner_join": {
+      "status": "pass",
+      "finding": "The 29-extra greatest-overlap grouping is explicitly descriptive, involving sixteen fronts in seven photographs. It is not equated with assignment ownership. Candidate-owner statements agree with the reviewed case records."
+    },
+    "frozen_gradient_counterfactual": {
+      "status": "pass",
+      "finding": "Section 8.2 names half-CIoU/half-NWD plus retained normalized L1, reports opposite-side correction reductions of 15.2% and 15.4%, and limits these findings to local derivatives. Assigned-miss total corrective projection is weaker."
+    },
+    "diagnostic_not_training_accuracy": {
+      "status": "pass",
+      "finding": "No new recognition improvement or historical optimization explanation is attributed to R74. Development targets are current loss responses, and the fixed NWD mixture is not selected."
+    },
+    "current_head_joint_tradeoff": {
+      "status": "pass",
+      "finding": "All four Table 11 rows match independent R75 reconstruction. Two recovered and six lost partial-front matches, net four additional misses, and averaged pair losses are stated. No uniform dominance or automatic switch is claimed."
+    },
+    "current_head_shared_forward_scope": {
+      "status": "pass",
+      "finding": "Section 5.5 identifies shared unfused CPU forwards and the native output paths. Both retain downstream suppression and averaging, so the whole candidate pipeline is not described as NMS-free."
+    },
+    "branch_schedule_pending_only": {
+      "status": "pass",
+      "finding": "Section 8.2 describes the experiment as prepared and states that full training and recognition results remain pending. Implementation checks are not treated as accuracy results."
+    },
+    "branch_schedule_gradient_scope": {
+      "status": "pass",
+      "finding": "Native weights 0.8/0.2 to 0.1/0.9 and constant candidate weights 0.8/0.2 are given. Detached one-to-one features and altered shared-feature learning are explicit. Equal scalar sums are not equated with equal gradient magnitudes."
+    },
+    "current_and_proposed_methods_distinct": {
+      "status": "pass",
+      "finding": "The unchanged supplied benchmark, proposed 142-image two-view method, later 137-image reviewed-label model and prepared branch experiment remain separately identified."
+    }
+  },
+  "method": "Read the entire final Markdown manuscript and requirements, including equations, tables, references and appendices. Compared twelve prior table bodies, six equations and twenty prior bibliography entries with preserved R73 source. Reviewed new findings against completed R74/R75 evidence and independently reviewed R76 code/contract. Checked first-citation order and exact bibliography catalog agreement.",
+  "completed_corrections": [
+    "Section 5.4 includes 7.10 in the 658-reference scope.",
+    "Section 5.5 states fresh CPU shared unfused forwards."
+  ],
+  "structural_checks": {
+    "abstract_words": 239,
+    "tables": 13,
+    "prior_table_bodies_preserved": 12,
+    "major_equations": 6,
+    "prior_equation_blocks_unchanged": true,
+    "references": 22,
+    "prior_bibliographic_entries_preserved": 20,
+    "first_citation_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "semicolons": 0
+  },
+  "scope_limits": [
+    "This editorial receipt does not claim rerunning experiments or independent primary-source verification of all twenty-two works.",
+    "New primary-source attribution is supported by the separate literature review. Preserved historical claims remain bound to R73 evidence and its prior reviews.",
+    "Rendered-page quality is covered by separate visual receipts."
+  ],
+  "input_sha256": {
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/report.md": "4fb6a20ad08d052a282cbef24765c73c4f457795fe1f45a11c2363faa13d20a4",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/requirements.md": "b12ecc633334f590ce4f7e4578da4c9d203dd66ed082bd3afa6d281315efe92b",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/bibliography-fyp-i.json": "86475af348d2d022ade34eafcadb143f74962fc7444454e5dffac96bb2959247",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/history/report-validation-r73.json": "3adfca851eb1f613303371a1a05df8636281b2f3252479167017554e8a88ca8e",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/current-assignment-r74/independent-validation.json": "66a480126a783428e441177f78e78d5bd56b333af09018bf0fad0e72bdbb1277",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/current-heads-r75/r75-independent-evaluation.json": "fd62e65369291863cd8e9fd15f75c238333ac98e680a87b7120574c21b22053a",
+    "/workspace/scratch/be67d3adbd23/dl/docs/thesis/evidence/branch-schedule-r76/independent-contract-review.json": "2d37e691c74177dabef80b92f64ce23027bc7a72384b5db376097d573ba50404",
+    "/workspace/scratch/feca962dcc27/r74-literature-editorial-review.json": "1a1daff77445b68aa932d75ba8ffe502b28260c923e0c882fb4495957da15260"
+  },
+  "optional_editorial_note": "NWD gradient-direction wording is supported by increased mean corrective cosine. Explicit side-share wording would be optional, not a numerical correction."
+}

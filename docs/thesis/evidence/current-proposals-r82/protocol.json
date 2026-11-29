@@ -1,0 +1,123 @@
+{
+  "automatic_promotion": false,
+  "baseline_files_sha256": {
+    "docs/thesis/evidence/spatial-value-probe-r81-return/native-predictions.json.gz": "2f1eee6f77ae9ce218844185672930f5fcf7d22ca0d2d1c238de24f07d096e68",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/photometry.json": "279b2cc1137552af243ba12afa89b636d8ad2f0ea4471df14ad422b2761aa2b6",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/replay-details.json.gz": "209e934dbd11b6ed5064d117f421d1fa33a0fffb2ab0b5799d9ca846e785fab5",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/runtime.json": "ae7d6403df8c0400771c77cc7f2cc4a592bc4ebf6e282c1a422856d2ae05a0ac",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/source.json": "750813e29bb817cf1deb29da6591ee0613e2f9bd2a7bb359bf3a404be01a2eb8",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/summary.json": "ab941667bced36168bd558a6bc4236da590298c902483058a8b20c9120a1e60a"
+  },
+  "capture": "Clone the complete ordinary FP32 pose output immediately before unchanged native postprocessing; do not alter model outputs, confidence, suppression, image values or coordinates.",
+  "cases": "Keep all 658 reference fronts per checkpoint, 0/1/2-known-corner strata, and the exact final miss partition. For every miss retain best positive-IoU geometry, highest-confidence IoU-eligible candidate, known-corner errors and available native/postclip suppression witnesses. Zero-overlap best candidates are null. Final duplicate comparisons retain both reference overlaps and mutual prediction overlap.",
+  "checkpoints": {
+    "r76_constant_many": "72b092c07b5b51e254d75b2b5d0eb53167dacf23cf99e031b5eb880d887c0478",
+    "r76_native_decay": "5dffc0b58d186c528fd353c3c29abbe89be04ab5372afe5f7fbfd2f459ce8ad7",
+    "r77_constant_many": "995f7571bdce91056bb7c93a6148bf82c7f3fc82f802b1c6b89c768b19516d25",
+    "r77_native_decay": "f489b50c8754efa689c43ff3516d542df811d5684c2b701ede622cd131e9f976"
+  },
+  "companion": {
+    "condition": "Run only after all current trace controls pass; fixed current-checkpoint corner-rule replay uses cached outputs and zero additional forwards.",
+    "protocol": "docs/thesis/evidence/current-corner-rule-r82/protocol.json",
+    "script": "scripts/replay_current_corner_rule_r82.py"
+  },
+  "decoded_shape": [
+    1,
+    11,
+    19320
+  ],
+  "development_only": true,
+  "device": "cpu",
+  "fresh_inference": true,
+  "identity_gate": "Every original-view native record, in order, including all box coordinates, scores, classes and both corner triplets, must serialize exactly like the corresponding R81 CPU identity record. Numeric tolerances cannot substitute for exact equality. All original R78 decision gates also run, reusing unchanged R81 reflected records solely for context; no reflected raw pool is collected.",
+  "image_geometry": [
+    1280,
+    720
+  ],
+  "image_predict_calls": 80,
+  "inference": {
+    "batch": 1,
+    "conf": 0.25,
+    "imgsz": 1280,
+    "iou": 0.7,
+    "max_det": 300,
+    "nms": true,
+    "ordinary_one2many": true,
+    "precision": "float32",
+    "quantize": 32,
+    "rect": true,
+    "save": false,
+    "save_crop": false,
+    "save_txt": false,
+    "show": false,
+    "verbose": false
+  },
+  "inference_source_sha256": {
+    "cfg/default.yaml": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f",
+    "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+    "engine/predictor.py": "9b29a5322293167a705a6d6054ef653a62d27f6e4bff589b242946df89b5b62f",
+    "models/yolo/detect/predict.py": "1711eaacf6f577d5277e0933a5437881e2c3ba833d13358d3dc4244424b5edc2",
+    "models/yolo/pose/predict.py": "8f0ce1afb26df2d30c38c5e7a550377cfa23c334cb0effba6927672779335c3e",
+    "nn/autobackend.py": "62e7d83beea56911691d58dacca3c9f20319920fbb2e2b07309c963946b707d6",
+    "nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+    "nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+    "utils/nms.py": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+    "utils/ops.py": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089",
+    "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+  },
+  "inherited_capture_sha256": {
+    "scripts/analyze_partial_detection_r68.py": "18a2f0f35d051d87fb158c3a0908e461cf85c420b8f02b59ebb42574984f2d5a",
+    "scripts/analyze_proposal_stages_r63.py": "0dd585cb7d957dcd599c0f40fbbf8fcc1ffc85c9bf98f98307eb0c799f29f15b",
+    "scripts/diagnose_current_proposals_r69.py": "5e6e6a89e89e5f47adf513fa47dc79028895d0a06133cdbf685850cc1cec4b3b",
+    "scripts/replay_front_confidence_r51.py": "97828d8423f6b4f693a36c42bc23d1b868540bdfa6b75bfaf42373cffc5ba8c0"
+  },
+  "input_shape": [
+    1,
+    3,
+    736,
+    1280
+  ],
+  "interpretation": "Stage labels describe disappearance of geometric support in this fixed computation, not the training cause, physical object identity, an optimal confidence threshold or recoverable accuracy without extras. These are the current R76/R77 checkpoints, not the older PR158/R69 checkpoint. Best candidates use annotations for diagnosis only. Twenty repeatedly used development photographs cannot establish new-capture or moving-camera temporal performance.",
+  "miss_partition": [
+    "no_iou_eligible_decoded_box",
+    "confidence_gate",
+    "native_nms",
+    "postclip_suppression",
+    "retained_assignment_contention"
+  ],
+  "optimizer_updates": 0,
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "ultralytics": "8.4.182"
+  },
+  "padding_ltrb": [
+    0,
+    8,
+    0,
+    8
+  ],
+  "photographs": 20,
+  "precision": "float32",
+  "primary_fronts": 658,
+  "primary_reference": "r73",
+  "raw_storage": "Four separate losslessly compressed NPZ files, 20 full FP32 arrays per checkpoint, with member and tensor hashes. The compact result ZIP references their hashes and never embeds or duplicates those raw files. Published source/baseline files remain pinned external dependencies; verified reference input bytes are included.",
+  "schema": "current-proposals-r82-protocol-v1",
+  "scoring": "Frozen run_training_label_comparison_r61.score_native; score>0.25, matching>=0.50, endpoint>=0.50, native/postclip NMS0.70, unchanged mutual box association and half-weight corner averaging.",
+  "setup_forwards": "No explicit dummy-image prediction. Observe actual fused-backend forward calls; the pinned native CPU warmup imports torchvision but executes zero setup forwards. Any setup forward is logged separately and rejected by this fixed 80-forward protocol.",
+  "stages": [
+    "decoded",
+    "above_confidence",
+    "native_nms",
+    "postclip"
+  ],
+  "status": "Fixed before current-checkpoint proposal collection",
+  "support": "At each fixed stage report references with any IoU>=0.50 candidate and maximum one-to-one bipartite matching. These are geometric upper bounds, not deployable detector results. Sum per-image bounds; never treat shared proposals as independent recovered fronts.",
+  "threshold_search": false,
+  "torch_threads": 4,
+  "training": false,
+  "views": [
+    "original"
+  ]
+}

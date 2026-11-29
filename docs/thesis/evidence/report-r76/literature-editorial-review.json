@@ -1,0 +1,164 @@
+{
+  "schema": "r74-literature-editorial-review-v1",
+  "reviewer": "literature child agent; independent of report editing",
+  "status": "passed",
+  "report_path": "docs/thesis/report.md",
+  "report_sha256": "4fb6a20ad08d052a282cbef24765c73c4f457795fe1f45a11c2363faa13d20a4",
+  "bibliography_path": "docs/thesis/bibliography-fyp-i.json",
+  "bibliography_sha256": "86475af348d2d022ade34eafcadb143f74962fc7444454e5dffac96bb2959247",
+  "review_scope": [
+    "Full paragraphs in Sections 3.2, 5.4, 5.5, 7.5–7.10, 8.1–8.2 and the complete bibliography",
+    "First-citation order across all main-text sections",
+    "Primary-source claim check focused on TIDE, GFL, YOLOv10, Soft-NMS, IoU-Net and NWD",
+    "R74/R75 numerical interpretation and R76 pending status against saved evidence and pinned protocol"
+  ],
+  "first_citation_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "reference_inventory_exact_1_to_22": true,
+  "reference_entries_match_bibliography_catalog": true,
+  "checked_sources": [
+    {
+      "reference": 5,
+      "name": "TIDE",
+      "urls": [
+        "https://dbolya.com/tide/paper.pdf"
+      ],
+      "retrieval_refs": [
+        "turn304365351view0"
+      ],
+      "checked": "Method scope: error categories and AP analysis; report correctly distinguishes its fixed-threshold scoring."
+    },
+    {
+      "reference": 15,
+      "name": "GFL",
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2020/file/f0bda020d2470f2e74990a07a607ebd9-Paper.pdf"
+      ],
+      "retrieval_refs": [
+        "turn428782828view2"
+      ],
+      "checked": "QFL score–quality disagreement weighting and continuous-target formulation; report describes the cassette adaptation and reduced loss scale."
+    },
+    {
+      "reference": 19,
+      "name": "YOLOv10",
+      "urls": [
+        "https://arxiv.org/html/2405.14458v2",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c34ddd05eb089991f06f3c5dc36836e0-Abstract.html",
+        "https://www.proceedings.com/079017-3429.html"
+      ],
+      "retrieval_refs": [
+        "turn127873614view0",
+        "turn635053316search3",
+        "turn635053316search5",
+        "turn472725730view2"
+      ],
+      "checked": "Section3.1 dual assignments and one-to-one inference; author/title/venue/DOI and publisher page range. Native Pose26 schedule is correctly treated as implementation, not a YOLOv10 result."
+    },
+    {
+      "reference": 20,
+      "name": "Soft-NMS",
+      "urls": [
+        "https://arxiv.org/pdf/1704.04503",
+        "https://pure.johnshopkins.edu/en/publications/soft-nms-improving-object-detection-with-one-line-of-code/"
+      ],
+      "retrieval_refs": [
+        "turn127873614view1",
+        "turn472725730view1",
+        "turn635053316search0"
+      ],
+      "checked": "Algorithm1 and score decay; author institutional record verifies DOI and publisher pages5562–5570, distinguished from CVF accepted-copy pages5561–5569. CVF direct open returned403; author manuscript and institutional record were read."
+    },
+    {
+      "reference": 21,
+      "name": "IoU-Net",
+      "urls": [
+        "https://link.springer.com/chapter/10.1007/978-3-030-01264-9_48"
+      ],
+      "retrieval_refs": [
+        "turn635053316view0"
+      ],
+      "checked": "Publisher abstract distinguishes IoU prediction/guided NMS from its separate box-refinement method; authors, volume11218, pages816–832 and DOI match. Report makes no cassette quality-ranker success claim."
+    },
+    {
+      "reference": 22,
+      "name": "NWD",
+      "urls": [
+        "https://arxiv.org/pdf/2110.13389",
+        "https://arxiv.org/abs/2110.13389v2"
+      ],
+      "retrieval_refs": [
+        "turn127873614view2",
+        "turn428782828view0",
+        "turn472725730view3"
+      ],
+      "checked": "Sections3.1–3.2 Gaussian box representation and exponential normalized distance; v2 date14June2022; regression/assignment distinctions. Report limits rejection to fixed local-gradient mixture, not all NWD training."
+    }
+  ],
+  "project_evidence_checked": [
+    "docs/thesis/current-assignment-results-r74.md",
+    "docs/thesis/evidence/current-assignment-r74/gradient-summary.json",
+    "docs/thesis/evidence/current-heads-r75/summary.json",
+    "docs/thesis/evidence/current-heads-r75/results.md",
+    "docs/thesis/evidence/branch-schedule-r76/protocol.json",
+    "scripts/branch_schedule_r76.py"
+  ],
+  "r75_checks": [
+    "All four original/two-view rows match the independently verified result",
+    "33 fewer extras includes12 fewer duplicates; two recovered and six lost partial-front matches",
+    "No suppression-free complete-pipeline claim; shared postclip processing remains explicit",
+    "Fresh CPU shared-unfused-forward clarification is accurate"
+  ],
+  "r76_checks": [
+    "30-epoch0.8→0.1 versus constant0.8 one-to-many schedule with complementary one-to-one weights",
+    "Detached one-to-one shared features make backbone gradient scale part of treatment",
+    "Equal weight sums are not equated with equal gradient magnitudes",
+    "Training and recognition results explicitly pending; no assumed accuracy gain"
+  ],
+  "blocking_findings": [],
+  "resolved_editorial_note": {
+    "section": "5.4",
+    "change": "658-front scope extended from Sections7.6–7.9 to7.6–7.10",
+    "status": "Confirmed in reviewed final source"
+  },
+  "optional_precision_note": {
+    "section": "8.2",
+    "text": "improves gradient direction",
+    "assessment": "Supported by increased mean corrective cosine in saved gradient summaries; not a false-result finding. Describing greater relative allocation toward the opposite side would connect more directly to the reported side statistic."
+  },
+  "final_revision_check": {
+    "previous_report_sha256": "dfec4a8cb1e1afc5959e67c2d7c3a62d3ff9857c3e81fdc92bfe9a0bd10c28f8",
+    "only_changes": [
+      "Section5.4 reference-scope range",
+      "Section5.5 fresh CPU shared-unfused-forward sentence"
+    ],
+    "reverse_edits_reconstruct_previous_sha256": true
+  },
+  "limitations": [
+    "This review does not claim fresh external verification of every one of the22 bibliography entries.",
+    "This is a source/claim review, not rendered-page inspection.",
+    "No additional training, inference or independent native-kernel implementation was performed."
+  ]
+}

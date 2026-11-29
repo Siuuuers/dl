@@ -1,0 +1,121 @@
+{
+  "C_training_px": 66.66757795213128,
+  "archive": {
+    "bytes": 114172522,
+    "filename": "baomai-current-assignment-r74-results.zip",
+    "members": 146,
+    "sha256": "25d109b853718a17c94131d66bb0254b4d2a790e7ab483a608c43c5a58aa206a"
+  },
+  "assignment_branch_images": 314,
+  "assignment_target_rows": 8884,
+  "box_gradient_anchors": 44086,
+  "case_anchor_rows": 81,
+  "checks": {
+    "W2_px": 44086,
+    "anchor_centers": 314,
+    "anchor_strides": 314,
+    "archive_member_integrity": 145,
+    "case_owner_and_projection": 81,
+    "case_owner_gradient": 162,
+    "case_reference_projection": 156,
+    "ciou_loss": 44086,
+    "component_ciou": 44086,
+    "component_l1": 44086,
+    "component_nwd": 44086,
+    "edge_error_px": 44086,
+    "image_normalizer": 314,
+    "mixture_gradient": 44086,
+    "mixture_norm": 44086,
+    "mixture_projection": 44086,
+    "mixture_value": 44086,
+    "native_foreground": 314,
+    "native_gradient": 44086,
+    "native_norm": 44086,
+    "native_owner": 314,
+    "native_p": 314,
+    "native_projection": 44086,
+    "native_q": 314,
+    "native_value": 44086,
+    "normalized_l1": 44086,
+    "nwd_loss": 44086,
+    "record_box": 44167,
+    "record_class_gradient": 44167,
+    "record_owner_box": 44149,
+    "record_p": 44167,
+    "record_q": 44167,
+    "target_alignment_max": 8884,
+    "target_assignment": 8884,
+    "target_quality_max": 8884,
+    "training_NWD_scale": 1
+  },
+  "formulas": {
+    "utils/loss.py": {
+      "functions": [
+        "BboxLoss.forward",
+        "PoseLoss26.loss",
+        "E2ELoss"
+      ],
+      "role": "Detached q/Z weighting, CIoU and normalized L1, and scope before the scheduled branch multiplier",
+      "sha256": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2"
+    },
+    "utils/metrics.py": {
+      "functions": [
+        "bbox_iou"
+      ],
+      "role": "CIoU forward value and native detached-alpha box derivative",
+      "sha256": "e2f216964bb0d89ac26efecb4e0a76750b554d2e670a27e6ed4a8f42d998b2a0"
+    },
+    "utils/tal.py": {
+      "functions": [
+        "TaskAlignedAssigner.select_candidates_in_gts",
+        "TaskAlignedAssigner.select_topk_candidates",
+        "TaskAlignedAssigner.select_highest_overlaps",
+        "TaskAlignedAssigner._forward",
+        "PoseTaskAlignedAssigner.pair_overlaps"
+      ],
+      "role": "Candidate geometry, native top-k/conflict rules, known-only OKS mixture and per-target normalized q",
+      "sha256": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    }
+  },
+  "imports_project_or_ultralytics_implementation": false,
+  "limits": [
+    "Native sources and exact inputs are bound by the archived runtime/source receipt.",
+    "This verifier checks archived assignment arithmetic and box-coordinate gradients, not historical training or new recognition accuracy.",
+    "Notebook execution and no-parameter-change statements are execution invariants in the original archive, not independently replayed forwards."
+  ],
+  "maximum_absolute_errors": {
+    "W2_px": 0.0,
+    "case_owner_gradient": 0.0,
+    "case_reference_projection": 2.168404344971009e-19,
+    "ciou_loss": 0.0,
+    "component_ciou": 0.0,
+    "component_l1": 0.0,
+    "component_nwd": 0.0,
+    "edge_error_px": 0.0,
+    "image_normalizer": 0.0,
+    "mixture_gradient": 0.0,
+    "mixture_norm": 4.336808689942018e-19,
+    "mixture_projection": 4.336808689942018e-19,
+    "mixture_value": 0.0,
+    "native_gradient": 0.0,
+    "native_norm": 4.336808689942018e-19,
+    "native_projection": 4.336808689942018e-19,
+    "native_value": 0.0,
+    "normalized_l1": 0.0,
+    "nwd_loss": 0.0,
+    "record_box": 0.0,
+    "record_class_gradient": 0.0,
+    "record_owner_box": 0.0,
+    "record_p": 0.0,
+    "record_q": 0.0,
+    "target_alignment_max": 0.0,
+    "target_quality_max": 0.0,
+    "training_NWD_scale": 0.0
+  },
+  "model_forward_calls": 0,
+  "optimizer_updates": 0,
+  "schema": "current-assignment-r74-independent-validation-v1",
+  "source_commit": "1b830a895493aace746188552b12e83d9948f18b",
+  "status": "passed",
+  "verifier_sha256": "c399d653634dc95c2d9fe395fde1be6f32ae67cdf8b47912615d82627aa83888"
+}

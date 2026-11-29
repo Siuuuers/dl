@@ -1,0 +1,83 @@
+{
+  "coverage_contract": {
+    "baseline": "R69 fresh CPU two-view reviewed-label checkpoint outputs",
+    "box_overlap_trigger": "same class and box IoU strictly above 0.60",
+    "centre_interval": "half-open left/top inclusive and right/bottom exclusive",
+    "checkpoint_sha256": "c749fcff2126467cbc770f75a71fd79da51ebd08308ba909a448c3dd8cb5b372",
+    "coverage": "post-hoc reference-box full containment and centre containment in any generated crop",
+    "crop_extent": "square side ceil(max(256,3*union_width,3*union_height)), each dimension capped at photograph size",
+    "crop_position": "floor(union centre minus half crop size), translated into the photograph without reducing capped size",
+    "group_order": "ascending smallest original prediction index",
+    "grouping": "connected components of triggering prediction pairs, at least two vertices",
+    "identical_crop_windows": "retained separately with their component identities",
+    "image_size_wh": [
+      1280,
+      720
+    ],
+    "input_prediction_file": "docs/thesis/evidence/current-proposals-r69/predictions.json.gz",
+    "input_prediction_sha256": "b069e017cb382f73edbf12a164b410766bf8e4051ded93217be221887523133c",
+    "labels_changed": false,
+    "narrow_trigger": "box_overlap plus two accepted corresponding corners within 5 px",
+    "optimizer_updates": 0,
+    "primary_reference": "r67",
+    "threshold_search": false,
+    "training": false,
+    "trigger_uses_reference_labels": false
+  },
+  "inference_contract": {
+    "artificial_crop_edge_rejection_margin_px": 1.0,
+    "automatic_promotion": false,
+    "baseline": "fresh original/reflected two-view corner averaging at input 1280 on 20 existing photographs",
+    "checkpoint_sha256": {
+      "original_labels": "493f34d4af03e6f0e96b21b026da52437837e631bafe893a5df3cec0c92cd232",
+      "reviewed_labels": "c749fcff2126467cbc770f75a71fd79da51ebd08308ba909a448c3dd8cb5b372"
+    },
+    "confidence_strictly_above": 0.25,
+    "confirmation": "For an R69 removal pair, exactly one retained same-class crop record has IoU >= 0.50 with either member. That record has IoU >= 0.50 with both, two accepted valid corners, and corresponding distances <= 5 px to each baseline pair member.",
+    "coordinate_replacements": false,
+    "corner_confidence_inclusive": 0.5,
+    "counterexample": "explicitly trace original_labels new_000009/R012 and check whether the R69 loss repeats on CPU",
+    "crop_geometry": "square side ceil(max(256,3*union_width,3*union_height)), each dimension capped at photograph size; floor(union centre minus half crop size), translated into the photograph without reducing capped size",
+    "crop_groups": "broad box-IoU components containing at least one R69 proposed removal",
+    "crop_input_size": 768,
+    "crop_reflection": false,
+    "invalid_crop_point": [
+      null,
+      null,
+      "original confidence"
+    ],
+    "labels_changed": false,
+    "matching_iou_inclusive": 0.5,
+    "models": [
+      "reviewed_labels",
+      "original_labels"
+    ],
+    "native_max_det_per_call": 300,
+    "native_nms_iou": 0.7,
+    "optimizer_updates": 0,
+    "output_additions": false,
+    "point_validity_before_mapping": "finite unclipped crop coordinates in [0,width) x [0,height)",
+    "primary_reference": "r67",
+    "references": [
+      "r50",
+      "r67",
+      "supplied664",
+      "frozen666"
+    ],
+    "removals": "Only R69 proposed losers whose pairs are confirmed are deleted. All other surviving baseline records keep original order, coordinates and scores.",
+    "reviewed_control": "exact native and two-view record equality with R69 fresh CPU before crop inference",
+    "supplied_control": "record fresh CPU versus archived L4 target matching and known-corner differences, then all three arms use the fresh CPU baseline",
+    "suppression_control": "unchanged R69 greedy rule: box IoU strictly above 0.60 and two accepted corresponding corners within 5 px",
+    "threshold_search": false,
+    "training": false,
+    "trigger_uses_reference_labels": false,
+    "variants": [
+      "baseline",
+      "corner_qualified_suppression",
+      "crop_confirmed_suppression"
+    ]
+  },
+  "recorded_utc": "2026-11-28T15:38:37.845727+00:00",
+  "schema": "cassette-targeted-crop-r72-protocol-v1",
+  "status": "fixed-before-coverage-and-inference"
+}

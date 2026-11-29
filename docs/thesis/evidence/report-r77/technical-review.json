@@ -1,0 +1,137 @@
+{
+  "schema": "fyp-i-report-r77-technical-review-v1",
+  "status": "passed",
+  "reviewer": "thesis_review",
+  "reviewed_at": "2026-11-29T05:08:49.486352+00:00",
+  "report_source_sha256": "9a3e2bd482e6948e583cef5aa87cd6fbd5408d5004b9514b1e16f21c2143bc37",
+  "prior_source_sha256": "4fb6a20ad08d052a282cbef24765c73c4f457795fe1f45a11c2363faa13d20a4",
+  "material_corrections_remaining": [],
+  "checks": {
+    "benchmark_and_method_identity": {
+      "status": "passed",
+      "finding": "The supplied benchmark and proposed 142-image two-view method retain their earlier results. Sections 5.5 and 7.11 distinguish the fresh 137-image branch-weight pair from the earlier reviewed-label checkpoint and the frozen head-path comparison. Table 1 now limits its 654-front statement to the main benchmark and first two training comparisons."
+    },
+    "paired_training_controls": {
+      "status": "passed",
+      "finding": "The new comparison is made within its paired Tesla T4 run. The appendix gives seed 46,30 epochs,4,110 image presentations,1,050 batches and78 updates per arm, with fixed initializer and final-epoch selection. These agree with the independently audited recorded training contract and are not inferred from cross-platform historical counts."
+    },
+    "branch_weight_gradient_scope": {
+      "status": "passed",
+      "finding": "Section 5.5 correctly contrasts native 0.8-to-0.1 one-to-many weighting with constant 0.8, and the complementary one-to-one weights. Detached shared features and the changed shared-feature learning signal are explicit. The intervention scales box and corner objectives together. No measured gradient conflict or isolated corner-loss effect is claimed."
+    },
+    "r76_primary_rows_and_denominators": {
+      "status": "passed",
+      "finding": "All four Table 12 rows exactly match independent reconstruction under 658 references and 583 complete pairs. The new native two-view row is18 misses,51 extras,15 duplicates,573 within 5 and 583 within 10. The candidate is16,46,12,570and 583. Duplicates remain a subset of extras."
+    },
+    "r76_partial_front_recoveries": {
+      "status": "passed",
+      "finding": "The two primary recoveries lose no previous match. Their availability groups are one-known and zero-known. The measured known endpoint error rounds to 8.68 px. The zero-known recovery is explicitly a detection finding without a corner-accuracy claim. Both arms emit no detections on the three empty photographs."
+    },
+    "r76_coordinate_transitions": {
+      "status": "passed",
+      "finding": "Two complete pairs gain and five lose five-pixel success. All retain matched boxes and accepted endpoints, with unambiguous reflected partners. Independent case records also show mutual-best cross-arm box correspondences. The text appropriately describes coordinates crossing the tolerance without asserting an unchanged decoded anchor identity."
+    },
+    "r76_continuous_error_scope": {
+      "status": "passed",
+      "finding": "The reported 2.120-to-2.112 px mean is the mean maximum endpoint error on the same 583 complete fronts. All are matched and have accepted pairs in both arms. The text keeps this descriptive average distinct from the loss of three strict five-pixel successes and does not replace the declared decision metric."
+    },
+    "r76_reference_sensitivity": {
+      "status": "passed",
+      "finding": "The supplied 664 and earlier fixed 666 references each retain the same number of matched detections, reduce extras by 3 and lose 5 averaged five-pixel plus 1 ten-pixel successes. These adverse sensitivity outcomes are retained. Table 12 uses the corrected 658-front reference, not the old-boundary 654 scoring that adds a borderline third recovery."
+    },
+    "development_and_seed_limits": {
+      "status": "passed",
+      "finding": "Section 8.1 places the twenty photographs in annotation and method development and keeps fronts grouped within photographs. There is one paired seed in each completed controlled training comparison. Section 8.2 calls the second seed a limited repeatability check and does not claim stability or unseen-capture performance."
+    },
+    "r77_prepared_only": {
+      "status": "passed",
+      "finding": "Section 8.2 describes the second predeclared seed as the next experiment. The prepared notebook and publication/contract receipts explicitly leave native tensor guard, GPU training and recognition evaluation unexecuted. The manuscript attributes no accuracy result to this planned replication."
+    },
+    "citations_and_source_scope": {
+      "status": "passed",
+      "finding": "First appearances run exactly 1 through 23 and bibliography text matches the catalog. The previous 22 entries remain unchanged. I read Bouthillier Appendix C.2 in the primary publisher PDF, which supports shared randomized conditions within comparison pairs. The manuscript explains its narrower fixed-initializer second-seed adaptation and limits, without claiming the complete variance study was reproduced."
+    },
+    "preserved_equations_and_tables": {
+      "status": "passed",
+      "finding": "All thirteen prior Markdown table bodies are unchanged. Earlier appendix tables 12 and 13 are now 13 and 14, and the new comparison is Table 12. All six displayed equation blocks exactly match the preserved prior source. The equations retain their project purpose and units near the display."
+    },
+    "physical_scope_and_units": {
+      "status": "passed",
+      "finding": "The report remains an image-space vision evaluation for later robotic integration. Distances use image pixels, annotation availability and predicted acceptance remain distinct, and there is no claim that five or ten pixels establishes a physical positioning tolerance."
+    },
+    "old_checkpoint_diagnostics_scoped": {
+      "status": "passed",
+      "finding": "Section 8.2 explicitly attaches the 640-match candidate-pool bound to the earlier reviewed-label checkpoint and fixed pool. The old thirteen-confidence/five-geometry diagnosis is not transferred to the returned branch-weight models. The cached NWD derivative result remains distinct from a training outcome."
+    },
+    "writing_and_requirements": {
+      "status": "passed",
+      "finding": "The final abstract has 275 whitespace-delimited words. The source has 36 decimal headings, 14 numbered tables, 6 equations and 23 references. No semicolons occur in report or requirements. Acknowledgements remain omitted and project filenames/revision codes remain outside visible manuscript prose."
+    }
+  },
+  "method": "Read the complete final Markdown report and report requirements, including all equations, tables, references and appendices. Compared all thirteen prior table bodies, six source equations and twenty-two bibliography entries with the preserved R76 source. Checked new claims against independently reconstructed R76 outputs and case errors and the separate execution contract. Read the new primary paper AppendixC.2 and checked IEEE first-citation order. Rendered-page inspection is separately recorded.",
+  "completed_corrections": [
+    "Table 1 caption now states the654-front scope only for the main benchmark and first two training comparisons."
+  ],
+  "structural_checks": {
+    "abstract_words": 275,
+    "headings": 36,
+    "tables": 14,
+    "prior_table_bodies_preserved": 13,
+    "major_equations": 6,
+    "prior_equation_blocks_unchanged": true,
+    "references": 23,
+    "prior_bibliographic_entries_preserved": 22,
+    "first_citation_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "semicolons": 0
+  },
+  "primary_source_review": {
+    "title": "Accounting for Variance in Machine Learning Benchmarks",
+    "url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
+    "location": "Appendix C.2, PDF page 15 of 23",
+    "verified_claim": "Paired algorithms share the randomized conditions within a pair, with randomization differing across repeated pairs.",
+    "scope_limit": "I verified the added mechanism claim directly. Preserved historical citations retain their earlier primary-source review provenance. Publisher metadata and its author-list discrepancy remain documented in the bibliography catalog."
+  },
+  "input_sha256": {
+    "report.md": "9a3e2bd482e6948e583cef5aa87cd6fbd5408d5004b9514b1e16f21c2143bc37",
+    "requirements.md": "b12ecc633334f590ce4f7e4578da4c9d203dd66ed082bd3afa6d281315efe92b",
+    "bibliography-fyp-i.json": "5b58c1d919e58ba102da702ae22cb3740c8179f38f0e453b0e996e99d104d909",
+    "history/report-r76.md": "4fb6a20ad08d052a282cbef24765c73c4f457795fe1f45a11c2363faa13d20a4",
+    "history/report-validation-r76.json": "bdfb49a2529038add1a47bf29aa967df4c94803a48f6620de5fb5a53136c3436",
+    "evidence/branch-schedule-r76-return/independent-outcome-validation.json": "659d9c8339aa086697011b3d9088f15a74ac299763dddb50e0ed80e595c28967",
+    "evidence/branch-schedule-r76-return/independent-outcome-summary.json": "098fcbc2816eb8909e170b4ee10016d536061c16a1278595af8e12967f2c887f",
+    "evidence/branch-schedule-r76-return/independent-case-interpretation.json": "a59bd05723fed2999e68beaf8c1b0b449842c753d8403ce04754d745978db09c",
+    "evidence/branch-schedule-r76-return/independent-execution-contract.json": "6a4b9fb5d3e768ca885ca624a9a35c1c460197fe0304bb490fd280f8ac51ec22",
+    "evidence/branch-schedule-r77/protocol.json": "63738329af59cfd3aa67705594164918a299ae576a57d5a32c2268b0db62ac04",
+    "evidence/branch-schedule-r77/independent-contract-review.json": "0bbf35b044c7e575449dcfb3dafbfe66202d5026181513a172764518bc56bc3e",
+    "evidence/branch-schedule-r77/published-notebook-validation.json": "9fe80386dedd571e67755fe363439f6d52c2b80bf3d2a47b2e3f239fba9634c8"
+  },
+  "scope_limits": [
+    "This editorial receipt does not rerun models, GPU training, native tensor guards or numerical experiments.",
+    "The independent outcome receipt separately establishes numeric replay. The execution contract binds observed training records rather than recreating the original GPU process.",
+    "Current pages are covered by separate visual receipts, including explicit supplementary checks for image-display ambiguity."
+  ]
+}

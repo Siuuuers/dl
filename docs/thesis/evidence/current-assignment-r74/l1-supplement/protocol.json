@@ -1,0 +1,27 @@
+{
+  "arm": "native CIoU gain7.5 unchanged; existing normalized-L1 gain1.5 ->6.0 (one fixed4x candidate)",
+  "created_unix": 1795891124.6979456,
+  "development_coefficient_tuning": false,
+  "formula": "native_gradient + 3*cached_weighted_L1_gradient; native_loss + 3*1.5*q/Z*normalized_L1",
+  "inputs": {
+    "assigned-boxes.json.gz": "bd8be4b0266a51a2dcc08657abda4ad3259d80b3cbd454f981e456e522a46adc",
+    "box-gradients/assigned-gradients.json.gz": "49e4455792c9ba50bd4f34b1dc86977a046da4ef8ec80c6fb3faa27a027058f9",
+    "case-anchors.json.gz": "c1babd738a97fb12c35a0408143755134af4b60ec3652ec853ec712fa832d66c"
+  },
+  "limitations": [
+    "Changed coordinate gradients do not establish improved learning or recognition.",
+    "L1 supplies equal magnitude for any nonzero error on the same coordinate axis, including near-aligned edges.",
+    "Cached assignments and weights stay fixed; historical augmented training and model-parameter gradients are not reconstructed.",
+    "No confidence, matching, native suppression, pose loss or inference output is changed."
+  ],
+  "model_forwards": 0,
+  "near_aligned_edge_px": 1.0,
+  "new_model_parameters": 0,
+  "optimizer_updates": 0,
+  "schema": "r75-l1-feasibility-v1",
+  "scope": "conditional one-image one2many box coordinate objective",
+  "script_sha256": "5ae29a28b429b5a1fa9df90568a652128bfa865128bbc1269bb9e6d62875a2e3",
+  "training_first": true,
+  "type": "retrospective cached-gradient follow-up selected after R74; not part of its frozen protocol",
+  "weights": "native detached owner q/max(sum(q),1), exact R74 input dimensions"
+}

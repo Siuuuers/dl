@@ -1,0 +1,27 @@
+[31m---------------------------------------------------------------------------[39m
+[31mRuntimeError[39m                              Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 1[39m
+[32m----> [39m[32m1[39m summary, records = [30;43mstudy[39;49m[30;43m.[39;49m[30;43manalyze[39;49m[30;43m([39;49m[30;43mSOURCE[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mINPUT_DIR[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mOUTPUT[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mplan[39;49m[30;43m)[39;49m
+[32m      2[39m study.write_outputs(SOURCE, OUTPUT, summary, records)
+[32m      3[39m [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01mIPython[39;00m[34;01m.[39;00m[34;01mdisplay[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m Markdown, display
+
+[36mFile [39m[32m/workspace/scratch/be67d3adbd23/r72-notebook-run/source/scripts/analyze_targeted_crop_r72.py:290[39m, in [36manalyze[39m[34m(root, inputs, output, plan)[39m
+[32m    288[39m     model, runtime, state = crop.initialize_predictor(weights)
+[32m    289[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m290[39m     model, runtime, state = [30;43minitialize_second[39;49m[30;43m([39;49m[30;43mweights[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mtype[39;49m[30;43m([39;49m[30;43mmodels[39;49m[30;43m[[39;49m[30;43mROLES[39;49m[30;43m[[39;49m[30;43m0[39;49m[30;43m][39;49m[30;43m][39;49m[30;43m.[39;49m[30;43mpredictor[39;49m[30;43m)[39;49m[30;43m)[39;49m
+[32m    291[39m models[role], runtimes[role], frozen_states[role] = model, runtime, state
+[32m    292[39m native[role] = {[33m"[39m[33moriginal[39m[33m"[39m: {}, [33m"[39m[33mreflected[39m[33m"[39m: {}}
+
+[36mFile [39m[32m/workspace/scratch/be67d3adbd23/r72-notebook-run/source/scripts/analyze_targeted_crop_r72.py:163[39m, in [36minitialize_second[39m[34m(weights, predictor_type)[39m
+[32m    161[39m [38;5;28;01mimport[39;00m[38;5;250m [39m[34;01mtorch[39;00m
+[32m    162[39m [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01multralytics[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m YOLO
+[32m--> [39m[32m163[39m [30;43mneed[39;49m[30;43m([39;49m[30;43mtorch[39;49m[30;43m.[39;49m[30;43mget_num_threads[39;49m[30;43m([39;49m[30;43m)[39;49m[30;43m [39;49m[30;43m==[39;49m[30;43m [39;49m[30;43m2[39;49m[30;43m [39;49m[30;43;01mand[39;49;00m[30;43m [39;49m[30;43mtorch[39;49m[30;43m.[39;49m[30;43mget_num_interop_threads[39;49m[30;43m([39;49m[30;43m)[39;49m[30;43m [39;49m[30;43m==[39;49m[30;43m [39;49m[30;43m1[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m"[39;49m[30;43mCPU thread configuration changed[39;49m[30;43m"[39;49m[30;43m)[39;49m
+[32m    164[39m model = YOLO([38;5;28mstr[39m(weights))
+[32m    165[39m check_loaded_pose_model(model)
+
+[36mFile [39m[32m/workspace/scratch/be67d3adbd23/r72-notebook-run/source/scripts/analyze_duplicate_audit_r66.py:67[39m, in [36mneed[39m[34m(ok, message)[39m
+[32m     65[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mneed[39m(ok, message):
+[32m     66[39m     [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m ok:
+[32m---> [39m[32m67[39m         [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(message)
+
+[31mRuntimeError[39m: CPU thread configuration changed

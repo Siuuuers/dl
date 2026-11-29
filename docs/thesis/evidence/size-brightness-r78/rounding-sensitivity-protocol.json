@@ -1,0 +1,11 @@
+{
+  "schema": "size-brightness-r78-rounding-sensitivity-v1",
+  "status": "Audit-triggered posthoc numerical sensitivity; not part of the original frozen feature/outcome protocol.",
+  "trigger": "Independent review found normalized-label-derived heights within 1e-5 original pixels of the fixed historical 16/32-pixel boundaries, including values such as 15.99999984. Equivalent arithmetic or label decimal precision can affect literal band membership.",
+  "rule": "For the sensitivity table only, snap a height within 1e-5 pixels of one of the already fixed 8, 16, 32 pixel boundaries to that boundary, then use the same half-open height bands. Keep the exact primary height and its original band unchanged in every reference case and analysis.",
+  "tolerance_px": 0.00001,
+  "boundaries_px": [8, 16, 32],
+  "rationale": "This small numerical tolerance covers storage/arithmetic differences near the existing fixed cuts; it is not a new physical size threshold, a searched cutoff, or an assertion that the photograph has 1e-5-pixel measurement accuracy.",
+  "reporting": "List every affected reference and all four runs' denominators and misses in both band systems, including complete fronts. Preserve the primary results and emphasize continuous features and within-photo comparisons when discussing mechanism.",
+  "annotation_values_modified": false
+}

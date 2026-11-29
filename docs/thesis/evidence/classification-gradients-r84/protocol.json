@@ -1,0 +1,106 @@
+{
+  "assignment": "Unmodified native PoseLoss26/PoseTaskAlignedAssigner in both branches. R74 observer checks exact native arguments/returned owners and independently reconstructs normalized q.",
+  "automatic_promotion": false,
+  "case_continuity": "Exact original image/input tensor/anchor identities are required. Compare selected unfused boxes/scores/corners to frozen fused R82 values in the same clipped original-image coordinates and report threshold/status changes; raw unfused coordinates remain stored separately. No bitwise fused/unfused equivalence is assumed. Descriptive nearest reference for extras is computed from frozen R82 output and never used as assignment target.",
+  "checkpoints": {
+    "r76_constant_many": "72b092c07b5b51e254d75b2b5d0eb53167dacf23cf99e031b5eb880d887c0478",
+    "r76_native_decay": "5dffc0b58d186c528fd353c3c29abbe89be04ab5372afe5f7fbfd2f459ce8ad7",
+    "r77_constant_many": "995f7571bdce91056bb7c93a6148bf82c7f3fc82f802b1c6b89c768b19516d25",
+    "r77_native_decay": "f489b50c8754efa689c43ff3516d542df811d5684c2b701ede622cd131e9f976"
+  },
+  "classification": {
+    "branch_weights": {
+      "applied_in_main_results": {
+        "one2many": 1.0,
+        "one2one": 1.0
+      },
+      "constant_schedule_context": {
+        "one2many": 0.8,
+        "one2one": 0.2
+      },
+      "interpretation": "Factors recorded separately; no sum across heads or reconstruction of actual stochastic training is claimed.",
+      "native_schedule_context": {
+        "final": {
+          "one2many": 0.1,
+          "one2one": 0.9
+        },
+        "initial": {
+          "one2many": 0.8,
+          "one2one": 0.2
+        }
+      }
+    },
+    "detachment": "q, foreground ownership and D are constants. Differentiate sigmoid-dependent QFL and negative varifocal weights. No gradient through assignment, q or D.",
+    "directions": [
+      "all",
+      "below_target_p_lt_q",
+      "equal_target_p_eq_q",
+      "above_target_p_gt_q"
+    ],
+    "native_bce": "C(z,q)=softplus(z)-q*z; dC/dz=p-q, p=sigmoid(z).",
+    "normalization": "For each original single-image branch use archived D=max(sum(native q),1) and native class gain c=0.5. Preserve original D for all objectives, without renormalizing by modulated weights. Report c/D-scaled quantities and raw numerators.",
+    "qfl_beta2": "C*(p-q)^2; derivative=(p-q)*((p-q)^2+2*p*(1-p)*C). Same modulation as completed quality_focal_r61.py.",
+    "strata": [
+      "all",
+      "foreground",
+      "unassigned",
+      "positive_q",
+      "zero_q",
+      "foreground_zero_q",
+      "unassigned_positive_q",
+      "known_0",
+      "known_1",
+      "known_2"
+    ],
+    "varifocal_a075_g2": "For q>0: q*C, derivative=q*(p-q). For q=0: 0.75*p^2*C(z,0), derivative=0.75*(p^3+2*p^2*(1-p)*C(z,0)). The mathematical q>0 branch is not silently replaced by fg_mask."
+  },
+  "classification_source_sha256": "f6471fe470280df08fb1452b42eb75f7b7a34b088312e9f3267bdd3d6ea327b6",
+  "inputs": "Exact R76/R77 training137 image/label inventory, corrected R73 development658, original pixels, no augmentation or reflection, native R74 LetterBox736x1280, batch1.",
+  "interpretation": "Frozen unaugmented label-conditioned current-checkpoint snapshot, not stochastic training replay, causal proof, parameter-gradient cancellation or a recognition improvement. Development supervision is reconstructed for diagnosis only. No loss/threshold search or inference network.",
+  "model_parameter_backwards": 0,
+  "optimizer_updates": 0,
+  "r82_archive_sha256": "71da8b08748dfbf694d32a64c7554e808d1981d8f9ac8bf8654a4e826da3d522",
+  "r82_source_commit": "1c186ac100ea43c9d0b1c758df2659d670c1b653",
+  "raw_storage": "One NPZ per checkpoint: all class logits plus exact R74 assignment primitives for every eligible/foreground/fixed-case anchor. Compact records retain native denominators and input hashes. No model weights in output.",
+  "runtime": {
+    "device": "cpu",
+    "model": "eval unfused, parameters require_grad=False",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "ultralytics": "8.4.182"
+    },
+    "precision": "float32",
+    "torch_interop_threads": 1,
+    "torch_threads": 2
+  },
+  "schema": "classification-gradients-r84-protocol-v1",
+  "scope": {
+    "branch_image_observations": 1256,
+    "branches_per_forward": 2,
+    "checkpoints": 4,
+    "development_empty_each": 3,
+    "development_fronts_each": 658,
+    "development_images_each": 20,
+    "image_forwards": 628,
+    "target_records": 35536,
+    "training_empty_each": 13,
+    "training_fronts_each": 3784,
+    "training_images_each": 137,
+    "warmup_forwards": 0
+  },
+  "selectors_sha256": "0ee120d1dd76640324e966a50a15113d330334686f7aef916dfd6b421ba93bad",
+  "source_pins": {
+    "cfg/default.yaml": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f",
+    "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+    "nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+    "nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+    "utils/instance.py": "ebc8b6337f4636c1457473c079d007693b3d8766c4891e2b5dd521c22c2e5527",
+    "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+    "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+  },
+  "status": "prepared_not_executed",
+  "training": false,
+  "validation": "Zero-forward analytical/autograd, clipped-coordinate continuity and native synthetic-assignment preflight; exact image/reference/source hashes; actual forward-hook count628; all frozen state hashes unchanged; exact native FP32 BCE numerator and denominator replay from cached logits/targets, with fixed case ownership and complete image/branch membership; replay gradient summaries without model calls."
+}

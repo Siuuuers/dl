@@ -1,0 +1,48 @@
+{
+  "annotation_changes": 0,
+  "comparisons": "Per-photo bottom-minus-top medians; strata by known-corner count; within-photo and within-known-count comparisons retained. Equal thirds are exploratory summaries, not a learned gate.",
+  "limitations": [
+    "Encoded brightness is not physical illuminance, calibrated luminance, material reflectance, or a visibility measure.",
+    "Rectangle masks contain mixed materials; their complement also contains rack, surroundings, and unannotated non-target surfaces.",
+    "Spatial bands confound camera pose, target size and distribution, shadows, gripper position, exposure, and scene content.",
+    "Known-corner availability is an annotation attribute, not measured occlusion fraction.",
+    "Twenty reused development photographs and repeated model outcomes are not independent fresh samples.",
+    "A moving arm-mounted camera does not imply a fixed relation between image row and scene illumination.",
+    "No brightness cutoff, spatial gate, inference policy, or deployment change is selected by these descriptive data."
+  ],
+  "measurement": "Yprime = 0.2126 Rprime + 0.7152 Gprime + 0.0722 Bprime, stored RGB 0..255, no linearization or profile conversion.",
+  "model_forwards": 0,
+  "no_inference": "No intensity filter is applied and no claim of detector benefit can follow from this audit.",
+  "optimizer_updates": 0,
+  "outcomes": "Four cached gain=1.0 seed-by-arm detector outcomes from the existing size-brightness evidence, verified against existing per-image counts.",
+  "partitions": {
+    "bottom": [
+      480,
+      720
+    ],
+    "middle": [
+      240,
+      480
+    ],
+    "top": [
+      0,
+      240
+    ]
+  },
+  "pixel_region_rule": "Pixel centres within half-open reference boxes: ceil(edge - 0.5), clipped to image bounds.",
+  "population_rules": "Reference rectangle union and its complement are geometry masks, not cassette material/background segmentation.",
+  "purpose": "Design input for possible local intensity preprocessing. Not detector performance evidence.",
+  "schema": "local-spatial-brightness-r81-exploratory-protocol-v1",
+  "secondary_target_partition": {
+    "lower_half": [
+      360,
+      720
+    ],
+    "upper_half": [
+      0,
+      360
+    ]
+  },
+  "target_assignment": "Band containing reference bounding-box centre. Pixel overlap fractions are also retained.",
+  "threshold_searches": 0
+}

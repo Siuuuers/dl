@@ -1,0 +1,122 @@
+{
+  "contract": {
+    "accepted_corner_confidence_inclusive": 0.5,
+    "artificial_edge_margin_pixels": 1.0,
+    "automatic_promotion": false,
+    "baseline": "reuse complete frozen R72 CPU full-image records without modification",
+    "changed_windows": [
+      {
+        "after": [
+          645,
+          0,
+          901,
+          256
+        ],
+        "before": [
+          618,
+          0,
+          927,
+          309
+        ],
+        "group_id": "G002",
+        "image": "new_000009",
+        "model": "reviewed_labels"
+      },
+      {
+        "after": [
+          493,
+          328,
+          749,
+          584
+        ],
+        "before": [
+          486,
+          321,
+          757,
+          592
+        ],
+        "group_id": "G001",
+        "image": "new_000089",
+        "model": "reviewed_labels"
+      },
+      {
+        "after": [
+          645,
+          0,
+          901,
+          256
+        ],
+        "before": [
+          608,
+          0,
+          938,
+          330
+        ],
+        "group_id": "G004",
+        "image": "new_000009",
+        "model": "original_labels"
+      }
+    ],
+    "checkpoint_sha256": {
+      "original_labels": "493f34d4af03e6f0e96b21b026da52437837e631bafe893a5df3cec0c92cd232",
+      "reviewed_labels": "c749fcff2126467cbc770f75a71fd79da51ebd08308ba909a448c3dd8cb5b372"
+    },
+    "comparison": "one fixed crop-window change, with the same R72 predictions, groups, removal proposals, inference and confirmation rule",
+    "confidence_strictly_above": 0.25,
+    "confirmation": "For an R69 removal pair, exactly one retained same-class crop record has IoU >= 0.50 with either member. That record has IoU >= 0.50 with both, two accepted valid corners, and corresponding distances <= 5 px to each baseline pair member.",
+    "coordinate_replacements": false,
+    "effective_cpu_interop_threads": 1,
+    "effective_cpu_intraop_threads": 8,
+    "expected_changed_windows": 3,
+    "expected_identical_windows_reused": 6,
+    "expected_requested_groups": 9,
+    "group_selection": "reuse every R72 broad component containing a corner-qualified proposed deletion",
+    "input_size": 768,
+    "interpretation": "The context window and object magnification change together at fixed input768. This is not a pure context-only or independent-generalization experiment.",
+    "label_mutations": false,
+    "matching_iou_inclusive": 0.5,
+    "max_det": 300,
+    "meaning_of_10_percent": "10 percent of union width on each horizontal side and 10 percent of union height on each vertical side before square/minimum constraints",
+    "models": [
+      "reviewed_labels",
+      "original_labels"
+    ],
+    "new_requested_square_side": "ceil(max(256,1.2*group_union_width,1.2*group_union_height))",
+    "new_window_crop_calls": 3,
+    "nms_iou": 0.7,
+    "old_window_control_calls": 2,
+    "optimizer_updates": 0,
+    "output_action": "approve only an existing R69 deletion and preserve each surviving full-image record and its order",
+    "output_additions": false,
+    "position": "cap each dimension at the photograph size and translate the centred window inside the photograph without reducing capped size",
+    "recorded_crop_calls": 5,
+    "reference_change": "r73 changes only new_000090/R039 xmax from 620 to 615 and preserves its keypoints",
+    "references": [
+      "r67",
+      "r73"
+    ],
+    "reflection": false,
+    "runtime_controls": "repeat the lexicographically first changed old window for each model and require exact R72 row and tensor equality before new-window inference",
+    "runtime_packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "torch": "2.10.0+cpu",
+      "torchvision": "0.25.0+cpu",
+      "ultralytics": "8.4.182"
+    },
+    "setup_warmups": "two zero-image full-frame setup calls, one per frozen model, recorded separately",
+    "threshold_search": false,
+    "training": false,
+    "unclipped_point_validity": "finite inside the half-open crop extent before mapping to photograph coordinates"
+  },
+  "frozen_before_inference": true,
+  "r72_archive": {
+    "bytes": 3847775,
+    "path": "docs/thesis/evidence/targeted-crop-r72/baomai-targeted-crop-r72-results.zip",
+    "sha256": "f3f3bf227d186f78277808a19cc0249113824d2728021dcb51c3d516d106d2a1"
+  },
+  "reference_manifest_sha256": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c",
+  "schema": "cassette-crop-margin-r73-protocol-v1",
+  "source_parent_commit": "09b59ebdde61365a38d8e8676ee50712f7625ca8"
+}

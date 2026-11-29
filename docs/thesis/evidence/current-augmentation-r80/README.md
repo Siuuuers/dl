@@ -1,0 +1,9 @@
+# Current cohort cached augmentation audit
+
+The completed audit and all four notebook cells use immutable source `fcdb313b99bf7927214ce9c0a3bd133a40147af5`. The [execution receipt](notebook-execution.json) records clean downloaded source and all four exact code cells. The [independent verifier](verify-independent.py) imports no producer implementation and reconstructs the numerical results in [its passed receipt](independent-validation.json).
+
+Read [results.md](results.md) for the survival table and enclosing-rectangle measurements. [summary.json](summary.json) contains all groups and fixed review selectors. [details.json.gz](details.json.gz) retains all 11,352 presentations, 411 image records and 137 controls. [protocol.json](protocol.json) fixes scope and geometry interpretation. [validation.json](validation.json) binds producer outputs. [executed-notebook.ipynb](executed-notebook.ipynb) and [execution.log](execution.log) retain the actual local execution.
+
+The current 137 images and labels are an exact subset of the older audit, with equal image hashes, label hashes and training recipe. The historical 142-image seed indexing is preserved. No new images, transformations, model forwards or optimizer updates were generated. Enclosing-rectangle ratios are geometric measurements and do not establish cassette material, label error or trained accuracy. The [research note](../../research-current-augmentation-r80.md) explains the next decision.
+
+For optional reproduction, open [the four-cell notebook](../../../../notebooks/baomai_current_augmentation_r80.ipynb), choose CPU and run all. It downloads only the required source, labels and cached data. No GPU, original images, model weights or extra packages are needed. The hosted Colab user interface was not tested, while its actual Python cell code and source download were executed locally.

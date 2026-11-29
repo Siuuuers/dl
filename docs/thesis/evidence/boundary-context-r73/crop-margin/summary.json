@@ -1,0 +1,877 @@
+{
+  "analysis_source_sha256": {
+    "scripts/analyze_corner_suppression_r69.py": "719ef2406a2d4a95311ff6ad866e161558a1b8e1b6632b3f60bd78b0c29e291f",
+    "scripts/analyze_crop_context_r71.py": "7befc607b653c3069a346898a88d9146e23c1a340c5cd603638947bc75f7d77a",
+    "scripts/analyze_crop_margin_r73.py": "cda086cef038f8f2444249a3597fb8d5e00c6d87bbdb76b3a171ecbc06f92369",
+    "scripts/analyze_duplicate_audit_r66.py": "868ab2c5df33ba376da4212aca6281d99a9d5c3a9d6cd1dac7dfaf4e1cd7acfa",
+    "scripts/analyze_partial_detection_r68.py": "18a2f0f35d051d87fb158c3a0908e461cf85c420b8f02b59ebb42574984f2d5a",
+    "scripts/analyze_proposal_stages_r63.py": "0dd585cb7d957dcd599c0f40fbbf8fcc1ffc85c9bf98f98307eb0c799f29f15b",
+    "scripts/analyze_targeted_crop_coverage_r72.py": "27e762ce19add13917004e8a855aa5f62f8be3ea5273eb750953db7603470907",
+    "scripts/analyze_targeted_crop_r72.py": "c635478a58a4c8b59dd912d6c335736f553c77a07ef9a0d7f483171441e0a2c9",
+    "scripts/audit_additional_front_pilot_r45_results.py": "4f2d5ddf167ae480ede653fa821efd8b36c5679aed9d3e79e98b1d7f71f4de3b",
+    "scripts/audit_additional_front_pilot_r47_results.py": "6d7a2d3ece42b9eb26a473437a8f8377474dee25d4b83c14a80cb04ab03d64d9",
+    "scripts/audit_front_diagnosis_r49_results.py": "5bb583f1cd9adfbf1cbef5084df935a6c2b2587f5b6c730b49ea26029d1244e2",
+    "scripts/audit_reflection_return.py": "55f391535b040a27682e899aec74915b87864063023bc1ed818f8f82e67101de",
+    "scripts/diagnose_current_proposals_r69.py": "5e6e6a89e89e5f47adf513fa47dc79028895d0a06133cdbf685850cc1cec4b3b",
+    "scripts/diagnose_fronts_r50.py": "cba4f1df6dcf431c933af1506a4de15718636d9477406eb34779ac4d8ab6ee3e",
+    "scripts/evaluate_pose.py": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0",
+    "scripts/export_front_error_review_r48.py": "45f8e98b2ecd77fc5cdd2db8debb018dfa3904cd373b875049eb491eb62227b5",
+    "scripts/pose_checkpoint.py": "c1311307fd49b37e60f2939c9b084bc36690c1d13b6b31b9e4c51ea9353562d4",
+    "scripts/pose_scoring.py": "04e5cdbef26df978707d0b6e4b82f05471b6012845f7986b9c05c71644ec0018",
+    "scripts/predict_pose_folder.py": "2942864e86303a67911826fc0dbfe547b4b4fc2ed3860e74c9d0210c635520a6",
+    "scripts/replay_front_confidence_r51.py": "97828d8423f6b4f693a36c42bc23d1b868540bdfa6b75bfaf42373cffc5ba8c0",
+    "scripts/replay_partial_inclusion_r67.py": "5502022e8f5a7b510e875f2948d3dcbf4b1ab59addd94a9e5d3260ec3eda7f9a",
+    "scripts/run_corner_average_r58.py": "286232cf490f950b367068ea52b43078970ab27bb016169cb99159dab2fdbd88",
+    "scripts/run_flip_inference_r56.py": "bf2ff9056f12976ca8c4aa971de2d2a7af1c679369c44dbf73de9f9d2542700d",
+    "scripts/run_inference_ablation_r53.py": "8c8a37c3dcaccde5c568e9df6f44651cdb05965ca5f5ed5b0f2978852387dcc1",
+    "scripts/run_original_comparison_r59.py": "279e2c0bd701299ea2a6f30403e97da68cc44a9c4ff874c5ee5a0d155a6e6ea3",
+    "scripts/run_reference_matrix_r60.py": "2939b2789abf2566d7680de60a0a87efae2a41e45c2dc01c9d15d1221cb8bbf1",
+    "scripts/run_training_label_comparison_r61.py": "0dc8d5dfdd344f590f88d17ea7ced76f3fc018026fae221a4df6e25d7c807a9c"
+  },
+  "automatic_promotion": false,
+  "changed_window_calls": 3,
+  "checkpoints": {
+    "original_labels": {
+      "bytes": 21704814,
+      "filename": "original_labels-last.pt",
+      "sha256": "493f34d4af03e6f0e96b21b026da52437837e631bafe893a5df3cec0c92cd232"
+    },
+    "reviewed_labels": {
+      "bytes": 21704814,
+      "filename": "reviewed_labels-last.pt",
+      "sha256": "c749fcff2126467cbc770f75a71fd79da51ebd08308ba909a448c3dd8cb5b372"
+    }
+  },
+  "contract": {
+    "accepted_corner_confidence_inclusive": 0.5,
+    "artificial_edge_margin_pixels": 1.0,
+    "automatic_promotion": false,
+    "baseline": "reuse complete frozen R72 CPU full-image records without modification",
+    "changed_windows": [
+      {
+        "after": [
+          645,
+          0,
+          901,
+          256
+        ],
+        "before": [
+          618,
+          0,
+          927,
+          309
+        ],
+        "group_id": "G002",
+        "image": "new_000009",
+        "model": "reviewed_labels"
+      },
+      {
+        "after": [
+          493,
+          328,
+          749,
+          584
+        ],
+        "before": [
+          486,
+          321,
+          757,
+          592
+        ],
+        "group_id": "G001",
+        "image": "new_000089",
+        "model": "reviewed_labels"
+      },
+      {
+        "after": [
+          645,
+          0,
+          901,
+          256
+        ],
+        "before": [
+          608,
+          0,
+          938,
+          330
+        ],
+        "group_id": "G004",
+        "image": "new_000009",
+        "model": "original_labels"
+      }
+    ],
+    "checkpoint_sha256": {
+      "original_labels": "493f34d4af03e6f0e96b21b026da52437837e631bafe893a5df3cec0c92cd232",
+      "reviewed_labels": "c749fcff2126467cbc770f75a71fd79da51ebd08308ba909a448c3dd8cb5b372"
+    },
+    "comparison": "one fixed crop-window change, with the same R72 predictions, groups, removal proposals, inference and confirmation rule",
+    "confidence_strictly_above": 0.25,
+    "confirmation": "For an R69 removal pair, exactly one retained same-class crop record has IoU >= 0.50 with either member. That record has IoU >= 0.50 with both, two accepted valid corners, and corresponding distances <= 5 px to each baseline pair member.",
+    "coordinate_replacements": false,
+    "effective_cpu_interop_threads": 1,
+    "effective_cpu_intraop_threads": 8,
+    "expected_changed_windows": 3,
+    "expected_identical_windows_reused": 6,
+    "expected_requested_groups": 9,
+    "group_selection": "reuse every R72 broad component containing a corner-qualified proposed deletion",
+    "input_size": 768,
+    "interpretation": "The context window and object magnification change together at fixed input768. This is not a pure context-only or independent-generalization experiment.",
+    "label_mutations": false,
+    "matching_iou_inclusive": 0.5,
+    "max_det": 300,
+    "meaning_of_10_percent": "10 percent of union width on each horizontal side and 10 percent of union height on each vertical side before square/minimum constraints",
+    "models": [
+      "reviewed_labels",
+      "original_labels"
+    ],
+    "new_requested_square_side": "ceil(max(256,1.2*group_union_width,1.2*group_union_height))",
+    "new_window_crop_calls": 3,
+    "nms_iou": 0.7,
+    "old_window_control_calls": 2,
+    "optimizer_updates": 0,
+    "output_action": "approve only an existing R69 deletion and preserve each surviving full-image record and its order",
+    "output_additions": false,
+    "position": "cap each dimension at the photograph size and translate the centred window inside the photograph without reducing capped size",
+    "recorded_crop_calls": 5,
+    "reference_change": "r73 changes only new_000090/R039 xmax from 620 to 615 and preserves its keypoints",
+    "references": [
+      "r67",
+      "r73"
+    ],
+    "reflection": false,
+    "runtime_controls": "repeat the lexicographically first changed old window for each model and require exact R72 row and tensor equality before new-window inference",
+    "runtime_packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "torch": "2.10.0+cpu",
+      "torchvision": "0.25.0+cpu",
+      "ultralytics": "8.4.182"
+    },
+    "setup_warmups": "two zero-image full-frame setup calls, one per frozen model, recorded separately",
+    "threshold_search": false,
+    "training": false,
+    "unclipped_point_validity": "finite inside the half-open crop extent before mapping to photograph coordinates"
+  },
+  "crop_calls": 5,
+  "crop_confirmations": {
+    "original_labels": 0,
+    "reviewed_labels": 0
+  },
+  "development_only": true,
+  "fresh_crop_inference": true,
+  "fresh_full_image_baseline_inference": false,
+  "image_inputs": [
+    {
+      "id": "new_000009",
+      "image_sha256": "1646139bcae5901401e94d5b6bf0198aeec257ea13e9c9e012773fa696e3917f"
+    },
+    {
+      "id": "new_000089",
+      "image_sha256": "9e4381bde5b63e2e6f64142dddcd0cd05b894205a05b6945590adc54237dcf4d"
+    }
+  ],
+  "labels_changed_by_experiment": false,
+  "matrix": [
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 14,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 50,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/baseline",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 36,
+      "outputs": 690,
+      "reference": "r67",
+      "variant": "baseline",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 14,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 50,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/baseline",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 36,
+      "outputs": 690,
+      "reference": "r73",
+      "variant": "baseline",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 12,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 44,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/corner_qualified_suppression",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 32,
+      "outputs": 684,
+      "reference": "r67",
+      "variant": "corner_qualified_suppression",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 12,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 44,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/corner_qualified_suppression",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 32,
+      "outputs": 684,
+      "reference": "r73",
+      "variant": "corner_qualified_suppression",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 13,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 49,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/r72_context_confirmation",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 36,
+      "outputs": 689,
+      "reference": "r67",
+      "variant": "r72_context_confirmation",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 13,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 49,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/r72_context_confirmation",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 36,
+      "outputs": 689,
+      "reference": "r73",
+      "variant": "r72_context_confirmation",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 14,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 50,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/ten_percent_min256_confirmation",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 36,
+      "outputs": 690,
+      "reference": "r67",
+      "variant": "ten_percent_min256_confirmation",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 0,
+      "duplicates": 14,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 50,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 13,
+          "missed": 5
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 44,
+          "missed": 13
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583,
+          "missed": 0
+        }
+      },
+      "matched": 640,
+      "matched_pair_unavailable": 0,
+      "method": "reviewed_labels/ten_percent_min256_confirmation",
+      "missed": 18,
+      "model": "reviewed_labels",
+      "other_extras": 36,
+      "outputs": 690,
+      "reference": "r73",
+      "variant": "ten_percent_min256_confirmation",
+      "within10": 583,
+      "within5": 572
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 84,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 30,
+          "missed": 27
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 608,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/baseline",
+      "missed": 50,
+      "model": "original_labels",
+      "other_extras": 78,
+      "outputs": 692,
+      "reference": "r67",
+      "variant": "baseline",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 84,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 30,
+          "missed": 27
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 608,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/baseline",
+      "missed": 50,
+      "model": "original_labels",
+      "other_extras": 78,
+      "outputs": 692,
+      "reference": "r73",
+      "variant": "baseline",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 81,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 29,
+          "missed": 28
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 607,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/corner_qualified_suppression",
+      "missed": 51,
+      "model": "original_labels",
+      "other_extras": 75,
+      "outputs": 688,
+      "reference": "r67",
+      "variant": "corner_qualified_suppression",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 81,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 29,
+          "missed": 28
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 607,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/corner_qualified_suppression",
+      "missed": 51,
+      "model": "original_labels",
+      "other_extras": 75,
+      "outputs": 688,
+      "reference": "r73",
+      "variant": "corner_qualified_suppression",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 84,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 30,
+          "missed": 27
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 608,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/r72_context_confirmation",
+      "missed": 50,
+      "model": "original_labels",
+      "other_extras": 78,
+      "outputs": 692,
+      "reference": "r67",
+      "variant": "r72_context_confirmation",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 84,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 30,
+          "missed": 27
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 608,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/r72_context_confirmation",
+      "missed": 50,
+      "model": "original_labels",
+      "other_extras": 78,
+      "outputs": 692,
+      "reference": "r73",
+      "variant": "r72_context_confirmation",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 84,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 30,
+          "missed": 27
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 608,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/ten_percent_min256_confirmation",
+      "missed": 50,
+      "model": "original_labels",
+      "other_extras": 78,
+      "outputs": 692,
+      "reference": "r67",
+      "variant": "ten_percent_min256_confirmation",
+      "within10": 566,
+      "within5": 542
+    },
+    {
+      "complete_pair_missed_boxes": 14,
+      "duplicates": 6,
+      "eligible_pairs": 583,
+      "empty_scene_outputs": 0,
+      "extras": 84,
+      "fronts": 658,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 18,
+          "matched": 9,
+          "missed": 9
+        },
+        "1": {
+          "fronts": 57,
+          "matched": 30,
+          "missed": 27
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 569,
+          "missed": 14
+        }
+      },
+      "matched": 608,
+      "matched_pair_unavailable": 0,
+      "method": "original_labels/ten_percent_min256_confirmation",
+      "missed": 50,
+      "model": "original_labels",
+      "other_extras": 78,
+      "outputs": 692,
+      "reference": "r73",
+      "variant": "ten_percent_min256_confirmation",
+      "within10": 566,
+      "within5": 542
+    }
+  ],
+  "old_window_control_calls": 2,
+  "old_window_controls_exact": true,
+  "optimizer_updates": 0,
+  "protocol_sha256": "f73785c0a406377f1e4005b84ad59355d3653b458c453dfa25d9c3638b6ca44e",
+  "r72_archive_sha256": "f3f3bf227d186f78277808a19cc0249113824d2728021dcb51c3d516d106d2a1",
+  "r72_baseline_records_sha256": "a8d68a29a9432069a96409d20b75234c70e869f0d6be76e2d47440aa09b05a28",
+  "r72_crop_records_sha256": "76799a93207381966ed501fe06816695795eb2fd0a54d745027d6d8801103b07",
+  "reference_input_sha256": {
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000007.txt": "def064435049f2216024200eb45fcd91f3ce044fd767082ff017f38314e78ff1",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000008.txt": "c4f379ed44d206c3aa3cfcda06711803da43540d7329a52fe5947884293b2c06",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000009.txt": "ec430fab2c7fd455dbd956797e31219c122a722c00e80d7b7a4de2a4b9317fe5",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000010.txt": "33b13397f6e8d0ae27ff7c17dd3150a6059c6ddb3598dccec7902721b3e037db",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000011.txt": "e0811d8d991c827ae76523e6ff0b166d766698df94c826b15b82558ba9df59f8",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000053.txt": "93d31341083c31b16b530c8aa926f83be50d33904e67000a8b82321f4f4ea4b5",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000054.txt": "7df21b71d428028c3224739eb2efe13858032d8832ed89e2adc6ff963938e6ac",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000055.txt": "ab1a7a39857f58214809dbf467917551597738379f1e181570bf9dd25205e2f7",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000056.txt": "c8791a0b725cb1b4df4f3d771b3e4834954b1d094afdb4ae3e5f41e8d253470d",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000057.txt": "6b6613daaa78b1ab7ad415e629baeb4a74223be96373c3293a8527808970fe01",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000058.txt": "d99b48a7d1fdcb943defd5e01f6c233223c0586ea95e5aa7d21d9ea851b20aa5",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000059.txt": "2e1687ab851db6a756a5be84aa1f4705082cdf5e62b8a0400231d3fc8ccde62d",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000086.txt": "7ac900b13abf7e8aaa0db4c5a178251f346c25a3d581a1689815e6b40305d3a3",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000087.txt": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000088.txt": "d02e5bd9f0a740ba3b6b52ed0b960fddf650fb0893d326bb5530fed015e74b49",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000089.txt": "af920442abf47544f01c30c5487b9bbfa4d980273d69b91beb351d61eb61fafd",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000090.txt": "794d4cdcc7962f5ead3e8430051bed8abff5153f5e5d8cb2a747e14041a4e35b",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000146.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000147.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000148.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-29-r73/manifest.json": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c"
+  },
+  "runtime": {
+    "original_labels": {
+      "checkpoint_file_unchanged": true,
+      "cpu_interop_threads": 1,
+      "cpu_interop_threads_after_inference": 1,
+      "cpu_threads": 8,
+      "cpu_threads_after_inference": 8,
+      "deterministic_algorithms": true,
+      "device": "cpu",
+      "frozen_fused_state_sha256": "cb11cf9729735ff28ee7261dbbee3869ff9c66c854850624fc2d69a757d466fd",
+      "frozen_fused_state_unchanged": true,
+      "inference_fusion": "normal YOLO predict AutoBackend setup; frozen fused state checked after warmup",
+      "native_nms_operator": "torchvision.ops.nms",
+      "native_sources_sha256": {
+        "cfg/default.yaml": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f",
+        "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+        "engine/predictor.py": "9b29a5322293167a705a6d6054ef653a62d27f6e4bff589b242946df89b5b62f",
+        "models/yolo/detect/predict.py": "1711eaacf6f577d5277e0933a5437881e2c3ba833d13358d3dc4244424b5edc2",
+        "models/yolo/pose/predict.py": "8f0ce1afb26df2d30c38c5e7a550377cfa23c334cb0effba6927672779335c3e",
+        "nn/autobackend.py": "62e7d83beea56911691d58dacca3c9f20319920fbb2e2b07309c963946b707d6",
+        "nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+        "nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+        "utils/nms.py": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+        "utils/ops.py": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089",
+        "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+      },
+      "packages": {
+        "Pillow": "13.0.0",
+        "numpy": "2.4.6",
+        "opencv-python": "5.0.0.93",
+        "torch": "2.10.0+cpu",
+        "torchvision": "0.25.0+cpu",
+        "ultralytics": "8.4.182"
+      },
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "python": "3.12.14",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "thread_note": "Eight effective intra-op threads match the recorded R72 execution. This is set after both native model setup calls.",
+      "torchvision_source_sha256": {
+        "_C.so": "310eba467d303845fbf95c446f83ad4cbdc6af52c5817002ae47a4c715420c2c",
+        "ops/boxes.py": "5d32c67e84f0adedfc44a396e554d4147b1a648c4f0749deeb736dd300fb00cd"
+      }
+    },
+    "reviewed_labels": {
+      "checkpoint_file_unchanged": true,
+      "cpu_interop_threads": 1,
+      "cpu_interop_threads_after_inference": 1,
+      "cpu_threads": 8,
+      "cpu_threads_after_inference": 8,
+      "deterministic_algorithms": true,
+      "device": "cpu",
+      "frozen_fused_state_sha256": "a847a36a5319117a4e959174b01ab9fa6d3c1b7a97b4d7ae01b36cba6cf054fd",
+      "frozen_fused_state_unchanged": true,
+      "inference_fusion": "normal YOLO predict AutoBackend setup; frozen fused state checked after warmup",
+      "native_nms_operator": "torchvision.ops.nms",
+      "native_sources_sha256": {
+        "cfg/default.yaml": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f",
+        "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+        "engine/predictor.py": "9b29a5322293167a705a6d6054ef653a62d27f6e4bff589b242946df89b5b62f",
+        "models/yolo/detect/predict.py": "1711eaacf6f577d5277e0933a5437881e2c3ba833d13358d3dc4244424b5edc2",
+        "models/yolo/pose/predict.py": "8f0ce1afb26df2d30c38c5e7a550377cfa23c334cb0effba6927672779335c3e",
+        "nn/autobackend.py": "62e7d83beea56911691d58dacca3c9f20319920fbb2e2b07309c963946b707d6",
+        "nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+        "nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+        "utils/nms.py": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+        "utils/ops.py": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089",
+        "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+      },
+      "packages": {
+        "Pillow": "13.0.0",
+        "numpy": "2.4.6",
+        "opencv-python": "5.0.0.93",
+        "torch": "2.10.0+cpu",
+        "torchvision": "0.25.0+cpu",
+        "ultralytics": "8.4.182"
+      },
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "python": "3.12.14",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "thread_note": "Eight effective intra-op threads match the recorded R72 execution. This is set after both native model setup calls.",
+      "torchvision_source_sha256": {
+        "_C.so": "310eba467d303845fbf95c446f83ad4cbdc6af52c5817002ae47a4c715420c2c",
+        "ops/boxes.py": "5d32c67e84f0adedfc44a396e554d4147b1a648c4f0749deeb736dd300fb00cd"
+      }
+    }
+  },
+  "schema": "cassette-crop-margin-r73-v1",
+  "setup_zero_image_warmups": 2,
+  "status": "completed",
+  "threshold_search": false,
+  "training": false,
+  "unchanged_groups_reused": 6
+}

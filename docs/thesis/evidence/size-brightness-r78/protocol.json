@@ -1,0 +1,49 @@
+{
+  "schema": "size-brightness-r78-descriptive-protocol-v1",
+  "purpose": "Retrospective descriptive diagnosis of the fixed R73 development fronts and saved R76/R77 predictions. This protocol is frozen before new image-feature/outcome associations, after overall experiment outcomes were already known.",
+  "no_new_inference": true,
+  "no_training": true,
+  "no_annotation_changes": true,
+  "no_threshold_search": true,
+  "automatic_promotion": false,
+  "primary_reference": "data/reviews/fronts-2026-11-29-r73",
+  "reference_manifest_sha256": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c",
+  "expected_reference_counts": {"images": 20, "fronts": 658, "known_0": 18, "known_1": 57, "known_2": 583},
+  "runs": [
+    {"name": "r76_native_decay", "seed": 46, "arm": "native_decay"},
+    {"name": "r76_constant_many", "seed": 46, "arm": "constant_many"},
+    {"name": "r77_native_decay", "seed": 47, "arm": "native_decay"},
+    {"name": "r77_constant_many", "seed": 47, "arm": "constant_many"}
+  ],
+  "image_source": {"repository": "Siuuuers/dl", "commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7", "path_and_sha256": "Original validation image_source and image_sha256 from each frozen run plan; also checked against the R73 manifest.", "decoder": "Pillow RGB, no resize, enhancement, profile conversion or linearization"},
+  "region_rule": "Include pixel centres in the half-open continuous rectangle [left,right) x [top,bottom): integer slice boundaries ceil(edge - 0.5), clipped to image limits. Empty regions retain null appearance features.",
+  "geometry": {"features": ["width_px", "height_px", "area_px2", "aspect_ratio"], "height_bands": ["<8", "8-<16", "16-<32", ">=32"], "height_band_origin": "Reuse the descriptive original-image-pixel bands documented in docs/size-visibility-r53.md; these are not COCO area classes or an optimized threshold."},
+  "appearance": {
+    "encoded_brightness": "Yprime = 0.2126 Rprime + 0.7152 Gprime + 0.0722 Bprime on stored RGB channel values in [0,255]. This is an encoded pixel brightness proxy, not calibrated physical luminance, illumination, cassette reflectance or an estimate of occlusion.",
+    "within_region_features": ["median", "p90_minus_p10"],
+    "quantile_method": "NumPy linear quantiles",
+    "context": "A rectangle expanded by exactly 5 original-image pixels on every side, clipped to image bounds, excluding pixels in the original region. Keep its median brightness and the signed and absolute difference between region and ring medians.",
+    "context_limit": "The ring and target rectangle may contain neighbours, labels, grippers, shadows and other material. A rectangle is not a foreground material mask. Ring contrast is a region contrast proxy, not isolated cassette/background contrast.",
+    "image_adjustment": "Subtract the median of all reference-box brightness medians in that photograph; also retain mid-percentile ranks of height, brightness, within-box range and absolute ring contrast within each photograph x known-corner-count block. Rank = (number less + half number equal)/block size. Record block denominators; ranks in singleton blocks carry no comparative information."
+  },
+  "target_comparison": {
+    "regions": "Reference boxes for both missed and matched fronts, measured once per reference and joined to all four saved run outcomes.",
+    "primary_strata": [0, 1, 2],
+    "focus": "The 75 fronts with zero or one known corner. Complete-front controls and all denominators remain visible; do not use a pooled all-front brightness association to explain misses.",
+    "summaries": "Miss rates by historical height band x known-corner count; min, quartiles, median and max for missed and matched targets within known-corner strata; image-level counts; and unweighted distributions of missed-minus-matched group-median feature differences in photograph x known-corner blocks containing both outcomes.",
+    "repeated_outcomes": "All four seed x arm runs predict the same 20 photographs. They are separate repeated model outcomes, not four new image samples. A per-target count of runs missing the target is descriptive stability only."
+  },
+  "prediction_comparison": {
+    "regions": "Prediction boxes measured separately from reference boxes; retain matched, duplicate and other-extra categories from the frozen scorer. Duplicates are a subset of all extras.",
+    "geometry_join": "For every prediction with positive IoU to at least one reference, retain the greatest-IoU reference, its known-corner count, IoU and predicted/reference width and height ratios. This descriptive geometric relation does not establish physical ownership or training assignment. Record no-overlap outputs separately.",
+    "output_variants": "Verify that original and two_view predictions have identical boxes, scores and detection/matching identities. If verified, count one box set per run for this detection diagnostic, while recording the equality check. No duplicated appearance rows for the two endpoint-output variants."
+  },
+  "interpretation_limits": [
+    "Observational associations do not prove that brightness, size or contrast caused a detection failure.",
+    "Known-corner availability is an annotation attribute, not a measured fraction of occluded surface.",
+    "No significance search, independent-front p-values, tuned brightness cutoffs or causal claims.",
+    "Photographs and fronts are correlated and the same small development set has repeatedly informed design.",
+    "Existing training already includes HSV augmentation; this diagnostic alone cannot justify a claim that augmentation or normalization improves performance.",
+    "Any subsequent intervention requires its own fixed comparison, including misses, extras, duplicate subset and known-corner quality."
+  ]
+}

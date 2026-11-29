@@ -1,5 +1,7 @@
 # Where the box and two points belong
 
+For the compact definition, decision table and repeatability procedure, start with [Cassette-front annotation definition](annotation-definition.md).
+
 This guide explains the existing [visible-front annotation policy](annotation-policy.md). It does not change the task or create a new landmark definition. The [round 6 review record](front-review-r6.md) covers all 157 originals; [round 5](front-review-r5.md) remains a separate historical record. The definition of actual lower-front corners is confirmed against the [pinned original baomai README](https://github.com/an94-doll/embedding_vision/blob/351eb3cf960ccc34829e2bc72e1fa4645acc6295/data/README.md).
 
 ## Identify the surface before placing a mark
@@ -13,6 +15,8 @@ First follow the same front through the original photograph and its immediate ne
 Use the smallest axis-aligned rectangle containing the identifiable visible material of that front. Its own rim counts. A clipped face ends at the image boundary; a partly hidden face ends at its observed extent, without estimating its hidden outline.
 
 An axis-aligned rectangle cannot trace a sloping or curved outline exactly. Some background can therefore lie inside a correctly fitted box. If two visible patches belong to one front, the box can also span a gripper or rack between them. Those interior pixels do not themselves make the box incorrect: the box's outer extents must come from the target, and the patches must belong to the same instance.
+
+For `new_000090/R039`, the upper visible frontal material reaches approximately x = 615, farther right than the main lower patch beside the sloping gripper. The [boundary correction](../data/reviews/fronts-2026-11-29-r73/amendment.json) moves the old x = 620 edge to 615. An inner edge at approximately 611 would omit visible target material. The right physical lower corner is covered and remains `0 0 0`.
 
 Do not split one cassette into two labels solely to remove an occluder from its rectangle. A pixel mask could describe the visible surface more precisely, but that would introduce a different output and annotation task. The present box-and-two-corner task is retained.
 

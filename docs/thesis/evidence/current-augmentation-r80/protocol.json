@@ -1,0 +1,55 @@
+{
+  "annotation_edits": false,
+  "band_boundary_nearness_px": 0.0001,
+  "band_rule": "Literal source short-side floats, left-inclusive right-exclusive. No physical size cutoff is inferred.",
+  "current_source_counts": {
+    "empty_photographs": 13,
+    "fronts": 3784,
+    "known_corner_strata": [
+      137,
+      457,
+      3190
+    ],
+    "photographs": 137
+  },
+  "envelope_ratio_measures_physical_material": false,
+  "expected_presentations": {
+    "fronts": 11352,
+    "photographs": 411
+  },
+  "fresh_transform_calls": 0,
+  "geometry": "Transform all four corners of each source rectangle through the recorded affine matrix. Compare its polygon area with its unclipped axis-aligned envelope.",
+  "geometry_tolerances": {
+    "cached_aabb_absolute_px": 0.0003,
+    "similarity_relative": 1e-06
+  },
+  "historical_training_rng_reproduced": false,
+  "inputs_sha256": {
+    "docs/thesis/evidence/augmentation-audit/plan.json": "7a100194e1bc18516d13371f57e286918ca161bfc0a215e555c424d4cb3c4438",
+    "docs/thesis/evidence/augmentation-audit/results/details.json.gz": "9b53a5724bc64e3bbbd7f5a182765aae3047d8a8f5cd6444dca2f070258a17cc",
+    "docs/thesis/evidence/augmentation-audit/results/summary.json": "6803268fcdb58c439939a323674423dab070fd0712a39d57a4b63b3474ee23e1",
+    "docs/thesis/evidence/branch-schedule-r76-return/plan.json": "fbd84b7e461644afbf31198ee1e6ad964984f81afa4c2b6496232c14cad0aabc"
+  },
+  "membership": "Current R76 native_decay training entries must match cached image and label hashes and full recipe",
+  "metrics": [
+    "source and final size",
+    "known-corner transitions",
+    "native removal and clipping",
+    "per-photo exposure",
+    "rectangle envelope area ratio"
+  ],
+  "model_accuracy_measured": false,
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "review_selection": "Largest envelope-area ratio for each of zero-, one- and two-known-corner groups among retained unclipped rows; deterministic sample/row tie break.",
+  "schema": "current-cohort-cached-augmentation-r80-protocol-v1",
+  "scope": "Exact current 137-photo training cohort within three previously executed R63 diagnostic passes",
+  "seed_policy": "Preserve recorded 46 + (pass-1)*142 + original_native_dataset_index. Do not resample or relabel as 137-based seeds.",
+  "short_side_bands_px": [
+    0,
+    8,
+    16,
+    32
+  ],
+  "size_normalization": "Unclipped width, height and short side divided by source size times sqrt(abs(det(M[:2,:2])))."
+}

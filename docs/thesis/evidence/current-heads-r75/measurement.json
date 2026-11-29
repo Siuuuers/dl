@@ -1,0 +1,218 @@
+{
+  "baseline_arm": "one2many",
+  "paired_changes": {
+    "r73": {
+      "one2one": {
+        "original": {
+          "10": {
+            "gained": 0,
+            "gained_ids": [],
+            "lost": 1,
+            "lost_ids": [
+              "new_000008/R011"
+            ]
+          },
+          "5": {
+            "gained": 6,
+            "gained_ids": [
+              "new_000008/R004",
+              "new_000008/R019",
+              "new_000053/R014",
+              "new_000055/R020",
+              "new_000059/R001",
+              "new_000059/R002"
+            ],
+            "lost": 4,
+            "lost_ids": [
+              "new_000007/R050",
+              "new_000008/R017",
+              "new_000008/R022",
+              "new_000058/R003"
+            ]
+          }
+        },
+        "two_view": {
+          "10": {
+            "gained": 0,
+            "gained_ids": [],
+            "lost": 1,
+            "lost_ids": [
+              "new_000008/R011"
+            ]
+          },
+          "5": {
+            "gained": 5,
+            "gained_ids": [
+              "new_000008/R004",
+              "new_000008/R018",
+              "new_000008/R019",
+              "new_000010/R002",
+              "new_000055/R020"
+            ],
+            "lost": 7,
+            "lost_ids": [
+              "new_000008/R012",
+              "new_000008/R013",
+              "new_000008/R017",
+              "new_000008/R032",
+              "new_000010/R001",
+              "new_000054/R022",
+              "new_000059/R001"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "protocol": {
+    "association_iou_inclusive": 0.5,
+    "automatic_promotion": false,
+    "box_confidence_strictly_greater": 0.25,
+    "candidate_description": "native one2one path with unchanged downstream postclip suppression and corner averaging",
+    "clipped_nonpositive_predictions": "retained as other unmatched false positives; excluded from matching",
+    "common_postclip_suppression": true,
+    "coordinate_weights": [
+      0.5,
+      0.5
+    ],
+    "development_only": true,
+    "endpoint_confidence_inclusive": 0.5,
+    "image_size_px": [
+      1280,
+      720
+    ],
+    "imgsz": 1280,
+    "matching_iou_inclusive": 0.5,
+    "max_det": 300,
+    "native_nms_iou": {
+      "one2many": 0.7,
+      "one2one": null
+    },
+    "outputs": [
+      "original",
+      "two_view"
+    ],
+    "postclip_suppression_iou_strictly_greater": 0.7,
+    "precision": "float32",
+    "primary_reference": "r73",
+    "reference_coordinates_used_for_prediction": false,
+    "scores_recalibrated_after_coordinate_averaging": false,
+    "sensitivity_references": []
+  },
+  "references": {
+    "r73": {
+      "one2many": {
+        "original": {
+          "detection": {
+            "conditional_median_error_px": 1.5497142016291032,
+            "conditional_p95_error_px": 3.6738163857050936,
+            "duplicate_fp": 14,
+            "endpoint_coverage": 0.9885527391659853,
+            "fn": 18,
+            "fp": 50,
+            "gold_count": 658,
+            "image_count": 20,
+            "missing_endpoints": 14,
+            "other_fp": 36,
+            "prediction_count": 690,
+            "returned_endpoints": 1209,
+            "tp": 640,
+            "visible_endpoints": 1223
+          },
+          "pairs": {
+            "eligible": 583,
+            "matched_pair_unavailable": 0,
+            "missed_box": 0,
+            "over5": 13,
+            "returned_pairs": 583,
+            "within10": 582,
+            "within5": 570
+          }
+        },
+        "two_view": {
+          "detection": {
+            "conditional_median_error_px": 1.4908624791247387,
+            "conditional_p95_error_px": 3.4173927589126314,
+            "duplicate_fp": 14,
+            "endpoint_coverage": 0.9885527391659853,
+            "fn": 18,
+            "fp": 50,
+            "gold_count": 658,
+            "image_count": 20,
+            "missing_endpoints": 14,
+            "other_fp": 36,
+            "prediction_count": 690,
+            "returned_endpoints": 1209,
+            "tp": 640,
+            "visible_endpoints": 1223
+          },
+          "pairs": {
+            "eligible": 583,
+            "matched_pair_unavailable": 0,
+            "missed_box": 0,
+            "over5": 11,
+            "returned_pairs": 583,
+            "within10": 583,
+            "within5": 572
+          }
+        }
+      },
+      "one2one": {
+        "original": {
+          "detection": {
+            "conditional_median_error_px": 1.5488815370212934,
+            "conditional_p95_error_px": 3.8336351486166653,
+            "duplicate_fp": 2,
+            "endpoint_coverage": 0.9877350776778414,
+            "fn": 22,
+            "fp": 17,
+            "gold_count": 658,
+            "image_count": 20,
+            "missing_endpoints": 15,
+            "other_fp": 15,
+            "prediction_count": 653,
+            "returned_endpoints": 1208,
+            "tp": 636,
+            "visible_endpoints": 1223
+          },
+          "pairs": {
+            "eligible": 583,
+            "matched_pair_unavailable": 0,
+            "missed_box": 0,
+            "over5": 11,
+            "returned_pairs": 583,
+            "within10": 581,
+            "within5": 572
+          }
+        },
+        "two_view": {
+          "detection": {
+            "conditional_median_error_px": 1.4929963683680065,
+            "conditional_p95_error_px": 3.51699368887672,
+            "duplicate_fp": 2,
+            "endpoint_coverage": 0.9877350776778414,
+            "fn": 22,
+            "fp": 17,
+            "gold_count": 658,
+            "image_count": 20,
+            "missing_endpoints": 15,
+            "other_fp": 15,
+            "prediction_count": 653,
+            "returned_endpoints": 1208,
+            "tp": 636,
+            "visible_endpoints": 1223
+          },
+          "pairs": {
+            "eligible": 583,
+            "matched_pair_unavailable": 0,
+            "missed_box": 0,
+            "over5": 13,
+            "returned_pairs": 583,
+            "within10": 582,
+            "within5": 570
+          }
+        }
+      }
+    }
+  }
+}

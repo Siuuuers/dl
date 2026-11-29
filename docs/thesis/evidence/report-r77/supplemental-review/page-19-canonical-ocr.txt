@@ -1,0 +1,34 @@
+7.9 Effect of overlapping crops
+
+Table 10 tests the reviewed-label model with two additional cropped views per photograph. The
+fresh CPU control reproduces the earlier CPU outputs, including its 14 duplicates.
+
+Table 10. Fixed crop comparison on the 658-front reference. Each corner column counts successes among 583
+complete pairs. Duplicates are included in extras.
+
+Within5 Within 10
+
+Input views Misses Extras Duplicates reba wokeas
+Full images 18 50 14 572 583
+Add crops at original scale 17 51 11 572 581
+Add enlarged crops 17 106 44 566 581
+
+Crops at the original scale recover one partial front, but two previously successful corner pairs
+exceed ten pixels. Enlarged crops recover two fronts and lose one, add 56 extras and reduce five-
+pixel pair successes by six. Neither arm recovers the five fronts without an eligible full-image
+candidate box. Every arm produces zero detections on the three empty photographs.
+
+A higher detection score can select worse corners during merging. For one front, the maximum
+corner error rises from 8.88 pixels to 12.54 with original-scale crops and 13.42 with enlarged
+crops, despite increasing detection confidence. The small detection gain comes with worse corner
+accuracy, so the method retains full-image inference.
+
+Targeted crops offer little added benefit. Six local views confirm one of six proposed removals
+for the reviewed-label model, reducing extras from 50 to 49 and duplicates from 14 to 13. Misses
+and corner results stay unchanged. Three supplied-label crops confirm none of four proposed
+removals and preserve the partial front lost by the simpler rule. Reducing the requested padding
+to ten percent per side, with a 256-pixel minimum, confirms no removals for either model. The
+existing corner rule removes six extras from the reviewed-label outputs without local inference.
+Full-image inference remains the selected approach.
+
+19
