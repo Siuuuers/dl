@@ -2,6 +2,8 @@
 
 29 November 2026, Asia/Hong_Kong.
 
+**The selective-enhancement comparison is complete.** Its [four-cell notebook](../../notebooks/baomai_spatial_value_probe_r81.ipynb) executed unchanged from published source `f67e638fb26a7df240e733ab276b432d11fb5617` on CPU. All 160 identity controls passed before 320 treatment calls. The [independent result](evidence/spatial-value-probe-r81-return/README.md) confirms no joint improvement, so original image values are retained. No rerun is required. The notebook is available for optional reproduction, while hosted Colab execution and its browser download path were not exercised.
+
 **The current training-cohort audit is complete.** Its [four-cell CPU notebook](../../notebooks/baomai_current_augmentation_r80.ipynb) ran from a clean published source download, and the [independent result](evidence/current-augmentation-r80/independent-validation.json) verifies all 11,352 recorded front presentations. No rerun is needed. [Findings and next decision](research-current-augmentation-r80.md).
 
 **The R78 intensity run is complete in PR161.** Its [independently verified result](evidence/intensity-probe-r78-return/README.md) gives no joint improvement from either altered global gain. The [research synthesis](research-next-errors-r79.md) records the completed cached geometry check and the remaining hypotheses. No notebook rerun or new GPU training run is required for this completed work.
@@ -10,6 +12,7 @@ The earlier paired GPU experiments have returned and their evidence is verified.
 
 | Role | Notebook | Question | Runtime and status |
 | --- | --- | --- | --- |
+| Completed full-image inference comparison | [Selective value curve](../../notebooks/baomai_spatial_value_probe_r81.ipynb) | Does a fixed brightness-dependent mask preserve recognition better than the same unmasked quadratic curve? | All four actual CPU cells complete, with 480 calls after fixed source and parameters. [Execution receipt](evidence/spatial-value-probe-r81-return/notebook-execution.json), [independent replay](evidence/spatial-value-probe-r81-return/independent-validation.json). No model, annotation or live default change. |
 | Completed cached cohort diagnostic | [Current training augmentation](../../notebooks/baomai_current_augmentation_r80.ipynb) | What do existing transformed records show for the exact current 137-photo training cohort, including thin rectangle growth? | All four actual CPU cells complete from source `fcdb313b99bf7927214ce9c0a3bd133a40147af5`. No fresh transformations, images, model weights or package installation. [Execution receipt](evidence/current-augmentation-r80/notebook-execution.json), [independent verification](evidence/current-augmentation-r80/independent-validation.json). |
 | Completed inference diagnostic | [Intensity probe](../../notebooks/baomai_intensity_probe_r78.ipynb) | How do fixed digital gains alter the same checkpoints' detection and corner results? | PR161 returns all 480 calls and four exact identity controls. [Independent result](evidence/intensity-probe-r78-return/README.md). The published notebook remains an unexecuted template, while the returned archive records the completed run. No rerun needed. |
 | Completed cached geometry diagnostic | [Intrusion and repulsion check](evidence/occlusion-intrusion-r79/README.md) | Does different-target repulsion correct the overwide side? | All 44,086 cached foreground assignments and 81 selected cases inspected. Zero model forwards or optimizer updates. The tested mechanism is not selected for training. |
@@ -30,6 +33,14 @@ The earlier paired GPU experiments have returned and their evidence is verified.
 | Completed comparison | [Controlled training-label comparison](../../notebooks/baomai_training_label_comparison_r61.ipynb) | What changes when only the training annotations change on the same 137 photographs? | PR158 returned; [independent all-reference replay](training-label-results.md) complete. |
 | Completed diagnostic | [Proposal-stage and box-geometry audit](../../notebooks/baomai_proposal_audit_r63.ipynb) | Where do the historical candidate's misses lose eligible proposals? | CPU; all four unchanged cells completed from published source; [evidence](evidence/proposal-stages/README.md). |
 | Completed diagnostic | [Training-augmentation audit](../../notebooks/baomai_augmentation_audit_r63.ipynb) | How do the existing transforms affect target retention and corner availability? | CPU; all four unchanged cells completed from published source; [evidence](evidence/augmentation-audit/README.md). |
+
+## Completed selective-enhancement experiment
+
+The [fixed protocol](evidence/spatial-value-probe-r81/protocol.json) compares identity, a global value curve and its spatially weighted counterpart on the original 1280 by 720 images. Each transformed raster is constructed once before reflection. A smooth weight map comes only from image values. It does not use annotations, detector outputs or a hard lower-half crop. Four unchanged checkpoints, twenty photographs and two views give 160 control calls followed by 320 treatment calls.
+
+The [source validation](evidence/spatial-value-probe-r81/independent-source-validation.json) checks all 99 source dependencies and independently reconstructs all 60 uint8 image arrays before inference. The [completed return](evidence/spatial-value-probe-r81-return/README.md) preserves the raw archive, exact executed notebook, logs, controls, photometry and predictions. The independent return replay verifies all 96 score comparisons and 63,408 case states without new model calls.
+
+The local recipe reduces misses from 18 to 16 only for seed 46 with native decay, while extras rise from 51 to 54 and five-pixel pair successes fall from 573 to 570. The other three checkpoints have no recall gain. All four local treatments preserve 583 ten-pixel pair successes. The global recipe loses the same complete front in all four models despite avoiding hard clipping. Neither recipe gives a repeated joint benefit. The [research note](research-local-enhancement-r81.md) distinguishes this negative result from a general rejection of adaptive enhancement and records the moving-camera requirement.
 
 ## Completed smaller-context experiment
 

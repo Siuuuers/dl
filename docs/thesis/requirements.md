@@ -63,3 +63,7 @@ The partial-front review restores four identifiable fronts in a separate 658-fro
 
 
 The resumed 29 November work completes the saved intensity-result handoff and adds a cached analysis of the exact current training cohort. Preserve the original diagnostic draws and distinguish enclosure geometry from physical material and trained accuracy. The application camera's required orientation range remains unspecified, so no reduction of rotation augmentation is selected from the geometric audit alone.
+
+The user subsequently confirmed that the camera is mounted on the robotic arm and moves with it. The exact pose sequence, in-plane rotation range and whether exposure occurs during movement remain unspecified. Arm mounting alone does not establish motion blur or changing roll. Retain the current augmentation setting while investigating selective image processing on the existing photographs.
+
+The user requested enhancement restricted to darker regions, using a darker lower image as an example. The next comparison uses full-image inputs and a smooth mask computed only from each photograph. Reference annotations may describe the treatment afterwards but must not select its runtime regions. Preserve the earlier CLAHE and global-gain findings, and compare unchanged images, a fixed bounded curve and its spatially weighted version. Judge missed fronts, duplicate extras, other extras and known-corner accuracy together.

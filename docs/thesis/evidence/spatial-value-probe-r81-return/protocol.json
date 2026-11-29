@@ -1,0 +1,145 @@
+{
+  "automatic_promotion": false,
+  "call_order": "All four identity checkpoints first, then checkpoint order r76_native_decay,r76_constant_many,r77_native_decay,r77_constant_many; global_curve before local_curve, sorted image IDs, original before reflected.",
+  "development_only": true,
+  "identity_gate": "All four checkpoints and both raw views must pass numeric tolerances and exactly preserve filtering, associations, match/miss/extra/duplicate IDs and endpoint threshold states on all four references before any nonidentity inference.",
+  "identity_tolerances": {
+    "coordinate_component_px": 0.05,
+    "endpoint_error_px": 0.075,
+    "probability": 1e-05
+  },
+  "identity_treatment": "identity",
+  "image_geometry": [
+    1280,
+    720
+  ],
+  "inference": {
+    "batch": 1,
+    "conf": 0.25,
+    "imgsz": 1280,
+    "iou": 0.7,
+    "max_det": 300,
+    "nms": true,
+    "ordinary_one2many": true,
+    "precision": "float32",
+    "quantize": 32,
+    "rect": true,
+    "save": false,
+    "save_crop": false,
+    "save_txt": false,
+    "show": false,
+    "verbose": false
+  },
+  "inference_calls": {
+    "identity": 160,
+    "nonidentity": 320,
+    "total_if_gate_passes": 480
+  },
+  "inference_source_sha256": {
+    "engine/predictor.py": "9b29a5322293167a705a6d6054ef653a62d27f6e4bff589b242946df89b5b62f",
+    "models/yolo/pose/predict.py": "8f0ce1afb26df2d30c38c5e7a550377cfa23c334cb0effba6927672779335c3e",
+    "nn/modules/head.py": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee",
+    "nn/tasks.py": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a",
+    "utils/nms.py": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+    "utils/ops.py": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089"
+  },
+  "inherited_source": {
+    "commit": "b5e4ab659c66a6632acf7d7ff1b7fece14e3c289",
+    "path": "docs/thesis/evidence/intensity-probe-r78-return/source.json",
+    "require_every_inherited_file_hash": true,
+    "scoring_adapter": "Only the identity treatment key is mapped to R78 internal baseline 1.0 for unchanged measure(); result keys are restored explicitly.",
+    "sha256": "a2d155e86d61211dfe4e58089f34806e41f9786de9c4ff1ec91f2c8dd9af5383"
+  },
+  "interpretation": "A bounded appearance intervention on 20 repeatedly reused development photographs and four fixed checkpoints. Compare misses, extras, duplicate extras, returned/eligible pairs and 5/10px corner accuracy jointly. The local recipe also reduces overall enhancement strength; global-versus-local compares complete fixed recipes and does not isolate spatial placement from strength. Changes do not establish a cause of natural misses, physical illumination, new-capture generalization, temporal stability or a deployment policy.",
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "ultralytics": "8.4.182"
+  },
+  "parameters": {
+    "alpha": 0.5,
+    "gaussian_border": "BORDER_REFLECT_101",
+    "gaussian_kernel": [
+      193,
+      193
+    ],
+    "gaussian_sigma_x_px": 32.0,
+    "gaussian_sigma_y_px": 32.0,
+    "mask": "u=clip((0.75-L)/0.5,0,1); m=3*u**2-2*u**3",
+    "mask_high": 0.75,
+    "mask_low": 0.25
+  },
+  "photometry": "Original/treatment/reflection byte hashes; float64 V,L,mask,gain hashes; range, changed-pixel, maximum increment, black/highlight endpoint, common-gain and post-quantization channel-share diagnostics. Quantiles use NumPy linear interpolation. These are encoded pixel values, not calibrated physical illumination.",
+  "question": "Do fixed global or content-based local value curves improve joint detection and lower-corner outcomes on the same development photographs?",
+  "references": {
+    "counts": {
+      "frozen666": 666,
+      "r50": 654,
+      "r73": 658,
+      "supplied664": 664
+    },
+    "primary": "r73",
+    "r73_manifest_sha256": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c"
+  },
+  "returns": {
+    "r76": {
+      "commit": "31cad55b89772ac4ca4ad46e63b0c1655b6ce022",
+      "evidence_sha256": "fa9a376ff42a457b1c3d7147f2c1a90dbce9e9e3585234c53bd95aed3cf1581d",
+      "manifest_sha256": "0a199df40432f615565823f15a2076363b210690b2808ade74997781ada9900c",
+      "members": {
+        "native-predictions.json.gz": "e66e21e65403334e57fefa6d0523d60cb6b3463f4c1db3384583d53c9aa0c02a",
+        "plan.json": "fbd84b7e461644afbf31198ee1e6ad964984f81afa4c2b6496232c14cad0aabc",
+        "summary.json": "2fe679e95513686cf87edd0ed0388c2f9f7a4e5bba379181d17cc2ee9c26dbfa"
+      },
+      "models": {
+        "constant_many": "72b092c07b5b51e254d75b2b5d0eb53167dacf23cf99e031b5eb880d887c0478",
+        "native_decay": "5dffc0b58d186c528fd353c3c29abbe89be04ab5372afe5f7fbfd2f459ce8ad7"
+      },
+      "path": "results/t4/baomai-branch-schedule-r76-t4-001",
+      "pr": 159,
+      "seed": 46
+    },
+    "r77": {
+      "commit": "f81fa28d41b189cb961467558190c193ca5cf72c",
+      "evidence_sha256": "40b48566cb148213c651718b3545e1323f23e98cd4c099b222f856add801c7b9",
+      "manifest_sha256": "7696e4a51efe6cf13edc20ff8f599293e4784ac53292d34f80d2f91812250fed",
+      "members": {
+        "native-predictions.json.gz": "cb2e32fd90026d57c27d96b18366f46a15c1262691fc3c14cad4ff18966f0b66",
+        "plan.json": "3e3c5f061e711c2d5096b7728061128c16c32c8a6d388019d92c7626de15af7d",
+        "summary.json": "03b46b14d841f9714ef8e3277166f4f0e5fd40f530b8cc3b6c8388a30242a59f"
+      },
+      "models": {
+        "constant_many": "995f7571bdce91056bb7c93a6148bf82c7f3fc82f802b1c6b89c768b19516d25",
+        "native_decay": "f489b50c8754efa689c43ff3516d542df811d5684c2b701ede622cd131e9f976"
+      },
+      "path": "results/t4/baomai-branch-schedule-r77-t4-001",
+      "pr": 160,
+      "seed": 47
+    }
+  },
+  "schema": "spatial-value-probe-r81-protocol-v1",
+  "scoring": "Frozen run_training_label_comparison_r61.score_native; score>0.25, matching>=0.50, endpoint>=0.50, native/postclip NMS0.70, unchanged mutual box association and half-weight corner averaging.",
+  "training": false,
+  "transform": {
+    "annotation_access": false,
+    "global_curve": "g=1+0.5*(1-V), shared by all three channels.",
+    "identity": "Bypass the curve and return an independent contiguous uint8 copy.",
+    "image_geometry_changed": false,
+    "input": "Original 1280x720 uint8 BGR; I=image.astype(float64)/255; V=max(I,axis=2).",
+    "local_curve": "L=cv2.GaussianBlur(V,(193,193),sigmaX=32,sigmaY=32,borderType=cv2.BORDER_REFLECT_101); g=1+0.5*m*(1-V), shared by all channels.",
+    "parameter_selection": "Fixed engineering choices declared before R81 detection outcomes; no tuning, learned enhancer, histogram equalization, gamma correction, mask labels or fixed lower-image gate.",
+    "quantization": "Assert 0<=255*g*I<=255, then np.rint(255*g*I).astype(uint8) once; round-to-nearest-even; no output clipping.",
+    "reflection": "Generate each treatment once in original image coordinates, then form a contiguous horizontal reflection of that uint8 raster. Do not re-estimate the mask for the reflected view.",
+    "relation_to_literature": "A common-channel value curve uses the I+alpha*I*(1-I) shape discussed by Zero-DCE for V. It is not the Zero-DCE network or learned per-channel curves, and the Gaussian mask is not LIME illumination refinement."
+  },
+  "treatments": [
+    "identity",
+    "global_curve",
+    "local_curve"
+  ],
+  "views": [
+    "original",
+    "reflected"
+  ]
+}

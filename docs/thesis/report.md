@@ -48,6 +48,8 @@ A final suppression rule uses agreement between predicted corners to remove six 
   - [7.11 Effect of branch training weights](#711-effect-of-branch-training-weights)
   - [7.12 Size and brightness of remaining errors](#712-size-and-brightness-of-remaining-errors)
   - [7.13 Effect of image intensity](#713-effect-of-image-intensity)
+  - [7.14 Training transformations on the current photographs](#714-training-transformations-on-the-current-photographs)
+  - [7.15 Spatial brightness and selective enhancement](#715-spatial-brightness-and-selective-enhancement)
 - [8 Discussions](#8-discussions)
   - [8.1 Findings and interpretation](#81-findings-and-interpretation)
   - [8.2 Further work](#82-further-work)
@@ -63,7 +65,7 @@ A final suppression rule uses agreement between predicted corners to remove six 
 
 ### 3.1 Problem and aim
 
-The system detects tissue cassette fronts and locates their lower-left and lower-right corners. These points describe the lower edge's position and orientation in the image. The implemented vision stage returns boxes and corner coordinates in image pixels for subsequent robotic-arm integration.
+The system detects tissue cassette fronts and locates their lower-left and lower-right corners. These points describe the lower edge's position and orientation in the image. The implemented vision stage returns boxes and corner coordinates in image pixels for subsequent robotic-arm integration. The camera is mounted on the robotic arm and moves with it, so the view depends on the arm position and orientation.
 
 Cassettes are closely arranged in a rack. Another cassette or a gripper may cover part of a front, and the image boundary may cut it off. The target rectangle encloses the cassette's visible front material. Figure 1 illustrates this definition.
 
@@ -517,6 +519,35 @@ Native filtering retains 11,240 front presentations and removes 112. Of those re
 
 Before clipping, the median ratio of enclosing-box area to transformed source-rectangle area is 1.143, 1.135 and 1.165 for zero, one and two known corners respectively. The corresponding maxima are 3.807, 3.070 and 3.216, each occurring in a retained, unclipped presentation. These ratios measure rectangle geometry, not visible cassette material or recognition accuracy.
 
+### 7.15 Spatial brightness and selective enhancement
+
+A spatial analysis divides each original photograph into upper, middle and lower thirds. The median encoded brightness of the whole lower third is below the upper third in seven of the twenty photographs. Restricting the same comparison to pixels inside the reference rectangles gives a lower value in all thirteen photographs with reference pixels in both outer thirds. The median of these within-photograph differences is −30.67 units on the stored zero-to-255 scale. Reference rectangles are not material masks and can include adjacent content. Grouping whole fronts by their centre and holding corner availability constant gives a lower-region difference in eight of nine eligible photographs for complete fronts, and two of only three for one-corner fronts. The pooled location pattern therefore does not establish a common lighting cause.
+
+Twenty distinct fronts are missed by at least one of the four unchanged checkpoints. Their centres place three in the upper third, ten in the middle and seven in the lower third. All twenty-four complete fronts centred in the lower third are detected by all four checkpoints despite their relatively low brightness. A fixed lower-image region would therefore omit several existing misses, and darkness alone does not identify a recognition failure.
+
+A fixed comparison then applies a bounded quadratic curve to the largest colour-channel value, using one gain for all three channels. The global treatment uses strength 0.5 throughout the image. The local treatment reduces this strength using a Gaussian-smoothed brightness map, with a 193-by-193-pixel kernel, standard deviation 32 pixels and a smooth transition between normalized brightness values 0.25 and 0.75. Original image coordinates are preserved. All 160 unchanged-image control calls preserve the archived discrete decisions, with continuous differences within the fixed numeric tolerances, followed by 320 treatment calls.
+
+Table 16. Global and spatially weighted value curves on the corrected 658-front reference. Corners use the established two-view average and all 583 eligible complete pairs. Duplicates are included in extras. Each checkpoint is compared with its own unchanged-image control.
+
+| Seed and schedule | Treatment | Misses | Extras | Duplicates | Other extras | Within 5 pixels | Within 10 pixels |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 46, native decay | Identity | 18 | 51 | 15 | 36 | 573 | 583 |
+| 46, native decay | Global curve | 18 | 50 | 13 | 37 | 568 | 582 |
+| 46, native decay | Local curve | 16 | 54 | 16 | 38 | 570 | 583 |
+| 46, constant | Identity | 16 | 46 | 12 | 34 | 570 | 583 |
+| 46, constant | Global curve | 18 | 50 | 10 | 40 | 568 | 582 |
+| 46, constant | Local curve | 17 | 54 | 15 | 39 | 569 | 583 |
+| 47, native decay | Identity | 15 | 54 | 14 | 40 | 571 | 583 |
+| 47, native decay | Global curve | 18 | 57 | 15 | 42 | 572 | 582 |
+| 47, native decay | Local curve | 15 | 54 | 14 | 40 | 570 | 583 |
+| 47, constant | Identity | 16 | 52 | 11 | 41 | 573 | 583 |
+| 47, constant | Global curve | 18 | 55 | 15 | 40 | 573 | 582 |
+| 47, constant | Local curve | 16 | 56 | 14 | 42 | 573 | 583 |
+
+The local curve recovers two partial fronts without a new miss for the first native-schedule checkpoint. Its extras rise from 51 to 54, duplicates from 15 to 16, and five-pixel successes fall from 573 to 570. The corresponding constant-weight checkpoint gains one front and loses two. Neither second-seed checkpoint changes its detected-front set under the local curve. All four local treatments retain 583 ten-pixel successes, but three lose five-pixel successes and three increase extras. There is no repeated joint improvement.
+
+The global curve loses the same thin complete front in every checkpoint, reducing ten-pixel success from 583 to 582 despite its bounded output range and absence of hard clipping. The local curve retains that front in all four. Avoiding numeric clipping is therefore insufficient to preserve recognition. The local treatment changes between 85.67% and almost 100% of image pixels, with a median of 97.67%, so locality here means spatially varying strength rather than a small isolated region. These fixed settings do not justify selecting either treatment, and the original image values are retained.
+
 ## 8 Discussions
 
 ### 8.1 Findings and interpretation
@@ -549,7 +580,7 @@ The W3C relative-luminance definition linearizes sRGB channels before weighting 
 
 Michaelis et al. evaluate detector robustness by comparing unchanged images with controlled corruptions [26]. The completed intensity comparison follows that principle and finds no joint advantage from either altered gain. A visually lighter image therefore cannot be accepted as an improvement without checking detection and coordinates. Native training already varies brightness, so a later augmentation change must be compared with the existing setting.
 
-Liu et al. jointly train differentiable image filters and a detector in IA-YOLO [27]. Their low-light comparison also shows that an enhancement model applied before a separately trained detector can reduce detection accuracy. This supports evaluating image processing through the intended recognition task. A tone curve that preserves highlight differences would be a different intervention from clipped gain, but the present result does not select such a curve or a learned enhancement network. Noise removal and sharpening likewise require evidence of the degradation they address, since thin visible edges are part of the required signal.
+Liu et al. jointly train differentiable image filters and a detector in IA-YOLO [27]. Their low-light comparison also shows that an enhancement model applied before a separately trained detector can reduce detection accuracy. This supports evaluating image processing through the intended recognition task. The completed bounded-curve comparison avoids hard output clipping but still offers no repeated joint improvement. Neither its global nor spatially weighted recipe is selected. Noise removal and sharpening likewise require evidence of the degradation they address, since thin visible edges are part of the required signal.
 
 Occlusion-aware R-CNN combines visibility-weighted part features with more compact proposals [28]. Its human-body structure and part supervision do not transfer directly to two cassette landmarks. Here, identifying a visible front and observing its lower corners remain separate tasks. A hidden corner requires an assumption about unseen geometry, while the current labels record only identifiable physical corners. Adding a hidden-shape target would require a new annotation definition and validation.
 
@@ -557,7 +588,11 @@ Feature Pyramid Networks combines spatially detailed and semantically stronger f
 
 Repulsion Loss discourages a box from moving toward a different target, and excludes same-target pairs from its prediction-pair repulsion term [31]. A cached diagnostic of the earlier reviewed-label checkpoint tests whether that mechanism addresses the observed width error. It retains actual assigned owners and selects the competing reference by decoded-box overlap, a declared adaptation because the original pre-regression proposals are unavailable. Among 455 training candidates for one-corner targets with predicted width over 1.5 times the reference width, the term corrects the opposite horizontal side in 117 and pushes it the wrong way in two, using a fixed derivative tolerance of 10⁻¹². The remaining 336 fall below this tolerance, including 335 exactly zero gradients. Among 25 assigned one-corner candidates selected from other extras, only six receive corrective signal at that side. All three assigned candidates selected for one-corner geometry misses receive exactly zero signal there. These local coordinate derivatives do not establish training behaviour, and the term is not selected as a general remedy for overwide fronts or same-front duplicates.
 
-Kalra et al. show that rotating an axis-aligned box without an object silhouette creates uncertainty about the tight box around the transformed object [32]. This motivates separating geometric enclosure growth from physical annotation error. A long thin rectangle can require a much taller enclosing box after a small rotation, even when the box is mathematically correct. The saved transformation matrices permit that growth to be measured without another model run. An elliptical shape prior from that paper cannot be assumed for cassette fronts. A future rotation-only training comparison should therefore depend on both the measured transformed geometry and the camera orientations required by the application.
+Kalra et al. show that rotating an axis-aligned box without an object silhouette creates uncertainty about the tight box around the transformed object [32]. This motivates separating geometric enclosure growth from physical annotation error. A long thin rectangle can require a much taller enclosing box after a small rotation, even when the box is mathematically correct. The saved transformation matrices permit that growth to be measured without another model run. An elliptical shape prior from that paper cannot be assumed for cassette fronts. The moving arm-mounted camera makes a fixed-view assumption inappropriate. Its required in-plane rotation range is not established by arm mounting alone, so the current rotation setting is retained.
+
+Guo, Li and Ling estimate a spatial illumination map in LIME, starting from each pixel's largest colour-channel value and refining it with a structural prior [33]. The present selective-enhancement comparison uses a Gaussian-smoothed maximum-channel value as a simpler brightness proxy. Its smooth weight depends only on the input photograph, so reference boxes and detector outputs cannot decide which regions receive processing. Dark material and weak lighting can produce similar pixel values, and the proxy is not a physical illumination measurement.
+
+Zero-DCE uses a trained network to estimate spatially varying quadratic enhancement curves [34]. The present comparison instead fixes one quadratic curve and applies a common gain to the three colour channels. This preserves their encoded ratios before rounding and keeps the maximum channel within the original numeric range without clipping. One treatment applies the curve throughout the image, while the other reduces its strength using the smooth brightness weight. Smoothing changes the weight map rather than averaging the detector's input pixels. The mask also reduces the overall enhancement amount, so the comparison evaluates the two complete recipes without isolating spatial placement from strength. Detection and known-corner outcomes remain the acceptance measures.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -637,13 +672,17 @@ Keeping the one-to-many training weight constant reduces duplicate counts in two
 
 [32] A. Kalra, G. Stoppi, B. Brown, R. Agarwal, and A. Kadambi, “Towards rotation invariance in object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3530–3540. [Online]. Available: https://openaccess.thecvf.com/content/ICCV2021/papers/Kalra_Towards_Rotation_Invariance_in_Object_Detection_ICCV_2021_paper.pdf
 
+[33] X. Guo, Y. Li, and H. Ling, “LIME: Low-light image enhancement via illumination map estimation,” IEEE Trans. Image Process., vol. 26, no. 2, pp. 982–993, 2017, doi: 10.1109/TIP.2016.2639450.
+
+[34] C. Guo, C. Li, J. Guo, C. C. Loy, J. Hou, S. Kwong, and R. Cong, “Zero-reference deep curve estimation for low-light image enhancement,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020, pp. 1780–1789. [Online]. Available: https://openaccess.thecvf.com/content_CVPR_2020/papers/Guo_Zero-Reference_Deep_Curve_Estimation_for_Low-Light_Image_Enhancement_CVPR_2020_paper.pdf
+
 ## 11 Appendices
 
 ### 11.1 Sensitivity to the annotation reference
 
-All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 16 gives complete-pair counts.
+All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 17 gives complete-pair counts.
 
-Table 16. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
+Table 17. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
 
 | Annotation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
@@ -677,9 +716,9 @@ The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size
 
 ### 11.3 Training-label results under all references
 
-Table 17 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
+Table 18 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
 
-Table 17. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
+Table 18. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
 
 | Evaluation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |

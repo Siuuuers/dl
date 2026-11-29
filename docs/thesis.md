@@ -2,7 +2,9 @@
 
 Updated 29 November 2026, Asia/Hong_Kong.
 
-**Latest completed work:** the [current training-cohort audit](thesis/research-current-augmentation-r80.md) verifies an exact 137-photograph subset of cached augmentation draws. All four notebook cells and independent geometry checks passed. It separates 112 removed presentations from rotation-driven enclosing-box growth and retains original seeds. No new training or model inference was needed.
+**Latest completed work:** the [selective-enhancement investigation](thesis/research-local-enhancement-r81.md) measures spatial brightness and completes a fixed three-way image comparison on all four checkpoints. All four notebook cells and 480 inference calls completed on CPU, with [independent verification](thesis/evidence/spatial-value-probe-r81-return/README.md). The local curve preserves all 583 ten-pixel complete-pair successes, but does not improve misses, extras, duplicates and five-pixel corners together. Original image values remain the default. No user rerun is required.
+
+The camera is attached to the robotic arm and moves with it. The report records this clarification without assuming a fixed lower-image shadow, a known roll range or motion during capture. The preceding [current training-cohort audit](thesis/research-current-augmentation-r80.md) verifies the exact 137-photograph subset of cached augmentation draws, separating 112 removed presentations from rotation-driven enclosing-box growth. Its completed evidence and original seeds are preserved.
 
 The preceding [research synthesis](thesis/research-next-errors-r79.md) separates unavailable corners, thin fragments, duplicate predictions and other extras. A completed [cached intrusion diagnostic](thesis/evidence/occlusion-intrusion-r79/README.md) tests a repulsion-loss mechanism and finds little correction at the problematic horizontal side. The [notebook guide](thesis/experiments.md) records the completed return. No new GPU run or model promotion is selected.
 
