@@ -1,5 +1,9 @@
 # Native classification strength: prepared paired experiment
 
+## Ready notebooks
+
+The [seed-46 notebook](../../notebooks/baomai_classification_gain_r85_seed46.ipynb) and [seed-47 notebook](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) now deliver the four-cell workflow. Both pin executable source to `efc690a470b234c0e6acffaa2c7f986b53408dcb`. The [delivery checks](evidence/classification-gain-r85/notebook-delivery-validation.json) include exact cell-one execution from fresh source and repeat execution, all source hashes, the native recipe contrast and archived CPU-guard provenance. Cells two through four were not executed during delivery, and no training result is available. Use the [run guide](experiments.md#next-training-comparison-native-classification-strength).
+
 ## Question and rationale
 
 Does increasing the native classification gain from 0.5 to 1.0 improve the balance between missed cassette fronts and unmatched predictions while preserving corner quality?

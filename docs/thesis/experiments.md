@@ -2,6 +2,20 @@
 
 29 November 2026, Asia/Hong_Kong.
 
+## Next training comparison native classification strength
+
+Start with [seed 46](../../notebooks/baomai_classification_gain_r85_seed46.ipynb). The separate [seed 47](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) notebook repeats the same control/candidate design using the second predeclared seed. Each notebook contains both `cls=0.5` and `cls=1.0` arms. Its executable source is pinned to `efc690a470b234c0e6acffaa2c7f986b53408dcb`.
+
+Select a GPU runtime and run the four code cells in order. Cell one obtains the exact source. Cell two stages and checks the original inputs and native loss treatment. Cell three runs the separate resource trial and both full 30-epoch arms. Cell four verifies the saved evaluation and packages the result. Keep the compact result archive, manifest and wrapped checkpoint parts together. Leave the checkpoint-part ZIPs wrapped.
+
+Both arms use the same 137 photographs, 3,784 fronts and original initializer, with 1,050 batches and 78 expected optimizer updates per full arm. Only the native classification gain differs. The established original/two-view evaluation and four reference versions remain in the return. Compare partial-front detection and all extras as well as complete-corner pairs.
+
+**Delivery validation:** exact cell one executed for both seeds from fresh and existing clean source checkouts. All four cells compiled. The source and reference manifests, recipe contrast, settings rejection checks and archived CPU guards passed the [delivery audit](evidence/classification-gain-r85/notebook-delivery-validation.json). GPU cells two through four were not executed during delivery. No new recognition result is available.
+
+The [research decision](research-next-step-r86.md) explains why this small training change is the next test. The latest saved manuscript records the completed R82 proposal/corner comparisons and R84 target diagnostic. Their final raw returns are absent from the published tree, so [manuscript recovery](evidence/report-r86/source-recovery.json) is distinguished from a numerical rerun. The R84 notebook remains available for reproduction, not as an additional required step before R85.
+
+## Completed comparisons
+
 **The selective-enhancement comparison is complete.** Its [four-cell notebook](../../notebooks/baomai_spatial_value_probe_r81.ipynb) executed unchanged from published source `f67e638fb26a7df240e733ab276b432d11fb5617` on CPU. All 160 identity controls passed before 320 treatment calls. The [independent result](evidence/spatial-value-probe-r81-return/README.md) confirms no joint improvement, so original image values are retained. No rerun is required. The notebook is available for optional reproduction, while hosted Colab execution and its browser download path were not exercised.
 
 **The current training-cohort audit is complete.** Its [four-cell CPU notebook](../../notebooks/baomai_current_augmentation_r80.ipynb) ran from a clean published source download, and the [independent result](evidence/current-augmentation-r80/independent-validation.json) verifies all 11,352 recorded front presentations. No rerun is needed. [Findings and next decision](research-current-augmentation-r80.md).

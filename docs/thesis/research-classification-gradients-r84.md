@@ -2,11 +2,13 @@
 
 29 November 2026, Asia/Hong_Kong.
 
-**Status: prepared, not executed.** The [four-cell CPU notebook](../../notebooks/baomai_classification_gradients_r84.ipynb) records native supervision and fixed classification derivatives for the four current checkpoints. It runs no training and adds no inference component. Publication must pin the notebook to the exact source commit before use.
+**Current status:** the later saved Word report records this diagnostic as completed, with 628 frozen image calls and no optimizer update. Its Section 7.18 has been recovered into [the manuscript source](report.md). The final raw return and independent replay files are absent from the published tree. The [recovery note](research-next-step-r86.md#recovered-progress-and-evidence-status) distinguishes manuscript findings from independently available numerical evidence.
+
+The remaining sections preserve the original preparation protocol. The [four-cell CPU notebook](../../notebooks/baomai_classification_gradients_r84.ipynb) records native supervision and fixed classification derivatives for four checkpoints. It runs no training and adds no inference component. Its published executable source is pinned.
 
 ## Why this is the next bounded measurement
 
-The independently verified [current proposal-stage trace](evidence/current-proposals-r82-return/independent-validation.json) finds 44 confidence-stage losses among 65 missed-front/checkpoint observations. These are repeated observations on the same twenty development photographs, not 65 distinct captures or independent failures. Geometry, suppression and confidence remain separate mechanisms.
+The recorded current proposal-stage trace finds 44 confidence-stage losses among 65 missed-front/checkpoint observations. The committed [selectors](evidence/classification-gradients-r84/selectors.json) retain those cases, and their counts reconcile with archived predictions. The final raw trace and its independent-validation file were not recovered. These are repeated observations on the same twenty development photographs, not 65 distinct captures or independent failures. Geometry, suppression and confidence remain separate mechanisms.
 
 The [older cached weighting replay](research-classification-gradients-r83.md) uses a different checkpoint. It shows that varifocal-style weighting can preserve more positive logit pressure than QFL while weakening score reduction at existing unmatched outputs. That trade-off does not select another training objective. Current native logits, ownership and targets are the missing evidence.
 
@@ -49,7 +51,7 @@ The recovered authoring version compared unbounded unfused corner coordinates wi
 
 Replay verification also now requires exact native FP32 classification numerators, target-sum denominators and probabilities from the stored logits. It checks every expected image/branch record, fixed case ownership, and replayed coordinate differences. The mathematical objective comparison still uses the predeclared FP64 derivatives. These implementation corrections precede all R84 model calls and are recorded in the [pre-execution review](evidence/classification-gradients-r84/preexecution-review.json).
 
-The full run remains unexecuted. Preparation and synthetic checks are not recognition results. A large sum of negative logit derivatives does not demonstrate cancellation in neural-network parameter gradients. Useful current targets and relative weighting would support a later controlled training hypothesis, while wrong-owner or wrong-direction cases would require examining supervision or geometry. No loss is selected automatically.
+At the time of preparation, the full run had not executed. The later manuscript reports the completed diagnostic, as recorded in the current-status note above. Preparation and synthetic checks themselves are not recognition results. A large sum of negative logit derivatives does not demonstrate cancellation in neural-network parameter gradients. Useful current targets and relative weighting motivate the separately prepared classification-strength comparison, while wrong-owner or wrong-direction cases remain relevant. No loss is selected automatically.
 
 ## Expected practical cost
 
