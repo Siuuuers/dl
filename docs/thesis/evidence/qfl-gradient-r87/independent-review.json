@@ -1,0 +1,155 @@
+{
+  "schema": "qfl-gradient-r87-independent-review-v1",
+  "status": "passed",
+  "scope": "Independent review of fixed-target scalar loss algebra and existing numerical receipts. No training, model forward, assignment recomputation or optimizer update.",
+  "script": "scripts/probe_qfl_gradient_r87.py",
+  "script_sha256": "84dd22bf4b15a18287d576467f378b91d563e887118108f18eae66e0dc6790eb",
+  "gradient_algebra_receipt": "docs/thesis/evidence/qfl-gradient-r87/gradient-algebra.json",
+  "gradient_algebra_sha256": "9db7e2c11f0b7be895064a7d8dda94ec959b83bfa7731cb6fc2cb04a879db1c9",
+  "source_unchanged_since_independent_numeric_review": false,
+  "loss_expression": "L(z,q,beta) = abs(sigmoid(z)-q)^beta * BCEWithLogits(z,q), with q detached and fixed.",
+  "derivative_review": {
+    "general_expression": "abs(d)^beta*d + beta*sign(d)*abs(d)^(beta-1)*p*(1-p)*B, where p=sigmoid(z), d=p-q and B=BCEWithLogits(z,q).",
+    "beta0_expression": "p-q; implemented by an explicit branch.",
+    "beta2_expression": "(p-q)^3 + 2*(p-q)*p*(1-p)*B",
+    "modulator_derivative_included": true,
+    "independent_scalar_beta2_max_absolute_error": 2.220446049250313e-16,
+    "independent_scalar_method": "Compute B=-q*log(p)-(1-q)*log1p(-p) and the explicit beta=2 polynomial derivative separately from the implementation."
+  },
+  "finite_difference_review": {
+    "method": "Previously independently recomputed central finite differences and matched every saved error exactly; current receipt and script hashes rechecked before saving this review.",
+    "step": 1e-05,
+    "probabilities": [
+      0.01,
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.99
+    ],
+    "targets": [
+      0.0,
+      0.2,
+      0.6,
+      0.9,
+      1.0
+    ],
+    "rows": [
+      {
+        "beta": 0,
+        "checked_points": 35,
+        "excluded_cusp_or_near_cusp_points": 0,
+        "max_absolute_error": 3.2994162957322715e-11
+      },
+      {
+        "beta": 1,
+        "checked_points": 34,
+        "excluded_cusp_or_near_cusp_points": 1,
+        "max_absolute_error": 3.143996174514996e-11
+      },
+      {
+        "beta": 2,
+        "checked_points": 35,
+        "excluded_cusp_or_near_cusp_points": 0,
+        "max_absolute_error": 4.571398815045313e-11
+      }
+    ],
+    "beta1_mask": "abs(sigmoid(z)-q) > 1e-4",
+    "assertion_tolerance": 1e-07
+  },
+  "interior_beta1_cusp_review": {
+    "z": 0.0,
+    "p": 0.5,
+    "q": 0.5,
+    "implemented_zero_subgradient": 0.0,
+    "expected_left_derivative": -0.17328679513998632,
+    "expected_right_derivative": 0.17328679513998632,
+    "expected_magnitude_expression": "log(2)/4",
+    "one_sided_finite_differences": [
+      {
+        "h": 0.0001,
+        "left": -0.173286795308177,
+        "right": 0.173286795308177,
+        "central": 0.0
+      },
+      {
+        "h": 1e-05,
+        "left": -0.1732867951403988,
+        "right": 0.17328679513655104,
+        "central": -1.9238871089223737e-12
+      },
+      {
+        "h": 1e-06,
+        "left": -0.17328679516423925,
+        "right": 0.17328679516423928,
+        "central": 1.3234889800848443e-17
+      }
+    ],
+    "conclusion": "The beta=1 two-sided derivative does not exist at an interior p=q cusp. Zero is a valid subgradient convention; a central finite difference near zero at this cusp is not evidence of differentiability. The script correctly excludes the cusp from derivative validation.",
+    "beta2_gradient_at_same_point": 0.0
+  },
+  "normalized_residual_floor_review": {
+    "identity": "((p-q)^2+epsilon)*B/(1+epsilon) = a*B + (1-a)*QFL_beta2, a=epsilon/(1+epsilon).",
+    "epsilons": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "max_absolute_errors": [
+      8.881784197001252e-16,
+      4.440892098500626e-16,
+      8.881784197001252e-16
+    ],
+    "valid": true
+  },
+  "illustrative_zero_target_ratio": {
+    "p": 0.25,
+    "q": 0.0,
+    "qfl_beta2_over_native_bce": 0.17038077716941785
+  },
+  "varifocal_zero_target_review": {
+    "alpha": 0.75,
+    "gamma": 2,
+    "ratio_to_qfl_beta2": 0.75,
+    "condition": "Identical fixed zero target, logit, gain and normalization; not a comparison of trained model gradients."
+  },
+  "plot_review": {
+    "svg": "docs/thesis/evidence/qfl-gradient-r87/negative-gradient-ratio.svg",
+    "svg_sha256": "30a8a273650ab16b4d98fe5dbd64b44a86ffacf2787030ba5e91ec3746ad448f",
+    "rendered_png_sha256": "d6ff5b2c06a7d366e9c241d313fe5dac0b3afba5db2667dabc91299583bb4d0e",
+    "individually_displayed_and_inspected": true,
+    "observation": "Axes, curves, legend and annotation are legible. Beta 1 is marked as an untrained hypothesis, beta 2 as the completed loss form, and the x-axis states the fixed zero-target scope. No clipping observed."
+  },
+  "scientific_limits_confirmed": [
+    "The target is detached and held fixed. Actual assignments and targets change during training.",
+    "Ratios compare identical p, q, normalization and gain. Model-wide gradients also depend on network Jacobians.",
+    "An evaluation extra need not have q=0. Positive-target extras may receive upward gradients.",
+    "The derivative of the probability-dependent modulator is included."
+  ],
+  "script_changes_required": false,
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "training_outcome_claimed": false,
+  "numeric_computation_unchanged_since_independent_numeric_review": true,
+  "serialization_only_rereview": {
+    "status": "passed",
+    "comparison_basis": "Compare the working files against the staged versions whose hashes are recorded in the original independent review.",
+    "previous_script_sha256": "29dc832d935ee9571f6f4edbab958093315d5dc9d28e82d432db6eb22dfe5626",
+    "current_script_sha256": "84dd22bf4b15a18287d576467f378b91d563e887118108f18eae66e0dc6790eb",
+    "source_diff": "Only introduce svg_path and strip trailing whitespace from each SVG line after save, preserving newline token boundaries and a final newline. Loss, gradient, numerical checks, plot construction and PNG saving are unchanged.",
+    "exact_expected_formatter_only_source_diff_verified": true,
+    "previous_gradient_algebra_sha256": "464d86dd273b8091aa515e6f67fc8ae53d8d723f1fee3969ab86a38befdf0974",
+    "current_gradient_algebra_sha256": "9db7e2c11f0b7be895064a7d8dda94ec959b83bfa7731cb6fc2cb04a879db1c9",
+    "numeric_receipt_bytes_identical_after_source_hash_substitution": true,
+    "numeric_receipt_all_fields_equal_except_source_sha256": true,
+    "previous_svg_sha256": "41dcd7c0b1104792f0b772c998c543b782186d530b00cded85fadddfdef54d26",
+    "current_svg_sha256": "30a8a273650ab16b4d98fe5dbd64b44a86ffacf2787030ba5e91ec3746ad448f",
+    "svg_equals_linewise_trailing_whitespace_strip_of_previous_bytes": true,
+    "svg_whitespace_separated_tokens_identical": true,
+    "current_svg_xml_parse_passed": true,
+    "rendered_png_bytes_unchanged": true,
+    "broad_numeric_testing_repeated": false,
+    "scope": "Serialization-only re-review and source-hash rebinding; the independent numerical and cusp checks above remain applicable."
+  }
+}

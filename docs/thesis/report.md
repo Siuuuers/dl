@@ -290,7 +290,9 @@ Table 4. Paired classification-loss comparison. Detection and corner counts use 
 | Both corners within 10 pixels | 583/583 | 582/583 |
 | Original-view AP50 | 0.983865 | 0.983953 |
 
-The candidate recovers six fronts with incomplete corner annotations and loses no previously matched front. It adds 34 extras, including 13 duplicates, and loses one ten-pixel success. AP50 changes by only 0.000088. The main effect is more detected fronts and more extras at the chosen confidence threshold.
+The candidate recovers six fronts with incomplete corner annotations and loses no previously matched front. Each recovery already has an overlapping native-control box in the saved low-score pool, but below the 0.25 cutoff. Nine of the candidate's twelve remaining misses also have eligible low-score boxes. The other three have no eligible box in that saved pool, which begins after native suppression. Raising the final confidence cutoff can remove only six extras, including three duplicates, before losing a recovery.
+
+The candidate adds 34 extras, including 13 duplicates, and loses one ten-pixel success. Its seventeen duplicate owners include seven complete fronts, nine one-corner fronts and one without known corners. The corner regression is already present in the original view, with maximum error increasing from 7.16 to 14.96 pixels. Two-view averaging changes these errors to 7.53 and 18.10 pixels. AP50 changes by only 0.000088. The main effect is more detected fronts and more extras at the chosen confidence threshold.
 
 In the fixed-model replay, all 3999 training fronts receive assignments with positive target scores in both models and both prediction branches. Assignment is therefore available to every corner-availability group in this replay.
 
@@ -332,6 +334,8 @@ Table 6. Output restrictions on the same reviewed-label predictions. The reviewe
 | Additional suppression at 0.50 | 19 | 23 | 1 | 572/583 | 583/583 |
 
 Suppression at 0.60 removes 19 extras, including 11 duplicates, but loses one detected incomplete front. The other rules each lose four. Incomplete-front coverage falls from 56 of 71 to 55 or 52, although every complete-pair score stays the same.
+
+For the focal-loss model, the same 0.60 rule changes misses, extras and duplicates from 12/83/17 to 14/58/4. It preserves the six recoveries over its native control but loses two other partial fronts. A third partial front remains matched to a different output, worsening its known-corner error from 2.43 to 15.26 pixels. Complete-pair counts remain unchanged because these fronts are outside that denominator. Individual known-corner results are therefore needed beside the complete-pair scores.
 
 The largest possible one-to-one match count equals the reported count for all five model output sets. Changing evaluation matching cannot recover more fronts from these saved boxes at the same IoU requirement. The boxes themselves limit the number of detectable reference fronts at this threshold.
 
@@ -391,6 +395,8 @@ Table 9. Additional suppression on the same reviewed-label outputs and 658-front
 The corner condition removes six extras, including two duplicates, and preserves every matched front and returned corner. Incomplete-front coverage stays at 57 of 75, with 572 of 583 complete pairs within five pixels and all 583 within ten. It also retains the partial front lost by box suppression alone.
 
 The same rule increases misses from 50 to 51 for the supplied-label model, removing a useful prediction whose known corner was within two pixels. The outcome therefore depends on the model's predictions. For the reviewed-label model, it provides a small improvement using corners the system already predicts.
+
+For the focal-loss model, the corner-qualified rule removes six extras, including one duplicate, while preserving every match and known-corner outcome under the reviewed references. It removes fewer extras than box-only suppression. Under each earlier annotation version it loses a one-corner target, so preservation depends on both the model and reference.
 
 ### 7.9 Effect of overlapping crops
 
@@ -650,9 +656,11 @@ Zero-DCE uses a trained network to estimate spatially varying quadratic enhancem
 
 TOOD aligns classification and localization through a combined assignment metric and continuous score targets [35]. The current pose trainer already uses this principle, combining box overlap with agreement at the known corners. Unknown corners are omitted, and fronts without known corners use box overlap alone. A foreground candidate therefore need not have a target of one. For detached native targets, the classification logit's derivative has the sign of the predicted probability minus its target. Increasing a score helps that term only when the prediction is below its target. The completed target diagnostic examines these actual directions without changing the model.
 
-VarifocalNet gives positive predictions a quality-weighted classification term and reduces the contribution of easier background predictions [36]. The present diagnostic substitutes the native pose-aware target into that weighting, preserving the native target-sum normalization and differentiating the probability-dependent weights. It tests a loss mechanism rather than the complete VarifocalNet architecture. Both useful missed-front candidates and unwanted outputs can receive upward score pressure. A simpler prepared comparison doubles the existing classification coefficient from 0.5 to 1.0 while retaining native targets, both branch schedules and all other settings. This changes classification strength relative to box and corner learning without changing the foreground-to-background weighting within classification. It has not been trained, and the frozen derivative evidence cannot predict its recognition result.
+VarifocalNet gives positive predictions a quality-weighted classification term and reduces the contribution of easier background predictions [36]. The present diagnostic substitutes the native pose-aware target into that weighting, preserving the native target-sum normalization and differentiating the probability-dependent weights. It tests a loss mechanism rather than the complete VarifocalNet architecture. Both useful missed-front candidates and unwanted outputs can receive upward score pressure. A simpler prepared comparison doubles the existing classification coefficient from 0.5 to 1.0 while retaining native targets, both branch schedules and all other settings. This changes classification strength relative to box and corner learning without changing the foreground-to-background weighting within classification. Its recognition results are awaited, and the frozen derivative evidence cannot predict their outcome.
 
 Increasing this coefficient preserves each fixed score target and its correction direction. Downward score pressure on an extra does not mean that the output will fall below the detection cutoff. If its fixed target remains above that cutoff, minimizing this classification term alone still favours a score above the detection cutoff. Targets and assignments change as the network learns, so this comparison diagnoses the current learning signal without predicting the outcome of the planned training experiment.
+
+Focal Loss reduces the contribution of well-classified examples to address dense detection's foreground-background imbalance [37]. The implemented Quality Focal Loss adaptation also changes gradient magnitude. For a fixed zero target and score 0.25, its exponent-two logit derivative is 0.1704 times native BCE, including differentiation of the modulation. This motivates checking whether the candidate's extras receive zero or positive targets. It does not establish their training cause. A lower focal exponent or a normalized mixture with native BCE would preserve the fixed quality target while changing learning emphasis. Either would require a separate paired comparison after the prepared classification-strength result. Stronger correction can also increase scores of positively assigned extras, so the same intervention need not improve misses and duplicates together.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -739,6 +747,8 @@ Keeping the one-to-many training weight constant reduces duplicate counts in two
 [35] C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, “TOOD: Task-aligned one-stage object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3510–3519, doi: 10.1109/ICCV48922.2021.00349.
 
 [36] H. Zhang, Y. Wang, F. Dayoub, and N. Sünderhauf, “VarifocalNet: An IoU-aware dense object detector,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 8514–8523. [Online]. Available: https://openaccess.thecvf.com/content/CVPR2021/html/Zhang_VarifocalNet_An_IoU-Aware_Dense_Object_Detector_CVPR_2021_paper.html
+
+[37] T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár, “Focal loss for dense object detection,” in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2017, pp. 2980–2988. [Online]. Available: https://openaccess.thecvf.com/content_iccv_2017/html/Lin_Focal_Loss_for_ICCV_2017_paper.html
 
 ## 11 Appendices
 

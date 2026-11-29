@@ -1,10 +1,12 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：分類強度配對實驗與論文來源同步
+## 目前入口：QFL 案例研究與分類強度配對實驗
+
+**2026-11-29：[QFL 漏檢、重複與其他未配對研究](docs/thesis/research-qfl-cases-r87.md)已完成。** 六個找回的正面原本都有低於門檻的原生模型候選框。固定輸出只提高分數門檻，最多可先移除六個額外輸出（含三個重複），再高便會失去其中一個找回案例。相同的既有抑制規則下，QFL 都比其配對控制少漏檢、但多額外輸出。新的[完整案例帳本](docs/thesis/evidence/qfl-case-audit-r87/README.md)及[輸出規則重播](docs/thesis/evidence/qfl-output-review-r87/README.md)也記錄局部正面角點被重新配對後由 2.43 惡化到 15.26 像素的隱藏代價。這次只重播已保存結果及驗證損失公式，沒有新增訓練或模型推論。論文保留所有原表和公式，並補入上述結果與第 37 項文獻。
 
 **2026-11-29：[下一步研究與證據狀態](docs/thesis/research-next-step-r86.md)**整理 R81–R85 的最新進度。新版 Word 報告已包含四個模型的候選階段、角點篩選及分類梯度結果，比先前 GitHub 稿件更新。現在已將全文、21 張表、6 個可編輯公式及 36 項引用同步回[報告來源](docs/thesis/report.md)。原始回傳未隨稿件保存的部分，在研究筆記中分開標示，沒有把文字恢復當成重新驗證實驗。
 
-**下一個 GPU 比較是既有原生分類係數 `0.5 → 1.0`。** 已補齊可執行的 [seed 46 notebook](notebooks/baomai_classification_gain_r85_seed46.ipynb) 和 [seed 47 notebook](notebooks/baomai_classification_gain_r85_seed47.ipynb)，兩份均固定來源版本。先跑 seed 46，再以事前指定的 seed 47 配對檢查重複性。每份包含自己的控制與候選，保留相同資料、30 輪訓練及全圖推論。這項訓練尚未執行，沒有新的辨識改善結果。[操作與驗證](docs/thesis/experiments.md#next-training-comparison-native-classification-strength)。
+**下一個 GPU 比較是既有原生分類係數 `0.5 → 1.0`。** 已補齊可執行的 [seed 46 notebook](notebooks/baomai_classification_gain_r85_seed46.ipynb) 和 [seed 47 notebook](notebooks/baomai_classification_gain_r85_seed47.ipynb)，兩份均固定來源版本。先跑 seed 46，再以事前指定的 seed 47 配對檢查重複性。每份包含自己的控制與候選，保留相同資料、30 輪訓練及全圖推論。目前尚未收到這項訓練的回傳，沒有新的辨識改善結果。[操作與驗證](docs/thesis/experiments.md#next-training-comparison-native-classification-strength)。
 
 目前四個控制組有 15–18 個漏檢、46–54 個未配對，其中 11–15 個是重複。重複是未配對的子集。完整雙角點十像素全部通過，並不代表局部正面已全部找回。維持原圖與全圖推論，這次不新增裁切或增亮管線。
 

@@ -1,5 +1,7 @@
 # Quality-focal training: fewer misses with more extra outputs
 
+The later [case review](research-qfl-cases-r87.md) reconstructs this exact return and adds six-recovery identities, remaining-miss support, duplicate ownership, box-extent associations and original/two-view corner changes. Its [matched-rule analysis](evidence/qfl-output-review-r87/README.md) consolidates completed restrictions and derives a necessary confidence-separation bound. These analyses add no training or model inference and retain the paired controls below.
+
 **Decision:** the returned candidate does not replace the retained two-view
 method. The paired run recovers six reviewed-reference fronts but adds 34 extra
 predictions, including 13 more duplicates. Its five-pixel complete-pair count

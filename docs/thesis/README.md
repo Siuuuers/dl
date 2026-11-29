@@ -2,6 +2,8 @@
 
 Updated 29 November 2026, Asia/Hong_Kong.
 
+**Completed QFL case review:** the [new investigation](research-qfl-cases-r87.md) verifies the exact six recoveries, twelve remaining misses, seventeen duplicate owners and sixty-six other extras. All six recoveries already had eligible native boxes below the cutoff. A [confidence-separation bound](evidence/qfl-output-review-r87/score-separation.json) permits removal of only six extras, including three duplicates, before a recovery is lost. The [matched-rule review](evidence/qfl-output-review-r87/README.md) records partial-front losses and a known-corner rematch from 2.43 to 15.26 px that complete-pair totals conceal. The [case ledger](evidence/qfl-case-audit-r87/README.md) preserves the original 654-front result and a separate current-reference replay. This is completed cached analysis, with no new training or inference.
+
 **Start here:** the [current research decision](research-next-step-r86.md) explains why the next experiment changes native classification strength while retaining full-image inference. The [seed-46](../../notebooks/baomai_classification_gain_r85_seed46.ipynb) and [seed-47](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) notebooks are now delivered with immutable executable source. The [notebook guide](experiments.md#next-training-comparison-native-classification-strength) gives the run order and validation limits. There is no new training result.
 
 **Manuscript recovered:** the latest saved Word report already contained Sections 7.16–7.18 on current proposals, the corner-rule transfer and score targets. Those sections, all 21 data tables, six equations and 36 references are now present in [the manuscript source](report.md). [Recovery checks](evidence/report-r86/source-recovery.json) preserve the exact source document. The [evidence-status table](research-next-step-r86.md#recovered-progress-and-evidence-status) identifies later results whose original return archives are missing from the published tree.
@@ -70,6 +72,10 @@ All three local-model training returns are complete. [RGB and hint heatmap model
 
 | File | Purpose |
 | --- | --- |
+| [QFL case and loss research](research-qfl-cases-r87.md) | Exact recovered, missed, duplicate and other-extra cases, five primary sources and conditional loss hypotheses |
+| [QFL case evidence](evidence/qfl-case-audit-r87/README.md) | Archived output reconstruction, original-image casebook provenance and current-reference sensitivity |
+| [QFL output-rule review](evidence/qfl-output-review-r87/README.md) | Identical native/QFL rules, individual known corners, case losses and a necessary confidence-separation bound |
+| [Fixed-target gradient probe](../../scripts/probe_qfl_gradient_r87.py) | Analytic derivatives, finite-difference checks and an illustrative negative-term plot without model execution |
 | [Report](report.md) | Current explanatory manuscript |
 | [Requirements](requirements.md) | Supplied report requirements and their implementation |
 | [Bibliography](bibliography-fyp-i.json) | External references in IEEE first-citation order |
