@@ -2,9 +2,9 @@
 
 29 November 2026, Asia/Hong_Kong.
 
-**Status: notebook prepared, source published, CPU implementation checks passed. The GPU trial and both full training arms have not run. No recognition gain is claimed.**
+**Status: completed. The PR159 T4 return passed independent execution-contract and numerical checks. [Full results and case interpretation](branch-schedule-results-r76.md) report two fewer misses, five fewer extras and three fewer five-pixel complete-pair successes. All complete pairs remain within ten pixels. No model is promoted.**
 
-This is the single next GPU experiment. The [current assignment diagnostic](current-assignment-results-r74.md) and [prediction-head comparison](evidence/current-heads-r75/results.md) are already complete. Cropped inference is not part of this protocol.
+This page preserves the completed experiment's question, protocol and original run instructions. The [notebook guide](experiments.md) identifies the separate second-seed replication as the next run. The [current assignment diagnostic](current-assignment-results-r74.md) and [prediction-head comparison](evidence/current-heads-r75/results.md) are already complete. Cropped inference is not part of this protocol.
 
 ## Question and decision
 
@@ -52,9 +52,9 @@ The [CPU guard](evidence/branch-schedule-r76/cpu-guard.json) uses two real train
 
 The [independent contract review](evidence/branch-schedule-r76/independent-contract-review.json) verifies native criterion routing and EMA timing, independently reconstructs all sixty arm/epoch weights, and checks all 314 staged training/validation label files against the immutable earlier archive. A cached identical-arm scoring check produces no false gains or losses across all four references. [Prepublication validation](evidence/branch-schedule-r76/prepublication-validation.json) and the [frozen protocol](evidence/branch-schedule-r76/protocol.json) preserve the exact implementation scope.
 
-These checks establish code behavior and input control. They do not replace the pending GPU trial or full paired training.
+These pre-execution checks establish code behavior and input control. The later [return evidence](evidence/branch-schedule-r76-return/README.md) independently verifies the completed resource trial, both training arms and all saved recognition outcomes.
 
-## How the result will be judged
+## Prespecified result interpretation
 
 The fresh native arm is the comparator. We will retain all paired gains and losses, including partial fronts, rather than accept an aggregate improvement that hides a lost category. Lower extras and duplicates with preserved or improved recall and corner performance would support the candidate. Mixed outcomes will be reported as a trade-off, with no automatic promotion. Older-reference outcomes remain visible.
 

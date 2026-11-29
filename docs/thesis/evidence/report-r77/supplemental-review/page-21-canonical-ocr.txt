@@ -1,0 +1,45 @@
+7.11 Effect of branch training weights
+
+Table 12 compares a fresh native-training control with the constant-weight candidate. Both use
+the same inference procedure. This isolates the training intervention from the prediction-head
+change in Section 7.10.
+
+Table 12. Branch-weight training comparison on the corrected 658-front reference. Each corner column counts
+successes among 583 complete pairs. Duplicates are included in extras.
+
+Within5 Within 10
+
+Training weights and output Misses Extras Duplicates nis pees
+Native decay, original 18 51 15 571 582
+Native decay, averaged 18 51 15 573 583
+Constant, original 16 46 12 568 582
+Constant, averaged 16 46 12 570 583
+
+The candidate recovers two partial fronts without losing an existing match. One recovered front
+has one known corner, with an error of 8.68 pixels. The other has no known corners, so its
+recovery establishes detection coverage without a corner-accuracy claim. Extras fall by five,
+including three duplicates. Neither arm returns outputs on the three empty photographs.
+
+With averaging, two complete pairs gain five-pixel success and five lose it. All seven retain
+matched boxes, accepted endpoints and unambiguous reflected-view partners. Their changed
+outcomes come from coordinates crossing the tolerance. Across all 583 complete pairs, mean
+maximum-corner error improves slightly from 2.120 to 2.112 pixels, while every pair remains
+within ten pixels. The small average improvement does not overturn the loss at the declared five-
+pixel threshold.
+
+Under supplied and earlier fixed annotations, detection coverage is unchanged, extras fall by
+three, and averaged five- and ten-pixel successes decrease by five and one respectively. The
+candidate therefore offers a detection—tolerance trade-off on the corrected reference. It is retained
+for a second paired training comparison, with the established model remaining the reference
+method.
+
+8 Discussions
+
+8.1 Findings and interpretation
+
+At the declared operating point, the proposed method improves detection and corner accuracy
+over the supplied model under the reviewed reference. Later comparisons reveal different trade-
+offs. Focal weighting finds more fronts but adds extras. Reviewed-label training improves several
+measures while adding duplicates.
+
+21

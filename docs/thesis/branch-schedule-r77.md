@@ -3,8 +3,11 @@
 ## Status and purpose
 
 **Prepared; no R77 training, fresh inference or accuracy results exist yet.**
-The source pin remains pending publication. The final four-cell GPU notebook
-will be generated only after its source files have an immutable commit.
+The four-cell GPU notebook is pinned to the published source commit
+`4587a24b1b94d8668f2665a6a26a73e29b57d293`. All code cells are unexecuted.
+The positive source-identity gate and derived-plan check passed in a clean,
+isolated checkout of that commit. The notebook exactly matches its published
+builder. These checks do not run the native tensor guard or training.
 
 R76's independently replayed primary two-view results showed a tradeoff:
 the constant-one2many arm reduced missed fronts from 18 to 16, unmatched
@@ -86,16 +89,18 @@ The current environment has no torch; native losses, gradients, training and
 inference have **not** been tested here. The receipt distinguishes those
 unexecuted gates from the checks that passed.
 
-After source publication, generate the notebook with the actual commit:
+Regenerate the published notebook with its fixed commit:
 
 ```bash
 python -B scripts/build_branch_schedule_r77_notebook.py \
-  --source-commit PUBLISHED_R77_SOURCE_COMMIT \
+  --source-commit 4587a24b1b94d8668f2665a6a26a73e29b57d293 \
   --output notebooks/baomai_branch_schedule_r77.ipynb
 ```
 
 The builder compares its source closure and protocol against that commit's
-Git objects before saving. A placeholder cannot produce a runnable artifact.
+Git objects before saving. The historical prepublication receipt remains
+unchanged; `published-notebook-validation.json` records the subsequent positive
+source check, derived plan, source hashes and final notebook hash.
 Set a distinct `BAOMAI_BRANCH_REPLICATION_BASE` if retaining notebook work
 across sessions, then choose a GPU runtime and run all four cells. Incomplete
 or different existing runs are preserved rather than silently resumed.

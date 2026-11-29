@@ -27,3 +27,10 @@ R55 applies finite-coordinate, original-bounds and both-endpoint-score checks to
 The [figure data](../figures/figure-data-r56.json) retain all plotted numerators, denominators, case identities and provenance. The [figure guide](../figures/captions-r56.md) explains reproduction.
 
 [flip-bootstrap-r56.json](../flip-bootstrap-r56.json) records actual execution of the R56 notebook's first two cells against a fresh published source checkout. It is implementation/preflight evidence, not model recognition evidence.
+
+
+## Completed branch-weight return and prepared second seed
+
+The [R76 return evidence](branch-schedule-r76-return/README.md) binds PR159, verifies the execution contract and independently reproduces all four references. Nine original-pixel panels support the two detection recoveries and seven five-pixel corner changes. The complete result archive and wrapped checkpoints remain at the immutable return commit.
+
+The [R77 protocol and notebook guide](../branch-schedule-r77.md) fixes one further paired seed, 47. [Implementation and published-source checks](branch-schedule-r77/) are complete. R77's native guard, GPU trial, training and inference remain unexecuted. [Current report validation](../report-validation-fyp-i.json) preserves all 421 earlier scientific bindings and records separate evidence for the new findings and final document.

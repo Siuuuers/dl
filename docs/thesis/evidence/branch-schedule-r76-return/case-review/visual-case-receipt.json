@@ -1,0 +1,453 @@
+{
+  "schema": "r76-focused-original-pixel-visual-review-v1",
+  "status": "completed",
+  "reviewed_utc": "2026-11-29T04:57:07.051618+00:00",
+  "review_method": "Each of nine full-resolution case panels opened with view_image; context crops and corner enlargements use unchanged original raster values with nearest-neighbour display. Frozen reference, original predictions, averaged coordinates, reflected partner, and error vectors are shown.",
+  "evidence_zip_sha256": "fa9a376ff42a457b1c3d7147f2c1a90dbce9e9e3585234c53bd95aed3cf1581d",
+  "source_return_commit": "31cad55b89772ac4ca4ad46e63b0c1655b6ce022",
+  "image_identity_receipt": {
+    "path": "/workspace/scratch/feca962dcc27/r76-case-review/image-identities.json",
+    "sha256": "a7182b5140ecf793b7624b584d2847e38a275ad810dea73dc8fa5b53834b5fa3"
+  },
+  "case_data": {
+    "path": "/workspace/scratch/feca962dcc27/r76-case-review/case-data.json",
+    "sha256": "7a2bd57db0ada3cb6ab7780db751f22629f5423f432a06ed6af79cd6dda13901"
+  },
+  "panel_builder": {
+    "path": "/workspace/scratch/feca962dcc27/r76-case-review/build_case_panels.py",
+    "sha256": "fe619ea1202e6adb1bbc9bb2832d0d8c163b91c8aedb386badb5dc0dcc143c0e"
+  },
+  "images_verified": 4,
+  "panels_visually_reviewed": 9,
+  "annotations_modified": false,
+  "new_model_forwards": 0,
+  "new_optimizer_updates": 0,
+  "association_summary_for_seven_complete_pair_switches": {
+    "associations": 14,
+    "all_unique_in_both_directions": true,
+    "minimum_selected_partner_iou": 0.8934226741309746,
+    "maximum_selected_partner_iou": 0.983082930173974,
+    "maximum_next_best_partner_iou": 0.22947058617613186,
+    "visible_wrong_neighbour_associations_observed": 0,
+    "interpretation": "These selected changes are consistent with within-cassette corner-regression and view-averaging differences. Unique/high-overlap box associations plus visual review provide no evidence of wrong-neighbour pairing here; this does not prove all associations in the dataset are correct."
+  },
+  "scope_limits": [
+    "No raw pre-confidence/pre-native-NMS candidate pool was returned. Score crossing and native suppression causation cannot be established.",
+    "Reference labels remain frozen. Nearest-reference overlap is descriptive; it is not an inference-time identity test.",
+    "The seven selected switches are a retrospective, threshold-selected case review and are not an unbiased estimate of all corner errors.",
+    "Averaging retains detection boxes, detection scores and corner acceptance scores. It cannot explain the two recovered detection counts.",
+    "Below-cutoff and pre-native-suppression outputs are absent, so neither recovery can be assigned a score-crossing or geometry cause from this return.",
+    "Five-pixel switches near the boundary are reported under frozen labels; label uncertainty and cross-seed variability were not measured in this review."
+  ],
+  "cases": [
+    {
+      "case": "new_000008/R007",
+      "kind": "recovered detection",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000008-R007.png",
+        "sha256": "9525dceb75e4ef45296f8310c2a787799c4909b0547053868a3c98cabd047d8b",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "The target is clipped by the top and right image boundaries. The known lower-left corner is visible near the thin frontal rim; the right physical corner is outside the photograph.",
+      "interpretation": "The constant arm returns a matching box, but its known left-corner error is 8.6756 pixels. The right predicted point lies at x=1280 and is outside the accepted image domain, so the original_pair_unavailable rule correctly prevents averaging. The native arm has only negligible overlap from a neighbouring front, not a comparable returned hypothesis for this target.",
+      "mechanism_status": "Cannot distinguish improved candidate geometry, confidence crossing, or native-suppression changes because no pre-filter candidate pool is returned.",
+      "native_max_returned_reference_iou": 0.00654375000596983,
+      "candidate_score": 0.3411623239517212,
+      "candidate_reference_iou": 0.6411955099905163,
+      "candidate_score_margin_above_cutoff": 0.09116232395172119,
+      "known_corner_count": 1,
+      "candidate_known_corner_errors": [
+        {
+          "slot": "left",
+          "reference_available": true,
+          "predicted_point_accepted": true,
+          "dx": -8.2376708984375,
+          "dy": 2.7215309141466406,
+          "distance": 8.67559521575436
+        },
+        {
+          "slot": "right",
+          "reference_available": false,
+          "predicted_point_accepted": false,
+          "dx": null,
+          "dy": null,
+          "distance": null
+        }
+      ]
+    },
+    {
+      "case": "new_000010/R032",
+      "kind": "recovered detection",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000010-R032.png",
+        "sha256": "a3f5233009cf4ceaeed6d8dfc7e1b085f8710592a63a7893628962d3b70f933a",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "The cassette front is largely occluded by the gripper. The frozen reference provides a box but neither physical lower corner.",
+      "interpretation": "The constant arm returns a box with IoU 0.8788 and score 0.25936. Its score is only 0.00936 above the fixed cutoff, but that does not establish that the native arm had the same candidate below cutoff. No native returned box overlaps this reference. Predicted/averaged points have no reference corner targets here and cannot be counted as accurate physical corners.",
+      "mechanism_status": "Observed gain is a new retained detection. No same-object native box exists in this archive for an extent-versus-score comparison.",
+      "native_max_returned_reference_iou": 0.0,
+      "candidate_score": 0.25935813784599304,
+      "candidate_reference_iou": 0.8787990718389457,
+      "candidate_score_margin_above_cutoff": 0.009358137845993042,
+      "known_corner_count": 0,
+      "candidate_known_corner_errors": [
+        {
+          "slot": "left",
+          "reference_available": false,
+          "predicted_point_accepted": true,
+          "dx": null,
+          "dy": null,
+          "distance": null
+        },
+        {
+          "slot": "right",
+          "reference_available": false,
+          "predicted_point_accepted": true,
+          "dx": null,
+          "dy": null,
+          "distance": null
+        }
+      ]
+    },
+    {
+      "case": "new_000008/R004",
+      "kind": "five-pixel gain",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000008-R004.png",
+        "sha256": "6acbfce49d857cb6c1eded59de204b81d5f5c4d32f5a5f975ccee3aae5c3455c",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "Both arms and both view partners stay on the same broad cassette front; the limiting error is at its lower-left corner.",
+      "interpretation": "The constant arm moves the averaged left estimate closer horizontally: maximum error 5.1636 to 4.2359 pixels. Its original-view estimate also improves, from 5.8788 to 4.6490. Averaging helps both arms in this case.",
+      "association_assessment": "No visible wrong-neighbour association; each partner is uniquely eligible and overlaps the same frozen reference most strongly.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 5.878825547549326,
+          "two_view": 5.163645153312182
+        },
+        "constant_many": {
+          "original": 4.649006552454483,
+          "two_view": 4.235882535453069
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "left",
+        "constant_many": "left"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.9701101213949387,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.22109941246768894,
+          "partner_nearest_reference": "R004"
+        },
+        "constant_many": {
+          "partner_iou": 0.9527064796721451,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.22947058617613186,
+          "partner_nearest_reference": "R004"
+        }
+      }
+    },
+    {
+      "case": "new_000010/R002",
+      "kind": "five-pixel gain",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000010-R002.png",
+        "sha256": "18b64386fbdc4c0a483ed9b50f2edb53d99e2ed0306d682036e9997f709391d8",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "All estimates remain on the same front. The right-corner predictions lie inward along the same lower edge, rather than on the cassette above or below.",
+      "interpretation": "Both original-view pairs pass five pixels (4.5040 and 3.8493). Averaging pulls the right point farther inward in both arms; native crosses to 5.5215 while constant remains at 4.7049. This gain is not evidence that averaging improved this particular pair.",
+      "association_assessment": "The reflected partner is the correct visible cassette, with a large overlap margin over other partners; the error is within the same target.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 4.503975432431468,
+          "two_view": 5.521516091073935
+        },
+        "constant_many": {
+          "original": 3.849314349015171,
+          "two_view": 4.7048617369994625
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "right",
+        "constant_many": "right"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.9623894727510367,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.16684154084375846,
+          "partner_nearest_reference": "R002"
+        },
+        "constant_many": {
+          "partner_iou": 0.9650881010627411,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.16476016695506734,
+          "partner_nearest_reference": "R002"
+        }
+      }
+    },
+    {
+      "case": "new_000008/R005",
+      "kind": "five-pixel loss",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000008-R005.png",
+        "sha256": "676a058e7329f06ba7aefa6f4333c119f2744574b59dd772a78f1acb0ecb0619",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "This front reaches the top boundary. Original and reflected estimates disagree along its lower-left rim while remaining on the same cassette.",
+      "interpretation": "The candidate original pair is better (3.7107 versus 4.3015), but averaging shifts its left point too far left/up: 5.1006 versus native 4.5849. Averaging improves the right point while making the left point limiting.",
+      "association_assessment": "No visible wrong-neighbour association. Reflected left-corner error is 7.5410 pixels for constant and 7.2406 for native, despite unambiguous box partners.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 4.30147906596668,
+          "two_view": 4.584853689396212
+        },
+        "constant_many": {
+          "original": 3.710744469616654,
+          "two_view": 5.10059912574051
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "left",
+        "constant_many": "left"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.8955948412021189,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.19715601911712832,
+          "partner_nearest_reference": "R005"
+        },
+        "constant_many": {
+          "partner_iou": 0.8934226741309746,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.19649335306348595,
+          "partner_nearest_reference": "R005"
+        }
+      }
+    },
+    {
+      "case": "new_000008/R006",
+      "kind": "five-pixel loss",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000008-R006.png",
+        "sha256": "a8c3663c88357aaf8389a105a9e7f13a7851ab121960ad97627c931ef7386196",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "Both arms identify the same front directly below R005. The limiting lower-left corner estimates are down and left of the frozen point.",
+      "interpretation": "Both original-view pairs fail five pixels (6.4351 native, 6.1559 constant). Averaging improves both, but only native passes: 4.6055 versus 5.1939. The constant reflected left estimate is less accurate than the native reflected estimate, reducing the benefit of averaging.",
+      "association_assessment": "Both unique reflected partners remain on R006; there is no visible switch to the upper or lower cassette.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 6.435051242321495,
+          "two_view": 4.605499281605788
+        },
+        "constant_many": {
+          "original": 6.155931927040265,
+          "two_view": 5.193908236893291
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "left",
+        "constant_many": "left"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.9468521893127544,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.18467631193447095,
+          "partner_nearest_reference": "R006"
+        },
+        "constant_many": {
+          "partner_iou": 0.9483704097771777,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.18476092410739353,
+          "partner_nearest_reference": "R006"
+        }
+      }
+    },
+    {
+      "case": "new_000008/R032",
+      "kind": "five-pixel loss",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000008-R032.png",
+        "sha256": "3779979ad61aee4c20eb543a889c042eb8d4fb32ba6f88d48d4893befe9e5b70",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "The limiting right points lie slightly beyond the same blurred/rounded lower-right rim; none jumps to a neighbouring cassette.",
+      "interpretation": "The constant arm is already just outside five pixels in the original view (5.0879 versus native 4.6377). Averaging raises both errors slightly to 5.3267 and 4.9361. The final difference is about 0.39 pixels, dominated by horizontal position.",
+      "association_assessment": "Unique partners with IoU above 0.975; all original and reflected boxes have R032 as greatest-overlap reference.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 4.637727804020235,
+          "two_view": 4.93612647314734
+        },
+        "constant_many": {
+          "original": 5.0878615034355885,
+          "two_view": 5.3266648826103085
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "right",
+        "constant_many": "right"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.9759113255682874,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.16328147417756048,
+          "partner_nearest_reference": "R032"
+        },
+        "constant_many": {
+          "partner_iou": 0.983082930173974,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.15998027441181686,
+          "partner_nearest_reference": "R032"
+        }
+      }
+    },
+    {
+      "case": "new_000055/R020",
+      "kind": "five-pixel loss",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000055-R020.png",
+        "sha256": "29a5aada2dad98f67d11e74c3a889c3e67f1ed82d7457d06f2bbc9fddc44c752",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "A shallow front at the top edge has a limiting lower-right point near a sloping/rounded rim.",
+      "interpretation": "The constant box has better reference IoU (0.9375 versus 0.8901), yet its right-corner estimate is worse. Averaging reduces constant maximum error from 5.8586 to 5.5499 but does not restore the five-pixel success; native changes from 3.6157 to 4.4832 and remains successful.",
+      "association_assessment": "Both partners remain on the same shallow front. Better box overlap does not establish better corner location.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 3.6157222781492946,
+          "two_view": 4.483169881322133
+        },
+        "constant_many": {
+          "original": 5.858588875923688,
+          "two_view": 5.5498638196735115
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "right",
+        "constant_many": "right"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.9466021730926556,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.21929280537202517,
+          "partner_nearest_reference": "R020"
+        },
+        "constant_many": {
+          "partner_iou": 0.8966984104198381,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.20210925981277847,
+          "partner_nearest_reference": "R020"
+        }
+      }
+    },
+    {
+      "case": "new_000059/R001",
+      "kind": "five-pixel loss",
+      "status": "visually_inspected",
+      "panel": {
+        "path": "/workspace/scratch/feca962dcc27/r76-case-review/panels/new_000059-R001.png",
+        "sha256": "471b3e1b20c09c0d4282156a10b2fe88f037a9b34690299101773181ff252600",
+        "dimensions": [
+          2000,
+          1125
+        ]
+      },
+      "reference_unchanged": true,
+      "physical_observation": "The front lies near the top of the image. Limiting left estimates are shifted along the same rim, with little vertical displacement.",
+      "interpretation": "Both original-view pairs pass (4.9705 and 4.6675). Averaging changes native to 4.998183 and constant to 5.402342. Native is only 0.001817 pixels inside the fixed threshold; preserve the exact count while avoiding an interpretation of a large physical difference.",
+      "association_assessment": "Both associations are unique and on the same cassette. The visible change is a small corner displacement, not a wrong-neighbour pair.",
+      "maximum_errors_px": {
+        "native_decay": {
+          "original": 4.9704882612279135,
+          "two_view": 4.998183056043805
+        },
+        "constant_many": {
+          "original": 4.667484305742674,
+          "two_view": 5.402341872676071
+        }
+      },
+      "limiting_corners": {
+        "native_decay": "left",
+        "constant_many": "left"
+      },
+      "association_checks": {
+        "native_decay": {
+          "partner_iou": 0.9815976280564166,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.1784177642703365,
+          "partner_nearest_reference": "R001"
+        },
+        "constant_many": {
+          "partner_iou": 0.9785123241703909,
+          "eligible_original": 1,
+          "eligible_reflected": 1,
+          "next_best_partner_iou": 0.17458061085521162,
+          "partner_nearest_reference": "R001"
+        }
+      }
+    }
+  ]
+}
