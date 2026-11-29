@@ -1,0 +1,72 @@
+{
+  "additional_identity_requirement": "Record every recovered, lost or rematched front and every changed known corner. Aggregate success alone cannot hide an individual loss.",
+  "annotation_changes": 0,
+  "automatic_promotion": false,
+  "baseline_gate": "All 16 cached identity reference/checkpoint measurements, 320 image scores and 10568 target cases must replay exactly before selection.",
+  "cached_files_sha256": {
+    "docs/thesis/evidence/spatial-value-probe-r81-return/native-predictions.json.gz": "2f1eee6f77ae9ce218844185672930f5fcf7d22ca0d2d1c238de24f07d096e68",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/replay-details.json.gz": "209e934dbd11b6ed5064d117f421d1fa33a0fffb2ab0b5799d9ca846e785fab5",
+    "docs/thesis/evidence/spatial-value-probe-r81-return/summary.json": "ab941667bced36168bd558a6bc4236da590298c902483058a8b20c9120a1e60a"
+  },
+  "checkpoints": [
+    "r76_native_decay",
+    "r76_constant_many",
+    "r77_native_decay",
+    "r77_constant_many"
+  ],
+  "fresh_matching": true,
+  "joint_rule": "No increase in misses/extras/duplicates or decrease in either complete-pair success count, with at least one improvement, relative to the same checkpoint identity.",
+  "limits": [
+    "Related checkpoints and reused development photographs do not supply independent capture evidence.",
+    "Predicted-corner agreement can be shared error and can suppress a different partial front.",
+    "Reference boxes only score the selected outputs and never choose runtime removals.",
+    "This is a transfer test of an existing rule, not a new RMPE implementation or learned pose distance."
+  ],
+  "metrics": [
+    "misses",
+    "extras",
+    "duplicate subset",
+    "other extras",
+    "known-corner outcomes",
+    "complete pairs within 5 and 10 pixels"
+  ],
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "purpose": "Test whether a previously measured corner-agreement suppression tradeoff transfers to four later fixed checkpoints.",
+  "references": {
+    "counts": {
+      "frozen666": 666,
+      "r50": 654,
+      "r73": 658,
+      "supplied664": 664
+    },
+    "primary": "r73",
+    "sensitivity": [
+      "r50",
+      "supplied664",
+      "frozen666"
+    ]
+  },
+  "schema": "current-corner-rule-r82-protocol-v1",
+  "selection_time": "The entire historical R69 rule and its three variants are fixed before any current-four selection outcome is calculated.",
+  "selector": {
+    "all_four_predicted_corners_accepted": true,
+    "box_iou_strictly_above": 0.6,
+    "coordinates_scores_and_accepted_point_rules": "unchanged",
+    "corner_bounds": "finite, 0 <= x < 1280, 0 <= y < 720",
+    "corner_confidence_at_least": 0.5,
+    "implementation": "scripts/analyze_corner_suppression_r69.py:select",
+    "maximum_corresponding_corner_distance_at_most_px": 5.0,
+    "rank": "descending object confidence, original index to break equal scores",
+    "same_class": true,
+    "survivor_order": "original completed-output order"
+  },
+  "source_outputs": "R81 identity, completed two_view outputs. No global/local intensity treatment is selected.",
+  "threshold_searches": 0,
+  "trace_gate": "The separate R82 trace archive, inventory, source commit, four checkpoint hashes, 80 original calls, zero setup forwards and all 80 exact native-record controls must verify. Bind the archive and baseline-gate hashes before the companion comparison.",
+  "variants": [
+    "unchanged",
+    "additional_nms_060",
+    "corner_qualified_nms_060"
+  ]
+}
