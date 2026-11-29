@@ -1,0 +1,39 @@
+corner term's contribution. A separate inference trace follows all candidate boxes through
+confidence filtering and suppression to locate the remaining misses.
+Output comparisons test three ways to remove extras: require a reflected partner, add suppression
+above IoU 0.60, or add suppression above 0.50. A separate test adds reflected detections without
+a mutual box partner, then applies the usual suppression above 0.70. Added detections retain their
+own comers and scores and can suppress an original detection.
+A further rule uses corner agreement to guide removal. RMPE compares estimated human poses
+to suppress repeated detections [17]. The cassette rule removes a lower-scoring output only when
+box IoU exceeds 0.60, both outputs have two accepted corners, and each pair of corresponding
+corners is at most five pixels apart. It uses Equation (1) for box overlap and the distance
+calculation in Equation (3) between predictions. The thresholds were fixed before the
+comparison. Every output rule uses predictions alone and is evaluated by fresh matching to the
+annotations.
+AutoFocus identifies false detections caused by objects cut at crop boundaries [18]. A fixed
+cassette comparison adds two overlapping full-height crops, first at their original scale and then
+enlarged. Boxes within one pixel of an artificial cut are rejected. Valid crop coordinates are
+mapped back to the photograph, and score-ranked suppression selects complete box-and-corner
+records from the pooled predictions. This tests local image presentation while keeping the
+detector fixed.
+A targeted variant requests a crop around a group containing a removal proposed by the corner
+rule. The crop can approve removal only when exactly one local detection overlaps either original
+box, overlaps both sufficiently and agrees with both comer pairs. Surviving full-image
+coordinates are retained. Appendix 11.2 records the crop and agreement settings.
+A final frozen comparison selects either trained prediction head from the same checkpoint.
+YOLOv10 uses one-to-many supervision during training and a one-to-one head for inference
+[19]. Here, a fresh CPU comparison evaluates both native pose heads from shared unfused
+forwards of the original and reflected image tensors. One-to-many predictions receive ordinary
+suppression, while one-to-one predictions use the native top-300 selection. Both retain the same
+subsequent suppression, box association and corner averaging, so the comparison changes only
+the native prediction path.
+6 Simulation Results
+A numerical check asks whether the heatmap grid can represent corners accurately enough for the
+five-pixel criterion. A 64 by 64 map on a 256 by 256 canvas spaces grid locations four canvas
+pixels apart. For every matched complete target, ideal Gaussian heatmaps centred on the
+reference corners pass through the same crop and decoder as learned outputs. The decoder selects
+the highest valid response, shifts it by a quarter cell towards larger neighbouring responses in
+each direction and converts it back using the actual rounded resize scales.
+
+11

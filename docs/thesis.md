@@ -2,9 +2,9 @@
 
 Updated 29 November 2026, Asia/Hong_Kong.
 
-**Latest completed work:** the [paired branch-weight experiment](thesis/branch-schedule-results-r76.md) returned in PR159 and passed independent execution and numerical checks. Under the corrected reference, keeping the one-to-many weight constant reduces misses from 18 to 16, extras from 51 to 46 and duplicates from 15 to 12. Averaged five-pixel successes fall from 573 to 570 of 583, while all 583 stay within ten pixels. Nine original-pixel case panels explain the two recoveries and seven strict-tolerance changes.
+**Latest completed work:** the [second paired branch-weight experiment](thesis/branch-schedule-results-r77.md) returned in PR160 and passed independent execution and numerical checks. Constant weighting reduces duplicates by three in both seeds, but the miss and five-pixel effects reverse. In seed 47, misses rise from 15 to 16 and extras fall from 54 to 52. The [completed size and brightness analysis](thesis/size-brightness-r78.md) separates partial-front groups and repeatedly overwide extra boxes.
 
-**Next experiment:** [repeat the same two arms with predeclared seed 47](thesis/branch-schedule-r77.md). The [research decision](thesis/research-branch-replication-r77.md) explains why this limited replication comes before another loss change. The initializer, labels, recipe, final-epoch selection and inference remain fixed. The [notebook guide](thesis/experiments.md) identifies the single next GPU run and its execution status. No model has been promoted.
+**Next experiment:** a [fixed-checkpoint intensity probe](thesis/intensity-probe-r78.md) compares digital pixel gains of 0.8, 1.0 and 1.2 across all four returned checkpoints. Identity controls precede interpretation, with existing full-image detection and corner rules retained. This requires inference only. The [notebook guide](thesis/experiments.md) identifies the single next GPU run. No model has been promoted.
 
 Start with the **[thesis folder](thesis/README.md)** and **[current report](thesis/report.md)**. The report explains the task for undergraduate Electronic Engineering readers, compares with the original supplied baomai model, and cites external academic or professional sources. Acknowledgements are omitted.
 

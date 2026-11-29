@@ -2,12 +2,13 @@
 
 ## Status and purpose
 
-**Prepared; no R77 training, fresh inference or accuracy results exist yet.**
-The four-cell GPU notebook is pinned to the published source commit
-`4587a24b1b94d8668f2665a6a26a73e29b57d293`. All code cells are unexecuted.
-The positive source-identity gate and derived-plan check passed in a clean,
-isolated checkout of that commit. The notebook exactly matches its published
-builder. These checks do not run the native tensor guard or training.
+**Completed in [PR160](https://github.com/Siuuuers/dl/pull/160).** The [independent result audit](branch-schedule-results-r77.md) verifies the execution contract, checkpoint bytes and saved predictions. Seed 47 gives 15→16 misses, 54→52 extras and 14→11 duplicates, with averaged five-pixel successes 571→573 of 583 and all 583 within ten pixels. Duplicate reduction repeats across the two seeds, but the miss and five-pixel effects reverse. The established schedule remains the control.
+
+The four-cell notebook remains pinned to published source
+`4587a24b1b94d8668f2665a6a26a73e29b57d293` for optional reproduction.
+Its repository cells are intentionally unexecuted. The returned execution,
+rather than those notebook cell states, supplies the completed results.
+The original preparation and protocol details below remain the run guide.
 
 R76's independently replayed primary two-view results showed a tradeoff:
 the constant-one2many arm reduced missed fronts from 18 to 16, unmatched
