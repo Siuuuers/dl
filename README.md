@@ -1,16 +1,16 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：分類強度 seed 46 結果與 QFL 案例研究
+## 目前入口：分類強度兩組結果與後續 QFL 研究
 
-**2026-11-30：分類強度 seed 46 已回傳並完成重播驗證。** [PR163 結果分析](docs/thesis/classification-gain-results-r88.md)顯示原生分類係數由 `0.5` 增至 `1.0`，漏檢由 18 降至 17、額外輸出由 50 降至 48，重複仍為 13，但雙視角五像素雙角點成功數由 572 降至 570。相同的[既有角點一致抑制規則](docs/thesis/evidence/classification-review-r88/README.md)分別再移除控制組六個與候選組三個額外輸出，保留各自所有配對及已知角點結果，最後額外輸出為 44 與 45。[後續研究](docs/thesis/research-next-methods-r88.md)保留固定 QFL 目標診斷的條件式方案。seed 47 仍在執行，本輪不選定較大的分類係數，也沒有啟動另一輪訓練。
+**2026-11-30：分類強度 seed 46 與 47 均已回傳並完成重播驗證。** [PR164 與兩組比較](docs/thesis/classification-gain-results-r89.md)顯示 seed 47 的分類係數由 `0.5` 增至 `1.0`，漏檢由 15 增至 16，額外輸出維持 54，重複維持 14，雙視角五像素雙角點成功數由 571 增至 574。漏檢與角點方向和 seed 46 相反，且局部正面失去兩個已知角點成功。相同的[既有角點一致抑制規則](docs/thesis/evidence/classification-review-r89/README.md)在兩個 seed 47 模型各移除七個額外輸出，保留各自全部配對與已知角點結果。[後續研究](docs/thesis/research-next-methods-r89.md)區分分類目標與物件唯一性，提出僅對原生背景使用 BCE/QFL 混合的條件式假設，並完成[純量梯度驗證](docs/thesis/evidence/background-floor-r89/README.md)。沒有選定較大的分類係數，也沒有啟動新訓練。
 
 **2026-11-29：[QFL 漏檢、重複與其他未配對研究](docs/thesis/research-qfl-cases-r87.md)已完成。** 六個找回的正面原本都有低於門檻的原生模型候選框。固定輸出只提高分數門檻，最多可先移除六個額外輸出（含三個重複），再高便會失去其中一個找回案例。相同的既有抑制規則下，QFL 都比其配對控制少漏檢、但多額外輸出。新的[完整案例帳本](docs/thesis/evidence/qfl-case-audit-r87/README.md)及[輸出規則重播](docs/thesis/evidence/qfl-output-review-r87/README.md)也記錄局部正面角點被重新配對後由 2.43 惡化到 15.26 像素的隱藏代價。這次只重播已保存結果及驗證損失公式，沒有新增訓練或模型推論。論文保留所有原表和公式，並補入上述結果與第 37 項文獻。
 
 **2026-11-29：[下一步研究與證據狀態](docs/thesis/research-next-step-r86.md)**整理 R81–R85 的最新進度。新版 Word 報告已包含四個模型的候選階段、角點篩選及分類梯度結果，比先前 GitHub 稿件更新。現在已將全文、21 張表、6 個可編輯公式及 36 項引用同步回[報告來源](docs/thesis/report.md)。原始回傳未隨稿件保存的部分，在研究筆記中分開標示，沒有把文字恢復當成重新驗證實驗。
 
-**既有原生分類係數 `0.5 → 1.0` 配對：seed 46 已完成，seed 47 執行中。** [seed 46 notebook](notebooks/baomai_classification_gain_r85_seed46.ipynb) 與 [seed 47 notebook](notebooks/baomai_classification_gain_r85_seed47.ipynb)保留原固定來源與各自控制組。第一個 seed 無需重跑。兩份均保留相同資料、30 輪訓練及全圖推論。[操作、結果與驗證](docs/thesis/experiments.md#next-training-comparison-native-classification-strength)。
+**既有原生分類係數 `0.5 → 1.0` 配對：seed 46 與 47 均已完成，無需重跑。** [seed 46 notebook](notebooks/baomai_classification_gain_r85_seed46.ipynb) 與 [seed 47 notebook](notebooks/baomai_classification_gain_r85_seed47.ipynb)保留原固定來源與各自控制組，供重現之用。兩份均採相同資料、30 輪訓練及全圖推論。[操作、結果與驗證](docs/thesis/experiments.md#next-training-comparison-native-classification-strength)。
 
-目前四個控制組有 15–18 個漏檢、46–54 個未配對，其中 11–15 個是重複。重複是未配對的子集。完整雙角點十像素全部通過，並不代表局部正面已全部找回。維持原圖與全圖推論，這次不新增裁切或增亮管線。
+先前分支權重比較的四個模型有 15–18 個漏檢、46–54 個未配對，其中 11–15 個是重複。重複是未配對的子集。完整雙角點十像素全部通過，並不代表局部正面已全部找回。維持原圖與全圖推論，這次不新增裁切或增亮管線。
 
 以下保留各輪歷史進度。
 

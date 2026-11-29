@@ -1,10 +1,10 @@
 # Native classification strength: prepared paired experiment
 
-**Status update, 30 November 2026:** seed 46 has returned in PR163 and is [independently analysed](classification-gain-results-r88.md). Its mixed detection/corner result does not select a winner. Seed 47 is running according to the user. The design and notebook-delivery record below remain the predeclared protocol.
+**Status update, 30 November 2026:** both predeclared pairs have returned. [Seed 46 in PR163](classification-gain-results-r88.md) and [seed 47 in PR164](classification-gain-results-r89.md) are independently replayed. Their miss and five-pixel effects reverse under the corrected reference, and duplicate totals are unchanged within both pairs. The stronger coefficient is not selected. Both notebooks remain available for reproduction, with no rerun needed. The design and notebook-delivery record below remain the original predeclared protocol.
 
 ## Ready notebooks
 
-The [seed-46 notebook](../../notebooks/baomai_classification_gain_r85_seed46.ipynb) and [seed-47 notebook](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) now deliver the four-cell workflow. Both pin executable source to `efc690a470b234c0e6acffaa2c7f986b53408dcb`. The [delivery checks](evidence/classification-gain-r85/notebook-delivery-validation.json) include exact cell-one execution from fresh source and repeat execution, all source hashes, the native recipe contrast and archived CPU-guard provenance. Cells two through four were not executed during that delivery. The subsequent seed-46 return is recorded in the status update above. Use the [run guide](experiments.md#next-training-comparison-native-classification-strength).
+The [seed-46 notebook](../../notebooks/baomai_classification_gain_r85_seed46.ipynb) and [seed-47 notebook](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) now deliver the four-cell workflow. Both pin executable source to `efc690a470b234c0e6acffaa2c7f986b53408dcb`. The [delivery checks](evidence/classification-gain-r85/notebook-delivery-validation.json) include exact cell-one execution from fresh source and repeat execution, all source hashes, the native recipe contrast and archived CPU-guard provenance. Cells two through four were not executed during that delivery. The subsequent seed-46 and seed-47 returns are recorded in the status update above. Use the [run guide](experiments.md#next-training-comparison-native-classification-strength).
 
 ## Question and rationale
 
