@@ -6,15 +6,13 @@ Department of Electronic Engineering
 
 ## 1 Abstract
 
-This project investigates tissue cassette front detection and the location of two lower corners in camera images. Closely arranged objects and partial occlusion can cause missed fronts, repeated detections and inaccurate coordinates. The work combines annotation review, adaptation of a supplied pose-estimation model and equal averaging of corner estimates from original and horizontally reflected images.
+This project investigates tissue cassette front detection and the location of two lower corners in camera images. Closely arranged objects and partial occlusion cause missed fronts, repeated detections and inaccurate coordinates. The primary aim is to reduce missed fronts, duplicate outputs and other unmatched outputs. Corner precision is a secondary measurement. The method combines annotation review, adaptation of a supplied pose-estimation model and equal averaging of original and reflected corner estimates.
 
-Against reviewed annotations on 20 development photographs, the proposed method reduces missed fronts from 34 to 18 and extra predictions from 61 to 51 relative to the untouched supplied model. Duplicate predictions remain at five. Both corners lie within five pixels for 569 of 583 complete reference pairs, compared with 555 for the supplied model. Three local corner models do not exceed this result.
+On 20 development photographs with 654 reviewed fronts, the proposed method reduces misses from 34 to 18 and extras from 61 to 51 relative to the unchanged supplied model. Duplicates remain at five. Both corners lie within five pixels for 569 of 583 complete pairs, compared with 555 for the supplied model. Three local corner models do not improve this complete-pair result.
 
-Controlled training comparisons examine what produces useful recognition. Changing the classification loss recovers six fronts but adds 34 extra predictions, with almost unchanged detection average precision. Separately, changing only the training labels on the same 137 photographs reduces misses from 47 to 15 and extras from 85 to 51 under the reviewed reference. Five-pixel successes increase from 541 to 572, while duplicates increase from six to 13. The older evaluation references favour the model trained with supplied labels.
+Controlled comparisons separate training changes. Quality Focal Loss recovers six fronts but adds 34 extras over its paired native control. Changing only training labels on 137 photographs reduces misses from 47 to 15 and extras from 85 to 51 under reviewed annotations. Older references favour supplied-label training. Classification-strength changes do not repeat their detection benefit across two paired runs.
 
-Branch-weight changes reduce duplicates across two seeds, while recall and corner effects reverse. Classification-strength effects also reverse across two paired runs, with unchanged duplicates. Intensity interventions provide no joint improvement.
-
-A fixed suppression rule combining box overlap and corner agreement removes four to seven extras from each of four later checkpoints without changing matches or measured corners. A proposal trace attributes most remaining misses to confidence rejection or inaccurate boxes. A frozen target diagnostic separates score direction from a trained improvement. The work connects reviewed annotations, output selection and score supervision to detection and corner accuracy.
+Replaying existing output rules under the corrected 658-front reference identifies a useful complete recipe. Quality Focal Loss followed by additional suppression reduces misses from 21 to 19 and extras from 48 to 41 compared with unchanged native output, with duplicates falling from four to zero. Four detections are gained and two are lost, while known-corner regressions remain visible. A frozen assignment diagnostic distinguishes background rejection, positive score targets and visible-box extent as directions for further improvement.
 
 ## 2 Table of Contents
 
@@ -55,6 +53,7 @@ A fixed suppression rule combining box overlap and corner agreement removes four
   - [7.18 Examining current score targets](#718-examining-current-score-targets)
   - [7.19 Effect of classification strength](#719-effect-of-classification-strength)
   - [7.20 Confirmation of classification strength](#720-confirmation-of-classification-strength)
+  - [7.21 Comparing recipes by detection outcomes](#721-comparing-recipes-by-detection-outcomes)
 - [8 Discussions](#8-discussions)
   - [8.1 Findings and interpretation](#81-findings-and-interpretation)
   - [8.2 Further work](#82-further-work)
@@ -204,6 +203,8 @@ Evaluation uses input size 1280, object confidence strictly above 0.25, corner c
 The supplied and proposed methods were run on all 20 photographs in the same environment using 32-bit tensors. Both views are filtered before association. The proposed method averages corners for 648 of 687 original-view detections. The local models use the same detector outputs and evaluation thresholds.
 
 The main comparisons use the 654-front reviewed annotations. Later evaluations use the 658-front extension. The appendices report results under the earlier annotation versions and give the computing settings.
+
+Method selection prioritizes missed fronts, duplicate extras and other extras. A joint detection improvement reduces at least one of these counts without increasing another under the same reference. When the counts move in opposite directions, the trade-off is reported without assigning an arbitrary numerical cost. Corner availability and coordinate errors remain secondary measurements. A decrease in five-pixel success alone does not reject a detection improvement.
 
 ### 5.5 Controlled comparisons
 
@@ -660,7 +661,28 @@ Each arm has fourteen duplicate outputs concerning twelve reference fronts, but 
 
 The fixed corner-agreement rule removes seven extras from each arm, including two and three duplicates respectively. Within each arm, every matched prediction identity and known-corner outcome is preserved under all four references. The box-only rule instead loses the accurate partial front from the control. Across both classification-strength pairs, corner agreement removes six, three, seven and seven extras from the four models without changing their matched fronts or measured corners. It leaves eleven or twelve duplicates, so visible-front extent and duplicate identity remain unresolved.
 
-Reference sensitivity remains material. Under the 654-front reviewed reference, second-pair misses stay at twelve and extras fall from 55 to 54. The same partial front is included in both reviewed references, but its right box edge changes from 620 to 615 pixels. The candidate qualifies against the wider earlier box, showing sensitivity to the visible-boundary correction. Under supplied and earlier fixed annotations, misses and extras increase and averaged five-pixel successes decrease by five in each case. Across all four trained models, thirteen extended-reference fronts remain missed and eight reference fronts retain duplicate outputs. These repeated cases identify a stable diagnostic set on the same photographs. Neither pair provides a joint recognition improvement from stronger classification, so the established coefficient is retained.
+Reference sensitivity remains material. Under the 654-front reviewed reference, second-pair misses stay at twelve and extras fall from 55 to 54. The same partial front is included in both reviewed references, but its right box edge changes from 620 to 615 pixels. The candidate qualifies against the wider earlier box, showing sensitivity to the visible-boundary correction. Under supplied and earlier fixed annotations, misses and extras increase and averaged five-pixel successes decrease by five in each case. Across all four trained models, thirteen extended-reference fronts remain missed and eight reference fronts retain duplicate outputs. These repeated cases identify a stable diagnostic set on the same photographs. The first pair improves detection counts before filtering, while the second pair loses one detection without reducing extras or duplicates. The detection benefit therefore does not repeat, independently of the five-pixel result, so the established coefficient is retained.
+
+### 7.21 Comparing recipes by detection outcomes
+
+The existing output rules are reassessed using misses, duplicates and other extras as the primary outcomes. The twelve native and Quality Focal Loss recipes are replayed against the corrected 658-front reference without changing their outputs or thresholds. Table 22 shows selected comparisons. Additional suppression acts on the already retained two-view outputs, so it is a separate stage from the model's original non-maximum suppression.
+
+Table 22. Existing output recipes under the corrected 658-front reference on the same 20 photographs. Extras include duplicates. The final column counts the remaining extras, avoiding double counting in the three primary outcomes.
+
+| Model and output rule | Misses | Extras | Duplicates | Other extras |
+| --- | ---: | ---: | ---: | ---: |
+| Native, unchanged | 21 | 48 | 4 | 44 |
+| Native, additional IoU 0.50 | 26 | 25 | 0 | 25 |
+| Quality Focal Loss, unchanged | 15 | 82 | 17 | 65 |
+| Quality Focal Loss, corner agreement | 15 | 76 | 16 | 60 |
+| Quality Focal Loss, additional IoU 0.60 | 17 | 57 | 4 | 53 |
+| Quality Focal Loss, additional IoU 0.50 | 19 | 41 | 0 | 41 |
+
+Quality Focal Loss with additional suppression above IoU 0.50 reduces misses by two, duplicates by four and other extras by three relative to unchanged native output. The same count improvements occur under the earlier 654-front reference. This identifies a complete recipe with better primary counts under both reviewed references. It does not isolate the loss change, because training and output handling both differ. When the same 0.50 rule is applied to both models, Quality Focal Loss has seven fewer misses but sixteen more other extras.
+
+The complete recipe gains four fronts and loses two relative to unchanged native output. One partial front remains detected but its known-corner error changes from 2.75 to 15.26 pixels. The within-Quality-Focal-Loss change caused by the filter is 2.43 to 15.26 pixels. A separate complete-pair error of 18.10 pixels is already present before the filter. These secondary outcomes remain visible without imposing a five-pixel selection veto.
+
+Other recipes retain different trade-offs. The corner-qualified native recipe has 21 misses, four duplicates and forty other extras. The filtered Quality Focal Loss recipe improves its miss and duplicate counts but has one more other extra. Under supplied and earlier fixed annotations, the filtered Quality Focal Loss recipe has two more misses than unchanged native output. No single recipe is better on every primary count across every comparison. The new result supports focused investigation of detection quality while retaining case identities and reference sensitivity.
 
 ## 8 Discussions
 
@@ -732,7 +754,7 @@ None of three learned local corner models exceeds the method. Coordinate correct
 
 Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. Corner agreement removes six extras from the earlier reviewed-label model and four to seven from each of four later checkpoints, preserving matches and corners. Crops add little benefit, and the alternative prediction head reduces extras but loses partial fronts.
 
-Constant branch weighting reduces duplicates in two pairs but reverses miss and five-pixel effects. Overwide extra boxes remain a limitation. Intensity changes give no joint improvement, and repulsion supplies little corrective gradient. Frozen score targets encourage useful candidates and some extras. Stronger classification also reverses its miss and five-pixel effects, with unchanged duplicates. Its second pair gains complete-pair accuracy while losing two partial-front known-corner successes. Corner agreement removes extras while preserving matches and measured corners in all four classification-strength models. The method retains its established classification coefficient, training schedule and original image values.
+Branch weighting reduces duplicates but reverses miss and five-pixel effects across pairs. Overwide boxes remain a limitation. Intensity changes give no joint improvement, and repulsion supplies little corrective gradient. Stronger classification gives no repeated detection benefit. The established settings are retained. With detection prioritized, Quality Focal Loss plus additional suppression improves all three detection counts over unchanged native output under both reviewed references. Four gained and two lost fronts, reference sensitivity and larger corner regressions guide the next comparison.
 
 ## 10 References
 
@@ -818,9 +840,9 @@ Constant branch weighting reduces duplicates in two pairs but reverses miss and 
 
 ### 11.1 Sensitivity to the annotation reference
 
-All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 22 gives complete-pair counts.
+All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 23 gives complete-pair counts.
 
-Table 22. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
+Table 23. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
 
 | Annotation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
@@ -856,9 +878,9 @@ The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size
 
 ### 11.3 Training-label results under all references
 
-Table 23 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
+Table 24 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
 
-Table 23. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
+Table 24. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
 
 | Evaluation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |

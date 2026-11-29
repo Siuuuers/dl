@@ -507,7 +507,9 @@ def setup_styles(doc):
         style = doc.styles[name]
         style.base_style = normal
         set_font(style, size)
-        style.paragraph_format.space_after = Pt(0.5 if "TOC" in name else 6)
+        # Compact contents spacing keeps the 46-entry report on one TOC page.
+        # Preserve the existing contents font and all body paragraph settings.
+        style.paragraph_format.space_after = Pt(0 if "TOC" in name else 6)
         style.paragraph_format.line_spacing = 1.05 if "TOC" in name else 1.1
         if "TOC" in name:
             level = int(name[-1])

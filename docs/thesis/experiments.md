@@ -2,6 +2,31 @@
 
 30 November 2026, Asia/Hong_Kong.
 
+## Next diagnostic missed duplicate and other unmatched outputs
+
+Use the new [four-cell CPU notebook](../../notebooks/baomai_qfl_assignment_r90.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_qfl_assignment_r90.ipynb). Choose a CPU runtime and run the four code cells in order. No manual model upload or new training is required. The executable source is pinned to `9f8c710fb2f14f14c9508c3206af905088e1a239`.
+
+The user has clarified that missed fronts, duplicates and other unmatched outputs are the primary outcomes. Five-pixel corner accuracy is secondary and cannot veto a detection improvement by itself. The prediction-to-prediction five-pixel corner-agreement setting is a separate, existing output rule and remains unchanged. No numerical cost ratio between the three detection errors is invented.
+
+| Cell | What it does | Model image forwards |
+| --- | --- | ---: |
+| 1 | Obtain and verify the immutable source and separate source/work/cache folders | 0 |
+| 2 | Verify original checkpoints, images and labels, check native assignment and derivative guards, and reproduce the 104-row cached priority comparison | 0 |
+| 3 | Observe both native heads of the exact native/QFL models on twenty original photographs each, then reconstruct assignments under the original and corrected references | 40 |
+| 4 | Replay saved logits, targets, masks and operating outputs, verify unchanged learned state and package the evidence | 0 |
+
+The forty forwards produce eighty branch/image outputs and 160 assignment records. Original-view geometry defines assignment. Averaged corners are outcome context. The original 654-front reference preserves the historical loss-pair question, and the corrected 658-front reference is recomputed separately from the same raw outputs. No setup forward, model backward pass, optimizer update, augmentation, label change or new filter threshold is included.
+
+The cached comparison is already complete. Under the corrected reference, QFL with the existing additional IoU 0.50 rule gives 19 misses, 41 extras, zero duplicates and 41 other extras. The unchanged paired native recipe gives 21/48/4/44. That full-recipe improvement gains four fronts and loses two. Applying the same 0.50 rule to native instead gives 26/25/0/25, so QFL still trades fewer misses for more extras under identical filtering. The [full matrix and cases](evidence/detection-priorities-r90/README.md) preserve all groups and reference sensitivity.
+
+The new diagnostic asks whether undesirable outputs are native background that QFL weakly discourages, native foreground receiving a positive quality target, or candidates whose scores and box extents disagree. It compares BCE, QFL, a fixed global 50:50 mixture and a background-only 50:50 mixture at identical frozen values. This is a mechanism measurement. It does not establish that any mixture improves a trained detector.
+
+Cell four downloads one file. For a name ending in `-results.zip`, upload that ZIP directly. For a name ending in `-upload.zip`, extract only the outer ZIP, then upload every ordered part ZIP plus the manifest and verification JSON together. Leave the individual part ZIPs wrapped. Each part stays within 20 MiB, including its wrapper. Keep the complete download. This preserves the numeric cache without including checkpoint weights.
+
+The notebook refuses to overwrite incompatible sources or existing partial results. A new run can use a fresh `BAOMAI_QFL_ASSIGNMENT_BASE`. An already mounted persistent folder can be used for that base, and `BAOMAI_QFL_ASSIGNMENT_CACHE` can point to a separate verified input cache. These options are optional and must not place source, work or cache inside one another.
+
+The [preexecution evidence](evidence/qfl-assignment-r90/README.md) records the actual validation scope. The full native preflight and forty-forward diagnostic have not run locally. The [research note](research-detection-priorities-r90.md) explains the decision rules for subsequent training or filtering experiments. No rerun of the completed seed 46 or 47 training is requested.
+
 ## Next training comparison native classification strength
 
 Both [seed 46](../../notebooks/baomai_classification_gain_r85_seed46.ipynb) and [seed 47](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) have completed in [PR163](https://github.com/Siuuuers/dl/pull/163) and [PR164](https://github.com/Siuuuers/dl/pull/164). Their [paired result and cases](classification-gain-results-r89.md) do not support selecting the larger coefficient. No rerun is needed. Each notebook contains both `cls=0.5` and `cls=1.0` arms and retains executable source `efc690a470b234c0e6acffaa2c7f986b53408dcb`. The heading is retained as a stable link to the original protocol.

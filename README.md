@@ -1,6 +1,12 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：分類強度兩組結果與後續 QFL 研究
+## 目前入口：漏檢、重複與其他未配對優先的診斷 notebook
+
+**2026-11-30：依使用者最新目標，五像素角點成功率改為次要觀察，不單獨否決偵測改善。** [新的四格 CPU notebook](notebooks/baomai_qfl_assignment_r90.ipynb)已準備，固定來源為 `9f8c710fb2f14f14c9508c3206af905088e1a239`。[操作說明](docs/thesis/experiments.md#next-diagnostic-missed-duplicate-and-other-unmatched-outputs)包含執行與回傳方式。它使用原配對 native／QFL 權重，各處理二十張原圖，共四十次推論，保存原生指派、前景旗標、全部分數與逐案對應，不訓練新模型。完整原生診斷尚待執行。
+
+**已完成的[快取重播](docs/thesis/evidence/detection-priorities-r90/README.md)共有 104 列，包含新增的 12 列修訂參考結果。** 在修訂的 658 正面參考下，QFL 加上既有額外 IoU 0.50 抑制規則，相對未加額外規則的配對 native 控制，漏檢 **21→19**、重複 **4→0**、其他未配對 **44→41**，總額外輸出 **48→41**。它找回四個正面並失去另外兩個，這是完整模型加規則的比較，不能當成 QFL 訓練本身全面改善。相同規則下仍有漏檢與額外輸出的取捨，較舊參考也有不利結果。[研究筆記](docs/thesis/research-detection-priorities-r90.md)保留這些限制並排序後續假設，[論文](docs/thesis/report.md)新增第 7.21 節與表 22。
+
+## 前一輪：分類強度兩組結果與後續 QFL 研究
 
 **2026-11-30：分類強度 seed 46 與 47 均已回傳並完成重播驗證。** [PR164 與兩組比較](docs/thesis/classification-gain-results-r89.md)顯示 seed 47 的分類係數由 `0.5` 增至 `1.0`，漏檢由 15 增至 16，額外輸出維持 54，重複維持 14，雙視角五像素雙角點成功數由 571 增至 574。漏檢與角點方向和 seed 46 相反，且局部正面失去兩個已知角點成功。相同的[既有角點一致抑制規則](docs/thesis/evidence/classification-review-r89/README.md)在兩個 seed 47 模型各移除七個額外輸出，保留各自全部配對與已知角點結果。[後續研究](docs/thesis/research-next-methods-r89.md)區分分類目標與物件唯一性，提出僅對原生背景使用 BCE/QFL 混合的條件式假設，並完成[純量梯度驗證](docs/thesis/evidence/background-floor-r89/README.md)。沒有選定較大的分類係數，也沒有啟動新訓練。
 
