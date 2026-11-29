@@ -1,14 +1,18 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：PR165 指派結果與偵測優先研究已完成
+## 目前入口：one-to-one 逐案分析與新版四格梯度 notebook
 
-**2026-11-30：[PR165 回傳分析](docs/thesis/qfl-assignment-results-r91.md)已完成驗證。** 八個分段檔、全部抽出內容、147 個來源／參考檔與原始快取均已核對。原 notebook 記錄四十次固定權重推論，本輪以快取獨立重算指派、案例、目標與輸出配對，沒有新訓練。
+**2026-11-30：[one-to-one 深入分析](docs/thesis/one2one-investigation-r92.md)與[新版四格 notebook](notebooks/baomai_training_batch_r92.ipynb)已準備。** QFL one-to-one 加既有 IoU 0.50 抑制，在修正後 658 個正面參考下得到 **21 漏檢、1 重複、27 其他未配對**。相對 one-to-many 同門檻的 **19／0／41**，它減少其他輸出但改變找回與失去的正面，並非所有指標都較好。
 
-QFL 加既有額外 IoU 0.50 規則仍有 **19 漏檢、0 重複、41 其他未配對**。其中 19 個是原生背景指派，22 個是前景指派，11 個前景目標高於 0.25，而且都只有一個已知角點。它們角點品質很高，但框的可見正面範圍不準。僅改用框品質的固定 owner 計算降低其中九個目標，也降低三個目前正確配對的目標，因此不能直接全面移除角點品質。
+[獨立案例證據](docs/thesis/evidence/one2one-r92/README.md)將 21 個漏檢分為 **18 個分數不足、2 個缺少合格候選框、1 個遭抑制**。27 個其他未配對中有 24 個原生背景指派、3 個前景指派，但 637 個正確配對中也有 18 個背景指派。固定背景 BCE/QFL 混合加強 23 個背景錯誤的向下梯度，也加強 12 個有用背景配對的向下梯度，因此必須保留逐案保護清單。
 
-**已利用快取完成目前 one-to-one head 的新比較。** QFL one-to-one 加 0.50 規則得到 **21／1／27**，相對 one-to-many 的 **19／0／41** 是取捨。[完整證據](docs/thesis/evidence/qfl-assignment-r91/README.md)、[損失機制研究](docs/thesis/research-assignment-mechanisms-r91.md)與[歷史 PR 重新評估](docs/thesis/research-prior-findings-r91.md)均保留逐案得失。五像素角點結果繼續作次要描述。
+**下一步：[在 Colab 開啟 notebook](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_training_batch_r92.ipynb)，選 GPU 並依序執行四格。** 使用原 QFL 的 142 張訓練照片，在兩種批次、兩個固定權重快照上量測四張原生 training-mode 計算圖，比較 QFL、雙 head 背景混合、僅 one-to-one 背景混合。沒有 optimizer 更新。[操作與回傳說明](docs/thesis/experiments.md#next-diagnostic-frozen-training-mode-batch-gradients)、[文獻與假設](docs/thesis/research-one2one-r92.md)、[準備證據](docs/thesis/evidence/training-batch-r92/README.md)。原生前向與梯度尚未在準備環境執行，不宣稱新訓練改善。
 
-下一個建議量測是固定訓練批次的梯度診斷，先確認背景 BCE/QFL 混合在原生 training mode、batch 正規化與雙分支路徑下的影響，再考慮完整配對訓練。這是已寫明的研究規格，尚非新 GPU notebook 的完成宣告。原 [R90 notebook](notebooks/baomai_qfl_assignment_r90.ipynb)與固定來源保持不變，已完成，無需重跑。[論文](docs/thesis/report.md)新增第 7.22 節與表 23–24，保留全部既有表格內容和六個公式。
+[論文](docs/thesis/report.md)新增第 7.23 節與表 25，保留原表格、六個公式與 39 項文獻。漏檢、重複與其他未配對仍為主要目標，五像素角點精度為次要描述。全圖推論、標註定義與已選部署預設值維持現況。
+
+## 前一輪：PR165 指派結果與目前 head 比較
+
+[PR165 已完成的回傳分析](docs/thesis/qfl-assignment-results-r91.md)驗證四十次固定權重推論快取、指派、案例與輸出配對。它先辨識 one-to-many 前景品質目標與背景分數的兩種機制，再從相同快取比較目前 one-to-one head。[歷史 PR 重新評估](docs/thesis/research-prior-findings-r91.md)保留分支權重、抑制、亮度與裁切等先前發現。原 [R90 notebook](notebooks/baomai_qfl_assignment_r90.ipynb)與固定來源保持不變，已完成，無需重跑。
 
 ## 前一輪：分類強度兩組結果與後續 QFL 研究
 

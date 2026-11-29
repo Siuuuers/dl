@@ -1,0 +1,111 @@
+{
+  "batch_size": 4,
+  "branch_context": {
+    "initializer": {
+      "one2many": 0.8,
+      "one2one": 0.2
+    },
+    "qfl_return": {
+      "one2many": 0.1,
+      "one2one": 0.9
+    }
+  },
+  "candidate": "QFL plus half of BCE-minus-QFL only on actual native background. The third objective applies that delta only to one2one. Foreground with q=0 remains foreground.",
+  "clipping": "No clipping applied. Prospective clip factors may be calculated from the combined norm only if the installed Torch helper confirms denominator epsilon 1e-6. Native training uses global max norm 10, which can couple update scale even when the one2one delta has no shared-feature route.",
+  "components": [
+    "one2many/classification_qfl",
+    "one2many/background_delta",
+    "one2many/box",
+    "one2many/pose",
+    "one2one/classification_qfl",
+    "one2one/background_delta",
+    "one2one/box",
+    "one2one/pose"
+  ],
+  "gradient_storage": "Eight actual component gradients per graph; FP64 per-parameter Gram matrices retain their norms and cross-products. Full-objective norms are linear-combination calculations, not a separate native total backward or an optimizer update.",
+  "input_contract": "Native augmentation and DetectionTrainer.preprocess_batch, then save exact consumed tensors once and reuse for both snapshots. No inference augmentation or reflection averaging.",
+  "limits": "Local augmented-batch derivatives. No trained recognition result, historical gradient reconstruction, calibrated error probability, or guarantee that useful background-assigned detections survive. No new inference default.",
+  "loss_contract": "Native detached targets, original batch target-score sum clamped once, class gain and native batch-size multiplier, unchanged box/pose/RLE terms and class weights.",
+  "model_mode": "TRAIN, unfused FP32, native one2one feature detachment. Allow gradients without optimizer, scheduler, EMA or clipping steps.",
+  "objectives": [
+    "qfl",
+    "both_heads_background_half",
+    "one2one_background_half"
+  ],
+  "optimizer_updates": 0,
+  "planned_logit_gradient_calls": 16,
+  "planned_model_forwards": 4,
+  "planned_parameter_gradient_calls": 32,
+  "recipe": {
+    "recipe_id": "reviewed-incremental-fronts-seed46-v1",
+    "recipe_sha256": "f18e0a813a1057e1b3ab3a44ea3ce9b2a3e7673cc2bf04ca09b394bfdd8c51b8"
+  },
+  "recipe_settings": {
+    "amp": false,
+    "batch": 4,
+    "box": 7.5,
+    "cache": false,
+    "close_mosaic": 0,
+    "cls": 0.5,
+    "compile": false,
+    "copy_paste": 0.0,
+    "cos_lr": false,
+    "cutmix": 0.0,
+    "degrees": 5.0,
+    "deterministic": true,
+    "dfl": 1.5,
+    "epochs": 30,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "fraction": 1.0,
+    "freeze": 0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.2,
+    "hsv_v": 0.2,
+    "imgsz": 1280,
+    "kobj": 1.0,
+    "lr0": 0.0001,
+    "lrf": 0.01,
+    "mixup": 0.0,
+    "momentum": 0.937,
+    "mosaic": 0.0,
+    "multi_scale": 0.0,
+    "nbs": 64,
+    "optimizer": "AdamW",
+    "patience": 0,
+    "perspective": 0.0,
+    "pose": 12.0,
+    "pretrained": true,
+    "rect": true,
+    "resume": false,
+    "save": true,
+    "save_period": 10,
+    "scale": 0.15,
+    "seed": 46,
+    "shear": 0.0,
+    "single_cls": false,
+    "split": "val",
+    "translate": 0.05,
+    "val": true,
+    "warmup_bias_lr": 0.0001,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "weight_decay": 0.0005
+  },
+  "schema": "training-batch-r92-protocol-v1",
+  "seed": 46,
+  "selection": "Traverse one native training-loader epoch. Select first augmented mixed empty/nonempty batch with a one-known-corner target, and first augmented nonempty-only batch with such a target. Require four images. No seed retry or selection by losses. If a kind is absent, return selection_unavailable with zero model forwards.",
+  "snapshots": {
+    "initializer": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e",
+    "qfl_return": "8760602df814f47685dde25a2e389a554f623a7280473c90d5e94a0f30fe519f"
+  },
+  "state": "Snapshot all parameters, registered buffers (including nonpersistent buffers), module modes, requires_grad flags and Python/NumPy/Torch CPU/CUDA RNG. Restore only after all requested gradients from the graph have been collected. Verify exact final parameter/buffer/state hashes.",
+  "status": "prepared_not_executed",
+  "training_inventory": {
+    "fronts": 3999,
+    "images": 142,
+    "originally_empty": 13,
+    "source": "Original paired QFL training cohort, not later 137-photo pairs"
+  },
+  "workers": 0
+}
