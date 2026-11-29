@@ -143,12 +143,22 @@ def collect(work, inputs):
     class TracePredictor(PosePredictor):
         def setup_model(self, model, verbose=True):
             super().setup_model(model, verbose=verbose)
+            # CPU backend selection resets the thread pool. Restore the fixed
+            # protocol after that setup, before any model forward can occur.
+            torch.set_num_threads(protocol()['torch_threads'])
+            need(torch.get_num_threads() == protocol()['torch_threads'], 'CPU thread setup differs')
             backend = self.model.model
             need(str(self.model.device) == 'cpu' and not self.model.end2end and not self.model.fp16, 'Expected ordinary FP32 CPU backend')
             need(not any(module.training for module in backend.modules()), 'Actual fused backend is not fully in eval mode')
             self.state_before = capture.state_hash(backend)
             self.forward_kinds = []
-            self.forward_hook = backend.register_forward_pre_hook(lambda module, args: self.forward_kinds.append('image' if self.done_warmup else 'setup'))
+            self.forward_threads = []
+            def record_forward(module, args):
+                threads = torch.get_num_threads()
+                need(threads == protocol()['torch_threads'], 'CPU thread count differs before model forward')
+                self.forward_threads.append(threads)
+                self.forward_kinds.append('image' if self.done_warmup else 'setup')
+            self.forward_hook = backend.register_forward_pre_hook(record_forward)
         def postprocess(self, preds, tensor, originals, **kwargs):
             raw = preds[0] if isinstance(preds, (tuple, list)) else preds
             self.decoded_trace = (raw.detach().clone(), tensor, originals)
@@ -204,7 +214,7 @@ def collect(work, inputs):
         need(after == predictor.state_before, 'Actual fused inference state changed')
         counts = dict(Counter(predictor.forward_kinds))
         need(counts == {'image': 20}, 'Expected 20 image forwards and zero setup forwards per checkpoint')
-        states[key] = {'fused_state_sha256': after, 'frozen_fused_state_unchanged': True, 'image_forwards': counts.get('image', 0), 'setup_forwards': counts.get('setup', 0)}
+        states[key] = {'fused_state_sha256': after, 'frozen_fused_state_unchanged': True, 'image_forwards': counts.get('image', 0), 'setup_forwards': counts.get('setup', 0), 'forward_torch_threads': predictor.forward_threads}
         predictor.forward_hook.remove()
         checked(weights, protocol()['checkpoints'][key])
         path = work / ('decoded-' + key + '.npz')
@@ -383,7 +393,9 @@ def verify(work, source):
          and all(runtime['packages'][name] == value for name, value in prior.PINNED_PACKAGES.items())
          and runtime['tf32'] is False and runtime['cudnn_benchmark'] is False and runtime['cudnn_deterministic'] is True
          and set(runtime['fused_states']) == set(KEYS)
-         and all(value['image_forwards'] == 20 and value['setup_forwards'] == 0 and value['frozen_fused_state_unchanged'] for value in runtime['fused_states'].values()), 'Runtime declaration differs')
+         and all(value['image_forwards'] == 20 and value['setup_forwards'] == 0 and value['frozen_fused_state_unchanged']
+                 and value['forward_torch_threads'] == [protocol()['torch_threads']] * 20
+                 for value in runtime['fused_states'].values()), 'Runtime declaration differs')
     frozen(work / 'verification.json', encoded({'status': 'passed', 'archive_sha256': sha(target), 'raw_files_sha256': {key: value['sha256'] for key, value in manifest.items()},
         'all_80_original_native_records_compared_exactly': True, 'interpretation_allowed': passed, 'fresh_inference_in_this_verification': False,
         'stage_and_suppression_replayed': passed, 'raw_fp32_files_external_not_duplicated': True}))
