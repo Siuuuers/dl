@@ -1,0 +1,57 @@
+# training-batch-r92 L4 results
+
+Provenance for the returned training-batch-r92 official L4 pack. Facts below are transcribed from the returned files and the official Colab run, not a claim of improvement. This records the archive. It makes no accuracy or promotion claim. It is a frozen-graph diagnostic, not a new trained model and not a claimed recognition improvement. It is development evidence only. Nothing is automatically promoted. `automatic_promotion` is false. PR35 remains selected.
+
+- Official unchanged notebook on an authorized NVIDIA L4 after A100 was unavailable (Colab: “The selected GPU type was not available. You are now connected to a L4.”). High-RAM off. Hostname `e8029a288cfa`. Driver 580.82.07, CUDA 13.0, GPU 0 NVIDIA L4 23034 MiB. Toolbar: Connected to Python 3 Google Compute Engine backend (GPU). Footer: L4 (Python 3). RAM about 52.96 GB, disk about 235.68 GB. Nothing purchased. Cells were not edited. `BAOMAI_TRAINING_BATCH_BASE` and `BAOMAI_TRAINING_BATCH_CACHE` were left unset. Work folder `/content/baomai-training-batch-r92/work`.
+- Drive copy https://colab.research.google.com/drive/1iwYqxY3-co817rMXbksMfwgyo-SvPMxQ?authuser=1 (file id `1iwYqxY3-co817rMXbksMfwgyo-SvPMxQ`), title Copy of baomai_training_batch_r92.ipynb, account gloriawingyin@gmail.com authuser=1. Notebook-publish / pin commit `eae0e5d57897c4e58e3d40999ebf3612bdad1335` (`notebooks/baomai_training_batch_r92.ipynb`). Executable `SOURCE_COMMIT` `346e989b2be7971fc8e46c3bfb33bfdf8bd436f6`, also `source.json` `commit` and the first-cell verification. Driver SHA-256 `623d0b0bdfed14848d9aace1cae75ac7a552a6d52bd32a26d46f7396ae61bd1f` (`source.json` `driver_sha256`, `scripts/analyze_training_batch_r92.py`).
+- All four code cells finished with green checks. Cell 1 verified that source. Cell 2 about 1m: mixed `['new_000018', 'old_000065', 'new_000101', 'new_000144']` augmented fronts `[34, 8, 53, 0]`; nonempty `['new_000030', 'old_000010', 'new_000069', 'new_000129']` augmented fronts `[29, 9, 15, 50]`; inputs prepared, no model forwards or parameter updates yet. Cell 3 about 26s: Status completed, model forwards 4, parameter-gradient calls 32, optimizer updates 0. Cell 4 about 4s: Verification passed, result SHA256 `66a6d9221b2bfcf96e0f46c4a8ee1267c175c2b00847c703e57bd60c57e13e5a`, return format `wrapped_result_parts`, 2 part ZIPs. Cell 3 also printed: “These are local derivatives, not new recognition results.”
+- Runtime, transcribed from `runtime.json` and `summary.json` `runtime`: Python 3.13.16, torch 2.14.1+cu130, torchvision 0.29.1+cu130, Ultralytics 8.4.182, Pillow 13.0.0, numpy 2.4.6, opencv-python 5.0.0.93. Device `cuda:0`, GPU `NVIDIA L4`, CUDA 13.0. Augmentation runtime device `cpu`. Model mode, transcribed from `protocol.model_mode`: TRAIN, unfused FP32, native one2one feature detachment. Allow gradients without optimizer, scheduler, EMA or clipping steps.
+- Result schema `training-batch-r92-result-v1`, `status` completed, `training_result` false, `optimizer_updates` 0, `model_forwards` 4, `parameter_gradient_calls` 32, `logit_gradient_calls` 16, `automatic_promotion` false, development evidence only. Official verification record: `status` passed, schema `training-batch-r92-verification-v1`, `archive_sha256` `66a6d9221b2bfcf96e0f46c4a8ee1267c175c2b00847c703e57bd60c57e13e5a`, `archive_bytes` 23519956, `inventory_files` 260, `verification_model_forwards` 0, `verification_optimizer_updates` 0, `source.commit` `346e989b2be7971fc8e46c3bfb33bfdf8bd436f6`, `source.driver_sha256` `623d0b0bdfed14848d9aace1cae75ac7a552a6d52bd32a26d46f7396ae61bd1f`. Verification scope, transcribed verbatim: Replay direct-logit formulas and recorded Gram summaries; no model or parameter-backward rerun.
+- Experiment: frozen-graph diagnostic of background learning in the two cassette-detection heads. Compare three objectives on the same four native training-mode graphs: QFL, an equal BCE/QFL background mixture in both heads, and that mixture only in the one-to-one head. Native assignments, foreground terms and geometry losses remain fixed within each graph. Parameters never update. Misses, duplicates and other extras are the primary recognition outcomes. The diagnostic measures local gradients, so it produces no new recognition score and cannot guarantee that useful detections survive later training.
+- Protocol, transcribed from `summary.json` `protocol`: schema `training-batch-r92-protocol-v1`, seed 46, batch size 4, workers 0, recipe `reviewed-incremental-fronts-seed46-v1` SHA-256 `f18e0a813a1057e1b3ab3a44ea3ce9b2a3e7673cc2bf04ca09b394bfdd8c51b8`. Training inventory: 142 images, 3999 fronts, 13 originally empty, source “Original paired QFL training cohort, not later 137-photo pairs”. Snapshots: initializer `e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e`, qfl_return `8760602df814f47685dde25a2e389a554f623a7280473c90d5e94a0f30fe519f`. Branch context: initializer one2many 0.8 / one2one 0.2; qfl_return one2many 0.1 / one2one 0.9. Objectives: `qfl`, `both_heads_background_half`, `one2one_background_half`. Candidate, transcribed verbatim: QFL plus half of BCE-minus-QFL only on actual native background. The third objective applies that delta only to one2one. Foreground with q=0 remains foreground. Limits, transcribed verbatim: Local augmented-batch derivatives. No trained recognition result, historical gradient reconstruction, calibrated error probability, or guarantee that useful background-assigned detections survive. No new inference default. Clipping, transcribed verbatim: No clipping applied. Prospective clip factors may be calculated from the combined norm only if the installed Torch helper confirms denominator epsilon 1e-6. Native training uses global max norm 10, which can couple update scale even when the one2one delta has no shared-feature route.
+- Inputs, transcribed from `selection.json` and confirmed against the official Cell 2 print: `status` prepared, `model_forwards` 0, `optimizer_updates` 0, seed 46, `selection_uses_predictions` false. Mixed (loader batch 1): image ids `['new_000018', 'old_000065', 'new_000101', 'new_000144']`, augmented fronts `[34, 8, 53, 0]`, source fronts `[36, 8, 53, 0]`, `one_corner_targets` 14. Nonempty (loader batch 0): image ids `['new_000030', 'old_000010', 'new_000069', 'new_000129']`, augmented fronts `[29, 9, 15, 50]`, source fronts `[30, 9, 16, 50]`, `one_corner_targets` 10.
+- Outer upload ZIP `baomai-training-batch-r92-upload.zip`, 23535071 bytes, SHA-256 `df9bd87902b1e1fe0e0f9993e61b4ba3008fbdef03b74235dc711c2b45ab4d05`. That wrapper is not committed here. The reassembled inner results ZIP `baomai-training-batch-r92-results.zip`, 23519956 bytes, SHA-256 `66a6d9221b2bfcf96e0f46c4a8ee1267c175c2b00847c703e57bd60c57e13e5a`, is also not committed. The inner archive is larger than 20 MiB, so the pack uses return format `wrapped_result_parts` (2 part ZIPs). Extract only the outer upload ZIP and commit every wrapped `baomai-training-batch-r92-results.partNNNNNN.zip`, plus `baomai-training-batch-r92-return-manifest.json` and `verification.json`. Leave the part ZIPs wrapped.
+- Return manifest schema `qfl-assignment-r90-return-manifest-v1`. `baomai-training-batch-r92-return-manifest.json` 1324 bytes, SHA-256 `60c690fbbf28755d8a56688a3b3ca7308a3eb9dbacbd2e0ec5421155aad45518`. `verification.json` 12759 bytes, SHA-256 `78cd4c29258e9b01cb87def67099412ae287c796df59f374b4ac4021aa4880a7`.
+- This pull request is based on current `main` `b4df76935178de5a122119aea48e85d2d661effc`. This results pack does not merge, close, or edit earlier PRs, including results PR 165 (https://github.com/Siuuuers/dl/pull/165), results PR 164 (https://github.com/Siuuuers/dl/pull/164), results PR 163 (https://github.com/Siuuuers/dl/pull/163), results PR 161 (https://github.com/Siuuuers/dl/pull/161), results PR 160 (https://github.com/Siuuuers/dl/pull/160), results PR 159 (https://github.com/Siuuuers/dl/pull/159), results PR 158 (https://github.com/Siuuuers/dl/pull/158), results PR 157 (https://github.com/Siuuuers/dl/pull/157), source PR 156 (https://github.com/Siuuuers/dl/pull/156), and draft PR 151 (https://github.com/Siuuuers/dl/pull/151), which are left untouched.
+
+Official Cell 3 gradient norms and cosines with QFL, transcribed from `summary.json` `graphs[].gradient_summary.all.objectives` and confirmed against the official Colab print. `norm` is the objective gradient norm (`right_norm`). `cosine` is the cosine with the QFL objective. These are local derivatives, not new recognition results. No accuracy or promotion claim.
+
+| Snapshot | Batch | Objective | Norm | Cosine with QFL |
+|---|---|---|---|---|
+| initializer | mixed | both_heads_background_half | 53.87373866950264 | 0.9993660813587297 |
+| initializer | mixed | one2one_background_half | 53.88850619224589 | 0.999914254260445 |
+| initializer | mixed | qfl | 53.87576660993658 | 1.0 |
+| initializer | nonempty | both_heads_background_half | 56.895006772109824 | 0.9993701030044668 |
+| initializer | nonempty | one2one_background_half | 56.883733322316914 | 0.9999302606602707 |
+| initializer | nonempty | qfl | 56.869700320978374 | 0.9999999999999999 |
+| qfl_return | mixed | both_heads_background_half | 30.985272864295215 | 0.9353016125960719 |
+| qfl_return | mixed | one2one_background_half | 30.981433833940365 | 0.935368541398859 |
+| qfl_return | mixed | qfl | 28.083139693434216 | 0.9999999999999999 |
+| qfl_return | nonempty | both_heads_background_half | 29.084703605913848 | 0.9747298500032793 |
+| qfl_return | nonempty | one2one_background_half | 29.082875079907833 | 0.9747821095528596 |
+| qfl_return | nonempty | qfl | 28.403168955337836 | 0.9999999999999999 |
+
+The notebook and protocol caveats, transcribed verbatim:
+
+useful detections can also be assigned as background
+
+a stronger local background penalty does not guarantee fewer unwanted outputs without recall loss
+
+global clipping in a future training run can change shared update scale even when an added one-to-one term has no direct shared feature gradient
+
+the diagnostic reports that distinction and makes no training or default-selection decision automatically
+
+these are local derivatives, not new recognition results
+
+no automatic promotion
+
+Committed pack files, with sizes and SHA-256 values recomputed from the files:
+
+- `baomai-training-batch-r92-results.part000001.zip`, 20971520 bytes, SHA-256 `d5475d7f80780bd34f2944bff8ee105009fe1df7240b632df4bcd6b93785e6ec`, member `baomai-training-batch-r92-results.zip.part000001` 20971326 bytes, member SHA-256 `287aa4a4d9aa6f5079713fef759fc0f331a4ca5edfc0bf601ff31cc4d9e0df09`
+- `baomai-training-batch-r92-results.part000002.zip`, 2548824 bytes, SHA-256 `dd839ce5b741e1aaa53e57e9fda9761dfb1dc2f3b01c2b3bb334d2eba9d3178b`, member `baomai-training-batch-r92-results.zip.part000002` 2548630 bytes, member SHA-256 `031dae532a8096f0422ff65e9cf0260e2ab25cb64deb941818f498589aa76bec`
+- `baomai-training-batch-r92-return-manifest.json`, 1324 bytes, SHA-256 `60c690fbbf28755d8a56688a3b3ca7308a3eb9dbacbd2e0ec5421155aad45518`
+- `verification.json`, 12759 bytes, SHA-256 `78cd4c29258e9b01cb87def67099412ae287c796df59f374b4ac4021aa4880a7`
+
+All pack files are ordinary git `100644` blobs, not Git LFS, and neither the full outer upload ZIP nor the reassembled inner results ZIP is committed.
+
+This records the returned archive. It makes no accuracy or performance claim. It is development evidence only, not an automatic model promotion.
