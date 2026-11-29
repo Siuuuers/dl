@@ -158,7 +158,13 @@ def load_cached(root, prepared_work, trace_summary, source_commit):
         for reference in REFERENCES:
             measured, scores, cases = report(refs[reference], predictions[key])
             expected = archived["measurement"][key]["references"][reference]["identity"]["two_view"]
-            need(all(measured[name] == expected[name] for name in ("detection", "pairs")),
+            # R81 stores this variable-length detail in per-image/case records,
+            # while its summary keeps the scalar detection measurements only.
+            need(set(measured["detection"]) == set(expected["detection"]) | {"endpoint_errors_px"},
+                 "R81 compact detection schema differs: " + key + "/" + reference)
+            compact_detection = {name: value for name, value in measured["detection"].items()
+                                 if name != "endpoint_errors_px"}
+            need(compact_detection == expected["detection"] and measured["pairs"] == expected["pairs"],
                  "R81 baseline measurement differs: " + key + "/" + reference)
             need(scores == details[key]["per-image"][reference]["identity"]["two_view"] and
                  cases == details[key]["cases"][reference]["identity"]["two_view"],
