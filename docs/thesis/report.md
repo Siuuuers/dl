@@ -12,7 +12,7 @@ Against reviewed annotations on 20 development photographs, the proposed method 
 
 Controlled training comparisons examine what produces useful recognition. Changing the classification loss recovers six fronts but adds 34 extra predictions, with almost unchanged detection average precision. Separately, changing only the training labels on the same 137 photographs reduces misses from 47 to 15 and extras from 85 to 51 under the reviewed reference. Five-pixel successes increase from 541 to 572, while duplicates increase from six to 13. The older evaluation references favour the model trained with supplied labels.
 
-A branch-weight experiment reduces duplicates by three in each of two paired seeds, but its effects on misses and five-pixel corner success reverse. Size and brightness diagnostics identify differences among partial fronts and repeatedly overwide extra boxes, guiding a controlled image-intensity probe.
+A branch-weight experiment reduces duplicates by three in each of two paired seeds, but its effects on misses and five-pixel corner success reverse. Size and brightness diagnostics identify differences among partial fronts and repeatedly overwide extra boxes. Controlled intensity changes provide no joint improvement in detection and corners.
 
 A final suppression rule uses agreement between predicted corners to remove six extras, including two duplicates, while preserving matches for the reviewed-label model. The work contributes a documented annotation procedure and controlled comparisons connecting training labels, output selection and corner accuracy.
 
@@ -47,6 +47,7 @@ A final suppression rule uses agreement between predicted corners to remove six 
   - [7.10 Comparing the prediction heads](#710-comparing-the-prediction-heads)
   - [7.11 Effect of branch training weights](#711-effect-of-branch-training-weights)
   - [7.12 Size and brightness of remaining errors](#712-size-and-brightness-of-remaining-errors)
+  - [7.13 Effect of image intensity](#713-effect-of-image-intensity)
 - [8 Discussions](#8-discussions)
   - [8.1 Findings and interpretation](#81-findings-and-interpretation)
   - [8.2 Further work](#82-further-work)
@@ -195,7 +196,7 @@ Evaluation uses input size 1280, object confidence strictly above 0.25, corner c
 
 The supplied and proposed methods were run on all 20 photographs in the same environment using 32-bit tensors. Both views are filtered before association. The proposed method averages corners for 648 of 687 original-view detections. The local models use the same detector outputs and evaluation thresholds.
 
-The main comparisons use the 654-front reviewed annotations. Sections 7.6–7.12 use the 658-front extension. The appendices report results under the earlier annotation versions and give the computing settings.
+The main comparisons use the 654-front reviewed annotations. Sections 7.6–7.13 use the 658-front extension. The appendices report results under the earlier annotation versions and give the computing settings.
 
 ### 5.5 Controlled comparisons
 
@@ -220,6 +221,8 @@ AutoFocus identifies false detections caused by objects cut at crop boundaries [
 A targeted variant requests a crop around a group containing a removal proposed by the corner rule. The crop can approve removal only when exactly one local detection overlaps either original box, overlaps both sufficiently and agrees with both corner pairs. Surviving full-image coordinates are retained. Appendix 11.2 records the crop and agreement settings.
 
 A final frozen comparison selects either trained prediction head from the same checkpoint. YOLOv10 uses one-to-many supervision during training and a one-to-one head for inference [19]. Here, a fresh CPU comparison evaluates both native pose heads from shared unfused forwards of the original and reflected image tensors. One-to-many predictions receive ordinary suppression, while one-to-one predictions use the native top-300 selection. Both retain the same subsequent suppression, box association and corner averaging, so the comparison changes only the native prediction path.
+
+The intensity comparison applies gains of 0.8, 1.0 and 1.2 to stored colour values in each photograph, using the four branch-weight checkpoints. Changed values are rounded to the nearest integer and clipped to the range zero to 255. Image geometry and all recognition settings remain fixed. Each checkpoint first repeats both views of every unchanged photograph. These controls must preserve the recorded decisions and corner-tolerance outcomes before the altered images are evaluated. Clipping is recorded separately from detection and corner results.
 
 ## 6 Simulation Results
 
@@ -455,7 +458,7 @@ Duplicate counts fall by three in each seed, while the signs of the miss and fiv
 
 ### 7.12 Size and brightness of remaining errors
 
-The four models miss only fronts with fewer than two known corners. Table 14 separates height from corner availability using the same reference rectangles in every comparison. The bands are reused from an earlier diagnostic. There are no fronts below eight pixels in height.
+On the unchanged photographs, the four models miss only fronts with fewer than two known corners. Table 14 separates height from corner availability using the same reference rectangles in every comparison. The bands are reused from an earlier diagnostic. There are no fronts below eight pixels in height.
 
 Table 14. Missed fronts divided by reference-front counts, grouped by original-image height and known corners. Each seed compares native decay with constant weighting on the same photographs.
 
@@ -476,6 +479,35 @@ The thinnest one-corner fronts are often missed, while all six equally thin comp
 Encoded brightness is measured by the median of 0.2126 R′ + 0.7152 G′ + 0.0722 B′ inside each reference box, using stored RGB values from zero to 255. Missed one-corner fronts have a median of 163.3, compared with about 172.7 for detected ones. Restricting comparison to the same photograph and corner-availability group gives median missed-minus-detected differences of −6.9 to −7.8 across only four or five comparable photographs per run. Zero-corner fronts do not show the same pattern. These region measurements can include text, neighbouring material or the gripper and do not measure physical illumination.
 
 For unmatched predictions, box extent remains the clearest repeated geometric discrepancy. Between 27 and 34 nonduplicate extras per run have their greatest overlap with a one-corner reference, representing 16 to 18 fronts. Their median predicted-to-reference width ratio is 1.95 to 1.97, compared with 1.02 to 1.04 for matched outputs associated with that group. Brightness measured in a predicted box also depends on its incorrect extent. The analysis therefore keeps reference-region comparisons separate from prediction-region measurements.
+
+### 7.13 Effect of image intensity
+
+All four unchanged-image controls reproduce the saved predictions exactly. Table 15 reports the completed 480-call comparison, with each checkpoint compared against its own gain of 1.0. Other extras exclude duplicates.
+
+Table 15. Fixed image-intensity comparison on the corrected 658-front reference. Corners use the established two-view average and all 583 eligible complete pairs as the success denominator. Duplicates are included in extras.
+
+| Seed and schedule | Gain | Misses | Extras | Duplicates | Other extras | Within 5 pixels | Within 10 pixels |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 46 native | 0.8 | 21 | 41 | 5 | 36 | 571 | 582 |
+| 46 native | 1.0 | 18 | 51 | 15 | 36 | 573 | 583 |
+| 46 native | 1.2 | 18 | 54 | 18 | 36 | 572 | 583 |
+| 46 constant | 0.8 | 20 | 43 | 5 | 38 | 570 | 582 |
+| 46 constant | 1.0 | 16 | 46 | 12 | 34 | 570 | 583 |
+| 46 constant | 1.2 | 16 | 54 | 16 | 38 | 569 | 583 |
+| 47 native | 0.8 | 21 | 49 | 11 | 38 | 571 | 582 |
+| 47 native | 1.0 | 15 | 54 | 14 | 40 | 571 | 583 |
+| 47 native | 1.2 | 17 | 52 | 10 | 42 | 571 | 582 |
+| 47 constant | 0.8 | 20 | 48 | 10 | 38 | 570 | 582 |
+| 47 constant | 1.0 | 16 | 52 | 11 | 41 | 573 | 583 |
+| 47 constant | 1.2 | 17 | 55 | 13 | 42 | 571 | 582 |
+
+Darkening reduces duplicates in every checkpoint but recovers no missed front and loses between three and six existing matches. Other extras fall in two checkpoints, rise in one and remain unchanged in one. A detected complete front loses ten-pixel corner accuracy in all four models, with maximum averaged error increasing from 5.75–6.84 pixels to 11.16–18.66 pixels. Its reference box is about 157 by 45 pixels, showing that the adverse response also affects a larger front.
+
+Brightening gives no net detection gain. Its only recovered front has one known corner and moves from a greatest retained IoU of 0.4944 to 0.50002, just above the matching requirement. That run also loses a zero-corner front. Both seed-47 models lose a complete front approximately 74.5 by 10 pixels at the top image boundary. Mean maximum-corner error increases under both altered gains for every checkpoint. For the brightened seed-47 models, that mean covers 582 returned pairs, while success counts retain the full denominator of 583.
+
+Gain 1.2 clips at least one channel in 1.71% of pixels across the equal-sized photographs. In the lost thin front, 168 of 740 reference-region pixels clip, or 22.70%, compared with 2.08% across its photograph. This local concentration does not establish the cause of its loss, as both seed-46 models retain the same front. Digital gain changes pixel appearance and can discard highlight differences. It does not measure scene illumination.
+
+Eleven fronts remain missed across all twelve checkpoint and gain combinations. Neither altered gain improves detection and corners jointly, so the recognition method retains the original image values. The result concerns these fixed global gains, leaving other tone, contrast and noise treatments as separate hypotheses.
 
 ## 8 Discussions
 
@@ -507,7 +539,15 @@ Hoiem et al. diagnose detectors by object attributes and error types, separating
 
 The W3C relative-luminance definition linearizes sRGB channels before weighting them [25]. The simpler encoded-brightness proxy used here deliberately measures stored pixel appearance. Even a linearized image statistic would need camera and scene information before it could establish physical illumination. Local contrast measurements using a five-pixel surrounding ring also include neighbouring material and do not consistently retain their direction after photograph controls.
 
-Michaelis et al. evaluate detector robustness by comparing unchanged images with controlled corruptions [26]. Following that comparison principle, the next inference-only experiment applies fixed pixel gains of 0.8, 1.0 and 1.2 to all four checkpoints, retaining image geometry and the existing detection and corner rules. Each identity control must reproduce its saved result before treatment differences are interpreted. The probe measures digital-intensity sensitivity rather than physical exposure or a deployed enhancement method. Native training already varies brightness, so a later augmentation change must be compared with the existing setting and preserve partial-front coverage, extras and corner accuracy.
+Michaelis et al. evaluate detector robustness by comparing unchanged images with controlled corruptions [26]. The completed intensity comparison follows that principle and finds no joint advantage from either altered gain. A visually lighter image therefore cannot be accepted as an improvement without checking detection and coordinates. Native training already varies brightness, so a later augmentation change must be compared with the existing setting.
+
+Liu et al. jointly train differentiable image filters and a detector in IA-YOLO [27]. Their low-light comparison also shows that an enhancement model applied before a separately trained detector can reduce detection accuracy. This supports evaluating image processing through the intended recognition task. A tone curve that preserves highlight differences would be a different intervention from clipped gain, but the present result does not select such a curve or a learned enhancement network. Noise removal and sharpening likewise require evidence of the degradation they address, since thin visible edges are part of the required signal.
+
+Occlusion-aware R-CNN combines visibility-weighted part features with more compact proposals [28]. Its human-body structure and part supervision do not transfer directly to two cassette landmarks. Here, identifying a visible front and observing its lower corners remain separate tasks. A hidden corner requires an assumption about unseen geometry, while the current labels record only identifiable physical corners. Adding a hidden-shape target would require a new annotation definition and validation.
+
+Feature Pyramid Networks combines spatially detailed and semantically stronger features at several scales [29]. The present detector already assigns fronts to candidates at strides of eight, sixteen and thirty-two pixels. An additional finer feature level is an architecture hypothesis, and the successful detection of six thin complete fronts prevents attributing every partial-front miss to stride alone. SNIP studies which instance scales supply training gradients [30]. Its relevant next question here is how the current 137-photograph training transformations change the dimensions and survival of partial fronts. A replay would measure that policy on the current labels, without reconstructing every historical training input.
+
+Repulsion Loss discourages a box from moving toward a different target, and excludes same-target pairs from its prediction-pair repulsion term [31]. A cached diagnostic of the earlier reviewed-label checkpoint tests whether that mechanism addresses the observed width error. It retains actual assigned owners and selects the competing reference by decoded-box overlap, a declared adaptation because the original pre-regression proposals are unavailable. Among 455 training candidates for one-corner targets with predicted width over 1.5 times the reference width, the term corrects the opposite horizontal side in 117 and pushes it the wrong way in two, using a fixed derivative tolerance of 10⁻¹². The remaining 336 fall below this tolerance, including 335 exactly zero gradients. Among 25 assigned one-corner candidates selected from other extras, only six receive corrective signal at that side. All three assigned candidates selected for one-corner geometry misses receive exactly zero signal there. These local coordinate derivatives do not establish training behaviour, and the term is not selected as a general remedy for overwide fronts or same-front duplicates.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -519,7 +559,7 @@ None of the three learned local corner models exceeds the proposed method. Coord
 
 Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the reviewed-label model while preserving matches and corners. Crop comparisons provide little added benefit. Selecting the alternative prediction head reduces extras but loses partial fronts.
 
-Keeping the one-to-many training weight constant reduces duplicate counts in two paired seeds, but its effects on misses and five-pixel corner success reverse. It does not justify replacing the established schedule. Size and brightness measurements distinguish the partial-front groups, while repeatedly overwide extra boxes identify visible-front extent as a continuing limitation. A fixed-checkpoint intensity probe provides the next bounded diagnostic without adding a processing stage to the selected method.
+Keeping the one-to-many training weight constant reduces duplicate counts in two paired seeds, but its effects on misses and five-pixel corner success reverse. Size and brightness measurements distinguish partial-front groups, while repeatedly overwide extra boxes identify visible-front extent as a continuing limitation. Fixed intensity changes provide no joint improvement, and a cached repulsion diagnostic supplies little correction at the problematic horizontal side. The selected method retains its established training schedule and original image values while further work targets the remaining failure mechanisms.
 
 ## 10 References
 
@@ -575,13 +615,23 @@ Keeping the one-to-many training weight constant reduces duplicate counts in two
 
 [26] C. Michaelis et al., “Benchmarking robustness in object detection: Autonomous driving when winter is coming,” arXiv:1907.07484v2, 2020, doi: 10.48550/arXiv.1907.07484.
 
+[27] W. Liu, G. Ren, R. Yu, S. Guo, J. Zhu, and L. Zhang, “Image-adaptive YOLO for object detection in adverse weather conditions,” in Proc. AAAI Conf. Artificial Intelligence, vol. 36, no. 2, 2022, pp. 1792–1800, doi: 10.1609/aaai.v36i2.20072.
+
+[28] S. Zhang, L. Wen, X. Bian, Z. Lei, and S. Z. Li, “Occlusion-aware R-CNN: Detecting pedestrians in a crowd,” in Computer Vision – ECCV 2018, Lecture Notes in Computer Science, vol. 11207, 2018, pp. 657–674, doi: 10.1007/978-3-030-01219-9_39.
+
+[29] T.-Y. Lin, P. Dollár, R. Girshick, K. He, B. Hariharan, and S. Belongie, “Feature pyramid networks for object detection,” in Proc. IEEE CVPR, 2017, pp. 936–944, doi: 10.1109/CVPR.2017.106.
+
+[30] B. Singh and L. S. Davis, “An analysis of scale invariance in object detection – SNIP,” in Proc. IEEE/CVF CVPR, 2018, pp. 3578–3587, doi: 10.1109/CVPR.2018.00377.
+
+[31] X. Wang, T. Xiao, Y. Jiang, S. Shao, J. Sun, and C. Shen, “Repulsion loss: Detecting pedestrians in a crowd,” in Proc. IEEE/CVF CVPR, 2018, pp. 7774–7783, doi: 10.1109/CVPR.2018.00811.
+
 ## 11 Appendices
 
 ### 11.1 Sensitivity to the annotation reference
 
-All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 15 gives complete-pair counts.
+All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 16 gives complete-pair counts.
 
-Table 15. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
+Table 16. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
 
 | Annotation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
@@ -615,9 +665,9 @@ The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size
 
 ### 11.3 Training-label results under all references
 
-Table 16 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
+Table 17 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
 
-Table 16. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
+Table 17. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
 
 | Evaluation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |

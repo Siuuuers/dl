@@ -51,6 +51,8 @@ On 29 November 2026, the user chose to set aside crop-based inference after the 
 
 The user subsequently returned the second paired branch-weight run and requested analysis of missed and unmatched cases by size and brightness. Preserve both seed comparisons, measure reference and prediction regions separately, and distinguish image brightness from physical illumination. Use the same-photograph and known-corner groups to qualify descriptive associations. The next notebook should answer a specific remaining question while retaining simple full-image inference in the selected method.
 
+The user then returned PR161 and requested research on fronts without observable corners, thin or small visible fragments, and methods for brightness or clarity. Judge missed reference fronts, duplicate extras and other unmatched outputs separately. Keep visible extent distinct from inferred hidden geometry, and distinguish a filter's visual effect from measured detection and corner outcomes. Preserve completed prior attempts when considering another method.
+
 ## Reporting hardware and interpreting results
 
 The user prioritizes recognition findings and simplicity, with no latency or hardware constraint. Record GPU models and relevant software and precision settings briefly in the reproducibility appendix. Use matched arms for scientific comparisons. Equal seeds alone do not establish identical training across platforms. CPU model details become relevant if a timing benchmark is added. Keep total extras and their duplicate subset visible alongside improvements in other measures.

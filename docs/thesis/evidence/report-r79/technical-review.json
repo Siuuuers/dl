@@ -1,0 +1,211 @@
+{
+  "schema": "fyp-i-report-r79-technical-review-v1",
+  "status": "passed",
+  "completed_at_utc": "2026-11-29T09:14:41.375721+00:00",
+  "reviewer": "independent R78 return auditor",
+  "report_source_sha256": "e07daff605280bbabef0b99c2c512a44d22a2d3a4d74b4c694fa45040fc63a5a",
+  "inputs_sha256": {
+    "docs/thesis/history/report-r78.md": "99c67e169763a76dbdc35bef020f63228f396341f10abe167bc479b4ce63f3eb",
+    "docs/thesis/history/report-validation-r78.json": "876e1fe4c2ac9efbea6d0e693eebe7378d4568df1a34de573282c5b0751e8735",
+    "docs/thesis/bibliography-fyp-i.json": "110ff7bae89f9eade92b6452dc0f46e73bfca6d4678f0f94a0e90b30aceb0ab8",
+    "docs/thesis/evidence/intensity-probe-r78-return/independent-validation.json": "e3a667294674c83882a81580353c6e72f12125b6a02152690552ec9eab0ce5d4",
+    "docs/thesis/evidence/intensity-probe-r78-return/independent-outcome-summary.json": "747fe7bcc15ed39ce3f40362dbec1a822f5471d6e63ba1e4abdf20d1c2f3a3de",
+    "docs/thesis/evidence/intensity-probe-r78-return/independent-primary-changed-cases.json": "b22b259fd0068e53b58c1c7adfea4786be452631aca2a647cc6464f964a074e6",
+    "docs/thesis/evidence/intensity-probe-r78-return/photometry.json": "8aebb82c41edaba6dc573574cf7693ea070b73ed0b91f5fc38bae4dbc9765521",
+    "docs/thesis/evidence/intensity-response-r79/case-review/build_panels.py": "dc7f703bf9a43ed3a48be543988bc98234df42325ff56712e77aa8d4462d7109",
+    "docs/thesis/evidence/occlusion-intrusion-r79/protocol.json": "1189bbf770e722e30e4cfd649a2b8e9f9782f2f4976baf7b097f0aaf6bd1223a",
+    "docs/thesis/evidence/occlusion-intrusion-r79/summary.json": "1a6cc55c0264eea0422cd765a83846d6629f8581300c590d49b48f34a812bbc3",
+    "docs/thesis/evidence/occlusion-intrusion-r79/validation.json": "fb690b43c3c8f364e02d93188c9b75f9df24e04d497e811e47a16801d6871459",
+    "docs/thesis/evidence/occlusion-intrusion-r79/independent-validation.json": "765debf3baf13b953344bfc4d8eb9322743cfcefca620c304ccc5a5ef923a77e",
+    "docs/thesis/evidence/intensity-response-r79/case-review/case-data.json": "9a536eb75ca226409a1db2aac1398cfdac8ef2e4df56f76992155ae57a397f60"
+  },
+  "checks": {
+    "benchmark_and_method_identity": {
+      "status": "passed",
+      "finding": "The established proposed method remains the reviewed-label detector with associated original/reflected corner averaging. Its main benchmark has 654 fronts and 583 complete pairs. Later sections explicitly use the corrected 658-front extension. The R78 intervention uses the four R76/R77 branch-weight checkpoints and does not replace the original proposed-method benchmark."
+    },
+    "completed_intensity_protocol": {
+      "status": "passed",
+      "finding": "The three fixed gains 0.8, 1.0 and 1.2 act on encoded 8-bit colour values with nearest-integer rounding and clipping, preserving geometry and recognition settings. The return is completed inference-only work, not a planned or executed training intervention.",
+      "calls": 480,
+      "checkpoints": 4,
+      "photographs": 20,
+      "views_per_image": 2
+    },
+    "identity_controls_and_execution_scope": {
+      "status": "passed",
+      "finding": "All four unchanged-image native outputs equal the prior R76/R77 outputs exactly. All 160 identity calls precede the 320 treatment calls. Archive/source/notebook/checkpoint identities and 193 returned members were independently checked. The audit reconstructed scoring without importing the producer scorer, Torch, Ultralytics or OpenCV.",
+      "source_commit": "b5e4ab659c66a6632acf7d7ff1b7fece14e3c289",
+      "return_commit": "2750a53ba24023fee2067fca7d98767a64f7c488",
+      "archive_sha256": "c58e484b114f1792b4c5cbde19523d9c0043ac7461de73d60997c8436ee23038"
+    },
+    "intensity_rows_and_denominators": {
+      "status": "passed",
+      "finding": "Every one of the 12 Table 15 rows matches independently reconstructed R73 two-view results, including both corner columns. The caption fixes the success denominator at all 583 complete references. Brightened seed-47 conditional mean errors use 582 returned pairs. All 96 combinations of model, reference, gain and original/averaged output, with conditional mean denominators, remain in the independent evidence.",
+      "table": 15,
+      "table_rows": 12,
+      "complete_reference_pairs": 583,
+      "all_reference_output_rows": 96,
+      "mean_and_success_denominators_distinguished": true
+    },
+    "separate_misses_duplicates_other_extras": {
+      "status": "passed",
+      "finding": "Duplicates are included in total extras. Other extras equal total extras minus duplicates in every audited row. Darkening removes duplicates in every model but recovers no front and loses three, four, six and four matches. Other extras change by zero, plus four, minus two and minus three respectively. Brightening yields no net detection gain."
+    },
+    "changed_cases_and_retained_output_limits": {
+      "status": "passed",
+      "finding": "The complete 157 by 45 pixel front loses the ten-pixel tolerance under darkening in all four models. Both brightened seed-47 models lose the approximately 74.5 by 10 pixel complete front. The sole brightening recovery crosses retained IoU from 0.4944036661 to 0.5000215663 and is offset by losing a zero-corner front. Eleven reference fronts remain missed across all twelve primary model/gain combinations. The manuscript does not infer raw confidence-filter or NMS-stage causes from retained native outputs."
+    },
+    "photometric_clipping_and_physical_scope": {
+      "status": "passed",
+      "finding": "The 1.71 percent value is the mean clipped-pixel fraction over equal-sized images. Independent Pillow maximum-channel histograms and integer pixel-centre bounds reproduce all nine case transformations and local/full-image clipping counts. The thin lost front has 168 clipped pixels among 740 reference-region pixels and 19177 among 921600 pixels in its image. Both seed-46 checkpoints retain it, so the text correctly avoids assigning clipping as the sole cause. Encoded appearance is not treated as a physical illumination or exposure measurement.",
+      "local_pixels": 740,
+      "local_clipped_pixels": 168,
+      "local_fraction": 0.22702702702702704,
+      "full_image_pixels": 921600,
+      "full_image_clipped_pixels": 19177,
+      "full_image_fraction": 0.02080837673611111,
+      "transformed_case_hashes_reproduced": 9
+    },
+    "visibility_and_small_fragment_scope": {
+      "status": "passed",
+      "finding": "The unchanged-photo qualifier in section 7.12 prevents conflict with the new brightened complete-front miss. A visible-front box remains valid when lower corners are unavailable. Hidden-corner recovery would require a distinct target definition. The observed six thin complete fronts and current multi-stride head prevent attributing all partial-front errors to pixel size or feature stride alone. Training-transform survival is presented as a hypothesis for a subsequent replay, not an established cause."
+    },
+    "development_and_seed_limits": {
+      "status": "passed",
+      "finding": "The 20 photographs remain development data with shared lighting/viewpoint and repeated use. Four checkpoints come from two paired seeds with a shared initializer, not four independent studies. Altered gains produce no joint improvement and are not promoted. The separate repulsion diagnostic uses historical R74 assignments and does not establish the R76/R77 checkpoint gradients or a trained intervention benefit."
+    },
+    "citations_and_source_scope": {
+      "status": "passed",
+      "finding": "First-use IEEE citation order is exactly 1 through 31. All 26 prior bibliography entries are unchanged. The five added entries match the current catalog. Primary source checks support jointly trained IA-YOLO filters, the separately applied enhancement counterexample, OR-CNN visibility/aggregation mechanisms, FPN scale features, SNIP scale-dependent gradient selection, and RepGT/RepBox target distinctions. These papers motivate hypotheses rather than claiming measured cassette improvements.",
+      "first_use_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "preserved_entries": 26,
+      "new_entries": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "preserved_equations_and_tables": {
+      "status": "passed",
+      "finding": "All six prior equation blocks and all 16 prior table bodies are unchanged. The new intensity matrix is Table 15, moving old appendix Tables 15 and 16 to Tables 16 and 17. Captions and appendix cross-references follow that mapping. Source counts are 38 decimal headings, 17 data tables, 31 references and one figure.",
+      "decimal_headings": 38,
+      "data_tables": 17,
+      "equations": 6,
+      "references": 31,
+      "figures": 1,
+      "prior_table_map": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 16,
+        "16": 17
+      }
+    },
+    "physical_scope_and_units": {
+      "status": "passed",
+      "finding": "Original-image corner errors and front dimensions are expressed in pixels. The cached repulsion calculation uses its declared native input-coordinate frame and local decoded-edge derivatives. Visible extent, observed physical corners, image intensity, and robotic geometry remain separate concepts. No metric depth, hidden material, exact camera lighting, or deployed robot performance is inferred from these diagnostics."
+    },
+    "repgt_mechanism_and_limits": {
+      "status": "passed",
+      "finding": "The independent mechanism verifier reconstructed 44086 assignments, 4442 target records, 157 images and 81 selectors. Actual owners are retained. Selecting the nonowner from decoded-box IoU is explicitly distinguished from the paper proposal-based definition. The 455 overwide one-corner training assignments partition into 117 corrective, two adverse and 336 neutral opposite-side corrections at tolerance 1e-12. The 336 include 335 exactly zero gradients and one tiny positive weighted correction. Of 25 selected assigned one-corner other extras, 19 opposite-edge gradients are exactly zero. All three assigned one-corner geometry-miss candidates also have exactly zero opposite-edge gradient. RepBox excludes same-owner pairs and was not tested here. The source does not claim a same-front duplicate remedy or training benefit.",
+      "assigned_records": 44086,
+      "overwide_one_known_training": {
+        "corrective": 117,
+        "adverse": 2,
+        "neutral_at_1e-12": 336,
+        "exact_zero_unweighted_opposite_gradient": 335
+      },
+      "selected_one_known_other_extras": {
+        "records": 25,
+        "corrective": 6,
+        "exact_zero": 19
+      },
+      "assigned_one_known_geometry_misses": {
+        "records": 3,
+        "exact_zero": 3
+      },
+      "independent_receipt_sha256": "765debf3baf13b953344bfc4d8eb9322743cfcefca620c304ccc5a5ef923a77e"
+    }
+  },
+  "primary_sources_reviewed": [
+    {
+      "reference": 27,
+      "url": "https://cdn.aaai.org/ojs/20072/20072-13-24085-1-2-20220628.pdf",
+      "reviewed": "Abstract/method and low-light Table 4, including the separately applied Zero-DCE comparison. Supports task-based validation of enhancement, without transfer of reported accuracy to cassettes."
+    },
+    {
+      "reference": 28,
+      "url": "https://link.springer.com/chapter/10.1007/978-3-030-01219-9_39",
+      "reviewed": "Publisher abstract confirms aggregation loss and visibility-aware human-part pooling. Publisher chapter uses pages 657–674 and volume 11207."
+    },
+    {
+      "reference": 29,
+      "url": "https://arxiv.org/html/1612.03144v2",
+      "reviewed": "Top-down and lateral multi-scale feature mechanism. Existing cassette strides are supported by project evidence, not inferred from this paper."
+    },
+    {
+      "reference": 30,
+      "url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Singh_An_Analysis_of_CVPR_2018_paper.html",
+      "reviewed": "Primary conference record and abstract support selecting instance gradients by scale. Does not establish that the present augmentation policy caused the cassette errors."
+    },
+    {
+      "reference": 31,
+      "url": "https://arxiv.org/html/1711.07752v2",
+      "reviewed": "Section 4 establishes proposal-selected nonowner RepGT, IoG and SmoothLn, and different-designated-target pairs for RepBox. The cache adaptation and local-coordinate scope are explicit."
+    }
+  ],
+  "resolved_precision_issue": {
+    "issue": "A tolerance-classified neutral count must not be called an exact-zero count.",
+    "resolution": "Section 8.2 now names the fixed 1e-12 tolerance and distinguishes 336 below tolerance from 335 exactly zero gradients.",
+    "status": "resolved"
+  },
+  "material_corrections_remaining": [],
+  "render_review_performed": false,
+  "scope": "Scientific/source technical review only. Final native Word, rendered PDF, page-image inspections and case-panel dependency closure are separate requirements of verify_thesis_report_r79.py."
+}

@@ -2,9 +2,9 @@
 
 Updated 29 November 2026, Asia/Hong_Kong.
 
-**Latest completed work:** the [second paired branch-weight experiment](thesis/branch-schedule-results-r77.md) returned in PR160 and passed independent execution and numerical checks. Constant weighting reduces duplicates by three in both seeds, but the miss and five-pixel effects reverse. In seed 47, misses rise from 15 to 16 and extras fall from 54 to 52. The [completed size and brightness analysis](thesis/size-brightness-r78.md) separates partial-front groups and repeatedly overwide extra boxes.
+**Latest completed work:** the [fixed-checkpoint intensity probe](thesis/evidence/intensity-probe-r78-return/README.md) returned in PR161 and passed independent replay. All four unchanged controls reproduce their saved predictions exactly. Darkening reduces duplicates but loses matches and a ten-pixel complete-pair success in every checkpoint. Brightening gives no joint improvement and loses a thin complete front in both seed-47 models. Original image values are retained.
 
-**Next experiment:** a [fixed-checkpoint intensity probe](thesis/intensity-probe-r78.md) compares digital pixel gains of 0.8, 1.0 and 1.2 across all four returned checkpoints. Identity controls precede interpretation, with existing full-image detection and corner rules retained. This requires inference only. The [notebook guide](thesis/experiments.md) identifies the single next GPU run. No model has been promoted.
+The [new research synthesis](thesis/research-next-errors-r79.md) separates unavailable corners, thin fragments, duplicate predictions and other extras. A completed [cached intrusion diagnostic](thesis/evidence/occlusion-intrusion-r79/README.md) tests a repulsion-loss mechanism and finds little correction at the problematic horizontal side. The [notebook guide](thesis/experiments.md) records the completed return. No new GPU run or model promotion is selected.
 
 Start with the **[thesis folder](thesis/README.md)** and **[current report](thesis/report.md)**. The report explains the task for undergraduate Electronic Engineering readers, compares with the original supplied baomai model, and cites external academic or professional sources. Acknowledgements are omitted.
 

@@ -1,15 +1,11 @@
 # R78: a fixed-checkpoint image-intensity probe
 
-**Status: notebook ready; sensitivity experiment not executed.** The
-[four-cell notebook](../../notebooks/baomai_intensity_probe_r78.ipynb) is generated
-from published source commit `b5e4ab659c66a6632acf7d7ff1b7fece14e3c289`. Its actual
-CPU preparation command passed against the verified local cache. This is a
-bounded sensitivity measurement; no new inference result or improvement is claimed.
+**Status: completed in PR161 and independently verified.** The [returned result](evidence/intensity-probe-r78-return/README.md) records all 480 inference calls and four exact unchanged-image controls. Neither altered global gain provides a joint improvement. No gain, checkpoint or deployed preprocessing stage is selected. The [four-cell notebook](../../notebooks/baomai_intensity_probe_r78.ipynb) remains the published template pinned to source `b5e4ab659c66a6632acf7d7ff1b7fece14e3c289`. The separate returned archive is the execution evidence.
 
 R76 and its seed-47 replication R77 both reduced duplicates by three when the
 one-to-many training weight remained at 0.8. The detection benefit did not repeat:
 R76 missed 18→16 fronts, whereas R77 missed 15→16. Corner changes also differed.
-The next probe retains all four final checkpoints instead of selecting a winner.
+The probe retains all four final checkpoints instead of selecting a winner.
 
 ## One intervention
 
@@ -98,9 +94,9 @@ an apparent winner automatically.
   Documents native HSV controls. The repository's pinned 8.4.182 source and saved
   recipe determine this project's behavior, rather than changing online defaults.
 
-## Notebook and implementation
+## Reproducing the completed notebook
 
-Open the notebook in a GPU runtime and run all four cells: fixed source, CPU
+The completed result needs no rerun. To reproduce it, open the notebook in a GPU runtime and run all four cells: fixed source, CPU
 input audit, identity controls plus inference, and replay/download. An existing
 mounted persistent folder can be selected with `BAOMAI_INTENSITY_BASE` before
 the first cell. Keep the resulting `baomai-intensity-probe-r78-results.zip` for
@@ -124,6 +120,7 @@ binds the notebook, protocol, source closure, earlier CPU checks and independent
 review. A clean isolated sparse checkout passed the actual source-identity gate
 and the published driver's full `prepare` command: four reconstructed checkpoint
 hashes, all 20 original-image hashes, four references and archived-score replay.
-The preparation used preseeded local caches. Live GitHub fetching, the Colab
-cells and GPU inference were not executed. Torch is unavailable in the local
-validation runtime; no checkpoint was loaded or unpickled there.
+The preparation used preseeded local caches. Those local preparation checks did not execute live GitHub fetching, the Colab
+cells or GPU inference. The subsequent PR161 archive records the completed
+GPU experiment, independently checked in the returned-result folder. No checkpoint
+was loaded or unpickled during the local numerical audit.
