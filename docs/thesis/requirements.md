@@ -72,3 +72,6 @@ The user requested enhancement restricted to darker regions, using a darker lowe
 
 
 While awaiting the classification-strength results, the user requested a deeper QFL investigation of misses, duplicates and other unmatched outputs, informed by primary literature. Use the exact paired QFL/native experiment, preserve partial-front recoveries and all known-corner measurements, and keep cached findings, fixed-target mathematics and prospective training hypotheses distinct. Continue the existing simple full-image program while the pending results are awaited.
+
+
+On 30 November 2026, the user returned the seed-46 classification-strength pack in PR163, reported seed 47 still running, and requested a thesis update and useful further research. Verify the returned paired evidence and preserve all adverse outcomes, including unchanged duplicates and stricter corner-tolerance losses. Keep seed 47 pending until its result is available. Apply already specified output rules equally to both arms, and distinguish those cached interventions from training effects. Further methods should answer a specific remaining question without repeating completed adverse comparisons.

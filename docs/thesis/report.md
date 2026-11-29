@@ -12,7 +12,7 @@ Against reviewed annotations on 20 development photographs, the proposed method 
 
 Controlled training comparisons examine what produces useful recognition. Changing the classification loss recovers six fronts but adds 34 extra predictions, with almost unchanged detection average precision. Separately, changing only the training labels on the same 137 photographs reduces misses from 47 to 15 and extras from 85 to 51 under the reviewed reference. Five-pixel successes increase from 541 to 572, while duplicates increase from six to 13. The older evaluation references favour the model trained with supplied labels.
 
-Branch-weight changes reduce duplicates in two paired seeds, but recall and precise-corner effects reverse. Image-intensity interventions provide no joint improvement.
+Branch-weight changes reduce duplicates across two seeds, while recall and corner effects reverse. Stronger classification reduces misses and extras slightly in one seed but loses two five-pixel successes. Intensity interventions provide no joint improvement.
 
 A fixed suppression rule combining box overlap and corner agreement removes four to seven extras from each of four later checkpoints without changing matches or measured corners. A proposal trace attributes most remaining misses to confidence rejection or inaccurate boxes. A frozen target diagnostic separates score direction from a trained improvement. The work connects reviewed annotations, output selection and score supervision to detection and corner accuracy.
 
@@ -53,6 +53,7 @@ A fixed suppression rule combining box overlap and corner agreement removes four
   - [7.16 Where current predictions are lost](#716-where-current-predictions-are-lost)
   - [7.17 Repeating the corner agreement rule](#717-repeating-the-corner-agreement-rule)
   - [7.18 Examining current score targets](#718-examining-current-score-targets)
+  - [7.19 Effect of classification strength](#719-effect-of-classification-strength)
 - [8 Discussions](#8-discussions)
   - [8.1 Findings and interpretation](#81-findings-and-interpretation)
   - [8.2 Further work](#82-further-work)
@@ -205,7 +206,7 @@ The main comparisons use the 654-front reviewed annotations. Later evaluations u
 
 ### 5.5 Controlled comparisons
 
-Three training interventions use the same starting checkpoint, image order, seed, 30-epoch budget, AdamW settings and final-epoch selection within each comparison pair. Each pair also shares its GPU, software and numerical precision settings.
+Four training interventions use the same starting checkpoint, image order, seed, 30-epoch budget, AdamW settings and final-epoch selection within each comparison pair. Each pair also shares its GPU, software and numerical precision settings.
 
 The first changes classification loss on the same 142 photographs and 3999 fronts. Quality Focal Loss gives more relative weight to predictions farther from their quality targets [15]. The cassette implementation already derives targets from box and known-corner agreement. The candidate multiplies each binary cross-entropy term by the squared score–target difference. Assignment rules and other losses stay the same. This also reduces the total classification-loss scale, so the experiment tests both the weighting and its strength relative to the other objectives.
 
@@ -213,7 +214,9 @@ The second changes only the training annotations on the same 137 supplied photog
 
 The third changes the allocation of training supervision between the existing prediction heads. Native training reduces the one-to-many loss weight from 0.8 to 0.1 while increasing the one-to-one weight from 0.2 to 0.9. The candidate keeps weights of 0.8 and 0.2. Both use the same reviewed labels and consumed augmented inputs. The one-to-one head receives detached shared features, so the treatment also changes the learning signal reaching the shared feature extractor. It scales detection and corner objectives together within the one-to-many branch. Both final checkpoints use the established one-to-many inference path. A second predeclared seed repeats this pair with the same initializer and changes no other recipe setting.
 
-All three experiments report detection and corner outcomes at the common operating thresholds. The classification comparison also reports original-view AP50, which summarises precision across recall levels at matching IoU 0.50. It uses 101 recall levels, a preset score floor of 0.001 and at most 300 predictions per image. Appendix 11.2 records the computing settings according to PyTorch's reproducibility guidance [16].
+The fourth changes only native classification strength, increasing its coefficient from 0.5 to 1.0 on the same 137 reviewed training photographs. It doubles foreground and background classification terms together in both branches, while preserving native target construction and the established branch schedule. Box and corner loss formulas stay unchanged, although shared feature learning can change their predictions. The first paired seed is complete and the predeclared second seed remains in progress.
+
+All four experiments report detection and corner outcomes at the common operating thresholds. The classification-loss comparison also reports original-view AP50, which summarises precision across recall levels at matching IoU 0.50. It uses 101 recall levels, a preset score floor of 0.001 and at most 300 predictions per image. The classification-strength return contains only predictions above 0.25 and does not support that low-floor AP comparison. Appendix 11.2 records the computing settings according to PyTorch's reproducibility guidance [16].
 
 Further diagnostics hold the trained models fixed. A replay without augmentation or parameter updates records assignments, predicted scores and supervision targets, the scores training asks the model to predict. Recalculating assignments and targets with box agreement alone tests the corner term's contribution. A separate inference trace follows all candidate boxes through confidence filtering and suppression to locate the remaining misses.
 
@@ -608,17 +611,40 @@ Forty of 44 confidence-rejected candidates are assigned to the intended front an
 
 Among 203 unmatched outputs, the native term pushes 154 scores downward and 49 upward. The upward group includes 22 of 52 duplicates. Multiple candidates are deliberately assigned to a front in this branch, so upward pressure on an extra does not by itself identify an annotation mistake. Relative to the fixed Quality Focal Loss comparator, the fixed asymmetric alternative discussed in Section 8.2 gives about 1.03 times the upward derivative magnitude at the selected confidence misses but only 0.57 times the downward magnitude at extras. Both sums retain each image's native classification normalization and omit branch-schedule multipliers. They do not measure cancellation in shared network parameters. The comparison does not support selecting that alternative as a joint remedy for misses and extras.
 
+### 7.19 Effect of classification strength
+
+Table 20 reports the completed first seed of the classification-strength comparison. Increasing the coefficient recovers one front and reduces other extras by two, while the duplicate count remains unchanged. All 583 fronts with two known corners remain detected. The three empty photographs remain empty.
+
+Table 20. Native classification-strength comparison with seed 46 on the corrected 658-front reference. Each corner column counts successes among 583 complete pairs. Duplicates are included in extras.
+
+| Classification coefficient and output | Misses | Extras | Duplicates | Within 5 pixels | Within 10 pixels |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.5, original | 18 | 50 | 13 | 570 | 582 |
+| 0.5, averaged | 18 | 50 | 13 | 572 | 583 |
+| 1.0, original | 17 | 48 | 13 | 569 | 582 |
+| 1.0, averaged | 17 | 48 | 13 | 570 | 583 |
+
+The recovered front has one known corner. Its box has IoU 0.642 and confidence 0.2545, just above the fixed 0.25 cutoff. Its known-corner error is 8.01 pixels in both views. Recovery therefore adds a ten-pixel known-corner success without establishing five-pixel accuracy or the position of its unavailable corner. The saved original-view outputs contain no eligible control box, but their confidence filtering prevents separating low scores, absent decoded geometry and earlier suppression.
+
+The candidate gains one averaged complete-pair success at five pixels and loses three, giving the net decrease of two. One loss changes the maximum error from 4.959 to 5.049 pixels. The other losses change 4.619 to 5.086 and 4.709 to 5.325 pixels, while the gain changes 5.282 to 4.871. Mean maximum-corner error also increases slightly, from 2.121 to 2.130 pixels. Across all 1223 known individual corners, five-pixel successes change from 1196 to 1194 and ten-pixel successes from 1209 to 1210. These denominators include partial fronts rather than only complete pairs.
+
+The thirteen duplicates in each arm concern the same eleven reference fronts with the same counts per front. Ten duplicate outputs belong to one-corner references, two to zero-corner references and one to a complete reference. Unchanged totals therefore conceal no improvement in duplicate ownership in this pair. Other extras decrease from 37 to 35, with three zero-overlap outputs in each arm. Their remaining overlaps fall below the matching requirement.
+
+The existing corner-agreement rule is then applied separately to both trained outputs. It reduces control extras from 50 to 44 and candidate extras from 48 to 45, leaving eleven duplicates in each. Within each arm, every previously matched output identity and known-corner measurement is preserved under all four annotation references. After the same rule, stronger classification has one fewer miss but one more extra than the control. The box-only rule at the same overlap threshold instead loses a one-corner front in both arms, whose known-corner errors were 2.60 and 2.11 pixels. Complete-pair totals cannot expose that loss.
+
+Under supplied annotations, the stronger arm reduces misses from 50 to 47 and extras from 76 to 72, while averaged five-pixel successes stay at 513 of 584 and ten-pixel successes rise from 566 to 568. Earlier fixed annotations give 38 to 35 misses, 62 to 58 extras, unchanged 523 five-pixel successes and 575 to 577 ten-pixel successes. These are alternative references for the same photographs. The first seed offers a small detection and corner trade-off, and does not select the stronger coefficient while the second seed remains in progress.
+
 ## 8 Discussions
 
 ### 8.1 Findings and interpretation
 
 At the declared operating point, the proposed method improves detection and corner accuracy over the supplied model under the reviewed reference. Later comparisons reveal different trade-offs. Focal weighting finds more fronts but adds extras. Reviewed-label training improves several measures while adding duplicates.
 
-The contribution is a cassette-front annotation procedure and a recognition method evaluated against the supplied model. The single-view control isolates averaging's contribution: five-pixel successes rise from 566 to 569, and ten-pixel successes from 582 to 583. The adaptation combines reviewed labels, additional photographs and further training. The paired experiments then test classification loss, training-label revision and branch-weight allocation separately.
+The contribution is a cassette-front annotation procedure and a recognition method evaluated against the supplied model. The single-view control isolates averaging's contribution: five-pixel successes rise from 566 to 569, and ten-pixel successes from 582 to 583. The adaptation combines reviewed labels, additional photographs and further training. The paired experiments then test classification loss, training-label revision, branch-weight allocation and classification strength separately.
 
 The annotation comparisons distinguish two effects. Rescoring measures agreement with a reference while leaving predictions fixed. Revising training labels changes what the model learns. Reporting both follows the motivation for annotation sensitivity analysis [4] and connects the reviewed target definition to the measured model behaviour.
 
-The comparisons use 20 photographs that informed annotation and method development. The classification and training-label experiments each use one paired seed, while the branch-weight experiment uses two with a shared initializer. Fronts within a photograph share lighting and viewpoint, so the 583 complete fronts are grouped within 20 images. The annotation version matters because it changes which model scores better. Repeated predictions of these photographs are not independent evaluation sets.
+The comparisons use 20 photographs that informed annotation and method development. The classification-loss, training-label and completed classification-strength experiments each use one paired seed, while the branch-weight experiment uses two with a shared initializer. Fronts within a photograph share lighting and viewpoint, so the 583 complete fronts are grouped within 20 images. The annotation version matters because it changes which model scores better. Repeated predictions of these photographs are not independent evaluation sets.
 
 The score 569/583 measures success among reference fronts with two known corners. The emitted-output audit asks how those results relate to the pairs returned by the system. After pair acceptance and fresh matching, the proposed method emits 678 pairs: 569 pass five pixels, 14 matched pairs fail, 48 match incomplete references and 47 are unmatched. The latter two categories describe the annotation support available for the outputs. The 97.60% result uses the 583 eligible reference pairs, keeping reference-front success and emitted-output coverage distinct.
 
@@ -656,11 +682,13 @@ Zero-DCE uses a trained network to estimate spatially varying quadratic enhancem
 
 TOOD aligns classification and localization through a combined assignment metric and continuous score targets [35]. The current pose trainer already uses this principle, combining box overlap with agreement at the known corners. Unknown corners are omitted, and fronts without known corners use box overlap alone. A foreground candidate therefore need not have a target of one. For detached native targets, the classification logit's derivative has the sign of the predicted probability minus its target. Increasing a score helps that term only when the prediction is below its target. The completed target diagnostic examines these actual directions without changing the model.
 
-VarifocalNet gives positive predictions a quality-weighted classification term and reduces the contribution of easier background predictions [36]. The present diagnostic substitutes the native pose-aware target into that weighting, preserving the native target-sum normalization and differentiating the probability-dependent weights. It tests a loss mechanism rather than the complete VarifocalNet architecture. Both useful missed-front candidates and unwanted outputs can receive upward score pressure. A simpler prepared comparison doubles the existing classification coefficient from 0.5 to 1.0 while retaining native targets, both branch schedules and all other settings. This changes classification strength relative to box and corner learning without changing the foreground-to-background weighting within classification. Its recognition results are awaited, and the frozen derivative evidence cannot predict their outcome.
+VarifocalNet gives positive predictions a quality-weighted classification term and reduces the contribution of easier background predictions [36]. The present diagnostic substitutes the native pose-aware target into that weighting, preserving the native target-sum normalization and differentiating the probability-dependent weights. It tests a loss mechanism rather than the complete VarifocalNet architecture. Both useful missed-front candidates and unwanted outputs can receive upward score pressure. The completed first classification-strength pair doubles the existing coefficient from 0.5 to 1.0 while retaining native targets, both branch schedules and all other settings. This changes classification strength relative to box and corner learning without changing the foreground-to-background weighting within classification. Its one fewer miss, two fewer extras and two fewer five-pixel complete-pair successes form a measured trade-off. The predeclared second seed remains in progress.
 
-Increasing this coefficient preserves each fixed score target and its correction direction. Downward score pressure on an extra does not mean that the output will fall below the detection cutoff. If its fixed target remains above that cutoff, minimizing this classification term alone still favours a score above the detection cutoff. Targets and assignments change as the network learns, so this comparison diagnoses the current learning signal without predicting the outcome of the planned training experiment.
+Increasing this coefficient preserves each fixed score target and its correction direction. Downward score pressure on an extra does not mean that the output will fall below the detection cutoff. If its fixed target remains above that cutoff, minimizing this classification term alone still favours a score above the detection cutoff. Targets and assignments change as the network learns, so the frozen comparison diagnoses a current learning signal without predicting the full training trajectory.
 
-Focal Loss reduces the contribution of well-classified examples to address dense detection's foreground-background imbalance [37]. The implemented Quality Focal Loss adaptation also changes gradient magnitude. For a fixed zero target and score 0.25, its exponent-two logit derivative is 0.1704 times native BCE, including differentiation of the modulation. This motivates checking whether the candidate's extras receive zero or positive targets. It does not establish their training cause. A lower focal exponent or a normalized mixture with native BCE would preserve the fixed quality target while changing learning emphasis. Either would require a separate paired comparison after the prepared classification-strength result. Stronger correction can also increase scores of positively assigned extras, so the same intervention need not improve misses and duplicates together.
+Focal Loss reduces the contribution of well-classified examples to address dense detection's foreground-background imbalance [37]. The implemented Quality Focal Loss adaptation also changes gradient magnitude. For a fixed zero target and score 0.25, its exponent-two logit derivative is 0.1704 times native BCE, including differentiation of the modulation. This motivates checking whether the candidate's extras receive zero or positive targets. It does not establish their training cause. A lower focal exponent or a normalized mixture with native BCE would preserve the fixed quality target while changing learning emphasis. A fixed-checkpoint diagnostic should first connect each extra and recovery to its actual native assignment, score and target. Development targets reconstructed for that diagnostic would not reproduce historical training supervision. A loss-shape training comparison remains conditional on those findings and the second classification-strength result. Stronger correction can also increase scores of positively assigned extras, so the same intervention need not improve misses and duplicates together.
+
+Yu et al. study interference between task gradients and propose projecting away conflicting components [38]. If the second classification-strength seed repeats the corner trade-off, a separate diagnostic could measure the norms and cosine similarities of classification, box and corner gradients on the same shared parameters and fixed training batches. The present output counts do not establish such conflict. The one-to-one branch receives detached shared features, so its head gradients must be distinguished from gradients reaching the common feature extractor. This diagnostic would precede any change to the optimizer, and would not establish a cause from a single frozen snapshot.
 
 For local refinement, comparing training and development errors can guide perturbations, following PoseFix's use of measured error patterns [7]. When new captures become available, reserve a separate capture group for evaluation and include varied partial fronts. An independent refiner comparison should exclude those test photographs from the detector's complete training history, including its starting checkpoint.
 
@@ -672,7 +700,7 @@ None of the three learned local corner models exceeds the proposed method. Coord
 
 Changing training labels on 137 photographs gives 32 fewer misses, 34 fewer extras and 31 more five-pixel successes under the reviewed reference. Duplicates increase, and older references favour supplied-label training. The corner-agreement rule removes six extras from the earlier reviewed-label model while preserving matches and corners. Its fixed transfer to four later checkpoints removes four to seven extras per checkpoint, again preserving all matched fronts and measured corners. Crop comparisons provide little added benefit. Selecting the alternative prediction head reduces extras but loses partial fronts.
 
-Keeping the one-to-many training weight constant reduces duplicate counts in two paired seeds, but its effects on misses and five-pixel corner success reverse. Size and brightness measurements distinguish partial-front groups, while repeatedly overwide extra boxes identify visible-front extent as a continuing limitation. Fixed intensity changes provide no joint improvement, and a cached repulsion diagnostic supplies little correction at the problematic horizontal side. The frozen score diagnostic finds useful upward targets for most confidence-rejected candidates, alongside upward pressure on some extras. It motivates a controlled classification-strength comparison without establishing a training gain. The selected method retains its established training schedule and original image values.
+Keeping the one-to-many training weight constant reduces duplicate counts in two paired seeds, but its effects on misses and five-pixel corner success reverse. Size and brightness measurements distinguish partial-front groups, while repeatedly overwide extra boxes identify visible-front extent as a continuing limitation. Fixed intensity changes provide no joint improvement, and a cached repulsion diagnostic supplies little correction at the problematic horizontal side. The frozen score diagnostic finds useful upward targets for most confidence-rejected candidates, alongside upward pressure on some extras. The completed first classification-strength pair gives a small detection benefit, unchanged duplicates and worse five-pixel corner success. The fixed corner-agreement rule removes extras without changing known-corner outcomes in both new checkpoints. The second classification-strength seed remains in progress. The selected method retains its established training schedule and original image values.
 
 ## 10 References
 
@@ -750,13 +778,15 @@ Keeping the one-to-many training weight constant reduces duplicate counts in two
 
 [37] T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár, “Focal loss for dense object detection,” in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2017, pp. 2980–2988. [Online]. Available: https://openaccess.thecvf.com/content_iccv_2017/html/Lin_Focal_Loss_for_ICCV_2017_paper.html
 
+[38] T. Yu, S. Kumar, A. Gupta, S. Levine, K. Hausman, and C. Finn, “Gradient surgery for multi-task learning,” in Advances in Neural Information Processing Systems, vol. 33, 2020, pp. 5824–5836. [Online]. Available: https://proceedings.neurips.cc/paper_files/paper/2020/file/3fe78a8acf5fda99de95303940a2420c-Paper.pdf
+
 ## 11 Appendices
 
 ### 11.1 Sensitivity to the annotation reference
 
-All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 20 gives complete-pair counts.
+All three references describe the same 20 photographs. Supplied labels contain 664 fronts, earlier fixed labels 666, and reviewed labels 654. Table 21 gives complete-pair counts.
 
-Table 20. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
+Table 21. Effect of changing the scoring reference while keeping predictions fixed. Each arrow shows the supplied model followed by the proposed method. Corner-success denominators are the complete-pair counts in the first column.
 
 | Annotation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |
@@ -782,6 +812,8 @@ The adapted detector uses AdamW with learning rate 0.0001, final factor 0.01, we
 
 Both branch-weight pairs use an NVIDIA Tesla T4, Python 3.13.16, PyTorch 2.14.1+cu130 and Ultralytics 8.4.182 with 32-bit training and inference. Each arm uses 137 reviewed training photographs, 4110 image presentations, 1050 batches and 78 optimizer updates over 30 epochs. The first pair uses seed 46 and the second seed 47. All four start from the same supplied checkpoint and use the final epoch. Initial states, consumed augmented tensors and optimizer step indices agree within each pair. The new seed changes photograph order and augmented inputs. Supplied 664-front labels monitor training, and the corrected 658-front reference is primary for the final comparison.
 
+The first classification-strength pair uses one NVIDIA L4 with Python 3.13.16, PyTorch 2.14.1+cu130, CUDA 13.0 and Ultralytics 8.4.182. Each arm uses 137 reviewed training photographs with 3784 fronts, 4110 presentations, 1050 batches and 78 optimizer updates over 30 epochs. Both start from the same parameter state. Their records retain identical photograph-order and consumed-input hashes for all thirty epochs. Mixed precision is disabled, and inference uses 32-bit values. Only the classification coefficient differs numerically. The second predeclared seed remains in progress. The earlier classification-loss experiment used 142 photographs, so its outcomes are not a paired comparison with these new models.
+
 Both heatmap models use an NVIDIA Tesla T4, batch size 32 and AdamW with learning rate 0.0001, weight decay 0.0001 and cosine decay to 0.000001 over 30 epochs. Each receives 3815 crops per epoch, totalling 114450 presentations. Colour augmentation is disabled. Hint and training-only position-noise standard deviations are eight and four canvas pixels. Target standard deviation is two heatmap cells, spaced four canvas pixels apart. Loss and decoding exclude padding.
 
 If a heatmap yields no valid point inside the crop, the corner is unavailable. Coordinate correction updates only usable initial points.
@@ -790,9 +822,9 @@ The correction model uses an NVIDIA L4, the same optimizer, schedule, batch size
 
 ### 11.3 Training-label results under all references
 
-Table 21 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
+Table 22 holds each evaluation reference fixed and compares supplied-label training with reviewed-label training. Both models use two-view averaging. All three rows rescore the same 20 photographs, providing three reference-sensitive comparisons.
 
-Table 21. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
+Table 22. Training-label intervention under all three evaluation references. The first column gives the complete-pair denominator for both corner columns.
 
 | Evaluation reference | Misses | Extra predictions | Within 5 pixels | Within 10 pixels |
 | --- | ---: | ---: | ---: | ---: |

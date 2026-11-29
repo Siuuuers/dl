@@ -1,0 +1,21 @@
+{
+  "schema": "classification-gain-r88-fixed-output-review-v1",
+  "purpose": "Independent paired-control verification and one existing suppression-rule transfer",
+  "source_experiment": "R85 seed 46, PR163",
+  "output": "two_view",
+  "variants": ["unchanged", "additional_nms_060", "corner_qualified_nms_060"],
+  "rule_origin": "scripts/analyze_corner_suppression_r69.py, fixed before this seed-46 archive was available",
+  "same_class": true,
+  "priority": "descending confidence, then lower original index",
+  "prediction_pair_iou_strictly_greater_than": 0.6,
+  "corner_rule": "Require all four predicted points accepted and both corresponding Euclidean distances at most 5 pixels",
+  "point_acceptance": "finite and inside 1280 x 720 image, confidence at least 0.5",
+  "matching_iou": 0.5,
+  "references": ["r73", "r50", "supplied664", "frozen666"],
+  "selection_uses_reference_labels": false,
+  "fresh_inference": false,
+  "training": false,
+  "threshold_search": false,
+  "automatic_promotion": false,
+  "recorded_before_first_rule_evaluation": true
+}
