@@ -2,13 +2,28 @@
 
 30 November 2026, Asia/Hong_Kong.
 
-## Current result and proposed next training
+## Current training experiment one-to-one background loss
 
-The [PR166 return and cached fusion comparison](training-batch-and-fusion-results-r93.md) are complete. The [independent gradient audit](evidence/training-batch-r93/README.md) checks saved logits, targets, direct derivatives, per-parameter Gram matrices and provenance without rerunning native model forwards or backwards. The [fusion evidence](evidence/head-fusion-r93/README.md) evaluates three preregistered policies on PR165's existing head outputs with zero new model calls.
+Use the new [four-cell notebook](../../notebooks/baomai_one2one_background_r94.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_one2one_background_r94.ipynb). Select one GPU runtime and run its four code cells in order. The notebook downloads the fixed sources, photographs, annotations and initializer. The [preparation evidence](evidence/one2one-background-r94/README.md) records exactly which local checks completed.
 
-On corrected R73, the current one-to-one IoU 0.50 recipe has 21 misses, one duplicate and 27 other extras. Score-union NMS gives 16/1/44, one-to-one-priority supplementation gives 16/2/44, and paired-box averaging gives 23/1/29. None jointly improves the three primary counts. All comparisons use the same twenty development photographs, and no live default is changed.
+| Cell | Purpose |
+| --- | --- |
+| 1 | Load and verify the immutable implementation |
+| 2 | Prepare the exact data and check native losses, derivatives and real loaders |
+| 3 | Run a disposable resource trial, then train the two fresh thirty-epoch arms |
+| 4 | Evaluate both heads under both references, verify the saved evidence and download the result |
 
-**No new notebook is prepared or required this turn.** The [research and proposed protocol](research-fusion-r93.md#6-the-next-experiment-and-its-stopping-rule) recommend one later paired training comparison: QFL in both heads versus the same objective with a half BCE/QFL mixture only on actual one-to-one background. The proposal preserves the original 142-photo cohort, common initializer, seed 46, thirty epochs, native schedule and fixed output rules. Its implementation and validation gates are documented, but no new training runner, notebook or trained result exists yet. The eighteen useful background matches and original recovery identities remain protection cases.
+Both arms use the same original 142 training photographs, 3999 fronts, thirteen empty photographs, epoch-173 initializer, seed 46 and FP32 native AdamW recipe. The control uses beta-two QFL in both heads. The candidate replaces only actual one-to-one background terms with equal BCE/QFL, preserving foreground QFL even when its quality target is zero. The native assignment algorithms, normalization, branch schedule, accumulation, clipping and EMA remain controlled. Actual training assignments may diverge after updates.
+
+The expected per-arm budget is 1080 batches, eighty optimizer updates and 4260 image presentations. Both actual exposure and consumed augmented tensors must match before evaluation. The final-epoch checkpoint is specified in advance. The primary result is original-view missed fronts, duplicate extras and other extras with existing IoU 0.50 suppression. Five-pixel precision is secondary. The evaluator freshly matches every output and records gained/lost front identities, duplicate owners, eighteen useful-background protection cases and all six original QFL recovery identities. R73 is primary and R50 is a separate sensitivity comparison.
+
+This is a prepared training experiment, not a new accuracy result. The local native CPU checks do not substitute for the paired GPU run. Completed compatible arms can be reused after verification. A partially completed arm is preserved and is not resumed as a fresh comparison. For optional persistence, set `BAOMAI_R94_BACKUP` to an already mounted folder before training. Keep the runtime alive until the verified download finishes if no backup is configured.
+
+Keep the complete downloaded upload ZIP. Extract only that outer archive and return all enclosed evidence/model parts and their manifests together. The notebook handles splitting and reconstruction checks. The [protocol](evidence/one2one-background-r94/protocol.json) is fixed before training. No fusion change or exponent sweep is added to this pair.
+
+The [new research](research-next-hypotheses-r94.md) has already rejected corner-corroborated box averaging. It gives 22 misses, one duplicate and 28 other extras versus the current 21/1/27 baseline, with zero gained fronts. A background focal exponent of one remains a conditional later idea only if the half mixture exposes a specific recall or background-budget problem.
+
+The [PR166 return and original fusion comparison](training-batch-and-fusion-results-r93.md) are complete. Their old notebooks need no rerun. Historical headings below remain for links and optional reproduction.
 
 ## Next diagnostic frozen training-mode batch gradients
 

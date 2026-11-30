@@ -1,16 +1,14 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：PR166 梯度結果與已完成的雙 head 融合比較
+## 目前入口：精簡論文與 one-to-one 背景損失實驗
 
-**2026-11-30，香港時間：[PR166 回傳與融合結果](docs/thesis/training-batch-and-fusion-results-r93.md)已完成獨立核對。** [R92 四格 notebook](notebooks/baomai_training_batch_r92.ipynb)已在 [PR166](https://github.com/Siuuuers/dl/pull/166)回傳四張固定權重 TRAIN-mode 計算圖、32 次參數分量梯度及 16 次直接 logit 梯度，沒有 optimizer 更新，**無需重跑**。[梯度回傳證據](docs/thesis/evidence/training-batch-r93/README.md)獨立驗證保存的數值、公式與封裝紀錄，沒有宣稱再次執行原生模型前向或反向計算。
+**2026-11-30，香港時間。** [論文](docs/thesis/report.md)已精簡為方法、關鍵比較與結論，保留六張表、四個可編輯公式及十五項引用。原本的完整實驗歷史移至[歷史稿](docs/thesis/history/report-r93.md)，[編輯紀錄](docs/thesis/editorial-reduction-r94.md)說明取捨。[完成驗證](docs/thesis/report-validation-fyp-i.json)記錄實際頁數與逐頁檢查。
 
-[三項預先固定的快取融合](docs/thesis/evidence/head-fusion-r93/README.md)使用 PR165 已保存的雙 head 輸出，沒有新模型呼叫。在修正後 658 個正面參考下，QFL one-to-one 加既有 IoU 0.50 抑制仍為 **21 漏檢／1 重複／27 其他未配對**，one-to-many 同門檻為 **19／0／41**。分數排序聯集得到 **16／1／44**，one-to-one 優先補入得到 **16／2／44**，配對框等權平均得到 **23／1／29**。聯集以較多額外輸出換取較少漏檢，框平均則較差，沒有三項主要錯誤共同改善的融合方法。所有比較仍來自相同二十張開發照片。
+**下一步：[四格訓練 notebook](notebooks/baomai_one2one_background_r94.ipynb)。** 比較全新配對的 QFL 控制組，與僅把 one-to-one 原生背景分類項換成一半 BCE、一半 QFL 的候選組。兩組使用相同 142 張照片、seed 46、30 輪與既有推論規則。請依[操作入口](docs/thesis/experiments.md#current-training-experiment-one-to-one-background-loss)選一個 GPU runtime 並順序執行四格。[準備證據](docs/thesis/evidence/one2one-background-r94/README.md)區分已通過的 CPU 原生梯度與資料檢查，以及尚待回傳的訓練辨識結果。
 
-**下一步僅為提案，這輪沒有新增或準備訓練 notebook。** [文獻、判斷與具體訓練方案](docs/thesis/research-fusion-r93.md)建議以原 142 張訓練照片、seed 46、30 輪，配對比較 QFL 與「僅 one-to-one 原生背景使用一半 BCE、一半 QFL」，保留另一 head 的 QFL、原生排程與固定輸出規則。局部梯度變化不能當成辨識改善，也不能保證有用背景配對存活。[目前實驗入口](docs/thesis/experiments.md)明確區分已完成回傳、歷史準備紀錄與未執行提案。
+主要指標仍為漏檢、重複及其他未配對，五像素角點精度為次要。在修正後 658 個正面參考下，既有 QFL one-to-one 加 IoU 0.50 抑制為 **21／1／27**。新完成的[角點一致配對融合](docs/thesis/research-next-hypotheses-r94.md)得到 **22／1／28**，沒有新增找回正面，仍失去一個原有配對，因此停止這項融合方向。背景 focal 指數一僅保留為之後的條件式假設，沒有加進目前訓練。
 
-先前 [one-to-one 深入分析](docs/thesis/one2one-investigation-r92.md)與[獨立案例證據](docs/thesis/evidence/one2one-r92/README.md)仍保留：21 個漏檢分為 **18 個分數不足、2 個缺少合格候選框、1 個遭抑制**。27 個其他未配對中有 24 個原生背景指派，但 637 個正確配對中也有 18 個背景指派。背景混合加強 23 個背景錯誤的向下梯度，也加強 12 個有用背景配對的向下梯度，因此逐案保護清單仍重要。[原 R92 準備證據](docs/thesis/evidence/training-batch-r92/README.md)保留當時實際執行範圍。
-
-[論文](docs/thesis/report.md)新增第 7.24–7.25 節與表 26–27，附錄表改為 28–29，共 29 張表、50 個標題、六個公式、一幅圖與 41 項文獻。實際頁數及摘要字數以完成後的[驗證紀錄](docs/thesis/report-validation-fyp-i.json)為準。漏檢、重複與其他未配對仍為主要目標，五像素角點精度為次要描述。全圖推論、標註定義與已選部署預設值維持現況。
+[PR166 梯度回傳及原三項融合](docs/thesis/training-batch-and-fusion-results-r93.md)已完成，舊 R92 notebook 無需重跑。完整[論文入口](docs/thesis/README.md)提供基準比較、資料定義、來源與重現連結。以下為歷史進度紀錄，不代表目前待執行工作。
 
 ## 前一輪：PR165 指派結果與目前 head 比較
 

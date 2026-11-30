@@ -1,0 +1,163 @@
+{
+  "background_scalar_diagnostic": {
+    "candidate": "Conditional future one-to-one native-background exponent 1, with foreground QFL exponent 2 unchanged by actual native assignment mask.",
+    "derivative": "Full derivative with respect to the logit, including the focal modulation derivative.",
+    "finite_difference_absolute_tolerance": 1e-08,
+    "finite_difference_step": 1e-05,
+    "foreground_preservation_cases": {
+      "p": [
+        0.01,
+        0.25,
+        0.5,
+        0.9
+      ],
+      "q": [
+        0.0,
+        0.25,
+        0.5,
+        1.0
+      ]
+    },
+    "interpretation": "Scalar math only; not a new parameter-gradient measurement or trained outcome. Main paired half-mixture notebook remains unchanged.",
+    "losses": [
+      "BCE",
+      "QFL background exponent 2",
+      "half BCE plus half QFL background exponent 2",
+      "background exponent 1"
+    ],
+    "p_values": [
+      0.001,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      0.9,
+      0.99
+    ]
+  },
+  "candidate_id": "corner_corroborated_box_average050",
+  "controls": [
+    "one2one_postclip_050",
+    "paired_box_average050"
+  ],
+  "created_at_utc": "2026-11-30T01:39:10.485873+00:00",
+  "evaluation": {
+    "control_checks": "Regenerate historical IoU-only pairs and means exactly, and exactly replay per-image scores and match identities for both controls on both references.",
+    "metrics": [
+      "missed fronts",
+      "duplicate extras",
+      "other unmatched extras",
+      "matched reference identities"
+    ],
+    "official": "Fresh evaluate() from scripts/analyze_head_fusion_r93.py, including existing clipped IoU matching and maximum matching diagnostic.",
+    "protections": [
+      "Both fronts lost by historical averaging",
+      "All baseline useful native-background matches",
+      "Original six QFL recovery reference identities"
+    ],
+    "secondary": "Known-corner errors are recorded by the unchanged scorer but cannot choose or promote a recipe.",
+    "support_accounting": "Count eligible box edges rejected for absent/low-confidence joint corners versus disagreement. Also classify each one-to-one row by no box partner, no accepted joint corner, disagreement, consumed partner, or selected pair; stratify matched fronts by 0/1/2 known reference corners only after runtime decisions."
+  },
+  "images": [
+    "new_000007",
+    "new_000008",
+    "new_000009",
+    "new_000010",
+    "new_000011",
+    "new_000053",
+    "new_000054",
+    "new_000055",
+    "new_000056",
+    "new_000057",
+    "new_000058",
+    "new_000059",
+    "new_000086",
+    "new_000087",
+    "new_000088",
+    "new_000089",
+    "new_000090",
+    "new_000146",
+    "new_000147",
+    "new_000148"
+  ],
+  "input_sha256": {
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000007.txt": "def064435049f2216024200eb45fcd91f3ce044fd767082ff017f38314e78ff1",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000008.txt": "c4f379ed44d206c3aa3cfcda06711803da43540d7329a52fe5947884293b2c06",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000009.txt": "034cfe5fd0ada90a3831ab3b6043f644edaad0eb3a3c203b2a6a2dce83390f98",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000010.txt": "eea3b4932a9144910a0ab7ea0a38d1796e4cc82bfd8b4d1cecd79fbe8682ccdf",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000011.txt": "e0811d8d991c827ae76523e6ff0b166d766698df94c826b15b82558ba9df59f8",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000053.txt": "6a6d776acc50803c78e9808a950080541197dd7dfac9aba71ef48eaebc164b53",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000054.txt": "7df21b71d428028c3224739eb2efe13858032d8832ed89e2adc6ff963938e6ac",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000055.txt": "ab1a7a39857f58214809dbf467917551597738379f1e181570bf9dd25205e2f7",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000056.txt": "c8791a0b725cb1b4df4f3d771b3e4834954b1d094afdb4ae3e5f41e8d253470d",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000057.txt": "6b6613daaa78b1ab7ad415e629baeb4a74223be96373c3293a8527808970fe01",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000058.txt": "d99b48a7d1fdcb943defd5e01f6c233223c0586ea95e5aa7d21d9ea851b20aa5",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000059.txt": "2e1687ab851db6a756a5be84aa1f4705082cdf5e62b8a0400231d3fc8ccde62d",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000086.txt": "7ac900b13abf7e8aaa0db4c5a178251f346c25a3d581a1689815e6b40305d3a3",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000087.txt": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000088.txt": "d02e5bd9f0a740ba3b6b52ed0b960fddf650fb0893d326bb5530fed015e74b49",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000089.txt": "af920442abf47544f01c30c5487b9bbfa4d980273d69b91beb351d61eb61fafd",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000090.txt": "4602503ad0ee52320c3ba47daebea9cada9eb7eb54b4d7d92974e6c211e694c8",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000146.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000147.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-27-r50/labels/new_000148.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000007.txt": "def064435049f2216024200eb45fcd91f3ce044fd767082ff017f38314e78ff1",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000008.txt": "c4f379ed44d206c3aa3cfcda06711803da43540d7329a52fe5947884293b2c06",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000009.txt": "ec430fab2c7fd455dbd956797e31219c122a722c00e80d7b7a4de2a4b9317fe5",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000010.txt": "33b13397f6e8d0ae27ff7c17dd3150a6059c6ddb3598dccec7902721b3e037db",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000011.txt": "e0811d8d991c827ae76523e6ff0b166d766698df94c826b15b82558ba9df59f8",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000053.txt": "93d31341083c31b16b530c8aa926f83be50d33904e67000a8b82321f4f4ea4b5",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000054.txt": "7df21b71d428028c3224739eb2efe13858032d8832ed89e2adc6ff963938e6ac",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000055.txt": "ab1a7a39857f58214809dbf467917551597738379f1e181570bf9dd25205e2f7",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000056.txt": "c8791a0b725cb1b4df4f3d771b3e4834954b1d094afdb4ae3e5f41e8d253470d",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000057.txt": "6b6613daaa78b1ab7ad415e629baeb4a74223be96373c3293a8527808970fe01",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000058.txt": "d99b48a7d1fdcb943defd5e01f6c233223c0586ea95e5aa7d21d9ea851b20aa5",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000059.txt": "2e1687ab851db6a756a5be84aa1f4705082cdf5e62b8a0400231d3fc8ccde62d",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000086.txt": "7ac900b13abf7e8aaa0db4c5a178251f346c25a3d581a1689815e6b40305d3a3",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000087.txt": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000088.txt": "d02e5bd9f0a740ba3b6b52ed0b960fddf650fb0893d326bb5530fed015e74b49",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000089.txt": "af920442abf47544f01c30c5487b9bbfa4d980273d69b91beb351d61eb61fafd",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000090.txt": "794d4cdcc7962f5ead3e8430051bed8abff5153f5e5d8cb2a747e14041a4e35b",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000146.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000147.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/reviews/fronts-2026-11-29-r73/labels/new_000148.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/thesis/evidence/head-fusion-r93/cases.json.gz": "44ecca24e5dc78e0fb244f7c89d1be5139d860dee2ea50f9107647e4fd32f8ea",
+    "docs/thesis/evidence/head-fusion-r93/summary.json": "8776750a922ca55b1326ad39df3b6177d11bbae53c54ff6bf4418e5c621dea15",
+    "docs/thesis/evidence/one2one-r92/cases.json.gz": "de04c9c7b03638f67afeadba139514d5faaf83fbf63d3ed7878e79c7ae30700a",
+    "docs/thesis/evidence/training-batch-r93/audit.json": "96b2b8ec33384046d0b588e71e88f9c7a6e35fad088333f391a6761b4a10a78d",
+    "scripts/analyze_head_fusion_r93.py": "25234151d71719d2d1a658dc634c6e513c934d2d53a9214bd757773788dfb20e",
+    "scripts/analyze_one2one_cases_r92.py": "208ba261055806a1eec8431c8eaf509fb8ea12abf2a32336c1681f04335f922d",
+    "scripts/analyze_qfl_assignment_r90.py": "dd31cbe8bafec5fe866d7f6e5ec2cea20a82886ca091990694f28db82dce356a",
+    "scripts/analyze_qfl_cache_r91.py": "70394df84e4a176a93169280ff2887ec67878ed7a49a7b2ff87473f2e224b284",
+    "scripts/evaluate_pose.py": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0",
+    "scripts/pose_scoring.py": "04e5cdbef26df978707d0b6e4b82f05471b6012845f7986b9c05c71644ec0018",
+    "scripts/run_corner_average_r58.py": "286232cf490f950b367068ea52b43078970ab27bb016169cb99159dab2fdbd88"
+  },
+  "reference_directories": {
+    "r50": "data/reviews/fronts-2026-11-27-r50/labels",
+    "r73": "data/reviews/fronts-2026-11-29-r73/labels"
+  },
+  "runtime_recipe": {
+    "association": "Greedily choose sorted edges, never reuse either row.",
+    "distance_condition": "Every jointly accepted corner slot must have Euclidean distance <= 5 pixels.",
+    "edge_box_iou": "> 0.50",
+    "edge_sort": [
+      "number of jointly accepted corner slots descending",
+      "maximum jointly accepted corner distance ascending",
+      "pair box IoU descending",
+      "one-to-one anchor ascending",
+      "one-to-many anchor ascending"
+    ],
+    "five_pixel_meaning": "Fusion-pair diagnostic only; not a detection accept/reject rule, reference accuracy objective, or evidence of cassette identity.",
+    "forbidden": "No one-to-many-only additions, new NMS, reference-conditioned choices, fitted thresholds, or changed detection acceptance.",
+    "fusion": "Equal arithmetic mean of the four box coordinates for each chosen pair.",
+    "input": "Exactly the committed R93 selected one-to-one and one-to-many rows; no reselection.",
+    "jointly_accepted_corner": "Same left/right slot has probability >= 0.50 in both predictions.",
+    "retained": "All one-to-one rows, their order, confidence, class and predicted keypoints remain. All unpaired one-to-one boxes remain unchanged.",
+    "support_required": "At least one jointly accepted corner slot."
+  },
+  "schema": "r94-next-hypotheses-preregistration-v1",
+  "scope": "Development reuse of 20 photographs; no new model forward, training, raw archive revalidation, held-out test, or deployment.",
+  "status_at_creation": "Protocol fixed before new candidate scoring; prior R93 failures were already inspected.",
+  "stop_rule": "If the candidate only restores one-to-one baseline counts or worsens them, stop this fusion direction and keep one-to-one. Do not vary distance, confidence, weights, or sorting after these results. Any apparent gain remains development evidence."
+}
