@@ -1,8 +1,8 @@
 {
-  "schema": "cassette-fyp-i-bibliography-v8",
+  "schema": "cassette-fyp-i-bibliography-v9",
   "revised_on": "2026-11-30",
   "numbering": "IEEE first appearance in the explanatory report",
-  "scope": "Sources retained for the concise undergraduate report. Verified source metadata is preserved from the complete R93 bibliography, which remains in history.",
+  "scope": "Sources needed for the essential method and retained comparisons. Removed literature discussions remain in the R94 snapshot and research notes.",
   "style_guide": {
     "title": "IEEE Reference Guide",
     "version": "3.28.2025",
@@ -329,76 +329,6 @@
       "ieee_entry": "A. Wang et al., “YOLOv10: Real-time end-to-end object detection,” in Advances in Neural Information Processing Systems, vol. 37, 2024, pp. 107984–108011, doi: 10.52202/079017-3429."
     },
     {
-      "key": "calibration2017",
-      "type": "conference_paper",
-      "authors": [
-        "Chuan Guo",
-        "Geoff Pleiss",
-        "Yu Sun",
-        "Kilian Q. Weinberger"
-      ],
-      "title": "On Calibration of Modern Neural Networks",
-      "year": 2017,
-      "venue": "International Conference on Machine Learning (ICML)",
-      "series": "Proceedings of Machine Learning Research",
-      "volume": "70",
-      "pages": "1321–1330",
-      "url": "https://proceedings.mlr.press/v70/guo17a.html",
-      "ieee_entry": "C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, “On calibration of modern neural networks,” in Proc. 34th Int. Conf. Mach. Learn. (ICML), Proceedings of Machine Learning Research, vol. 70, 2017, pp. 1321–1330. [Online]. Available: https://proceedings.mlr.press/v70/guo17a.html",
-      "supported_claim": "Modern neural-network classification scores can be miscalibrated, and temperature scaling improved calibration on the studied classification tasks.",
-      "limitation": "A calibrated classification confidence is not automatically a probability of satisfying a two-corner pixel tolerance or of a hidden corner being physically observable.",
-      "verification": [
-        {
-          "url": "https://proceedings.mlr.press/v70/guo17a.html",
-          "ref_ids": [
-            "turn907124369view2"
-          ],
-          "supports": [
-            "authors",
-            "title",
-            "venue",
-            "year",
-            "series",
-            "volume",
-            "pages",
-            "method summary"
-          ]
-        }
-      ],
-      "reference_number": 8
-    },
-    {
-      "key": "adamw2019",
-      "type": "conference_paper",
-      "authors": [
-        "Ilya Loshchilov",
-        "Frank Hutter"
-      ],
-      "title": "Decoupled Weight Decay Regularization",
-      "year": 2019,
-      "venue": "International Conference on Learning Representations (ICLR)",
-      "url": "https://openreview.net/forum?id=Bkg6RiCqY7",
-      "author_manuscript": "https://arxiv.org/abs/1711.05101",
-      "ieee_entry": "I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in Proc. Int. Conf. Learning Representations (ICLR), 2019. [Online]. Available: https://arxiv.org/abs/1711.05101",
-      "supported_claim": "AdamW separates weight decay from adaptive gradient updates.",
-      "limitation": "The publication motivates the optimizer; the reported cassette training settings and outcomes are project measurements.",
-      "verification": [
-        {
-          "url": "https://arxiv.org/abs/1711.05101",
-          "ref_ids": [
-            "turn382010710view0"
-          ],
-          "supports": [
-            "authors",
-            "title",
-            "ICLR2019 publication",
-            "optimizer principle"
-          ]
-        }
-      ],
-      "reference_number": 9
-    },
-    {
       "key": "simple_baselines2018",
       "type": "conference_paper",
       "authors": [
@@ -412,8 +342,8 @@
       "pages": "472–487",
       "url": "https://openaccess.thecvf.com/content_ECCV_2018/html/Bin_Xiao_Simple_Baselines_for_ECCV_2018_paper.html",
       "ieee_entry": "B. Xiao, H. Wu, and Y. Wei, “Simple baselines for human pose estimation and tracking,” in Computer Vision – ECCV 2018, Lecture Notes in Computer Science, vol. 11210. Springer, 2018, pp. 472–487, doi: 10.1007/978-3-030-01231-1_29.",
-      "supported_claim": "A ResNet feature extractor and three learned upsampling layers predict Gaussian-supervised landmark heatmaps; the paper also uses original/reflected heatmap averaging and a quarter-cell decoding adjustment.",
-      "limitation": "The cassette models adapt the architecture to two points. Coordinate averaging differs from the paper’s heatmap averaging; published human-pose results do not establish cassette performance.",
+      "supported_claim": "The source averages original and horizontally reflected keypoint heatmaps. The cassette method adapts that idea to associated corner-coordinate averaging.",
+      "limitation": "The source does not evaluate this cassette coordinate-average algorithm; the adapted single-view comparison measures its contribution.",
       "verification": [
         {
           "url": "https://openaccess.thecvf.com/content_ECCV_2018/html/Bin_Xiao_Simple_Baselines_for_ECCV_2018_paper.html",
@@ -446,7 +376,7 @@
           ]
         }
       ],
-      "reference_number": 10,
+      "reference_number": 8,
       "doi": "10.1007/978-3-030-01231-1_29",
       "open_access_pages": "466–481",
       "metadata_notes": [
@@ -454,141 +384,6 @@
       ],
       "series": "Lecture Notes in Computer Science",
       "volume": "11210"
-    },
-    {
-      "key": "tta_aggregation2021",
-      "type": "conference_paper",
-      "authors": [
-        "Divya Shanmugam",
-        "Davis Blalock",
-        "Guha Balakrishnan",
-        "John Guttag"
-      ],
-      "title": "Better Aggregation in Test-Time Augmentation",
-      "year": 2021,
-      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-      "pages": "1194–1203",
-      "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.html",
-      "ieee_entry": "D. Shanmugam, D. Blalock, G. Balakrishnan, and J. Guttag, “Better aggregation in test-time augmentation,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 1194–1203, doi: 10.1109/ICCV48922.2021.00125.",
-      "supported_claim": "In classification, test-time augmentation with standard averaging can turn correct predictions into errors, making aggregation choice and paired-case analysis relevant to evaluation.",
-      "limitation": "The paper does not evaluate cassette detection or pose fusion and does not justify training an aggregation selector on the small, reused validation set.",
-      "verification": [
-        {
-          "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.html",
-          "ref_ids": [
-            "turn716501904search2"
-          ],
-          "supports": [
-            "authors",
-            "title",
-            "venue",
-            "year",
-            "pages",
-            "method summary"
-          ]
-        },
-        {
-          "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.pdf",
-          "ref_ids": [
-            "turn716501904search5"
-          ],
-          "supports": [
-            "augmentation-induced errors and aggregation analysis"
-          ]
-        },
-        {
-          "url": "https://api.crossref.org/works/10.1109/ICCV48922.2021.00125",
-          "accessed": "2026-11-28",
-          "supports": [
-            "publisher-deposited title, author list, venue, year, pagination and DOI"
-          ]
-        }
-      ],
-      "reference_number": 11,
-      "doi": "10.1109/ICCV48922.2021.00125",
-      "open_access_pages": "1214–1223",
-      "metadata_notes": [
-        "The manuscript cites publisher pagination with the publisher DOI; the CVF open-access copy uses the separately recorded open_access_pages."
-      ]
-    },
-    {
-      "key": "feng2021tood",
-      "type": "conference_paper",
-      "authors": [
-        "C. Feng",
-        "Y. Zhong",
-        "Y. Gao",
-        "M. R. Scott",
-        "W. Huang"
-      ],
-      "title": "TOOD: Task-Aligned One-Stage Object Detection",
-      "year": 2021,
-      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-      "pages": "3510–3519",
-      "doi": "10.1109/ICCV48922.2021.00349",
-      "url": "https://doi.org/10.1109/ICCV48922.2021.00349",
-      "supported_claim": "Task-aligned learning combines classification and localization in assignment and continuous score targets.",
-      "limitation": "The citation does not establish that doubling classification strength improves cassette recognition.",
-      "reference_number": 12,
-      "ieee_entry": "C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, “TOOD: Task-aligned one-stage object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3510–3519, doi: 10.1109/ICCV48922.2021.00349.",
-      "recovery": {
-        "source": "saved report version 24",
-        "docx_sha256": "38040e1268589882bb15fdf172c11906ca6a86adcbbc4155d6da2eb919facab5",
-        "metadata_status": "Recovered from the supplied report, not independently reverified in this source-recovery step"
-      }
-    },
-    {
-      "key": "solovyev2021wbf",
-      "type": "journal_article",
-      "authors": [
-        "Roman Solovyev",
-        "Weimin Wang",
-        "Tatiana Gabruseva"
-      ],
-      "title": "Weighted boxes fusion: Ensembling boxes from different object detection models",
-      "year": 2021,
-      "venue": "Image and Vision Computing",
-      "volume": 107,
-      "article_number": "104117",
-      "doi": "10.1016/j.imavis.2021.104117",
-      "url": "https://www.sciencedirect.com/science/article/pii/S0262885621000226",
-      "reference_number": 13,
-      "ieee_entry": "R. Solovyev, W. Wang, and T. Gabruseva, “Weighted boxes fusion: Ensembling boxes from different object detection models,” Image Vis. Comput., vol. 107, Art. no. 104117, 2021, doi: 10.1016/j.imavis.2021.104117.",
-      "supported_claim": "Weighted coordinate fusion and confidence rescaling are distinct interventions. With two equal input weights, default confidence rescaling halves a singleton score. The original algorithm can admit multiple boxes from the same input into one cluster.",
-      "limitation": "The completed cassette comparison tests fixed head unions and an equal paired geometry average, not standard WBF. Shared-head agreement is not independent probability evidence and benchmark improvements do not establish cassette improvement.",
-      "verification": [
-        {
-          "url": "https://www.sciencedirect.com/science/article/pii/S0262885621000226",
-          "accessed": "2026-11-30",
-          "supports": [
-            "authors",
-            "title",
-            "venue",
-            "year",
-            "volume",
-            "article number",
-            "doi"
-          ]
-        },
-        {
-          "url": "https://ar5iv.labs.arxiv.org/html/1910.13302",
-          "accessed": "2026-11-30",
-          "supports": [
-            "coordinate fusion",
-            "confidence rescaling",
-            "cluster cardinality"
-          ]
-        },
-        {
-          "url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion/blob/master/ensemble_boxes/ensemble_boxes_wbf.py",
-          "accessed": "2026-11-30",
-          "supports": [
-            "default score rule",
-            "cluster construction",
-            "distinct model confidence options"
-          ]
-        }
-      ]
     },
     {
       "key": "gidaris2015boxvoting",
@@ -602,10 +397,10 @@
       "venue": "IEEE International Conference on Computer Vision (ICCV)",
       "pages": "1134–1142",
       "url": "https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Gidaris_Object_Detection_via_ICCV_2015_paper.html",
-      "reference_number": 14,
+      "reference_number": 9,
       "ieee_entry": "S. Gidaris and N. Komodakis, “Object detection via a multi-region and semantic segmentation-aware CNN model,” in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2015, pp. 1134–1142. [Online]. Available: https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Gidaris_Object_Detection_via_ICCV_2015_paper.html",
-      "supported_claim": "After suppression, nearby scored proposals vote for a retained detection’s coordinates while retaining its score. This motivates isolating box geometry from score rescaling.",
-      "limitation": "The cassette comparator restricts association to one box from each head and uses equal coordinate weights, unchanged primary keypoints and no additional detections. It is an explicit adaptation, not the complete published detector or confidence-weighted voting recipe.",
+      "supported_claim": "Coordinate voting refines a retained box using nearby scored boxes while retaining its selected detection score; it motivates the narrower equal two-head box-average diagnostic.",
+      "limitation": "The cassette diagnostic is an equal paired-box adaptation, not the complete source method or confidence-rescaling Weighted Boxes Fusion.",
       "verification": [
         {
           "url": "https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Gidaris_Object_Detection_via_ICCV_2015_paper.html",
@@ -628,70 +423,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "bouthillier2021variance",
-      "type": "conference",
-      "authors": [
-        "Xavier Bouthillier",
-        "Pierre Delaunay",
-        "Mirko Bronzi",
-        "Assya Trofimov",
-        "Brennan Nichyporuk",
-        "Justin Szeto",
-        "Nazanin Mohammadi Sepahvand",
-        "Edward Raff",
-        "Kanika Madan",
-        "Vikram Voleti",
-        "Samira Ebrahimi Kahou",
-        "Vincent Michalski",
-        "Tal Arbel",
-        "Chris Pal",
-        "Gael Varoquaux",
-        "Pascal Vincent"
-      ],
-      "title": "Accounting for Variance in Machine Learning Benchmarks",
-      "venue": "Proceedings of Machine Learning and Systems",
-      "volume": "3",
-      "year": 2021,
-      "pages": "747–769",
-      "reference_number": 15,
-      "url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
-      "supported_claim": "Appendix C.2 explains paired comparisons with matching randomized conditions within each pair and variation between pairs.",
-      "limitation": "The completed two-seed comparison fixes the initializer, photographs, recipe and hyperparameters. It is a small repeatability screen, not the paper's full variance study and not evidence of generalization to new captures.",
-      "metadata_notes": [
-        "Author names, volume and pagination follow publisher BibTeX. The PDF author line includes Dmitriy Serdyuk, absent from the publisher landing page and BibTeX. The manuscript uses X. Bouthillier et al. without resolving that publisher discrepancy."
-      ],
-      "verification": [
-        {
-          "url": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
-          "accessed": "2026-11-29",
-          "supports": [
-            "title",
-            "publisher authors",
-            "volume",
-            "year"
-          ]
-        },
-        {
-          "url": "https://proceedings.mlsys.org/paper_files/paper/363-/bibtex",
-          "accessed": "2026-11-29",
-          "supports": [
-            "publisher authors",
-            "volume",
-            "pagination"
-          ]
-        },
-        {
-          "url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
-          "accessed": "2026-11-29",
-          "supports": [
-            "paired randomized conditions in Appendix C.2",
-            "sources of training variation"
-          ]
-        }
-      ],
-      "ieee_entry": "X. Bouthillier et al., “Accounting for variance in machine learning benchmarks,” in Proceedings of Machine Learning and Systems, vol. 3, 2021, pp. 747–769. [Online]. Available: https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf"
     }
   ]
 }
