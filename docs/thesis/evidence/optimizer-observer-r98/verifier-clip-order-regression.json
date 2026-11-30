@@ -1,0 +1,117 @@
+{
+  "clipping_operation_order_regression": {
+    "captured_and_reconstructed_FP32_bits": 1013209328,
+    "native_norm": 717.503173828125,
+    "status": "passed",
+    "superseded_direct_division_FP32_bits": 1013209329,
+    "tolerances_unchanged_sha256": "b10a22b77da0b32798a40b0ac96d143c6a59c31a0010f16a4754e21d1a4c34c7"
+  },
+  "correction_provenance": {
+    "failed_raw_sha256": "e783c7f76edf40a90199be7b4a3a6202a41b730576c57e545aca607d297a6612",
+    "failed_record_sha256": "1edf1e0697f1a039313cbe7f7db69779e2bdb62a9daf9aa0939a77143e5cc9a0",
+    "failed_verification_receipt_sha256": "0d4c7ba4f7608ec111d3b24300f0bb39b03bf097d3e17929627687a34539cc9e",
+    "inspected_torch_version": "2.15.0+cpu",
+    "kind": "FP32_clipping_reverse_division_operation_order",
+    "preserved_failed_capture": "cpu-guard/reference-on/observer/update-005",
+    "source_basis": "clip_grad._clip_grads_with_norm_ uses Python float / Tensor; Tensor.__rtruediv__ aliases __rdiv__, which returns self.reciprocal() * other.",
+    "superseded_source_commit": "214069c93d9822420d44f48750c16ea58e443ca1",
+    "superseded_verifier_sha256": "75e680a4dd5cd0d86f338d0526f58f5a22d99d4b515e6306101dab16c3dda573",
+    "torch_clip_grad_source_sha256": "5e30dac17eb0311ab1a12e46ed2484decb66165427644d2601d13570ab0ee4d7",
+    "torch_tensor_source_sha256": "90296bfbf2b0db6dda8b33e535c7373924f4df918878fcce4bd28f191b03c1d7",
+    "unchanged_tolerances_sha256": "b10a22b77da0b32798a40b0ac96d143c6a59c31a0010f16a4754e21d1a4c34c7"
+  },
+  "deliberate_corruptions": [
+    {
+      "case": "clipping_one_FP32_value_corrupted",
+      "reason": "Captured elementwise FP32 clipping: classifier.history: exact values differ",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "first_moment_corrupted",
+      "reason": "AdamW first moment: classifier.history: max absolute error 9.78672607839, max predeclared-bound ratio 1.90437e+07",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "second_moment_corrupted",
+      "reason": "AdamW second moment: classifier.history: max absolute error 9.90410714386, max predeclared-bound ratio 5.37373e+07",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "None_gradient_parameter_moved",
+      "reason": "Observed FP64 parameter difference: classifier.none: exact values differ",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "zero_gradient_momentum_incorrectly_skipped",
+      "reason": "AdamW first moment: classifier.zero: max absolute error 0.0600000023842, max predeclared-bound ratio 130056",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "live_beta_not_used",
+      "reason": "AdamW first moment: classifier.history: max absolute error 0.130089141428, max predeclared-bound ratio 314573",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "live_learning_rate_not_used",
+      "reason": "AdamW parameter formula: classifier.history: max absolute error 0.00643652018519, max predeclared-bound ratio 5367.12",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "decoupled_decay_removed",
+      "reason": "AdamW parameter formula: classifier.history: max absolute error 0.000125992379446, max predeclared-bound ratio 356.061",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "projection_corrupted",
+      "reason": "Selected-logit actual: error 10.0155451777 exceeds fixed bound 1.00088364105e-12",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "present_gradient_array_missing",
+      "reason": "Gradient array inventory disagrees with None/present metadata: gradient_before_clip",
+      "status": "rejected_as_required"
+    },
+    {
+      "case": "clip_epsilon_changed",
+      "reason": "Pinned clipping epsilon differs",
+      "status": "rejected_as_required"
+    }
+  ],
+  "failures": [],
+  "limits": "Synthetic NumPy fixtures exercise checker semantics, not model behavior or fused CUDA arithmetic.",
+  "native_optimizer_calls": 0,
+  "new_autograd_calls": 0,
+  "new_model_forwards": 0,
+  "positive_semantic_cases": [
+    "uninitialized_state",
+    "nonzero_initial_moments",
+    "None_gradient_skipped",
+    "zero_gradient_moments_advance",
+    "live_per_group_betas_and_lr",
+    "zero_lr_moments_advance",
+    "decoupled_decay",
+    "clipping",
+    "Jacobian_actual_delta_projection"
+  ],
+  "schema": "independent-optimizer-arithmetic-r98-v1",
+  "self_test_only": true,
+  "status": "passed",
+  "tolerances": {
+    "clip_coefficient_and_elementwise_product": "exact_FP32_values",
+    "exact_bitwise_optimizer_replay_claimed": false,
+    "gradient_norm_scaling_FP32_epsilon_multiplier": 8,
+    "moment_bound_includes_FP32_beta_conversion": true,
+    "moment_operand_scale_FP32_epsilon_multiplier": 16,
+    "native_FP32_norm_vs_full_FP64_norm_rtol": 3e-06,
+    "parameter_adaptive_update_relative_allowance": 0.0001,
+    "parameter_decay_relative_allowance": 2e-06,
+    "parameter_roundoff_max_spacing_multiplier": 4,
+    "policy": "predeclared_r98_v1_no_runtime_override",
+    "projection_abs_tolerance": 1e-12,
+    "projection_sum_abs_FP64_epsilon_multiplier": 256,
+    "scalar_record_atol": 1e-12,
+    "scalar_record_rtol": 1e-11,
+    "subnormal_absolute_allowance": 5.605193857299268e-45
+  },
+  "verification_script_sha256": "8c7ebf06b39179f21cf2646e60081ba6696440840a685ffb4237d3dff7a5d053"
+}

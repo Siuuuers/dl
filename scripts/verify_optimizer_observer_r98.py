@@ -49,6 +49,23 @@ TOLERANCES = {
     "exact_bitwise_optimizer_replay_claimed": False,
 }
 
+# A preserved native-prefix failure exposed an operation-order bug in this
+# verifier. This changes the reconstructed operation, not any tolerance.
+CORRECTION_PROVENANCE = {
+    "kind": "FP32_clipping_reverse_division_operation_order",
+    "superseded_source_commit": "214069c93d9822420d44f48750c16ea58e443ca1",
+    "superseded_verifier_sha256": "75e680a4dd5cd0d86f338d0526f58f5a22d99d4b515e6306101dab16c3dda573",
+    "preserved_failed_capture": "cpu-guard/reference-on/observer/update-005",
+    "failed_record_sha256": "1edf1e0697f1a039313cbe7f7db69779e2bdb62a9daf9aa0939a77143e5cc9a0",
+    "failed_raw_sha256": "e783c7f76edf40a90199be7b4a3a6202a41b730576c57e545aca607d297a6612",
+    "failed_verification_receipt_sha256": "0d4c7ba4f7608ec111d3b24300f0bb39b03bf097d3e17929627687a34539cc9e",
+    "inspected_torch_version": "2.15.0+cpu",
+    "torch_tensor_source_sha256": "90296bfbf2b0db6dda8b33e535c7373924f4df918878fcce4bd28f191b03c1d7",
+    "torch_clip_grad_source_sha256": "5e30dac17eb0311ab1a12e46ed2484decb66165427644d2601d13570ab0ee4d7",
+    "source_basis": "clip_grad._clip_grads_with_norm_ uses Python float / Tensor; Tensor.__rtruediv__ aliases __rdiv__, which returns self.reciprocal() * other.",
+    "unchanged_tolerances_sha256": "b10a22b77da0b32798a40b0ac96d143c6a59c31a0010f16a4754e21d1a4c34c7",
+}
+
 
 class AuditError(ValueError):
     pass
@@ -113,6 +130,19 @@ def bounded(actual, expected, bound, context):
 
 def norm(values):
     return math.sqrt(math.fsum(float(np.square(np.asarray(v, dtype=np.float64)).sum()) for v in values))
+
+
+def native_clip_coefficient(total_norm, max_norm, epsilon=1e-6):
+    """Reconstruct Torch's FP32 reverse-division sequence, then clamp.
+
+    Python ``max_norm / tensor`` calls Tensor.__rtruediv__: first reciprocal,
+    then multiplication. Direct NumPy division has one fewer FP32 rounding
+    point and can differ by one ULP. Exact coefficient checks stay exact.
+    """
+    denominator = np.add(np.asarray(total_norm, dtype=np.float32), np.float32(epsilon), dtype=np.float32)
+    reciprocal = np.reciprocal(denominator, dtype=np.float32)
+    unclamped = np.multiply(reciprocal, np.float32(max_norm), dtype=np.float32)
+    return np.minimum(np.float32(1), unclamped)
 
 
 def group_maps(record):
@@ -397,7 +427,7 @@ def audit_capture(record, raw, *, expected_classifier_tensors=None):
     need(float(native_norm) >= 0 and clipping.get("returned_norm_dtype") == "torch.float32", "Invalid native clip norm")
     max_norm = number(clipping.get("max_norm"), "clip max norm")
     need(max_norm > 0, "Nonpositive clip limit")
-    expected_coefficient = np.minimum(np.float32(1), np.float32(max_norm) / (native_norm + np.float32(1e-6)))
+    expected_coefficient = native_clip_coefficient(native_norm, max_norm)
     exact(coefficient, np.asarray(expected_coefficient, dtype=np.float32), "Native FP32 clipping coefficient")
     scalar_close(clipping.get("returned_preclip_total_norm"), float(native_norm), "Native clip return", atol=0, rtol=0)
     scalar_close(clipping.get("factor_from_native_return_and_pinned_epsilon"), float(coefficient), "Recorded clip coefficient", atol=0, rtol=0)
@@ -590,7 +620,8 @@ def audit_directory(folder):
             failures.append({"record_path": relative, "error_type": type(error).__name__, "message": str(error)})
     return {"schema": SCHEMA, "status": "failed" if failures else "passed", "input_directory": str(folder),
             "verification_script_sha256": sha(Path(__file__)), "numpy_version": np.__version__, "python_version": platform.python_version(),
-            "tolerances": TOLERANCES, "capture_count": len(paths), "passed_capture_count": len(results),
+            "tolerances": TOLERANCES, "correction_provenance": CORRECTION_PROVENANCE,
+            "capture_count": len(paths), "passed_capture_count": len(results),
             "captures": results, "failures": failures, "artifacts": artifacts,
             "new_model_forwards": 0, "new_autograd_calls": 0, "native_optimizer_calls": 0,
             "bitwise_optimizer_replay_claimed": False,
@@ -610,7 +641,7 @@ def synthetic_fixture():
                  names[2]: None, names[3]: np.array([-.4, .5], np.float32),
                  names[4]: np.array([-.1, .1], np.float32)}
     total_norm = np.asarray(norm(g for g in gradients.values() if g is not None), dtype=np.float32)
-    coefficient = np.minimum(np.float32(1), np.float32(.25)/(total_norm + np.float32(1e-6)))
+    coefficient = native_clip_coefficient(total_norm, .25)
     raw = {"clip/native_total_norm": total_norm, "clip/coefficient": np.asarray(coefficient)}
     record = {"schema": OBSERVER_SCHEMA, "status": "completed", "capture_selected": True,
               "native_boundary_index": 5, "classifier_prefix": "classifier.", "amp_enabled": False,
@@ -694,6 +725,15 @@ def synthetic_fixture():
 
 
 def self_test():
+    tolerance_sha = hashlib.sha256(json.dumps(TOLERANCES, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    need(tolerance_sha == CORRECTION_PROVENANCE["unchanged_tolerances_sha256"], "Original declared tolerances changed")
+    regression_norm = np.asarray(717.503173828125, np.float32)
+    reconstructed = native_clip_coefficient(regression_norm, 10.)
+    direct = np.divide(np.float32(10), np.add(regression_norm, np.float32(1e-6), dtype=np.float32), dtype=np.float32)
+    need(int(np.asarray(reconstructed).view(np.uint32)) == 1013209328
+         and int(np.asarray(direct).view(np.uint32)) == 1013209329,
+         "Native reciprocal-multiply clipping regression failed")
+    need(native_clip_coefficient(np.float32(0), 10.) == np.float32(1), "Zero-norm clamp regression failed")
     record, raw = synthetic_fixture()
     baseline = audit_capture(record, raw, expected_classifier_tensors=5)
     need(baseline["None_gradient_parameters"] == ["classifier.none"]
@@ -725,6 +765,10 @@ def self_test():
             raise AuditError("Deliberate corruption was accepted: " + label)
     return {"schema": SCHEMA, "status": "passed", "self_test_only": True,
             "verification_script_sha256": sha(Path(__file__)), "tolerances": TOLERANCES,
+            "correction_provenance": CORRECTION_PROVENANCE,
+            "clipping_operation_order_regression": {"status": "passed", "native_norm": float(regression_norm),
+                "captured_and_reconstructed_FP32_bits": 1013209328, "superseded_direct_division_FP32_bits": 1013209329,
+                "tolerances_unchanged_sha256": tolerance_sha},
             "positive_semantic_cases": ["uninitialized_state", "nonzero_initial_moments", "None_gradient_skipped",
                 "zero_gradient_moments_advance", "live_per_group_betas_and_lr", "zero_lr_moments_advance",
                 "decoupled_decay", "clipping", "Jacobian_actual_delta_projection"],
@@ -746,6 +790,7 @@ def main():
         receipt = self_test() if args.self_test else audit_directory(args.input)
     except (AuditError, ValueError, TypeError, KeyError, OSError) as error:
         receipt = {"schema": SCHEMA, "status": "failed", "tolerances": TOLERANCES,
+                   "correction_provenance": CORRECTION_PROVENANCE,
                    "verification_script_sha256": sha(Path(__file__)), "failures": [{"message": str(error)}],
                    "new_model_forwards": 0, "new_autograd_calls": 0, "native_optimizer_calls": 0}
     output.parent.mkdir(parents=True, exist_ok=True)

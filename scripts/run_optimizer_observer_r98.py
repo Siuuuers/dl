@@ -540,7 +540,11 @@ def train(root, work, archive, role, *, mode='full', observe=True):
         # Independent arithmetic must pass before accepting a completed arm.
         receipt = audit_directory(out / 'observer')
         put(out / 'observer/verification.json', encoded(receipt))
-        need(receipt['status'] == 'passed', 'Independent optimizer arithmetic failed: ' + str(receipt['failures']))
+        if receipt['status'] != 'passed':
+            progress['status'] = 'failed'
+            progress['error'] = 'Independent optimizer arithmetic failed: ' + str(receipt['failures'])
+            record()
+            raise RuntimeError(progress['error'])
     progress['observer_artifacts'] = {p.relative_to(out).as_posix(): sha(p) for p in sorted((out / 'observer').rglob('*')) if p.is_file()} if observe else {}
     record()
     put(out / 'receipt.json', encoded(progress))
