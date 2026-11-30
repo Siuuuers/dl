@@ -1,0 +1,155 @@
+{
+  "cpu_passivity": {
+    "batch": 4,
+    "batches_per_disposable_run": 6,
+    "epochs_setting": 30,
+    "imgsz": 320,
+    "native_rect": true,
+    "native_updates_per_run": 5,
+    "required": "Exact same-runtime losses, inputs, raw parameters/buffers, optimizer, scaler, EMA, gradients and RNG with observation off/on.",
+    "runs": [
+      "reference-off",
+      "reference-on",
+      "candidate-off",
+      "candidate-on"
+    ],
+    "scope": "Implementation guard at reduced resolution, not detection accuracy or fused-GPU equivalence."
+  },
+  "endpoint_evaluation": "Unchanged inherited 40 original-image forwards, both native heads, final EMA models, development-only.",
+  "fresh_training_required": true,
+  "inherited_experiment": {
+    "additional_fusion_or_parameter_sweep": false,
+    "arms": {
+      "candidate": "QFL beta2 with one2one background exponent1",
+      "reference": "QFL beta2 baseline"
+    },
+    "batch": 4,
+    "checkpoint_selection": "final_epoch_30_last_pt_native_EMA_checkpoint",
+    "cohort": {
+      "development_photos": 20,
+      "empty_photos": 13,
+      "fronts": 3999,
+      "training_photos": 142
+    },
+    "decision": "Report misses, duplicates and other extras separately, all gains/losses and protection identities; no automatic promotion.",
+    "development_only": true,
+    "epochs": 30,
+    "evaluation": {
+      "both_heads_postclip_suppression_iou_strictly_greater_than": 0.5,
+      "confidence_strictly_greater_than": 0.25,
+      "five_pixel_results": "secondary_no_automatic_veto",
+      "fresh_matches_and_duplicate_owners": true,
+      "heads": [
+        "one2many",
+        "one2one"
+      ],
+      "matching_iou_at_least": 0.5,
+      "maximum_native_outputs": 300,
+      "native_one2many_nms_iou": 0.7,
+      "native_one2many_score_floor": 0.001,
+      "native_one2one": "top300_no_ordinary_NMS",
+      "one2many_postclip_prepass_iou": 0.7,
+      "preprocessing": "unfused FP32 eval, native LetterBox1280 auto stride32 scaleupFalse, RGB/255, 736x1280",
+      "primary_reference": "r73",
+      "sensitivity": [
+        "r50"
+      ],
+      "views": [
+        "original"
+      ]
+    },
+    "imgsz": 1280,
+    "initializer_sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e",
+    "loss": {
+      "baseline": "QFL_beta2_both_branches",
+      "candidate": "QFL_beta2_except_one2one_actual_native_background_exponent1",
+      "candidate_one2one_background_objective": "p_times_BCE_with_zero_native_background_target",
+      "criterion_scope": "training_model_only_after_ema_creation",
+      "foreground_focal_beta": 2,
+      "foreground_source": "native_assigner_result_element_3_before_BCE_not_soft_target_zero",
+      "geometry_losses_unchanged": true,
+      "modulation_has_gradient": true,
+      "native_assignment_and_soft_targets_preserved": true,
+      "native_branch_schedule_unchanged": true,
+      "native_class_weights_preserved": true,
+      "normalizer": "original_unweighted_target_scores_sum_clamped_at_one",
+      "one2many_focal_beta": 2,
+      "one2one_background_focal_beta": {
+        "candidate": 1,
+        "reference": 2
+      },
+      "optimizer_accumulation_global_clipping_and_EMA_unchanged": true,
+      "sampling": "ordinary_once_per_image_per_epoch",
+      "soft_targets": "unchanged_native_detached_targets"
+    },
+    "optimizer": "native AdamW",
+    "paired_initial_state_sample_order_and_consumed_tensor_hashes_required": true,
+    "per_arm_budget": {
+      "batches": 1080,
+      "presentations": 4260,
+      "updates": 80
+    },
+    "precision": "FP32",
+    "prior_motivation": {
+      "audit_pr": 169,
+      "condition": "half_BCE_reduced_extras_but_lost_nine_true_fronts_at_fixed_cutoff",
+      "next_hypothesis": "prespecified_actual_one2one_background_exponent_one",
+      "result_pr": 168
+    },
+    "protection_groups": [
+      "useful_background_matches",
+      "misses",
+      "original_six_recoveries",
+      "r94_new_losses",
+      "r94_lower_cutoff_gains",
+      "r94_residual_mechanisms"
+    ],
+    "protection_identity_file": "docs/thesis/evidence/one2one-background-r95/protection-identities.json",
+    "recipe": {
+      "recipe_id": "reviewed-incremental-fronts-seed46-v1",
+      "recipe_sha256": "f18e0a813a1057e1b3ab3a44ea3ce9b2a3e7673cc2bf04ca09b394bfdd8c51b8"
+    },
+    "schema": "one2one-background-r95-protocol-v1",
+    "seed": 46
+  },
+  "manuscript_change": false,
+  "model_promotion": false,
+  "observer": {
+    "all_native_updates_logged": 80,
+    "anchor_selection": "The preselected target native one-to-one assigned owner, including zero-target foreground. Absent owner stays absent.",
+    "cached_feature_arrays_retained": true,
+    "capture_updates": [
+      5,
+      40,
+      80
+    ],
+    "cross_arm_update_comparison_is_not_same_state_causal_contrast": true,
+    "enabled_AMP_supported": false,
+    "expected_last_batch_indices": [
+      5,
+      430,
+      1070
+    ],
+    "extra_full_model_training_forwards": 0,
+    "finite_probe": "Three classifier-scale forwards on complete cached detached features in original TRAIN modes, with live buffers/RNG restored.",
+    "flush_trailing_accumulation": false,
+    "maximum_classifier_scale_forwards_per_arm": 9,
+    "maximum_selected_logit_autograd_calls_per_arm": 9,
+    "maximum_targets_per_capture": 3,
+    "native_optimizer_body_unchanged": true,
+    "projection": "Classifier Jacobian from the existing TRAIN graph dot observed classifier parameter delta.",
+    "raw_parameter_scope": "model.23.one2one_cv3.",
+    "target_selection": "Before predictions, round-robin by batch image then annotation order, visibility-count <2. No prediction-based replacement.",
+    "trailing_unstepped_batches": 9
+  },
+  "purpose": "Measure the real accumulated classifier update, not a new treatment.",
+  "resource_trial": {
+    "batches": 6,
+    "fresh_initializer": true,
+    "imgsz": 1280,
+    "role": "candidate",
+    "separate_from_production": true,
+    "updates": 5
+  },
+  "schema": "optimizer-observer-r98-protocol-v1"
+}

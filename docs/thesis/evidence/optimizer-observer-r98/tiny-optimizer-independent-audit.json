@@ -1,0 +1,304 @@
+{
+  "artifacts": {
+    "update-001/raw.npz": {
+      "bytes": 6026,
+      "sha256": "96ef9ba26dc34bf3264e740e341e3186b49d8d833f8ab1e46c85cbafc08d0b50"
+    },
+    "update-001/record.json": {
+      "bytes": 7249,
+      "sha256": "460589a7c259815df0c4814c10682149ff139dda58bf1add7e75485719960183"
+    },
+    "update-002/raw.npz": {
+      "bytes": 7594,
+      "sha256": "cb158895f6174f293d685e21cdf31d9a689982f87c0c0b44bec867bb3c4fb166"
+    },
+    "update-002/record.json": {
+      "bytes": 7359,
+      "sha256": "5ce213dc393321cb597b565c6412be248bf76607b7c5bcd6bdcf14120e28d916"
+    }
+  },
+  "bitwise_optimizer_replay_claimed": false,
+  "capture_count": 2,
+  "captures": [
+    {
+      "None_gradient_parameters": [],
+      "classifier_element_count": 5,
+      "classifier_tensor_count": 2,
+      "contributing_global_batch_indices": [
+        0
+      ],
+      "finite_capture": null,
+      "full_recorded_gradient_norms": {
+        "after": 9.99999959298783,
+        "before": 235.75495064258777
+      },
+      "native_boundary_index": 1,
+      "native_clip_coefficient": 0.04241692274808884,
+      "native_clip_norm": 235.7549591064453,
+      "newly_initialized_optimizer_parameters": [
+        "classifier.bias",
+        "classifier.weight"
+      ],
+      "parameters": [
+        {
+          "bias_correction1": 0.19999999999999996,
+          "bias_correction2": 0.030000000000000027,
+          "canonical_adaptive_delta_l2": 0.01499998299339411,
+          "canonical_decay_delta_l2": 0.0,
+          "first_moment_formula": {
+            "error_l2": 2.9802321999117254e-09,
+            "max_abs_error": 2.9802321999117254e-09,
+            "max_allowed_abs_error": 3.469741805480981e-07,
+            "max_bound_ratio": 0.008589204520071201
+          },
+          "gradient_present": true,
+          "group_index": 2,
+          "observed_delta_l2": 0.014999985694885254,
+          "observed_delta_max_abs": 0.014999985694885254,
+          "parameter": "classifier.bias",
+          "parameter_formula": {
+            "error_l2": 2.701491141898771e-09,
+            "max_abs_error": 2.701491141898771e-09,
+            "max_allowed_abs_error": 1.5596029441148017e-06,
+            "max_bound_ratio": 0.0017321659670449527
+          },
+          "second_moment_formula": {
+            "error_l2": 1.188227953530241e-09,
+            "max_abs_error": 1.188227953530241e-09,
+            "max_allowed_abs_error": 6.677114670140613e-08,
+            "max_bound_ratio": 0.017795530138846907
+          },
+          "shape": [
+            1
+          ],
+          "state_transition": "updated_present_gradient",
+          "step_after": 1,
+          "step_before": null,
+          "zero_gradient": false
+        },
+        {
+          "bias_correction1": 0.19999999999999996,
+          "bias_correction2": 0.030000000000000027,
+          "canonical_adaptive_delta_l2": 0.019999994985776048,
+          "canonical_decay_delta_l2": 0.00013057300545038028,
+          "first_moment_formula": {
+            "error_l2": 4.1723251179412053e-08,
+            "max_abs_error": 2.3841858265427618e-08,
+            "max_allowed_abs_error": 2.21157106896089e-06,
+            "max_bound_ratio": 0.01080615570408954
+          },
+          "gradient_present": true,
+          "group_index": 0,
+          "observed_delta_l2": 0.020025376339586835,
+          "observed_delta_max_abs": 0.010098665952682495,
+          "parameter": "classifier.weight",
+          "parameter_formula": {
+            "error_l2": 3.9029829847135486e-08,
+            "max_abs_error": 3.3732900972527347e-08,
+            "max_allowed_abs_error": 1.1194065145264034e-06,
+            "max_bound_ratio": 0.030134629854998658
+          },
+          "second_moment_formula": {
+            "error_l2": 9.022715452052916e-08,
+            "max_abs_error": 8.302195819709368e-08,
+            "max_allowed_abs_error": 2.712665957088048e-06,
+            "max_bound_ratio": 0.03060530102505317
+          },
+          "shape": [
+            1,
+            4
+          ],
+          "state_transition": "updated_present_gradient",
+          "step_after": 1,
+          "step_before": null,
+          "zero_gradient": false
+        }
+      ],
+      "present_zero_gradient_parameters": [],
+      "projections": [
+        {
+          "actual": {
+            "record_abs_error": 0.0,
+            "record_error_bound": 1.0037210096632266e-12,
+            "value": 0.035460722878782214
+          },
+          "finite_probe": {
+            "model_rerun": false,
+            "status": "not_present"
+          },
+          "identity": {
+            "fixture_logit_row": 0
+          },
+          "index": 0,
+          "negative_after": {
+            "record_abs_error": 0.0,
+            "record_error_bound": 2.6547666830387235e-12,
+            "value": 27.346944931713665
+          },
+          "negative_before": {
+            "record_abs_error": 0.0,
+            "record_error_bound": 4.001194522553962e-11,
+            "value": 644.7177900248571
+          },
+          "status": "projected"
+        }
+      ],
+      "record_path": "update-001/record.json",
+      "scope": "Independent classifier-array audit. Full-model norms are scalar consistency checks; non-classifier arrays are not present. EMA update count checked, EMA formula not reconstructed.",
+      "status": "passed"
+    },
+    {
+      "None_gradient_parameters": [],
+      "classifier_element_count": 5,
+      "classifier_tensor_count": 2,
+      "contributing_global_batch_indices": [
+        1
+      ],
+      "finite_capture": null,
+      "full_recorded_gradient_norms": {
+        "after": 9.999999080120814,
+        "before": 128.1706004786909
+      },
+      "native_boundary_index": 2,
+      "native_clip_coefficient": 0.07802100479602814,
+      "native_clip_norm": 128.1706085205078,
+      "newly_initialized_optimizer_parameters": [],
+      "parameters": [
+        {
+          "bias_correction1": 0.3599999999999999,
+          "bias_correction2": 0.05910000000000004,
+          "canonical_adaptive_delta_l2": 0.012718002653348765,
+          "canonical_decay_delta_l2": 0.0,
+          "first_moment_formula": {
+            "error_l2": 5.960464521947983e-08,
+            "max_abs_error": 5.960464521947983e-08,
+            "max_allowed_abs_error": 3.202077734892826e-06,
+            "max_bound_ratio": 0.018614365469636174
+          },
+          "gradient_present": true,
+          "group_index": 2,
+          "observed_delta_l2": 0.01271800696849823,
+          "observed_delta_max_abs": 0.01271800696849823,
+          "parameter": "classifier.bias",
+          "parameter_formula": {
+            "error_l2": 4.315149459976908e-09,
+            "max_abs_error": 4.315149459976908e-09,
+            "max_allowed_abs_error": 1.331404910110267e-06,
+            "max_bound_ratio": 0.0032410496815874945
+          },
+          "second_moment_formula": {
+            "error_l2": 9.257332678203056e-08,
+            "max_abs_error": 9.257332678203056e-08,
+            "max_allowed_abs_error": 4.807815774250721e-06,
+            "max_bound_ratio": 0.0192547574883852
+          },
+          "shape": [
+            1
+          ],
+          "state_transition": "updated_present_gradient",
+          "step_after": 2,
+          "step_before": 1,
+          "zero_gradient": false
+        },
+        {
+          "bias_correction1": 0.3599999999999999,
+          "bias_correction2": 0.05910000000000004,
+          "canonical_adaptive_delta_l2": 0.009874555964994177,
+          "canonical_decay_delta_l2": 9.088858868957278e-05,
+          "first_moment_formula": {
+            "error_l2": 6.44722808323566e-08,
+            "max_abs_error": 4.7683715642676816e-08,
+            "max_allowed_abs_error": 3.3099143008133795e-06,
+            "max_bound_ratio": 0.014413279998850828
+          },
+          "gradient_present": true,
+          "group_index": 0,
+          "observed_delta_l2": 0.009944868431387524,
+          "observed_delta_max_abs": 0.00686192512512207,
+          "parameter": "classifier.weight",
+          "parameter_formula": {
+            "error_l2": 1.9023567764470832e-08,
+            "max_abs_error": 1.59870964244746e-08,
+            "max_allowed_abs_error": 7.987678365423123e-07,
+            "max_bound_ratio": 0.020014697253809284
+          },
+          "second_moment_formula": {
+            "error_l2": 3.416700478782725e-08,
+            "max_abs_error": 3.129942371948857e-08,
+            "max_allowed_abs_error": 3.167388739675847e-06,
+            "max_bound_ratio": 0.009881775270405166
+          },
+          "shape": [
+            1,
+            4
+          ],
+          "state_transition": "updated_present_gradient",
+          "step_after": 2,
+          "step_before": 1,
+          "zero_gradient": false
+        }
+      ],
+      "present_zero_gradient_parameters": [],
+      "projections": [
+        {
+          "actual": {
+            "record_abs_error": 0.0,
+            "record_error_bound": 1.0010265071209534e-12,
+            "value": -0.01194630738868696
+          },
+          "finite_probe": {
+            "model_rerun": false,
+            "status": "not_present"
+          },
+          "identity": {
+            "fixture_logit_row": 0
+          },
+          "index": 0,
+          "negative_after": {
+            "record_abs_error": 0.0,
+            "record_error_bound": 1.890008799307774e-12,
+            "value": -15.657200378589664
+          },
+          "negative_before": {
+            "record_abs_error": 0.0,
+            "record_error_bound": 1.2407297236573448e-11,
+            "value": -200.6792952497526
+          },
+          "status": "projected"
+        }
+      ],
+      "record_path": "update-002/record.json",
+      "scope": "Independent classifier-array audit. Full-model norms are scalar consistency checks; non-classifier arrays are not present. EMA update count checked, EMA formula not reconstructed.",
+      "status": "passed"
+    }
+  ],
+  "failures": [],
+  "input_directory": "/workspace/scratch/0081cb4053c3/r98_work/observer-fixture",
+  "limits": "FP64 formula and saved-data arithmetic verification, with predeclared FP32 bounds. It does not rerun the model, prove an exact CUDA replay, independently execute restoration, or recreate missing full-model gradients.",
+  "native_optimizer_calls": 0,
+  "new_autograd_calls": 0,
+  "new_model_forwards": 0,
+  "numpy_version": "2.3.5",
+  "passed_capture_count": 2,
+  "python_version": "3.12.14",
+  "schema": "independent-optimizer-arithmetic-r98-v1",
+  "status": "passed",
+  "tolerances": {
+    "clip_coefficient_and_elementwise_product": "exact_FP32_values",
+    "exact_bitwise_optimizer_replay_claimed": false,
+    "gradient_norm_scaling_FP32_epsilon_multiplier": 8,
+    "moment_bound_includes_FP32_beta_conversion": true,
+    "moment_operand_scale_FP32_epsilon_multiplier": 16,
+    "native_FP32_norm_vs_full_FP64_norm_rtol": 3e-06,
+    "parameter_adaptive_update_relative_allowance": 0.0001,
+    "parameter_decay_relative_allowance": 2e-06,
+    "parameter_roundoff_max_spacing_multiplier": 4,
+    "policy": "predeclared_r98_v1_no_runtime_override",
+    "projection_abs_tolerance": 1e-12,
+    "projection_sum_abs_FP64_epsilon_multiplier": 256,
+    "scalar_record_atol": 1e-12,
+    "scalar_record_rtol": 1e-11,
+    "subnormal_absolute_allowance": 5.605193857299268e-45
+  },
+  "verification_script_sha256": "75e680a4dd5cd0d86f338d0526f58f5a22d99d4b515e6306101dab16c3dda573"
+}
