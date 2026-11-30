@@ -1,0 +1,454 @@
+{
+  "accepted_execution_counts": {
+    "PoseModel_call_setup": 16,
+    "PoseModel_call_train": 24,
+    "classifier_scale_forwards": 6,
+    "image_presentations": 96,
+    "native_optimizer_updates": 20,
+    "network_head_setup": 20,
+    "network_head_train": 24,
+    "selected_logit_Jacobian_calls": 6,
+    "training_batches": 24
+  },
+  "blocking_issues": [],
+  "cross_role_input_control": {
+    "all_four_consumed_tensor_sequences_equal": true,
+    "all_four_initial_state_sha256": "7b85864fa27958d5cf639111ac228c4e61290f188ecbd20b996fa8a40d72447d",
+    "consumed_batches": [
+      {
+        "batch": 1,
+        "consumed_tensor_sha256": "f8176ed4e0d8b98cb0ba6c013ae83de7b3da2a519e27932e610c6c96e3f1ad71",
+        "epoch": 1,
+        "image_ids": [
+          "new_000030",
+          "old_000010",
+          "new_000069",
+          "new_000129"
+        ],
+        "native_branch_schedule": {
+          "one2many": 0.8,
+          "one2one": 0.19999999999999996,
+          "updates": 0
+        }
+      },
+      {
+        "batch": 2,
+        "consumed_tensor_sha256": "867ab5adb3afc067738aacd3da541056e74ac0b0cc6cff453bc1e162c470cc6c",
+        "epoch": 1,
+        "image_ids": [
+          "new_000018",
+          "old_000065",
+          "new_000101",
+          "new_000144"
+        ],
+        "native_branch_schedule": {
+          "one2many": 0.8,
+          "one2one": 0.19999999999999996,
+          "updates": 0
+        }
+      },
+      {
+        "batch": 3,
+        "consumed_tensor_sha256": "dd448dad928f763543f4d5a49ba44c35ed5daf06ef375f7d767d44496cc6f8ba",
+        "epoch": 1,
+        "image_ids": [
+          "new_000017",
+          "old_000007",
+          "new_000050",
+          "new_000043"
+        ],
+        "native_branch_schedule": {
+          "one2many": 0.8,
+          "one2one": 0.19999999999999996,
+          "updates": 0
+        }
+      },
+      {
+        "batch": 4,
+        "consumed_tensor_sha256": "8894ae900acfa7eb2cbea58452e55bc78e6b08f594e95a5bb39e1511f925a625",
+        "epoch": 1,
+        "image_ids": [
+          "new_000120",
+          "new_000036",
+          "new_000003",
+          "new_000096"
+        ],
+        "native_branch_schedule": {
+          "one2many": 0.8,
+          "one2one": 0.19999999999999996,
+          "updates": 0
+        }
+      },
+      {
+        "batch": 5,
+        "consumed_tensor_sha256": "36549da1b2ffb43e91eb0887978eb8a96908fd9d55fb8c939ecbec01ff09ead7",
+        "epoch": 1,
+        "image_ids": [
+          "old_000061",
+          "old_000021",
+          "new_000113",
+          "old_000013"
+        ],
+        "native_branch_schedule": {
+          "one2many": 0.8,
+          "one2one": 0.19999999999999996,
+          "updates": 0
+        }
+      },
+      {
+        "batch": 6,
+        "consumed_tensor_sha256": "ac8c8e3a9b96fa89e0f3d7153d25b5be341993f03101c157e7e1e07b0f08d1d1",
+        "epoch": 1,
+        "image_ids": [
+          "old_000089",
+          "new_000042",
+          "new_000038",
+          "new_000045"
+        ],
+        "native_branch_schedule": {
+          "one2many": 0.8,
+          "one2one": 0.19999999999999996,
+          "updates": 0
+        }
+      }
+    ]
+  },
+  "execution_count_interpretation": "Network-head instrumentation records 20 setup plus 24 training executions. The outer PoseModel-call log separately records 16 setup plus 24 training calls; four additional setup head executions are outside that outer-call log. Classifier-only scale forwards are separately counted.",
+  "limits": [
+    "CPU FP32 implementation guard at imgsz 320, actual TRAIN images 4x3x192x320, six batches and five updates per run. This is not the 1280-resolution GPU experiment or a detector-accuracy result.",
+    "Each target occurs once per role: six observations of three augmented training targets, not six independent fronts.",
+    "Finite changes and Jacobian projections hold the complete detached features fixed and do not include backbone-feature drift on a new full-model forward.",
+    "On/off passivity is supported by exact equality of recorded typed full-state hashes and loss/controller records. Independently available raw parameter/gradient/moment arrays cover the classifier, not the entire model.",
+    "Cross-role states already differ. These records do not isolate the current background term or establish a cause of the seven development losses.",
+    "No source, scientific record or acceptance threshold was changed by this final review."
+  ],
+  "new_autograd_calls": 0,
+  "new_model_forwards": 0,
+  "new_native_optimizer_calls": 0,
+  "observer_artifact_hashes_verified": {
+    "candidate-on/observer/ledger.json": "70cdc735a0ed47b47e7e2e13fb7750c6197d252aa26d476d0d08f8f43323bcdf",
+    "candidate-on/observer/update-005/raw.npz": "46938d4dd9fd912b8b06dbb9366425a5bbe1313827c1cd676b9feb5920411f95",
+    "candidate-on/observer/update-005/record.json": "7b1f51015c079219f4ee3bbedf28f174ca6fde65a4b123096a39ce549cb00252",
+    "candidate-on/observer/verification.json": "538d5d04eccc9c0dcaf1e57efcee4fcc8b83ee6a8800741884b63e13b590264d",
+    "reference-on/observer/ledger.json": "c40d601485042ed2b428a3f5113681de8af1b2127d8f8924837bc388a5172d00",
+    "reference-on/observer/update-005/raw.npz": "e783c7f76edf40a90199be7b4a3a6202a41b730576c57e545aca607d297a6612",
+    "reference-on/observer/update-005/record.json": "1edf1e0697f1a039313cbe7f7db69779e2bdb62a9daf9aa0939a77143e5cc9a0",
+    "reference-on/observer/verification.json": "f729ab2692891d0af33e698e55b7d230888c7fee2099a1d4dc2bd346d3fe00c6"
+  },
+  "on_off_pair_equality": {
+    "candidate": {
+      "Jacobian_calls_and_completions": 3,
+      "capture_boundary": 5,
+      "capture_contributing_global_batch_indices": [
+        4,
+        5
+      ],
+      "classifier_scale_calls_and_completions": 3,
+      "exact_equality_fields": [
+        "runtime",
+        "initial_state_sha256",
+        "losses",
+        "optimizer_trace",
+        "final_live_state",
+        "network_head_calls",
+        "model_invocations",
+        "one2one_background_controller"
+      ],
+      "independent_NumPy_capture_audit": "passed",
+      "loss_values_equal": true,
+      "recorded_full_live_state_sha256": {
+        "all_buffers": "91bc56328e709a30a55d03fc8d1af8caffe8517a3153d8d7caaefcf170163377",
+        "ema": "cd600d089fed36132aed8799afe1fd49edc10784818f19ab89609124aaa56652",
+        "ema_updates": 5,
+        "gradients": "bf6c2aa6c199e6ebc303142aeb60700bc1faa808b787d3171d0944265a6d6091",
+        "module_modes": "3b0ecb562969435964fcc70aea3fa43165af0c98b2c8ced6ad68f881b6363bca",
+        "optimizer": "06da9de275d8886c0a99ff89d97d1987dc81bce25ce1eabd1aa153f2a1524a01",
+        "parameters_and_persistent_buffers": "2dd890e86a64d557f3c90f0951372a77ed975ccc8bebcde4467d976aadeb581e",
+        "requires_grad": "893701d49ebe7623f55ab83ed44953fcee8d7d5a2f81cc986a2b0fd9e7ec7f94",
+        "rng": "57895397032098729745a1bdd75f9c18d5c36bdf5fd0911537d0cbc20991015d",
+        "scaler": "6ab47d70854a8c690a0c2035be903f3d812cbab06f9e442e9b10ad70b1acd446"
+      }
+    },
+    "reference": {
+      "Jacobian_calls_and_completions": 3,
+      "capture_boundary": 5,
+      "capture_contributing_global_batch_indices": [
+        4,
+        5
+      ],
+      "classifier_scale_calls_and_completions": 3,
+      "exact_equality_fields": [
+        "runtime",
+        "initial_state_sha256",
+        "losses",
+        "optimizer_trace",
+        "final_live_state",
+        "network_head_calls",
+        "model_invocations",
+        "one2one_background_controller"
+      ],
+      "independent_NumPy_capture_audit": "passed",
+      "loss_values_equal": true,
+      "recorded_full_live_state_sha256": {
+        "all_buffers": "af734a09b72b2ad38c0a15d03bf44ad5dc05e38cfabf0871fac97316dd5622eb",
+        "ema": "1aba96b9669177e005c136b402388ab18428f4875281296830ed24d5a9790120",
+        "ema_updates": 5,
+        "gradients": "bf6c2aa6c199e6ebc303142aeb60700bc1faa808b787d3171d0944265a6d6091",
+        "module_modes": "3b0ecb562969435964fcc70aea3fa43165af0c98b2c8ced6ad68f881b6363bca",
+        "optimizer": "2f31240342bb390486882382555578149a0c939af271943f8853dbf94912698b",
+        "parameters_and_persistent_buffers": "381d1bf37024fa6c8101f0ef91ed68d0e8309cb47610c1427403d1d2bb753c63",
+        "requires_grad": "893701d49ebe7623f55ab83ed44953fcee8d7d5a2f81cc986a2b0fd9e7ec7f94",
+        "rng": "57895397032098729745a1bdd75f9c18d5c36bdf5fd0911537d0cbc20991015d",
+        "scaler": "6ab47d70854a8c690a0c2035be903f3d812cbab06f9e442e9b10ad70b1acd446"
+      }
+    }
+  },
+  "preserved_prior_attempt": {
+    "caveat": "The old on-run progress file remains status starting with diagnostic counters 0 and no final_live_state. Its three Jacobians and three classifier-scale forwards are established by its saved capture, not those stale progress counters.",
+    "counts": {
+      "classifier_scale_forwards_recovered_from_capture": 3,
+      "native_optimizer_updates": 10,
+      "network_head_setup": 10,
+      "selected_logit_Jacobian_calls_recovered_from_capture": 3,
+      "training_batches": 12
+    },
+    "failed_verification_receipt_sha256": "0d4c7ba4f7608ec111d3b24300f0bb39b03bf097d3e17929627687a34539cc9e",
+    "old_and_final_reference_raw_npz_sha256": "e783c7f76edf40a90199be7b4a3a6202a41b730576c57e545aca607d297a6612",
+    "old_off_recorded_final_state_equals_final_off": true,
+    "old_on_capture_live_state_equals_final_on": true,
+    "source_commit": "214069c93d9822420d44f48750c16ea58e443ca1",
+    "verifier_status": "failed"
+  },
+  "repository_files_modified": 0,
+  "review_type": "Read-only source, hash, receipt and independent NumPy arithmetic review",
+  "reviewer": "thesis_citations",
+  "runs": {
+    "candidate-off": {
+      "batches": 6,
+      "image_presentations": 24,
+      "native_optimizer_updates": 5,
+      "optimizer_batch_indices": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "progress_sha256": "85211b44cd0e88e18ae2384e0ada7171ecb865d3b69185b9f871e7bf05cc43b3",
+      "receipt_equals_progress": true,
+      "receipt_sha256": "85211b44cd0e88e18ae2384e0ada7171ecb865d3b69185b9f871e7bf05cc43b3",
+      "status": "guard-complete"
+    },
+    "candidate-on": {
+      "batches": 6,
+      "image_presentations": 24,
+      "native_optimizer_updates": 5,
+      "optimizer_batch_indices": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "progress_sha256": "38e1ff174dc77c58c33f978af57e33d949322caebb2b03a78d878965cf17ab16",
+      "receipt_equals_progress": true,
+      "receipt_sha256": "38e1ff174dc77c58c33f978af57e33d949322caebb2b03a78d878965cf17ab16",
+      "status": "guard-complete"
+    },
+    "reference-off": {
+      "batches": 6,
+      "image_presentations": 24,
+      "native_optimizer_updates": 5,
+      "optimizer_batch_indices": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "progress_sha256": "8b2cbdd8a45fb7c68f6f9e78ed324baa4390ad777a785ee3459dd146d7e6eb22",
+      "receipt_equals_progress": true,
+      "receipt_sha256": "8b2cbdd8a45fb7c68f6f9e78ed324baa4390ad777a785ee3459dd146d7e6eb22",
+      "status": "guard-complete"
+    },
+    "reference-on": {
+      "batches": 6,
+      "image_presentations": 24,
+      "native_optimizer_updates": 5,
+      "optimizer_batch_indices": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "progress_sha256": "371270d0dca5dfeb4fe9f6cba98f2cdc4fc9ec498f8275296efb7a677376729c",
+      "receipt_equals_progress": true,
+      "receipt_sha256": "371270d0dca5dfeb4fe9f6cba98f2cdc4fc9ec498f8275296efb7a677376729c",
+      "status": "guard-complete"
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "native": {
+      "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+      "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+      "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+      "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "psutil": "7.2.2",
+      "torchvision": "0.29.2+cpu"
+    },
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.182"
+  },
+  "schema": "optimizer-observer-r98-final-evidence-review-v1",
+  "selected_observations": [
+    {
+      "actual_step_first_order_classifier_projection": 0.007621579043964109,
+      "anchor": 814,
+      "finite_fixed_feature_classifier_logit_change": 0.007622718811035156,
+      "finite_minus_projection": 1.1397670710471333e-06,
+      "identity": {
+        "batch_target_row": 8,
+        "image_id": "new_000042",
+        "image_index": 1,
+        "known_corners": 1,
+        "selected_before_predictions": true,
+        "target_local_index": 0
+      },
+      "native_q": 0.5870554447174072,
+      "ordinary_negative_accumulated_gradient_direction": 222.63325823981648,
+      "own_foreground_unscaled_derivative_FP64": -0.20232389798578423,
+      "p_from_saved_logit": 5.112169959027822e-07,
+      "projection_and_finite_sign_agree": true,
+      "role": "reference"
+    },
+    {
+      "actual_step_first_order_classifier_projection": -0.0023740585200886424,
+      "anchor": 781,
+      "finite_fixed_feature_classifier_logit_change": -0.002368927001953125,
+      "finite_minus_projection": 5.131518135517363e-06,
+      "identity": {
+        "batch_target_row": 24,
+        "image_id": "new_000038",
+        "image_index": 2,
+        "known_corners": 1,
+        "selected_before_predictions": true,
+        "target_local_index": 0
+      },
+      "native_q": 0.4227631688117981,
+      "ordinary_negative_accumulated_gradient_direction": 2.2207109776766742,
+      "own_foreground_unscaled_derivative_FP64": -0.07555996371981322,
+      "p_from_saved_logit": 8.770531329628044e-09,
+      "projection_and_finite_sign_agree": true,
+      "role": "reference"
+    },
+    {
+      "actual_step_first_order_classifier_projection": 0.034823135480713696,
+      "anchor": 1235,
+      "finite_fixed_feature_classifier_logit_change": 0.03480052947998047,
+      "finite_minus_projection": -2.2606000733227383e-05,
+      "identity": {
+        "batch_target_row": 43,
+        "image_id": "new_000045",
+        "image_index": 3,
+        "known_corners": 1,
+        "selected_before_predictions": true,
+        "target_local_index": 1
+      },
+      "native_q": 0.4525371789932251,
+      "ordinary_negative_accumulated_gradient_direction": 38.11685033290022,
+      "own_foreground_unscaled_derivative_FP64": -0.0931067414586071,
+      "p_from_saved_logit": 0.00014348243060391625,
+      "projection_and_finite_sign_agree": true,
+      "role": "reference"
+    },
+    {
+      "actual_step_first_order_classifier_projection": 0.007624693385236139,
+      "anchor": 814,
+      "finite_fixed_feature_classifier_logit_change": 0.007626533508300781,
+      "finite_minus_projection": 1.8401230646421587e-06,
+      "identity": {
+        "batch_target_row": 8,
+        "image_id": "new_000042",
+        "image_index": 1,
+        "known_corners": 1,
+        "selected_before_predictions": true,
+        "target_local_index": 0
+      },
+      "native_q": 0.5870555639266968,
+      "ordinary_negative_accumulated_gradient_direction": 222.40030049305565,
+      "own_foreground_unscaled_derivative_FP64": -0.2023240212384246,
+      "p_from_saved_logit": 5.112169959027822e-07,
+      "projection_and_finite_sign_agree": true,
+      "role": "candidate"
+    },
+    {
+      "actual_step_first_order_classifier_projection": -0.0023713723665063054,
+      "anchor": 781,
+      "finite_fixed_feature_classifier_logit_change": -0.0023708343505859375,
+      "finite_minus_projection": 5.380159203679027e-07,
+      "identity": {
+        "batch_target_row": 24,
+        "image_id": "new_000038",
+        "image_index": 2,
+        "known_corners": 1,
+        "selected_before_predictions": true,
+        "target_local_index": 0
+      },
+      "native_q": 0.4227636456489563,
+      "ordinary_negative_accumulated_gradient_direction": 2.528151826163736,
+      "own_foreground_unscaled_derivative_FP64": -0.07556021939396192,
+      "p_from_saved_logit": 8.770581515154007e-09,
+      "projection_and_finite_sign_agree": true,
+      "role": "candidate"
+    },
+    {
+      "actual_step_first_order_classifier_projection": 0.03482321065560449,
+      "anchor": 1235,
+      "finite_fixed_feature_classifier_logit_change": 0.034796714782714844,
+      "finite_minus_projection": -2.649587288964389e-05,
+      "identity": {
+        "batch_target_row": 43,
+        "image_id": "new_000045",
+        "image_index": 3,
+        "known_corners": 1,
+        "selected_before_predictions": true,
+        "target_local_index": 1
+      },
+      "native_q": 0.4525374174118042,
+      "ordinary_negative_accumulated_gradient_direction": 38.117221487390125,
+      "own_foreground_unscaled_derivative_FP64": -0.09310688412554112,
+      "p_from_saved_logit": 0.00014348078882280273,
+      "projection_and_finite_sign_agree": true,
+      "role": "candidate"
+    }
+  ],
+  "selected_summary": {
+    "actual_and_finite_directions_down": 2,
+    "actual_and_finite_directions_up": 4,
+    "all_own_foreground_derivatives_negative": true,
+    "all_p_below_q": true,
+    "all_projection_finite_signs_agree": true,
+    "distinct_augmented_training_target_identities": 3,
+    "max_abs_finite_linear_residual": 2.649587288964389e-05,
+    "max_abs_own_foreground_formula_record_difference": 7.673980895184229e-11,
+    "ordinary_directions_up": 6,
+    "target_arm_observations": 6
+  },
+  "source_binding": {
+    "commit": "c8046572228878e283380a2a0467898769ea1cf9",
+    "observer_plan_sha256": "35d46907db0177e0c6a971c6d2144718ff0f9848b7a53ecff41310a15f3aa327",
+    "source_files_verified_against_commit_and_disk": 118,
+    "staging_sha256": "e99320d759cebea32d7be25b5efe07fb3b4c9b91012dbbec72cc10272d00f959",
+    "tolerances_unchanged_sha256": "b10a22b77da0b32798a40b0ac96d143c6a59c31a0010f16a4754e21d1a4c34c7",
+    "verifier_sha256": "8c7ebf06b39179f21cf2646e60081ba6696440840a685ffb4237d3dff7a5d053"
+  },
+  "status": "passed"
+}
