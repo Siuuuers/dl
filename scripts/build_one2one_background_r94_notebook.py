@@ -42,10 +42,19 @@ def build(source_commit, driver_sha, template=False):
         The notebook checks an immutable source commit and its complete Python
         dependency closure. An incompatible existing source directory is preserved.
         Set `BAOMAI_ONE2ONE_BACKGROUND_BASE` to a fresh directory for a separate run.
+        Run all mounts Google Drive and keeps verified completed-arm backups there.
+        Drive backup does not prevent Colab from dropping the VM.
         '''), cell('code', f'''
         from pathlib import Path
         import hashlib, json, os, subprocess, sys
         sys.dont_write_bytecode = True
+        from google.colab import drive
+        drive.mount("/content/drive")
+        mounted = Path("/content/drive/MyDrive")
+        if not mounted.is_dir():
+            raise RuntimeError("Google Drive did not mount. Refusing to train on ephemeral /content only.")
+        os.environ["BAOMAI_R94_BACKUP"] = str(mounted / "baomai-one2one-background-r94")
+        Path(os.environ["BAOMAI_R94_BACKUP"]).mkdir(parents=True, exist_ok=True)
 
         SOURCE_COMMIT = "{source_commit}"
         DRIVER_SHA256 = "{driver_sha}"
@@ -81,6 +90,7 @@ def build(source_commit, driver_sha, template=False):
         run(command("source-check"))
         print("Verified source:", SOURCE_COMMIT)
         print("Results:", WORK)
+        print("Completed-arm backup:", Path(os.environ["BAOMAI_R94_BACKUP"]) / "one2one-background-r94")
         '''), cell('markdown', '''
         ## 2 Prepare data and check the objective
 
@@ -121,14 +131,14 @@ def build(source_commit, driver_sha, template=False):
         target tensor is fingerprinted and compared between arms. Completed
         compatible arms can be resumed after verification. Interrupted partial
         training is preserved and is not continued as if it were a fresh arm.
-        Optionally set `BAOMAI_R94_BACKUP` to an already mounted persistent folder
-        for verified completed-arm backups. Keep the runtime alive until download
-        finishes if no persistent backup is configured.
+        The Drive folder mounted above is passed as `--backup-dir`.
         '''), cell('code', '''
         import torch
         assert torch.cuda.is_available(), "Select one GPU runtime before training."
         backup = os.environ.get("BAOMAI_R94_BACKUP")
-        extra = ["--backup-dir", str(Path(backup).resolve() / "one2one-background-r94")] if backup else []
+        if not backup:
+            raise RuntimeError("BAOMAI_R94_BACKUP is unset. Refusing to train on ephemeral /content only.")
+        extra = ["--backup-dir", str(Path(backup).resolve() / "one2one-background-r94")]
         run(command("run-pair", "--archive", ARCHIVE, *extra))
         for role in ("reference", "candidate"):
             receipt = json.loads((WORK / role / "receipt.json").read_text())
