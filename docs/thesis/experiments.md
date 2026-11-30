@@ -4,7 +4,7 @@
 
 ## Current training experiment one-to-one background loss
 
-Use the new [four-cell notebook](../../notebooks/baomai_one2one_background_r94.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_one2one_background_r94.ipynb). Select one GPU runtime and run its four code cells in order. The notebook downloads the fixed sources, photographs, annotations and initializer. The [preparation evidence](evidence/one2one-background-r94/README.md) records exactly which local checks completed.
+Use the new [four-cell notebook](../../notebooks/baomai_one2one_background_r94.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/cursor/r94-drive-backup-1e82/notebooks/baomai_one2one_background_r94.ipynb). Select one GPU runtime and run its four code cells in order. The notebook downloads the fixed sources, photographs, annotations and initializer. The [preparation evidence](evidence/one2one-background-r94/README.md) records exactly which local checks completed.
 
 | Cell | Purpose |
 | --- | --- |
@@ -17,7 +17,7 @@ Both arms use the same original 142 training photographs, 3999 fronts, thirteen 
 
 The expected per-arm budget is 1080 batches, eighty optimizer updates and 4260 image presentations. Both actual exposure and consumed augmented tensors must match before evaluation. The final-epoch checkpoint is specified in advance. The primary result is original-view missed fronts, duplicate extras and other extras with existing IoU 0.50 suppression. Five-pixel precision is secondary. The evaluator freshly matches every output and records gained/lost front identities, duplicate owners, eighteen useful-background protection cases and all six original QFL recovery identities. R73 is primary and R50 is a separate sensitivity comparison.
 
-This is a prepared training experiment, not a new accuracy result. The local native CPU checks do not substitute for the paired GPU run. Completed compatible arms can be reused after verification. A partially completed arm is preserved and is not resumed as a fresh comparison. For optional persistence, set `BAOMAI_R94_BACKUP` to an already mounted folder before training. Keep the runtime alive until the verified download finishes if no backup is configured.
+This is a prepared training experiment, not a new accuracy result. The local native CPU checks do not substitute for the paired GPU run. Completed compatible arms can be reused after verification. A partially completed arm is preserved and is not resumed as a fresh comparison. Run all mounts Google Drive and copies verified completed arms under My Drive. Drive backup does not prevent Colab from dropping the VM; it keeps those completed-arm backups.
 
 Keep the complete downloaded upload ZIP. Extract only that outer archive and return all enclosed evidence/model parts and their manifests together. The notebook handles splitting and reconstruction checks. The [protocol](evidence/one2one-background-r94/protocol.json) is fixed before training. No fusion change or exponent sweep is added to this pair.
 
