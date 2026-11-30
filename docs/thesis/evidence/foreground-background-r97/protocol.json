@@ -1,0 +1,246 @@
+{
+  "EMA_updates": 0,
+  "batch_shape": [
+    4,
+    3,
+    736,
+    1280
+  ],
+  "batches": {
+    "mixed": {
+      "augmented_front_counts": [
+        34,
+        8,
+        53,
+        0
+      ],
+      "file_sha256": "5df7b8378892144ab8059ba9327acb754702e6332d071a6235d3f50896bfe623",
+      "image_ids": [
+        "new_000018",
+        "old_000065",
+        "new_000101",
+        "new_000144"
+      ],
+      "one_corner_targets": 14
+    },
+    "nonempty": {
+      "augmented_front_counts": [
+        29,
+        9,
+        15,
+        50
+      ],
+      "file_sha256": "9507126674337ef77fad62857c1a97fbe17f878942a5311aec3dd9148a6a30d8",
+      "image_ids": [
+        "new_000030",
+        "old_000010",
+        "new_000069",
+        "new_000129"
+      ],
+      "one_corner_targets": 10
+    }
+  },
+  "branch_schedule": {
+    "one2many": 0.1,
+    "one2one": 0.9,
+    "updates": 29
+  },
+  "classifier_block": "All model.23.one2one_cv3.* parameters, shared across spatial predictions in their native classifier layers.",
+  "clip": "Calculate only prospective max-norm10 factors from measured complete single-batch gradients if installed helper confirms epsilon1e-6; never apply clipping.",
+  "components": [
+    "unchanged",
+    "one2one_foreground_beta2",
+    "one2one_background_beta2",
+    "one2one_background_beta1"
+  ],
+  "direction": "For a selected logit z, report grad(z) dot negative complete gradient, its per-component contributions, and optional single-batch global-clip rescaling. Unit learning rate is a directional convention, not a proposed update.",
+  "feature_detachment": "Native one-to-one features are detached: its foreground/background classification has no direct backbone gradient.",
+  "fixed_within_graph": "Native owners, actual foreground mask and detached q captured once; no re-assignment between objective comparisons.",
+  "foreground_rule": "Actual native mask, including assigned foreground q=0; target-zero is not a background proxy.",
+  "gradients": "Actual four component gradients over every model parameter; FP64 per-parameter Gram matrices; retain classifier gradient vectors.",
+  "graph_count": 4,
+  "limits": "Current final-EMA checkpoint/batch derivatives, not historical accumulated gradients, AdamW moments/steps, the seven development losses' actual training paths, or a trained improvement.",
+  "loss_scaling": "Preserve native class gain, unweighted target-score sum clamped once, batch-size multiplier and branch weights.",
+  "model_mode": "Unfused FP32 TRAIN on CPU; native BatchNorm is temporarily active.",
+  "optimizer_updates": 0,
+  "positive_anchor_rule": "For each preselected target, choose its actual native foreground anchor with q>0; highest q then lower anchor index. No replacement for an unavailable target and no selection by derivative sign.",
+  "preflight_model_forwards": 0,
+  "preselected_targets": {
+    "mixed": [
+      {
+        "batch_image_index": 0,
+        "image_id": "new_000018",
+        "known_corner_count": 1,
+        "retained_image_target_row": 0,
+        "saved_batch_global_target_row": 0,
+        "saved_keypoints": [
+          [
+            0.8683550953865051,
+            0.68431556224823,
+            2.0
+          ],
+          [
+            1.0,
+            0.6662867069244385,
+            0.0
+          ]
+        ],
+        "saved_normalized_box_xywh": [
+          0.9277297258377075,
+          0.6390594244003296,
+          0.14454062283039093,
+          0.10006432235240936
+        ]
+      },
+      {
+        "batch_image_index": 2,
+        "image_id": "new_000101",
+        "known_corner_count": 1,
+        "retained_image_target_row": 3,
+        "saved_batch_global_target_row": 45,
+        "saved_keypoints": [
+          [
+            0.48147448897361755,
+            0.0,
+            0.0
+          ],
+          [
+            0.5667335987091064,
+            0.0016337789129465818,
+            2.0
+          ]
+        ],
+        "saved_normalized_box_xywh": [
+          0.5251741409301758,
+          0.0025107134133577347,
+          0.08820061385631561,
+          0.005021426826715469
+        ]
+      },
+      {
+        "batch_image_index": 0,
+        "image_id": "new_000018",
+        "known_corner_count": 1,
+        "retained_image_target_row": 13,
+        "saved_batch_global_target_row": 13,
+        "saved_keypoints": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.7110528349876404,
+            0.7948006391525269,
+            2.0
+          ]
+        ],
+        "saved_normalized_box_xywh": [
+          0.6437114477157593,
+          0.7832989692687988,
+          0.13903355598449707,
+          0.07556907087564468
+        ]
+      }
+    ],
+    "nonempty": [
+      {
+        "batch_image_index": 0,
+        "image_id": "new_000030",
+        "known_corner_count": 1,
+        "retained_image_target_row": 6,
+        "saved_batch_global_target_row": 6,
+        "saved_keypoints": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.700032114982605,
+            0.668364405632019,
+            2.0
+          ]
+        ],
+        "saved_normalized_box_xywh": [
+          0.6356652975082397,
+          0.655332624912262,
+          0.13944768905639648,
+          0.07449158281087875
+        ]
+      },
+      {
+        "batch_image_index": 2,
+        "image_id": "new_000069",
+        "known_corner_count": 1,
+        "retained_image_target_row": 4,
+        "saved_batch_global_target_row": 42,
+        "saved_keypoints": [
+          [
+            1.0,
+            0.029766373336315155,
+            0.0
+          ],
+          [
+            0.519372820854187,
+            0.6211076974868774,
+            2.0
+          ]
+        ],
+        "saved_normalized_box_xywh": [
+          0.45140329003334045,
+          0.592986524105072,
+          0.1425948143005371,
+          0.08336962759494781
+        ]
+      },
+      {
+        "batch_image_index": 0,
+        "image_id": "new_000030",
+        "known_corner_count": 1,
+        "retained_image_target_row": 7,
+        "saved_batch_global_target_row": 7,
+        "saved_keypoints": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.7000654339790344,
+            0.7198463082313538,
+            2.0
+          ]
+        ],
+        "saved_normalized_box_xywh": [
+          0.6379825472831726,
+          0.7043913006782532,
+          0.1291172057390213,
+          0.06895247846841812
+        ]
+      }
+    ]
+  },
+  "preselection_rule": "Round-robin batch images in ascending order, taking saved one-known-corner target rows in ascending order, stop at three before predictions.",
+  "recognition_evaluation": false,
+  "roles": [
+    "reference",
+    "candidate"
+  ],
+  "schema": "foreground-background-r97-protocol-v1",
+  "snapshots": {
+    "candidate": {
+      "bytes": 21704750,
+      "sha256": "5385f9ddd50d66c78b0e5884e7e046b5426d73d8c7cf974c72d70da4e35e6114"
+    },
+    "reference": {
+      "bytes": 21704750,
+      "sha256": "7e7f542cf371785bd6217389545c18f77c926a2a424535316a77b103c178df61"
+    }
+  },
+  "source_return_commits": {
+    "batches": "490c29a9d42ca915126baa658d0a6ad9d31ce625",
+    "models": "df1b8f5578b1ea421815753ce8c5099a19feb0a3"
+  },
+  "state": "Restore parameters, persistent/nonpersistent buffers, BatchNorm state, module modes, requires_grad flags and Python/NumPy/Torch RNG after all derivatives in each graph."
+}
