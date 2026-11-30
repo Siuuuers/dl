@@ -1,6 +1,6 @@
 # Final Year Project I report requirements
 
-Updated 30 November 2026, Asia/Hong_Kong.
+Updated 1 December 2026, Asia/Hong_Kong.
 
 ## Current editorial direction
 
@@ -61,7 +61,7 @@ The supplied epoch-173 model was selected by minimum summed validation loss on t
 
 ## Scope and current experimental work
 
-The recognition camera is mounted on a moving robotic arm and the program can receive ordered consecutive frames. The existing 20 photographs are not a verified temporal sequence. Capture timing relative to arm movement is outside this recognition study. No new photographs are currently available. Continue bounded work on the existing collection without treating acquisition as a prerequisite. Arm mounting alone establishes neither motion blur nor a required in-plane rotation range.
+The recognition camera is mounted on a moving robotic arm and the program can receive ordered consecutive frames. The existing 20 photographs are not a verified temporal sequence. Capture timing relative to arm movement is outside this recognition study. No new photographs are currently available. Continue bounded work on the existing collection without treating acquisition as a prerequisite. Arm mounting alone establishes neither motion blur nor a required in-plane rotation range. The user confirmed on 1 December 2026 that downstream robot-action checks are outside this project's responsibility and are unspecified. Do not assume a particular approval or robot-control architecture or make that downstream information a prerequisite for the recognition study.
 
 Use simple full-image inference. The completed crop and brightness comparisons remain supporting evidence. They do not justify a new crop pipeline, brightness default or rotation reduction by themselves. There is no user-imposed latency or hardware target. Record software, precision and GPU briefly for reproducibility.
 
@@ -75,4 +75,4 @@ The bounded [frozen foreground/background parameter-gradient diagnostic](researc
 
 ## Authorization and preservation
 
-The user has authorized publication to public `Siuuuers/dl` and a draft pull request. Publish reviewable report changes in a draft PR and preserve historical source pins. Publication and selection of a main manuscript candidate do not authorize a merge or an unmeasured change to live recognition defaults. The [R96 editorial record](editorial-essential-r96.md) preserves the preceding reduction decisions, and the [R97 recipe evidence](evidence/main-recipes-r97/README.md) supplies the updated method comparison without changing the application default.
+On 1 December 2026, the user explicitly authorized publication of the completed R99 thesis source, acknowledgements, notebook, scripts and evidence to public `Siuuuers/dl` and a draft pull request without merging. Publish reviewable report changes in a draft PR and preserve historical source pins. Publication and selection of a main manuscript candidate do not authorize a merge or an unmeasured change to live recognition defaults. The [R96 editorial record](editorial-essential-r96.md) preserves the preceding reduction decisions, and the [R97 recipe evidence](evidence/main-recipes-r97/README.md) supplies the updated method comparison without changing the application default.

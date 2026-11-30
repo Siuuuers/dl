@@ -1,6 +1,6 @@
 # Cassette vision Final Year Project I
 
-Updated 30 November 2026, Asia/Hong_Kong.
+Updated 1 December 2026, Asia/Hong_Kong.
 
 ## Current report and experiment
 
@@ -12,7 +12,7 @@ The R95 background-exponent-one training comparison has **completed in [PR172](h
 
 Misses, duplicate extras and other extras are primary. Duplicates are already included in total extras. Five-pixel corner precision is secondary. Naming the main manuscript candidate does not change the application's selected model or promote any experimental rule automatically.
 
-Prepared [pinned optimizer-observer Colab link, available after branch publication](https://colab.research.google.com/github/Siuuuers/dl/blob/413d2cfff53b55395450dea14073baf9b8aa94a4/notebooks/baomai_optimizer_observer_r98.ipynb). The finalized notebook is also available locally at `notebooks/baomai_optimizer_observer_r98.ipynb` and can be uploaded directly to Colab. The notebook delivery and its executable source have separate immutable pins. Public branch publication is pending explicit confirmation after automatic approval review blocked the push. The full GPU trial and recognition results remain pending.
+Run the [pinned optimizer-observer notebook in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/d9aac18b7080c89c83d3a772d51ebf706c2f197e/notebooks/baomai_optimizer_observer_r98.ipynb), published in [draft PR #174](https://github.com/Siuuuers/dl/pull/174). The finalized notebook is also available at `notebooks/baomai_optimizer_observer_r98.ipynb` and can be uploaded directly to Colab. The notebook delivery and its executable source have separate immutable pins. The user explicitly approved publication on 1 December 2026. The full GPU trial and recognition results remain pending.
 
 ## Findings that determine the next step
 
