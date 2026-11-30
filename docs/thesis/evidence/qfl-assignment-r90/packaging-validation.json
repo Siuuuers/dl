@@ -1,0 +1,44 @@
+{
+  "schema": "qfl-assignment-r90-return-packaging-validation-v1",
+  "status": "passed",
+  "synthetic_packaging_fixtures_only": true,
+  "script_sha256": "8f85cf102086bc7862405a76c6f2c55b282ab9382ac850c01782ffdcc338b714",
+  "production_upload_limit_bytes": 20971520,
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "cases": [
+    {
+      "case": "small_direct_archive_and_repeat",
+      "passed": true,
+      "bytes": 157,
+      "original_bytes_unchanged": true
+    },
+    {
+      "case": "nontrivial_multichunk_roundtrip_and_deterministic_repeat",
+      "passed": true,
+      "parts": 9,
+      "maximum_part_bytes": 1024
+    },
+    {
+      "case": "different_part_manifest_upload_and_receipt_preserved",
+      "passed": true,
+      "refusal_paths": 4
+    },
+    {
+      "case": "exact_production_20_MiB_boundary_stays_direct",
+      "passed": true,
+      "archive_bytes": 20971520
+    },
+    {
+      "case": "one_byte_above_production_boundary_wraps_losslessly",
+      "passed": true,
+      "archive_bytes": 20971521,
+      "parts": 2,
+      "maximum_part_bytes": 20971520
+    },
+    {
+      "case": "incorrect_verification_binding_rejected_before_outputs",
+      "passed": true
+    }
+  ]
+}

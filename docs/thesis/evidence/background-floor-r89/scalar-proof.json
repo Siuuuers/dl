@@ -1,0 +1,143 @@
+{
+  "at_background_p025": {
+    "mixture_to_bce": 0.585190388584709,
+    "qfl_to_bce": 0.17038077716941785
+  },
+  "background_low_score_limits": [
+    {
+      "background_mixture_over_half_p": 1.0002989966498994,
+      "p": 0.01,
+      "qfl_over_3p_cubed": 0.9966554996644285
+    },
+    {
+      "background_mixture_over_half_p": 1.0000029989996657,
+      "p": 0.001,
+      "qfl_over_3p_cubed": 0.9996665554999649
+    },
+    {
+      "background_mixture_over_half_p": 1.0000000299989997,
+      "p": 0.0001,
+      "qfl_over_3p_cubed": 0.9999666655554995
+    },
+    {
+      "background_mixture_over_half_p": 1.0000000002999991,
+      "p": 1e-05,
+      "qfl_over_3p_cubed": 0.9999966666555554
+    }
+  ],
+  "direction_checks": 272,
+  "exact_foreground_loss_and_derivative_checks": 60,
+  "examples": [
+    {
+      "background_mixture": 0.14629759714617724,
+      "bce": 0.25,
+      "case": "unassigned_at_operating_cutoff",
+      "global_mixture": 0.14629759714617724,
+      "interpretation": "Background-only and global mixtures restore some native downward pressure.",
+      "native_foreground": false,
+      "probability": 0.25,
+      "qfl": 0.04259519429235446,
+      "target": 0.0
+    },
+    {
+      "background_mixture": 0.04259519429235446,
+      "bce": 0.25,
+      "case": "assigned_zero_target",
+      "global_mixture": 0.14629759714617724,
+      "interpretation": "Foreground membership keeps QFL exactly. Testing q==0 would select the wrong treatment.",
+      "native_foreground": true,
+      "probability": 0.25,
+      "qfl": 0.04259519429235446,
+      "target": 0.0
+    },
+    {
+      "background_mixture": -0.13599676118155288,
+      "bce": -0.3,
+      "case": "assigned_positive_below_target",
+      "global_mixture": -0.21799838059077642,
+      "interpretation": "Background-only mixture preserves the direct upward QFL logit derivative.",
+      "native_foreground": true,
+      "probability": 0.3,
+      "qfl": -0.13599676118155288,
+      "target": 0.6
+    },
+    {
+      "background_mixture": 0.05777032292877865,
+      "bce": 0.20000000000000007,
+      "case": "assigned_positive_above_target",
+      "global_mixture": 0.12888516146438936,
+      "interpretation": "Background-only mixture preserves the direct downward QFL logit derivative.",
+      "native_foreground": true,
+      "probability": 0.8,
+      "qfl": 0.05777032292877865,
+      "target": 0.6
+    },
+    {
+      "background_mixture": 0.0,
+      "bce": 0.0,
+      "case": "assigned_at_positive_target",
+      "global_mixture": 0.0,
+      "interpretation": "Two candidates at this same above-cutoff optimum need not lose either score under any objective.",
+      "native_foreground": true,
+      "probability": 0.6,
+      "qfl": 0.0,
+      "target": 0.6
+    },
+    {
+      "background_mixture": 0.18597052146814014,
+      "bce": 0.3,
+      "case": "evaluation_match_but_native_unassigned",
+      "global_mixture": 0.18597052146814014,
+      "interpretation": "Synthetic counterexample: native background is not equivalent to an evaluation false positive.",
+      "native_foreground": false,
+      "probability": 0.3,
+      "qfl": 0.07194104293628027,
+      "target": 0.0
+    },
+    {
+      "background_mixture": 1.0252847729928694,
+      "bce": 0.99,
+      "case": "hard_background",
+      "global_mixture": 1.0252847729928694,
+      "interpretation": "A convex mixture can reduce QFL pressure where QFL already exceeds BCE.",
+      "native_foreground": false,
+      "probability": 0.99,
+      "qfl": 1.0605695459857385,
+      "target": 0.0
+    }
+  ],
+  "examples_csv_sha256": "19da6d84106545dba9112d8679b58ffab0345213f71f02a5b9f5f4ba63700c56",
+  "formulas": {
+    "background_mixture": "(1-lambda*(1-f))*d^2*C+lambda*(1-f)*C",
+    "bce": "C=softplus(z)-q*z; p=sigmoid(z); d=p-q",
+    "global_mixture": "(1-lambda)*d^2*C+lambda*C",
+    "gradient_background": "(1-lambda*(1-f))*gradient_qfl+lambda*(1-f)*d",
+    "gradient_qfl": "d*(d^2+2*p*(1-p)*C)",
+    "qfl": "d^2*C"
+  },
+  "independent_finite_difference": {
+    "absolute_tolerance": 3e-09,
+    "checks": 280,
+    "max_absolute_error": 7.717848582444731e-11,
+    "step": 1e-05
+  },
+  "invalid_positive_background_target_rejected": true,
+  "limits": [
+    "No actual cassette output, native assignment or model gradient was measured here.",
+    "Foreground logit gradients are preserved only at identical fixed logits, detached targets and native assignment mask.",
+    "A background gradient can change shared parameters and future assignments, including useful detections.",
+    "Evaluation misses, matches and extras do not define native training foreground/background membership.",
+    "The fixed positive target optimum and positively assigned duplicate problem remain.",
+    "Coefficients sum to one but do not equalize gradient magnitude or task strength.",
+    "Any later comparison must keep native target-sum normalizer, gain and branch weights unchanged.",
+    "This project hypothesis is not a measured recognition improvement or a method attributed to a cited paper."
+  ],
+  "mixture_weight": 0.5,
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "schema": "background-floor-r89-scalar-proof-v1",
+  "script_sha256": "cca9aa71575c77c29bf5153316115567aaafbee84acca91bd25af25c81eafd5f",
+  "status": "passed",
+  "synthetic_fixtures_only": true,
+  "trained_models_modified": false
+}

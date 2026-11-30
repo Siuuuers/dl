@@ -1,0 +1,74 @@
+{
+  "schema": "qfl-assignment-r90-notebook-delivery-v1",
+  "status": "passed",
+  "validated_at": "2026-11-30T02:21:35.058471+08:00",
+  "source_commit": "9f8c710fb2f14f14c9508c3206af905088e1a239",
+  "driver_sha256": "dd31cbe8bafec5fe866d7f6e5ec2cea20a82886ca091990694f28db82dce356a",
+  "notebook": "notebooks/baomai_qfl_assignment_r90.ipynb",
+  "notebook_sha256": "fb3d3f8dd33228fc09528fbbdaceef719768dbbdf5135fbaadb051abca584503",
+  "builder_sha256": "36753d48bd6647e1beb1ab64f18b9af8e987815722f0c986d1a82ce3ad1db7b3",
+  "code_cells_compiled": 4,
+  "actual_code_cells_executed": [
+    1
+  ],
+  "source_files_verified": 147,
+  "source_files_sha256": "4b9d12d8b1982c1ba2b8b758e158e867f06e8d9f1e65c0cda38d33b10cf674fa",
+  "executed_cell_sha256": "6c5d1110a59dd4514584a623fad54946ca0156d6edf67e3856c2631832c93be7",
+  "checks": [
+    {
+      "case": "fresh-remote-bootstrap",
+      "exit_code": 0,
+      "expected_refusal": null,
+      "passed": true,
+      "log_sha256": "332ed3f565085f92290558481b59d36f726b25281aa3c7d84f37d02cf721205f"
+    },
+    {
+      "case": "existing-checkout-replay",
+      "exit_code": 0,
+      "expected_refusal": null,
+      "passed": true,
+      "log_sha256": "fe2589275da8efc6cf7bb30bf5ce0d939d4fb100fbe73d50d587159671c84b57"
+    },
+    {
+      "case": "untracked-source-preserved",
+      "exit_code": 1,
+      "expected_refusal": "Different or changed source preserved",
+      "passed": true,
+      "log_sha256": "7c67cb48f27bb34027e03ff2586708c492eba97edd4941063506d01c186dd859"
+    },
+    {
+      "case": "manifest-hash-mismatch-preserved",
+      "exit_code": 1,
+      "expected_refusal": "Pinned source differs: scripts/analyze_qfl_assignment_r90.py",
+      "passed": true,
+      "log_sha256": "ebafede123fe9b98c76aca1d4a4c73ec32304f0a37c1289cf2c8cc77874c3fb1"
+    },
+    {
+      "case": "nonempty-unrelated-source-preserved",
+      "exit_code": 1,
+      "expected_refusal": "Existing source preserved",
+      "passed": true,
+      "log_sha256": "2c9c9627c16b6f30b5aa5f17d5afa6731e0e2142ff100514bdd54ab518728c7b"
+    },
+    {
+      "case": "nested-cache-refused-before-creation",
+      "exit_code": 1,
+      "expected_refusal": "Source, work and cache folders must be separate",
+      "passed": true,
+      "log_sha256": "f02e5d1968a1c5db0102a5f69a83c2684380fef018856305ef5f0fe659dc0acd"
+    }
+  ],
+  "new_model_forwards": 0,
+  "new_optimizer_updates": 0,
+  "runtime_package_installation_executed": false,
+  "native_model_guards_executed_in_this_delivery": false,
+  "full_diagnostic_executed": false,
+  "recognition_improvement_claimed": false,
+  "limitations": [
+    "The exact first code cell ran from a clean remote bootstrap and again using its existing checkout.",
+    "Source integrity and preservation refusal paths ran in isolated delivery fixtures.",
+    "Cells two through four were compiled and inspected, not executed in this notebook delivery.",
+    "The local runtime lacks Torch and Ultralytics. Native model guards and the forty-forward pass remain to be run in the notebook runtime.",
+    "Hosted Colab UI and browser download behavior were not exercised."
+  ]
+}

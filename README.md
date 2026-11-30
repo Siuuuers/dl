@@ -1,5 +1,35 @@
 # D405 包埋盒兩點即時偵測與錄影
 
+## 目前入口：精簡論文與 one-to-one 背景損失實驗
+
+**2026-11-30，香港時間。** [論文](docs/thesis/report.md)已精簡為方法、關鍵比較與結論，保留六張表、四個可編輯公式及十五項引用。原本的完整實驗歷史移至[歷史稿](docs/thesis/history/report-r93.md)，[編輯紀錄](docs/thesis/editorial-reduction-r94.md)說明取捨。[完成驗證](docs/thesis/report-validation-fyp-i.json)記錄實際頁數與逐頁檢查。
+
+新完成的[清晰度與證據覆核](docs/thesis/clarity-and-evidence-r95.md)補明輸入輸出、主基準方法與 QFL 實驗的分別，核對十五項引用及主要實驗數字，並修正 TOOD 出版頁碼。[逐照片分析](docs/thesis/evidence/photo-concentration-r95/README.md)檢查改善是否集中於少數照片，保留逐案得失與移除單張照片的描述性範圍。論文維持精簡，正在執行的訓練 notebook 與固定來源不變。
+
+**下一步：[四格訓練 notebook](notebooks/baomai_one2one_background_r94.ipynb)。** 比較全新配對的 QFL 控制組，與僅把 one-to-one 原生背景分類項換成一半 BCE、一半 QFL 的候選組。兩組使用相同 142 張照片、seed 46、30 輪與既有推論規則。請依[操作入口](docs/thesis/experiments.md#current-training-experiment-one-to-one-background-loss)選一個 GPU runtime 並順序執行四格。[準備證據](docs/thesis/evidence/one2one-background-r94/README.md)區分已通過的 CPU 原生梯度與資料檢查，以及尚待回傳的訓練辨識結果。
+
+主要指標仍為漏檢、重複及其他未配對，五像素角點精度為次要。在修正後 658 個正面參考下，既有 QFL one-to-one 加 IoU 0.50 抑制為 **21／1／27**。新完成的[角點一致配對融合](docs/thesis/research-next-hypotheses-r94.md)得到 **22／1／28**，沒有新增找回正面，仍失去一個原有配對，因此停止這項融合方向。背景 focal 指數一僅保留為之後的條件式假設，沒有加進目前訓練。
+
+[PR166 梯度回傳及原三項融合](docs/thesis/training-batch-and-fusion-results-r93.md)已完成，舊 R92 notebook 無需重跑。完整[論文入口](docs/thesis/README.md)提供基準比較、資料定義、來源與重現連結。以下為歷史進度紀錄，不代表目前待執行工作。
+
+## 前一輪：PR165 指派結果與目前 head 比較
+
+[PR165 已完成的回傳分析](docs/thesis/qfl-assignment-results-r91.md)驗證四十次固定權重推論快取、指派、案例與輸出配對。它先辨識 one-to-many 前景品質目標與背景分數的兩種機制，再從相同快取比較目前 one-to-one head。[歷史 PR 重新評估](docs/thesis/research-prior-findings-r91.md)保留分支權重、抑制、亮度與裁切等先前發現。原 [R90 notebook](notebooks/baomai_qfl_assignment_r90.ipynb)與固定來源保持不變，已完成，無需重跑。
+
+## 前一輪：分類強度兩組結果與後續 QFL 研究
+
+**2026-11-30：分類強度 seed 46 與 47 均已回傳並完成重播驗證。** [PR164 與兩組比較](docs/thesis/classification-gain-results-r89.md)顯示 seed 47 的分類係數由 `0.5` 增至 `1.0`，漏檢由 15 增至 16，額外輸出維持 54，重複維持 14，雙視角五像素雙角點成功數由 571 增至 574。漏檢與角點方向和 seed 46 相反，且局部正面失去兩個已知角點成功。相同的[既有角點一致抑制規則](docs/thesis/evidence/classification-review-r89/README.md)在兩個 seed 47 模型各移除七個額外輸出，保留各自全部配對與已知角點結果。[後續研究](docs/thesis/research-next-methods-r89.md)區分分類目標與物件唯一性，提出僅對原生背景使用 BCE/QFL 混合的條件式假設，並完成[純量梯度驗證](docs/thesis/evidence/background-floor-r89/README.md)。沒有選定較大的分類係數，也沒有啟動新訓練。
+
+**2026-11-29：[QFL 漏檢、重複與其他未配對研究](docs/thesis/research-qfl-cases-r87.md)已完成。** 六個找回的正面原本都有低於門檻的原生模型候選框。固定輸出只提高分數門檻，最多可先移除六個額外輸出（含三個重複），再高便會失去其中一個找回案例。相同的既有抑制規則下，QFL 都比其配對控制少漏檢、但多額外輸出。新的[完整案例帳本](docs/thesis/evidence/qfl-case-audit-r87/README.md)及[輸出規則重播](docs/thesis/evidence/qfl-output-review-r87/README.md)也記錄局部正面角點被重新配對後由 2.43 惡化到 15.26 像素的隱藏代價。這次只重播已保存結果及驗證損失公式，沒有新增訓練或模型推論。論文保留所有原表和公式，並補入上述結果與第 37 項文獻。
+
+**2026-11-29：[下一步研究與證據狀態](docs/thesis/research-next-step-r86.md)**整理 R81–R85 的最新進度。新版 Word 報告已包含四個模型的候選階段、角點篩選及分類梯度結果，比先前 GitHub 稿件更新。現在已將全文、21 張表、6 個可編輯公式及 36 項引用同步回[報告來源](docs/thesis/report.md)。原始回傳未隨稿件保存的部分，在研究筆記中分開標示，沒有把文字恢復當成重新驗證實驗。
+
+**既有原生分類係數 `0.5 → 1.0` 配對：seed 46 與 47 均已完成，無需重跑。** [seed 46 notebook](notebooks/baomai_classification_gain_r85_seed46.ipynb) 與 [seed 47 notebook](notebooks/baomai_classification_gain_r85_seed47.ipynb)保留原固定來源與各自控制組，供重現之用。兩份均採相同資料、30 輪訓練及全圖推論。[操作、結果與驗證](docs/thesis/experiments.md#next-training-comparison-native-classification-strength)。
+
+先前分支權重比較的四個模型有 15–18 個漏檢、46–54 個未配對，其中 11–15 個是重複。重複是未配對的子集。完整雙角點十像素全部通過，並不代表局部正面已全部找回。維持原圖與全圖推論，這次不新增裁切或增亮管線。
+
+以下保留各輪歷史進度。
+
 ## 目前進度：局部正面診斷與固定反射輸出合併已完成
 
 **2026-11-28：[R68 研究與結果](docs/thesis/research-partial-detection-r68.md)**使用既有輸出診斷三個新恢復標註的漏檢，並測試一次固定規則，加入沒有原圖配對框的反射輸出。PR158 覆核標籤模型在 r67 參考下，漏檢由 18 降至 10，額外輸出由 50 增至 60，重複由 13 增至 18。雙角點五／十像素成功仍為 572／583 及 583／583，三個聚焦漏檢仍未找回。

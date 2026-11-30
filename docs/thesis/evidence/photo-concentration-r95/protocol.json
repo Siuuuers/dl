@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "audit_id": "photo-concentration-r95",
+  "recorded_utc": "2026-11-30",
+  "preregistration_scope": "Protocol written before deriving or inspecting per-photograph comparisons. Published aggregate totals and input schemas were already known. This is a bounded exploratory robustness diagnostic, not a prospective confirmatory study.",
+  "question": "Are the fixed published miss, duplicate-extra and other-extra changes spread across photographs or concentrated in a few?",
+  "hypotheses": [
+    "The main benchmark's reductions in misses and other extras receive contributions from more than one nonempty photograph.",
+    "Removing one photograph does not reverse the main benchmark's net miss or other-extra improvement.",
+    "For the current filtered QFL one-to-one reference, the other-extra reduction against each specified comparison recipe does not reverse when one photograph is removed."
+  ],
+  "photograph_scope": {
+    "total": 20,
+    "nonempty": 17,
+    "empty": 3,
+    "independence_claim": false,
+    "statement": "Photographs are the reporting units. They are not established independent capture sessions, and individual fronts are not assumed independent."
+  },
+  "fixed_comparisons": [
+    {
+      "id": "main_supplied_vs_adapted",
+      "reference": "reviewed 654-front R50 reference",
+      "control": "unchanged supplied checkpoint",
+      "candidate": "adapted detector with reflected-corner averaging",
+      "expected_control": {
+        "misses": 34,
+        "duplicate_extras": 5,
+        "other_extras": 56
+      },
+      "expected_candidate": {
+        "misses": 18,
+        "duplicate_extras": 5,
+        "other_extras": 46
+      },
+      "input": "docs/thesis/evidence/original-baseline/fresh/baomai-original-comparison-r59-results.zip"
+    },
+    {
+      "id": "qfl_one_to_one_vs_native_existing",
+      "reference": "corrected 658-front R73 reference",
+      "control": "native one-to-many existing output rule",
+      "candidate": "QFL one-to-one with IoU 0.50 suppression",
+      "expected_control": {
+        "misses": 21,
+        "duplicate_extras": 4,
+        "other_extras": 44
+      },
+      "expected_candidate": {
+        "misses": 21,
+        "duplicate_extras": 1,
+        "other_extras": 27
+      },
+      "input": "docs/thesis/evidence/qfl-assignment-r91/head-cases.json.gz"
+    },
+    {
+      "id": "qfl_one_to_one_vs_qfl_one_to_many",
+      "reference": "corrected 658-front R73 reference",
+      "control": "QFL one-to-many with additional IoU 0.50 suppression",
+      "candidate": "QFL one-to-one with IoU 0.50 suppression",
+      "expected_control": {
+        "misses": 19,
+        "duplicate_extras": 0,
+        "other_extras": 41
+      },
+      "expected_candidate": {
+        "misses": 21,
+        "duplicate_extras": 1,
+        "other_extras": 27
+      },
+      "input": "docs/thesis/evidence/qfl-assignment-r91/head-cases.json.gz"
+    }
+  ],
+  "fixed_evaluation": {
+    "reuse_published_selections_labels_thresholds": true,
+    "object_confidence": "strictly greater than 0.25",
+    "evaluation_match": "published descending-confidence greedy one-to-one match with reference IoU at least 0.50",
+    "suppression": "the already selected published recipe for each arm",
+    "primary_vector": [
+      "misses",
+      "duplicate_extras",
+      "other_extras"
+    ],
+    "total_extras": "duplicate_extras + other_extras, always reported as a derived count",
+    "no_model_runs": true,
+    "no_retraining": true,
+    "no_threshold_search": true,
+    "no_reference_changes": true
+  },
+  "computations": [
+    "Recover each saved arm's per-photograph counts and matched reference identities, independently reconcile match and extra statuses, and assert exact published aggregate totals.",
+    "Compute candidate minus control differences for every primary count and derived total extras.",
+    "Count per-photograph metric-wise wins, ties and losses where smaller error counts are better.",
+    "Classify the complete primary vector as candidate-dominates, control-dominates, identical or trade-off without assigning an exchange rate.",
+    "Report all 20 photographs, the 17 nonempty photographs and the 3 empty photographs separately.",
+    "Preserve paired gained and lost matched-front identities and assert missed-count difference equals lost minus gained.",
+    "For each omitted photograph, compute aggregate difference as the full difference minus that photograph's difference. Report minimum and maximum across omissions, with the omitted-photograph identities attaining each.",
+    "Report the largest single-photograph contribution and the number of contributing photographs for improved metrics. Do not remove photographs based on their observed results."
+  ],
+  "interpretation_limits": [
+    "Leave-one-photograph-out ranges are descriptive deletion sensitivity, not confidence intervals, significance tests or model retraining.",
+    "These are reused development photographs and fixed model selections.",
+    "The analysis cannot establish generalization to new capture sessions or deployment performance.",
+    "No new thesis table, inference default, loss setting or decision threshold is selected by this audit."
+  ],
+  "outputs": [
+    "audit.py",
+    "summary.json",
+    "per-photo.json",
+    "README.md"
+  ],
+  "provenance": "audit.py will record SHA256s for every input file and decompressed ZIP member used, plus the protocol and script."
+}

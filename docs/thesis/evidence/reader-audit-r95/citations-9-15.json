@@ -1,0 +1,401 @@
+{
+  "schema": "thesis-reader-citation-audit.v1",
+  "audit_date": "2026-11-30",
+  "auditor": "citations_audit_b_r95",
+  "baseline_commit": "6ce2dd9f008f76e572f57cd1b70b759c04b34451",
+  "scope": "Every manuscript occurrence and bibliography claim for references 9–15; primary sources and full relevant method passages checked. Project empirical results are outside this citation audit.",
+  "inputs": {
+    "docs/thesis/report.md": "1feebe31b0af632873e7a1cf6f4a78cae428623fb0dacca8c9f2d2cac72050dc",
+    "docs/thesis/bibliography-fyp-i.json": "fbebedebd0bd4a52aa2217fa6692fb2c75c32ed4eca0556b4fd2d35d37625fce"
+  },
+  "outcome": {
+    "references_checked": 7,
+    "unsupported_literature_claims": 0,
+    "required_bibliographic_fixes": 1,
+    "optional_scope_or_precision_edits": 3,
+    "training_notebook_modified": false,
+    "report_or_bibliography_modified": false
+  },
+  "access_note": "Some CVF/openreview/Crossref web opens were denied or unsupported. CVF PDFs and publisher-deposited Crossref/BibTeX records were retrieved directly using urllib; relevant PDF passages were extracted with pdftotext. Retrieval IDs identify successful web evidence only.",
+  "references": [
+    {
+      "reference_number": 9,
+      "key": "adamw2019",
+      "status": "supported_no_issue",
+      "manuscript_scope": "Section 5.2: AdamW separates weight decay from adaptive gradient updates.",
+      "metadata_status": "Authors, title and ICLR 2019 status agree with the author manuscript record.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1711.05101",
+          "access": "metadata",
+          "retrieval_ids": [
+            "turn529119104search0"
+          ],
+          "location": "Comments: published at ICLR 2019"
+        },
+        {
+          "url": "https://arxiv.org/html/1711.05101v3",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn793750308view0"
+          ],
+          "location": "Section 2; Algorithm 2; discussion after Proposition 2"
+        }
+      ],
+      "full_text_assessment": "The method explicitly separates the decay term from adaptive loss-gradient processing. The manuscript makes no claim that this paper proves cassette accuracy or establishes the project training settings.",
+      "issues": [],
+      "exact_small_fix": null
+    },
+    {
+      "reference_number": 10,
+      "key": "simple_baselines2018",
+      "status": "supported_with_optional_precision_edit",
+      "manuscript_scope": "Section 5.2: original and reflected landmark estimates are combined; the project then averages associated coordinates.",
+      "metadata_status": "Publisher-deposited DOI metadata confirms 2018, the three authors, title and pages 472–487. Springer confirms LNCS volume 11210. CVF/ECVA pages 466–481 are a distinct pagination already correctly recorded in the bibliography.",
+      "sources": [
+        {
+          "url": "https://openaccess.thecvf.com/content_ECCV_2018/papers/Bin_Xiao_Simple_Baselines_for_ECCV_2018_paper.pdf",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn722304499search35"
+          ],
+          "location": "Testing paragraph, paper page 8"
+        },
+        {
+          "url": "https://link.springer.com/book/10.1007/978-3-030-01231-1",
+          "access": "publisher_metadata",
+          "retrieval_ids": [
+            "turn378756128search0"
+          ]
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1007/978-3-030-01231-1_29",
+          "access": "publisher_deposited_metadata_retrieved_with_urllib"
+        },
+        {
+          "url": "https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Bin_Xiao_Simple_Baselines_for_ECCV_2018_paper.php",
+          "access": "conference_metadata",
+          "retrieval_ids": [
+            "turn529119104search1"
+          ]
+        }
+      ],
+      "full_text_assessment": "The primary PDF was downloaded and text-extracted successfully. It averages original/flipped heatmaps and then decodes locations. The current generic sentence is defensible but could leave a reader thinking that the paper used the project coordinate-average operation.",
+      "issues": [
+        {
+          "severity": "minor_clarity",
+          "finding": "Heatmap averaging and coordinate averaging are different operations; the bibliography already states this distinction but the body does not state it explicitly."
+        }
+      ],
+      "exact_small_fix": {
+        "replace": "Simple Baselines combines original and reflected landmark estimates [10]",
+        "with": "Simple Baselines averages heatmaps from original and reflected images before locating landmarks [10]; here, associated corner coordinates are averaged"
+      }
+    },
+    {
+      "reference_number": 11,
+      "key": "tta_aggregation2021",
+      "status": "supported_no_material_issue",
+      "manuscript_scope": "Section 5.2: aggregation can improve aggregate performance while worsening individual predictions.",
+      "metadata_status": "Author list, title, 2021 ICCV venue and DOI agree. Publisher-deposited pages 1194–1203 and CVF pages 1214–1223 are already distinguished correctly.",
+      "sources": [
+        {
+          "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.html",
+          "access": "conference_metadata_and_abstract",
+          "retrieval_ids": [
+            "turn529119104search3"
+          ]
+        },
+        {
+          "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.pdf",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn529119104search9"
+          ],
+          "location": "Figure 1 and Introduction"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/ICCV48922.2021.00125",
+          "access": "publisher_deposited_metadata_retrieved_with_urllib"
+        }
+      ],
+      "full_text_assessment": "Primary PDF downloaded and text-extracted. The stated aggregate improvement/individual deterioration phenomenon is directly demonstrated for image classification. It motivates paired case inspection; it is not evidence that cassette pose averaging will improve.",
+      "issues": [],
+      "exact_small_fix": {
+        "optional": true,
+        "replace": "while work on test-time augmentation shows that aggregation can improve overall results while worsening individual cases [11]",
+        "with": "while a classification study shows that test-time aggregation can improve overall accuracy while worsening individual predictions [11]"
+      }
+    },
+    {
+      "reference_number": 12,
+      "key": "feng2021tood",
+      "status": "claim_supported_metadata_fix_required",
+      "manuscript_scope": "Section 5.3: classification supervision is related to localization quality. Nearby native-pose details are project implementation claims, not TOOD paper claims.",
+      "metadata_status": "Authors, title, year, venue and DOI agree. Pages 3510–3519 belong to the CVF open-access version; publisher-deposited IEEE DOI metadata gives 3490–3499. Current entry mixes the former pages with the latter DOI without documenting the distinction.",
+      "sources": [
+        {
+          "url": "https://ar5iv.labs.arxiv.org/html/2108.07755",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn435362851view1",
+            "turn722304499view0",
+            "turn722304499view1"
+          ],
+          "location": "Sections 3.2.1–3.2.2, equations 9–11"
+        },
+        {
+          "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Feng_TOOD_Task-Aligned_One-Stage_Object_Detection_ICCV_2021_paper.html",
+          "access": "conference_metadata",
+          "retrieval_ids": [
+            "turn580960083search0"
+          ]
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/ICCV48922.2021.00349",
+          "access": "publisher_deposited_metadata_retrieved_with_urllib"
+        }
+      ],
+      "full_text_assessment": "Accessible full text uses a classification-score/box-IoU alignment metric and normalized nonbinary positive targets. This directly supports the stated principle. It does not establish unknown-corner handling, pose-based quality, or the native one-to-one implementation; those require the inspected project/native source evidence.",
+      "issues": [
+        {
+          "severity": "bibliographic",
+          "finding": "Use publisher pages for the IEEE DOI consistently with the treatment of references 10 and 11."
+        }
+      ],
+      "exact_small_fix": {
+        "required": [
+          {
+            "field": "report reference 12 and bibliography ieee_entry",
+            "replace": "pp. 3510–3519",
+            "with": "pp. 3490–3499"
+          },
+          {
+            "field": "bibliography entry pages",
+            "value": "3490–3499"
+          },
+          {
+            "field": "bibliography entry open_access_pages",
+            "value": "3510–3519"
+          },
+          {
+            "field": "bibliography metadata_notes",
+            "value": "The manuscript cites publisher pagination with the publisher DOI; the CVF open-access copy uses the separately recorded open_access_pages."
+          }
+        ],
+        "optional_body_precision": {
+          "replace": "The native pose trainer constructs quality targets from box overlap and agreement at available corners. This follows the task-alignment principle of relating classification supervision to localization quality [12].",
+          "with": "TOOD relates classification supervision to box-localization quality [12]. The inspected native pose trainer follows this principle using box overlap and agreement at available corners."
+        }
+      }
+    },
+    {
+      "reference_number": 13,
+      "key": "solovyev2021wbf",
+      "status": "supported_no_issue",
+      "manuscript_scope": "Section 5.4: WBF weights coordinates by confidence and also revises scores; the project equal paired average is an explicitly narrower adaptation.",
+      "metadata_status": "Publisher-deposited metadata confirms all three authors, title, Image and Vision Computing 107 (2021), article 104117 and DOI 10.1016/j.imavis.2021.104117.",
+      "sources": [
+        {
+          "url": "https://ar5iv.labs.arxiv.org/html/1910.13302",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn317044261view1",
+            "turn800690434view0"
+          ],
+          "location": "Section 3, algorithm steps 1–7 and equations 1–5"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1016/j.imavis.2021.104117",
+          "access": "publisher_deposited_metadata_retrieved_with_urllib"
+        }
+      ],
+      "full_text_assessment": "Full text explicitly uses confidence-weighted coordinates, mean confidence and cluster-size/model-count rescaling. A singleton among two equal-weight models receives a factor of one half; cluster membership does not enforce one box per model. The manuscript accurately separates its equal two-head geometry-only average from WBF.",
+      "issues": [],
+      "exact_small_fix": null
+    },
+    {
+      "reference_number": 14,
+      "key": "gidaris2015boxvoting",
+      "status": "supported_no_issue",
+      "manuscript_scope": "Section 5.4: selected box coordinates are refined by neighbouring predictions while preserving the selected score.",
+      "metadata_status": "CVF primary record confirms Spyros Gidaris and Nikos Komodakis, title, ICCV 2015 and pages 1134–1142.",
+      "sources": [
+        {
+          "url": "https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Gidaris_Object_Detection_via_ICCV_2015_paper.html",
+          "access": "conference_metadata",
+          "retrieval_ids": [
+            "turn378756128search4"
+          ]
+        },
+        {
+          "url": "https://ar5iv.labs.arxiv.org/html/1505.01749",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn317044261view0",
+            "turn678177977view1"
+          ],
+          "location": "Section 5, Bounding box voting, equation 1 and final detection-set definition"
+        },
+        {
+          "url": "https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Gidaris_Object_Detection_via_ICCV_2015_paper.pdf",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn378756128search6"
+          ],
+          "location": "Bounding box voting paragraph on pages 1138–1139"
+        }
+      ],
+      "full_text_assessment": "Accessible author full text and downloaded conference PDF both support the claim. After NMS, coordinates receive score-weighted neighbouring votes, and final detections pair the same selected score with the revised box. The project differs by using one pair across heads, equal weights and unchanged primary keypoints; its adaptation language is accurate.",
+      "issues": [],
+      "exact_small_fix": null
+    },
+    {
+      "reference_number": 15,
+      "key": "bouthillier2021variance",
+      "status": "supported_no_issue",
+      "manuscript_scope": "Section 8.2: matching randomized conditions within comparison pairs reduces avoidable benchmark variation.",
+      "metadata_status": "Publisher BibTeX confirms title, venue, volume 3, 2021 and pages 747–769. The already recorded author-list discrepancy is real: the PDF includes Dmitriy Serdyuk; the publisher BibTeX omits him. The manuscript et-al entry is unaffected.",
+      "sources": [
+        {
+          "url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
+          "access": "full_text",
+          "retrieval_ids": [
+            "turn317044261view2",
+            "turn678177977view3",
+            "turn678177977view4"
+          ],
+          "location": "Appendix C.1–C.2, especially C.2 Pairing (PDF page 15)"
+        },
+        {
+          "url": "https://proceedings.mlsys.org/paper_files/paper/363-/bibtex",
+          "access": "publisher_bibtex_retrieved_with_urllib"
+        }
+      ],
+      "full_text_assessment": "The full appendix directly recommends matching random conditions for A/B within each pair while generating different conditions between pairs. This supports the manuscript sentence. The study also considers broader variation than the project small-seed screen, a limitation already stated in the bibliography and surrounding report.",
+      "issues": [],
+      "exact_small_fix": null
+    }
+  ],
+  "publisher_metadata_snapshots": {
+    "10.1007/978-3-030-01231-1_29": {
+      "url": "https://api.crossref.org/works/10.1007/978-3-030-01231-1_29",
+      "raw_response_sha256": "2c381b28e9ec54866d6289c39c660964d8f6f756af5cd765f00e377be44e770c",
+      "publisher_deposited_fields": {
+        "title": [
+          "Simple Baselines for Human Pose Estimation and Tracking"
+        ],
+        "container-title": [
+          "Lecture Notes in Computer Science",
+          "Computer Vision – ECCV 2018"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "volume": null,
+        "page": "472-487",
+        "article-number": null,
+        "DOI": "10.1007/978-3-030-01231-1_29"
+      },
+      "authors": [
+        "Bin Xiao",
+        "Haiping Wu",
+        "Yichen Wei"
+      ]
+    },
+    "10.1109/ICCV48922.2021.00125": {
+      "url": "https://api.crossref.org/works/10.1109/ICCV48922.2021.00125",
+      "raw_response_sha256": "21b2d74989527806b8a53466fcb0047941f299ee6fc0c5221572283f4554511b",
+      "publisher_deposited_fields": {
+        "title": [
+          "Better Aggregation in Test-Time Augmentation"
+        ],
+        "container-title": [
+          "2021 IEEE/CVF International Conference on Computer Vision (ICCV)"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              10
+            ]
+          ]
+        },
+        "volume": null,
+        "page": "1194-1203",
+        "article-number": null,
+        "DOI": "10.1109/iccv48922.2021.00125"
+      },
+      "authors": [
+        "Divya Shanmugam",
+        "Davis Blalock",
+        "Guha Balakrishnan",
+        "John Guttag"
+      ]
+    },
+    "10.1109/ICCV48922.2021.00349": {
+      "url": "https://api.crossref.org/works/10.1109/ICCV48922.2021.00349",
+      "raw_response_sha256": "b81c6dca01ca4f4a935fba811b92d4d7b7cb6e0177b04f1bcb43b9e2ae8bd917",
+      "publisher_deposited_fields": {
+        "title": [
+          "TOOD: Task-aligned One-stage Object Detection"
+        ],
+        "container-title": [
+          "2021 IEEE/CVF International Conference on Computer Vision (ICCV)"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              10
+            ]
+          ]
+        },
+        "volume": null,
+        "page": "3490-3499",
+        "article-number": null,
+        "DOI": "10.1109/iccv48922.2021.00349"
+      },
+      "authors": [
+        "Chengjian Feng",
+        "Yujie Zhong",
+        "Yu Gao",
+        "Matthew R. Scott",
+        "Weilin Huang"
+      ]
+    },
+    "10.1016/j.imavis.2021.104117": {
+      "url": "https://api.crossref.org/works/10.1016/j.imavis.2021.104117",
+      "raw_response_sha256": "f8aa27308ea15902feb1221d252b2aa7416a46d777a03c5f8586869ce6ae3fd2",
+      "publisher_deposited_fields": {
+        "title": [
+          "Weighted boxes fusion: Ensembling boxes from different object detection models"
+        ],
+        "container-title": [
+          "Image and Vision Computing"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              3
+            ]
+          ]
+        },
+        "volume": "107",
+        "page": "104117",
+        "article-number": "104117",
+        "DOI": "10.1016/j.imavis.2021.104117"
+      },
+      "authors": [
+        "Roman Solovyev",
+        "Weimin Wang",
+        "Tatiana Gabruseva"
+      ]
+    }
+  }
+}

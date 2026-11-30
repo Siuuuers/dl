@@ -1,6 +1,95 @@
 # Which notebook to run
 
-29 November 2026, Asia/Hong_Kong.
+30 November 2026, Asia/Hong_Kong.
+
+## Current training experiment one-to-one background loss
+
+Use the new [four-cell notebook](../../notebooks/baomai_one2one_background_r94.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_one2one_background_r94.ipynb). Select one GPU runtime and run its four code cells in order. The notebook downloads the fixed sources, photographs, annotations and initializer. The [preparation evidence](evidence/one2one-background-r94/README.md) records exactly which local checks completed.
+
+| Cell | Purpose |
+| --- | --- |
+| 1 | Load and verify the immutable implementation |
+| 2 | Prepare the exact data and check native losses, derivatives and real loaders |
+| 3 | Run a disposable resource trial, then train the two fresh thirty-epoch arms |
+| 4 | Evaluate both heads under both references, verify the saved evidence and download the result |
+
+Both arms use the same original 142 training photographs, 3999 fronts, thirteen empty photographs, epoch-173 initializer, seed 46 and FP32 native AdamW recipe. The control uses beta-two QFL in both heads. The candidate replaces only actual one-to-one background terms with equal BCE/QFL, preserving foreground QFL even when its quality target is zero. The native assignment algorithms, normalization, branch schedule, accumulation, clipping and EMA remain controlled. Actual training assignments may diverge after updates.
+
+The expected per-arm budget is 1080 batches, eighty optimizer updates and 4260 image presentations. Both actual exposure and consumed augmented tensors must match before evaluation. The final-epoch checkpoint is specified in advance. The primary result is original-view missed fronts, duplicate extras and other extras with existing IoU 0.50 suppression. Five-pixel precision is secondary. The evaluator freshly matches every output and records gained/lost front identities, duplicate owners, eighteen useful-background protection cases and all six original QFL recovery identities. R73 is primary and R50 is a separate sensitivity comparison.
+
+This is a prepared training experiment, not a new accuracy result. The local native CPU checks do not substitute for the paired GPU run. Completed compatible arms can be reused after verification. A partially completed arm is preserved and is not resumed as a fresh comparison. For optional persistence, set `BAOMAI_R94_BACKUP` to an already mounted folder before training. Keep the runtime alive until the verified download finishes if no backup is configured.
+
+Keep the complete downloaded upload ZIP. Extract only that outer archive and return all enclosed evidence/model parts and their manifests together. The notebook handles splitting and reconstruction checks. The [protocol](evidence/one2one-background-r94/protocol.json) is fixed before training. No fusion change or exponent sweep is added to this pair.
+
+The [new research](research-next-hypotheses-r94.md) has already rejected corner-corroborated box averaging. It gives 22 misses, one duplicate and 28 other extras versus the current 21/1/27 baseline, with zero gained fronts. A background focal exponent of one remains a conditional later idea only if the half mixture exposes a specific recall or background-budget problem.
+
+The [PR166 return and original fusion comparison](training-batch-and-fusion-results-r93.md) are complete. Their old notebooks need no rerun. Historical headings below remain for links and optional reproduction.
+
+## Next diagnostic frozen training-mode batch gradients
+
+**Completed in [PR166](https://github.com/Siuuuers/dl/pull/166). No rerun is needed.** The [verified findings](training-batch-and-fusion-results-r93.md) and [independent return evidence](evidence/training-batch-r93/README.md) replace the previous pending status. This heading is retained for existing links. For optional reproduction, the original [four-cell notebook](../../notebooks/baomai_training_batch_r92.ipynb) and [Colab entry](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_training_batch_r92.ipynb) retain their source pin. A GPU runtime supports its original four-cell execution order, and CPU execution is also supported.
+
+The [one-to-one case investigation](one2one-investigation-r92.md) explains the question: does an equal BCE/QFL mixture on native background act differently when applied only to the favored one-to-one head, compared with both heads? Existing QFL supplies the control. The same four frozen native TRAIN-mode graphs support all three objectives. This is a diagnostic, with no optimizer updates and no new recognition result.
+
+| Cell | What it does | Native model forwards |
+| --- | --- | ---: |
+| 1 | Fetch the immutable source and verify all 100 runtime Python files | 0 |
+| 2 | Prepare the pinned native runtime, exact original QFL cohort/checkpoints, and first qualifying mixed and nonempty augmented batches | 0 |
+| 3 | Process the same two consumed batches at the initializer and QFL snapshot, collecting actual component gradients | 4 |
+| 4 | Independently verify saved scalar derivatives and Gram combinations, package the return and download one artifact | 0 |
+
+The executable source remains pinned to `346e989b2be7971fc8e46c3bfb33bfdf8bd436f6`. The historical [delivery checks](evidence/training-batch-r92/notebook-delivery-validation.json) recorded compilation and exact first-cell execution from fresh and reused clean checkouts, including controlled source/folder preservation failures. Native cells two through four were not executed during that preparation. PR166 subsequently returned the completed native diagnostic. It uses the original 142-photo, 3,999-front training cohort, not the later 137-photo cohort or the twenty development photographs. Selection uses seed 46, batch size four, zero workers and one native loader epoch. It does not choose batches by their predictions or losses. The original `selection_unavailable` guard remains part of optional reproduction.
+
+The returned execution records four model forwards, 32 parameter-component gradient calls, sixteen direct-logit gradient calls and zero optimizer updates. Native assignments, foreground terms, batch target-sum normalization, box/pose losses and TRAIN-mode one-to-one feature detachment are retained. The recorded state-restoration checks pass. Independent saved-record verification reproduces the direct derivative formulas and Gram arithmetic, but it does not reconstruct unavailable component-gradient tensors or rerun native Torch graphs. The [protocol and preparation evidence](evidence/training-batch-r92/README.md) remain the unchanged historical preparation record.
+
+Keep the final download. If its name ends in `-results.zip`, return that ZIP. If it ends in `-upload.zip`, extract only the outer ZIP and return every ordered wrapped part ZIP together with the manifest and verification JSON. No manual splitting of an inner archive is needed. Do not rerun cell 3 over a completed or partial measurement directory. For a genuinely new run, choose a fresh `BAOMAI_TRAINING_BATCH_BASE`. An existing mounted persistent folder may be used as that base, with a separate `BAOMAI_TRAINING_BATCH_CACHE` if desired. Source, work and cache must not contain one another.
+
+The returned gradients support choosing the one-to-one-only mixture as the narrower proposed training contrast. They cannot prove that the eighteen useful background-assigned development matches survive or establish fewer misses or extras. Those front identities remain protection cases for fresh evaluation. The R92 notebook, original R90 notebook and completed seed 46/47 notebooks below all require no rerun.
+
+## Next diagnostic missed duplicate and other unmatched outputs
+
+**Completed in [PR165](https://github.com/Siuuuers/dl/pull/165).** The [verified findings](qfl-assignment-results-r91.md) and [independent evidence](evidence/qfl-assignment-r91/README.md) replace the previous pending status. No rerun is needed. The heading is retained for existing links.
+
+For optional reproduction, use the original [four-cell CPU notebook](../../notebooks/baomai_qfl_assignment_r90.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/thesis-next-diagnosis-20261129/notebooks/baomai_qfl_assignment_r90.ipynb). Choose a CPU runtime and run the four code cells in order. No manual model upload or new training is required. The executable source is pinned to `9f8c710fb2f14f14c9508c3206af905088e1a239`.
+
+The user has clarified that missed fronts, duplicates and other unmatched outputs are the primary outcomes. Five-pixel corner accuracy is secondary and cannot veto a detection improvement by itself. The prediction-to-prediction five-pixel corner-agreement setting is a separate, existing output rule and remains unchanged. No numerical cost ratio between the three detection errors is invented.
+
+| Cell | What it does | Model image forwards |
+| --- | --- | ---: |
+| 1 | Obtain and verify the immutable source and separate source/work/cache folders | 0 |
+| 2 | Verify original checkpoints, images and labels, check native assignment and derivative guards, and reproduce the 104-row cached priority comparison | 0 |
+| 3 | Observe both native heads of the exact native/QFL models on twenty original photographs each, then reconstruct assignments under the original and corrected references | 40 |
+| 4 | Replay saved logits, targets, masks and operating outputs, verify unchanged learned state and package the evidence | 0 |
+
+The forty forwards produce eighty branch/image outputs and 160 assignment records. Original-view geometry defines assignment. Averaged corners are outcome context. The original 654-front reference preserves the historical loss-pair question, and the corrected 658-front reference is recomputed separately from the same raw outputs. No setup forward, model backward pass, optimizer update, augmentation, label change or new filter threshold is included.
+
+The cached comparison is already complete. Under the corrected reference, QFL with the existing additional IoU 0.50 rule gives 19 misses, 41 extras, zero duplicates and 41 other extras. The unchanged paired native recipe gives 21/48/4/44. That full-recipe improvement gains four fronts and loses two. Applying the same 0.50 rule to native instead gives 26/25/0/25, so QFL still trades fewer misses for more extras under identical filtering. The [full matrix and cases](evidence/detection-priorities-r90/README.md) preserve all groups and reference sensitivity.
+
+The completed diagnostic asks whether undesirable outputs are native background that QFL weakly discourages, native foreground receiving a positive quality target, or candidates whose scores and box extents disagree. It compares BCE, QFL, a fixed global 50:50 mixture and a background-only 50:50 mixture at identical frozen values. This is a mechanism measurement. It does not establish that any mixture improves a trained detector.
+
+Cell four downloads one file. For a name ending in `-results.zip`, upload that ZIP directly. For a name ending in `-upload.zip`, extract only the outer ZIP, then upload every ordered part ZIP plus the manifest and verification JSON together. Leave the individual part ZIPs wrapped. Each part stays within 20 MiB, including its wrapper. Keep the complete download. This preserves the numeric cache without including checkpoint weights.
+
+The notebook refuses to overwrite incompatible sources or existing partial results. A new run can use a fresh `BAOMAI_QFL_ASSIGNMENT_BASE`. An already mounted persistent folder can be used for that base, and `BAOMAI_QFL_ASSIGNMENT_CACHE` can point to a separate verified input cache. These options are optional and must not place source, work or cache inside one another.
+
+The [preexecution evidence](evidence/qfl-assignment-r90/README.md) retains its historical preparation scope. PR165 subsequently returned the completed native preflight and forty-forward diagnostic. Independent saved-cache verification is recorded separately, without claiming another local Torch model run. The [R91 mechanism note](research-assignment-mechanisms-r91.md) specified the later frozen training-mode batch comparison, which the R92 notebook completed in PR166 as recorded above. No rerun of either diagnostic or the completed seed 46/47 training is requested.
+
+## Next training comparison native classification strength
+
+Both [seed 46](../../notebooks/baomai_classification_gain_r85_seed46.ipynb) and [seed 47](../../notebooks/baomai_classification_gain_r85_seed47.ipynb) have completed in [PR163](https://github.com/Siuuuers/dl/pull/163) and [PR164](https://github.com/Siuuuers/dl/pull/164). Their [paired result and cases](classification-gain-results-r89.md) do not support selecting the larger coefficient. No rerun is needed. Each notebook contains both `cls=0.5` and `cls=1.0` arms and retains executable source `efc690a470b234c0e6acffaa2c7f986b53408dcb`. The heading is retained as a stable link to the original protocol.
+
+For optional reproduction, select a GPU runtime and run the four code cells in order. Cell one obtains the exact source. Cell two stages and checks the original inputs and native loss treatment. Cell three runs the separate resource trial and both full 30-epoch arms. Cell four verifies the saved evaluation and packages the result. Keep the compact result archive, manifest and wrapped checkpoint parts together. Leave the checkpoint-part ZIPs wrapped.
+
+Both arms use the same 137 photographs, 3,784 fronts and original initializer, with 1,050 batches and 78 expected optimizer updates per full arm. Only the native classification gain differs. The established original/two-view evaluation and four reference versions remain in the return. Compare partial-front detection and all extras as well as complete-corner pairs.
+
+**Delivery validation:** exact cell one executed for both seeds from fresh and existing clean source checkouts. All four cells compiled. The source and reference manifests, recipe contrast, settings rejection checks and archived CPU guards passed the [delivery audit](evidence/classification-gain-r85/notebook-delivery-validation.json). GPU cells two through four were not executed during that delivery. The later PR163 and PR164 returns record completed training and evaluation for both seeds. Each audit reproduces all sixteen metric rows and six detail groups without another model call.
+
+The [research decision](research-next-step-r86.md) explains why this small training change is the next test. The latest saved manuscript records the completed R82 proposal/corner comparisons and R84 target diagnostic. Their final raw returns are absent from the published tree, so [manuscript recovery](evidence/report-r86/source-recovery.json) is distinguished from a numerical rerun. The R84 notebook remains available for reproduction, not as an additional required step before R85.
+
+## Completed comparisons
+
+**Both classification-strength pairs are complete.** The [result and cases](classification-gain-results-r89.md) show opposing detection and precise-corner directions, with unchanged duplicate totals within each pair. The [fixed-rule replay](evidence/classification-review-r89/README.md) preserves matched fronts and known corners in all four models while removing some extras. The exact prior QFL pair's native assignment and score-target diagnostic has now returned in PR165. The [case and complete-budget analysis](qfl-assignment-results-r91.md) extends the earlier synthetic scalar checks to real frozen native targets. The prepared training-mode batch backward check above remains distinct from the completed forty-forward evaluation-mode return.
+
+**The QFL case review is complete.** The [case replay](evidence/qfl-case-audit-r87/README.md) verifies the original paired archive and records every miss, duplicate and other-extra case, with a separate current-reference replay. The [output-rule replay](evidence/qfl-output-review-r87/README.md) reproduces 64 archived rows, representing 44 distinct combinations, and adds individual known-corner outcomes. A separate score-bound analysis evaluates two filters to determine the limit before any recovery is lost. The [gradient probe](../../scripts/probe_qfl_gradient_r87.py) verifies fixed-target scalar algebra and does not execute a model. No new GPU notebook is needed for this completed research, and no loss or output rule is promoted. [Findings and primary sources](research-qfl-cases-r87.md).
 
 **The selective-enhancement comparison is complete.** Its [four-cell notebook](../../notebooks/baomai_spatial_value_probe_r81.ipynb) executed unchanged from published source `f67e638fb26a7df240e733ab276b432d11fb5617` on CPU. All 160 identity controls passed before 320 treatment calls. The [independent result](evidence/spatial-value-probe-r81-return/README.md) confirms no joint improvement, so original image values are retained. No rerun is required. The notebook is available for optional reproduction, while hosted Colab execution and its browser download path were not exercised.
 

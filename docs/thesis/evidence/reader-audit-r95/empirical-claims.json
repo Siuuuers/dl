@@ -1,0 +1,1041 @@
+{
+  "schema": "reader-empirical-claims-audit-r95-v1",
+  "audit_date": "2026-11-30",
+  "baseline_commit": "6ce2dd9f008f76e572f57cd1b70b759c04b34451",
+  "status": "passed",
+  "tables_verified": 6,
+  "checks_passed": 30,
+  "current_execution": {
+    "model_forwards": 0,
+    "parameter_backwards": 0,
+    "optimizer_updates": 0,
+    "native_assignment_replays": 0,
+    "raw_return_archives_revalidated": 0
+  },
+  "scope": "Exact current-table comparison against saved primary project evidence, plus independent case recounts, set operations, box IoUs and scalar derivatives. This is neither a new model result nor a substitute for a held-out capture evaluation.",
+  "inputs_sha256": {
+    "data/reviews/fronts-2026-11-27-r50/manifest.json": "f639459bdd986f6553b9e00f0ecfdf1eee3c7f5344e95c300a4a17a66352c04f",
+    "data/reviews/fronts-2026-11-29-r73/manifest.json": "34eac516fb6a989f143eca55db7bce9521d64cffe83d5d5da045f801dadede4c",
+    "docs/thesis/editorial-reduction-r94.md": "c0dfa831a9b21bb4ba6f0de45a291ce605212e9ea5cc0506de1af18977f249dd",
+    "docs/thesis/evidence/annotation-reference/summary.json": "7f866dd6b9f1ee363333b65b83602882c80dd29ec2e8c450e69e2b7ab5c5aaeb",
+    "docs/thesis/evidence/augmentation-audit/plan.json": "7a100194e1bc18516d13371f57e286918ca161bfc0a215e555c424d4cb3c4438",
+    "docs/thesis/evidence/branch-schedule-r76-return/independent-outcome-summary.json": "098fcbc2816eb8909e170b4ee10016d536061c16a1278595af8e12967f2c887f",
+    "docs/thesis/evidence/branch-schedule-r77-return/independent-outcome-summary.json": "29556d66bb105cbc64662ba432217e82b0c7120d77a128d46a7777a72fb7ff5f",
+    "docs/thesis/evidence/classification-gain-r89/cross-seed-comparison.json": "f21ff4e1f81bbd01907b87767a919c7a95699b00f075b9e9687f7d79fd2dbbc9",
+    "docs/thesis/evidence/detection-errors/summary.json": "5a9b8313f6ec36bfab4a35d68bdeca2dbbdd80f39550e0bf63881e8a7ef5b661",
+    "docs/thesis/evidence/head-fusion-r93/cases.json.gz": "44ecca24e5dc78e0fb244f7c89d1be5139d860dee2ea50f9107647e4fd32f8ea",
+    "docs/thesis/evidence/head-fusion-r93/matrix.csv": "2f51034df31e78110bccd76401f036782c471d3cc278d67d9f857f426f7c0edd",
+    "docs/thesis/evidence/head-fusion-r93/summary.json": "8776750a922ca55b1326ad39df3b6177d11bbae53c54ff6bf4418e5c621dea15",
+    "docs/thesis/evidence/next-hypotheses-r94/cases.json.gz": "947d3a7ddf04ab471baa9d55f0e05ff0f99f1591f4cb9bcb39f86c0b9dad47d6",
+    "docs/thesis/evidence/next-hypotheses-r94/summary.json": "da494a956c583ef04a75a24bd0acc179ee8765339cb0d16796d0342e339503eb",
+    "docs/thesis/evidence/one2one-r92/cases.json.gz": "de04c9c7b03638f67afeadba139514d5faaf83fbf63d3ed7878e79c7ae30700a",
+    "docs/thesis/evidence/one2one-r92/summary.json": "4400e6fc08e4b139da324fe47d88f72774022ae0177fc2a1c9f500d7e9e4364c",
+    "docs/thesis/evidence/original-baseline/fresh/summary.json": "dc59f647b991a1a0c42fff974307ffebc5ebde7c52820ea83a7036b4169439d9",
+    "docs/thesis/evidence/qfl-assignment-r91/head-matrix.csv": "945f0f1006b0fa1f0f59d8e9361a29882daa444e6f163304db48a8b9e4f8beb7",
+    "docs/thesis/evidence/qfl-case-audit-r87/misses-and-recoveries.json": "f17cf241e43af27498817f8ce3956d7c54149e883839aa89b9fb3cfdd404d336",
+    "docs/thesis/evidence/qfl-output-review-r87/score-separation.json": "045e2a635f5c8e6c767b04c8aa8d69acfaf4d55b0b9b5ac03dcb220679b335d4",
+    "docs/thesis/evidence/quality-focal-return/metrics.csv": "fd9540b1583cbee3f3f224a60afb1745c75dba53f49818fc8cdee4e7022433e6",
+    "docs/thesis/evidence/quality-focal-return/paired-cases.json": "e31610628f04e5299f4fc98f21521fcb82f98eeb4a7849a89bcc77f7d8df4825",
+    "docs/thesis/evidence/training-batch-r93/audit.json": "96b2b8ec33384046d0b588e71e88f9c7a6e35fad088333f391a6761b4a10a78d",
+    "docs/thesis/evidence/training-label-comparison/plan.json": "13990cee67d4b1af524532042d7a4fedf71c6baefaf56a256421a07d52adee06",
+    "docs/thesis/evidence/training-label-return/measurement-replayed.json": "d49bee2aa618538028c7073303a3215e5464f5cb3fca6cca65fcf11e0cba0a6c",
+    "docs/thesis/report-source-map.md": "40b6fcdfc7e78b2e5b2c7d499d997d2665fe0497ef1bdc8e570a9d0a49f7f506",
+    "docs/thesis/report.md": "85085ca528dca808ab1cf50cbfb3ad4eb503e553db808a21f10543f0a6aac3e3"
+  },
+  "audit_script_sha256": "a4617fa5779671f0de41c2ae033abcddcc13f4896001d9353806bb4191377476",
+  "checks": [
+    {
+      "claim": "Table 1: all twelve numeric cells",
+      "status": "pass",
+      "observed": [
+        [
+          137,
+          3772,
+          6839
+        ],
+        [
+          142,
+          3999,
+          7259
+        ],
+        [
+          20,
+          654,
+          1220
+        ],
+        [
+          20,
+          658,
+          1223
+        ]
+      ],
+      "expected": [
+        [
+          137,
+          3772,
+          6839
+        ],
+        [
+          142,
+          3999,
+          7259
+        ],
+        [
+          20,
+          654,
+          1220
+        ],
+        [
+          20,
+          658,
+          1223
+        ]
+      ],
+      "source": "training-label-comparison/plan.json counts.original_labels.train; augmentation-audit/plan.json counts; r50/r73 manifests",
+      "evidence_scope": "inventory comparison; not independent physical re-annotation"
+    },
+    {
+      "claim": "Table 2: supplied, adapted single view, adapted averaging",
+      "status": "pass",
+      "observed": [
+        [
+          34,
+          5,
+          56,
+          555,
+          583,
+          577,
+          583
+        ],
+        [
+          18,
+          5,
+          46,
+          566,
+          583,
+          582,
+          583
+        ],
+        [
+          18,
+          5,
+          46,
+          569,
+          583,
+          583,
+          583
+        ]
+      ],
+      "expected": [
+        [
+          34,
+          5,
+          56,
+          555,
+          583,
+          577,
+          583
+        ],
+        [
+          18,
+          5,
+          46,
+          566,
+          583,
+          582,
+          583
+        ],
+        [
+          18,
+          5,
+          46,
+          569,
+          583,
+          583,
+          583
+        ]
+      ],
+      "source": "original-baseline/fresh/summary.json measurement.references.r50",
+      "evidence_scope": "prior common-runtime inference measurement; current audit checks saved counts"
+    },
+    {
+      "claim": "Table 3: loss and label paired comparisons",
+      "status": "pass",
+      "observed": [
+        [
+          18,
+          4,
+          45,
+          568,
+          583,
+          583,
+          583
+        ],
+        [
+          12,
+          17,
+          66,
+          570,
+          583,
+          582,
+          583
+        ],
+        [
+          47,
+          6,
+          79,
+          541,
+          583,
+          566,
+          583
+        ],
+        [
+          15,
+          13,
+          38,
+          572,
+          583,
+          583,
+          583
+        ]
+      ],
+      "expected": [
+        [
+          18,
+          4,
+          45,
+          568,
+          583,
+          583,
+          583
+        ],
+        [
+          12,
+          17,
+          66,
+          570,
+          583,
+          582,
+          583
+        ],
+        [
+          47,
+          6,
+          79,
+          541,
+          583,
+          566,
+          583
+        ],
+        [
+          15,
+          13,
+          38,
+          572,
+          583,
+          583,
+          583
+        ]
+      ],
+      "source": "quality-focal-return/metrics.csv r50/two_view; training-label-return/measurement-replayed.json references.r50",
+      "evidence_scope": "saved paired outcomes and prior independently replayed label measurement"
+    },
+    {
+      "claim": "Table 4: all head/filter counts",
+      "status": "pass",
+      "observed": [
+        [
+          21,
+          4,
+          44
+        ],
+        [
+          26,
+          0,
+          25
+        ],
+        [
+          15,
+          17,
+          65
+        ],
+        [
+          19,
+          0,
+          41
+        ],
+        [
+          20,
+          50,
+          33
+        ],
+        [
+          21,
+          1,
+          27
+        ]
+      ],
+      "expected": [
+        [
+          21,
+          4,
+          44
+        ],
+        [
+          26,
+          0,
+          25
+        ],
+        [
+          15,
+          17,
+          65
+        ],
+        [
+          19,
+          0,
+          41
+        ],
+        [
+          20,
+          50,
+          33
+        ],
+        [
+          21,
+          1,
+          27
+        ]
+      ],
+      "source": "qfl-assignment-r91/head-matrix.csv reference=r73; six named selectors in audit script",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Table 5: original fixed fusion comparison",
+      "status": "pass",
+      "observed": [
+        [
+          21,
+          1,
+          27
+        ],
+        [
+          16,
+          1,
+          44
+        ],
+        [
+          16,
+          2,
+          44
+        ],
+        [
+          23,
+          1,
+          29
+        ]
+      ],
+      "expected": [
+        [
+          21,
+          1,
+          27
+        ],
+        [
+          16,
+          1,
+          44
+        ],
+        [
+          16,
+          2,
+          44
+        ],
+        [
+          23,
+          1,
+          29
+        ]
+      ],
+      "source": "head-fusion-r93/matrix.csv reference=r73",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Table 6: six adverse-reference rows",
+      "status": "pass",
+      "observed": [
+        [
+          39,
+          46,
+          56,
+          69,
+          521,
+          514,
+          584
+        ],
+        [
+          26,
+          34,
+          41,
+          55,
+          534,
+          525,
+          584
+        ],
+        [
+          34,
+          18,
+          61,
+          51,
+          555,
+          569,
+          583
+        ],
+        [
+          34,
+          50,
+          62,
+          76,
+          531,
+          513,
+          584
+        ],
+        [
+          23,
+          38,
+          49,
+          62,
+          544,
+          523,
+          584
+        ],
+        [
+          47,
+          15,
+          85,
+          51,
+          541,
+          572,
+          583
+        ]
+      ],
+      "expected": [
+        [
+          39,
+          46,
+          56,
+          69,
+          521,
+          514,
+          584
+        ],
+        [
+          26,
+          34,
+          41,
+          55,
+          534,
+          525,
+          584
+        ],
+        [
+          34,
+          18,
+          61,
+          51,
+          555,
+          569,
+          583
+        ],
+        [
+          34,
+          50,
+          62,
+          76,
+          531,
+          513,
+          584
+        ],
+        [
+          23,
+          38,
+          49,
+          62,
+          544,
+          523,
+          584
+        ],
+        [
+          47,
+          15,
+          85,
+          51,
+          541,
+          572,
+          583
+        ]
+      ],
+      "source": "annotation-reference/summary.json matrix; training-label-return/measurement-replayed.json references",
+      "evidence_scope": "rescoring saved predictions under different annotation definitions; not six independent datasets"
+    },
+    {
+      "claim": "Main benchmark complete and partial coverage",
+      "status": "pass",
+      "observed": {
+        "original": [
+          580,
+          40,
+          71
+        ],
+        "proposed": [
+          583,
+          53,
+          71
+        ]
+      },
+      "expected": {
+        "original": [
+          580,
+          40,
+          71
+        ],
+        "proposed": [
+          583,
+          53,
+          71
+        ]
+      },
+      "source": "original-baseline/fresh/summary.json detection.tp minus (pairs.eligible minus pairs.missed_box)",
+      "evidence_scope": "arithmetic recomputed from saved measurement; all 71 partial fronts remain in detection denominator"
+    },
+    {
+      "claim": "Three unannotated-empty evaluation images have no outputs",
+      "status": "pass",
+      "observed": [
+        3,
+        0
+      ],
+      "expected": [
+        3,
+        0
+      ],
+      "source": "detection-errors/summary.json matrix[r50,proposed].per_image",
+      "evidence_scope": "prior cached detection audit; absence of annotation is the recorded empty-image definition"
+    },
+    {
+      "claim": "QFL six partial recoveries, no losses, 34 net extra outputs including 13 net duplicates",
+      "status": "pass",
+      "observed": [
+        6,
+        0,
+        34,
+        13,
+        true
+      ],
+      "expected": [
+        6,
+        0,
+        34,
+        13,
+        true
+      ],
+      "source": "quality-focal-return/paired-cases.json r50 and metrics.csv",
+      "evidence_scope": "net output-count differences do not establish individual output persistence across separately trained models"
+    },
+    {
+      "claim": "Every QFL recovery already has saved subcutoff native support",
+      "status": "pass",
+      "observed": [
+        6,
+        true
+      ],
+      "expected": [
+        6,
+        true
+      ],
+      "source": "qfl-case-audit-r87/misses-and-recoveries.json cases[outcome=recovered]",
+      "evidence_scope": "saved low-floor native outputs have already passed native NMS; not raw pre-NMS proposals"
+    },
+    {
+      "claim": "Largest preserving cutoff removes six extras",
+      "status": "pass",
+      "observed": [
+        6,
+        true,
+        true
+      ],
+      "expected": [
+        6,
+        true,
+        true
+      ],
+      "source": "qfl-output-review-r87/score-separation.json evaluated_conditions at float64 predecessor of limiting score",
+      "evidence_scope": "exact cached support bound, not a new threshold sweep or a training result"
+    },
+    {
+      "claim": "Current one-to-one counts recounted across all 20 images",
+      "status": "pass",
+      "observed": {
+        "duplicate_fp": 1,
+        "fn": 21,
+        "fp": 28,
+        "gold_count": 658,
+        "other_fp": 27,
+        "prediction_count": 665,
+        "tp": 637
+      },
+      "expected": {
+        "duplicate_fp": 1,
+        "fn": 21,
+        "fp": 28,
+        "gold_count": 658,
+        "other_fp": 27,
+        "prediction_count": 665,
+        "tp": 637
+      },
+      "source": "one2one-r92/cases.json.gz r73.images[].counts versus summary.references.r73.counts",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Residual miss mechanisms and visibility",
+      "status": "pass",
+      "observed": [
+        {
+          "confidence": 18,
+          "suppression": 1,
+          "geometry": 2
+        },
+        {
+          "1": 16,
+          "0": 5
+        }
+      ],
+      "expected": [
+        {
+          "confidence": 18,
+          "geometry": 2,
+          "suppression": 1
+        },
+        {
+          "0": 5,
+          "1": 16
+        }
+      ],
+      "source": "one2one-r92/cases.json.gz r73.misses; categories derived from raw-eligible and above-cutoff candidate counts",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Eighteen confidence misses: assigned quality above score/cutoff; four assigned boxes ineligible",
+      "status": "pass",
+      "observed": [
+        18,
+        [
+          "new_000008/R001",
+          "new_000009/R055",
+          "new_000053/R022",
+          "new_000089/R048"
+        ]
+      ],
+      "expected": [
+        18,
+        [
+          "new_000008/R001",
+          "new_000009/R055",
+          "new_000053/R022",
+          "new_000089/R048"
+        ]
+      ],
+      "source": "one2one-r92/cases.json.gz r73.misses[].sole_assigned_positive and target; box IoUs recomputed",
+      "evidence_scope": "native assignment values inherited from saved diagnostic; ordinary evaluation IoUs recomputed independently"
+    },
+    {
+      "claim": "All 658 diagnostic target owners receive one positive",
+      "status": "pass",
+      "observed": {
+        "1": 658
+      },
+      "expected": {
+        "1": 658
+      },
+      "source": "one2one-r92/cases.json.gz r73.images[].assigned_positive_count_per_owner",
+      "evidence_scope": "assignment census, not recognition recall"
+    },
+    {
+      "claim": "Other extras contain 3 foreground/24 background; 18 valid matches are background",
+      "status": "pass",
+      "observed": [
+        3,
+        24,
+        18,
+        true
+      ],
+      "expected": [
+        3,
+        24,
+        18,
+        true
+      ],
+      "source": "one2one-r92/cases.json.gz r73.other_extras and matched_background",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Foreground extras belong to one-corner targets with insufficient box overlap",
+      "status": "pass",
+      "observed": [
+        [
+          0.4016,
+          0.48,
+          0.4935
+        ],
+        true
+      ],
+      "expected": [
+        [
+          0.4016,
+          0.48,
+          0.4935
+        ],
+        true
+      ],
+      "source": "one2one-r92/cases.json.gz r73.other_extras[foreground]",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Half-mixture stronger downward pressure: 23 unwanted and 12 useful background outputs",
+      "status": "pass",
+      "observed": [
+        23,
+        12
+      ],
+      "expected": [
+        23,
+        12
+      ],
+      "source": "one2one-r92/cases.json.gz saved p; BCE/QFL logit derivatives independently recomputed",
+      "evidence_scope": "fixed-logit derivative comparison; not parameter updates or predicted training performance"
+    },
+    {
+      "claim": "Remaining duplicate foreground, winner background, pair below suppression, replacement survives",
+      "status": "pass",
+      "observed": [
+        true,
+        true,
+        false,
+        0.4416,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        false,
+        0.4416,
+        true
+      ],
+      "source": "one2one-r92/cases.json.gz r73.duplicates[0]",
+      "evidence_scope": "IoU recomputed; deletion rematch inherited from saved diagnostic and is not an inference rule"
+    },
+    {
+      "claim": "Fusion table independently summed from per-image case scores",
+      "status": "pass",
+      "observed": 4,
+      "expected": 4,
+      "source": "head-fusion-r93/cases.json.gz evaluations.r73.*.images[].score versus matrix.csv",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Head complementarity and prepared-pool bound",
+      "status": "pass",
+      "observed": [
+        633,
+        6,
+        4,
+        643,
+        643,
+        15
+      ],
+      "expected": [
+        633,
+        6,
+        4,
+        643,
+        643,
+        15
+      ],
+      "source": "head-fusion-r93/cases.json.gz matched identities and per-image union_pool_matching_bounds",
+      "evidence_scope": "set operations and bound totals recomputed; bound uses reference labels and is not a deployable recipe"
+    },
+    {
+      "claim": "Fusion identity changes: score union 6/1, priority union 5/0, average 0/2",
+      "status": "pass",
+      "observed": {
+        "score_union_nms050": [
+          6,
+          1
+        ],
+        "one2one_priority_union050": [
+          5,
+          0
+        ],
+        "paired_box_average050": [
+          0,
+          2
+        ]
+      },
+      "expected": {
+        "score_union_nms050": [
+          6,
+          1
+        ],
+        "one2one_priority_union050": [
+          5,
+          0
+        ],
+        "paired_box_average050": [
+          0,
+          2
+        ]
+      },
+      "source": "head-fusion-r93/cases.json.gz matched sets; gained/lost identities recomputed",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Both averaging losses pair a valid primary box with an other extra and cross below IoU 0.50",
+      "status": "pass",
+      "observed": 2,
+      "expected": 2,
+      "source": "head-fusion-r93/summary.json failure_examples.r73 plus association case ledger; means/IoUs recomputed",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "All three fusion candidates retain all 18 useful background front identities",
+      "status": "pass",
+      "observed": [
+        3,
+        18
+      ],
+      "expected": [
+        3,
+        18
+      ],
+      "source": "one2one-r92/cases.json.gz matched_background against head-fusion-r93/cases.json.gz candidate matched sets",
+      "evidence_scope": "saved evidence, no new model execution"
+    },
+    {
+      "claim": "Guarded average: 22/1/28, zero gains, one loss",
+      "status": "pass",
+      "observed": [
+        22,
+        1,
+        28,
+        0,
+        [
+          "new_000009/R051"
+        ]
+      ],
+      "expected": [
+        22,
+        1,
+        28,
+        0,
+        [
+          "new_000009/R051"
+        ]
+      ],
+      "source": "next-hypotheses-r94/cases.json.gz per-image score sums and matched sets",
+      "evidence_scope": "cached follow-up on reused development images; original raw return archive was not revalidated in R94"
+    },
+    {
+      "claim": "Branch-weight pair directions reverse on corrected r73 reference",
+      "status": "pass",
+      "observed": {
+        "46": {
+          "misses": [
+            18,
+            16
+          ],
+          "duplicates": [
+            15,
+            12
+          ],
+          "within5": [
+            573,
+            570
+          ]
+        },
+        "47": {
+          "misses": [
+            15,
+            16
+          ],
+          "duplicates": [
+            14,
+            11
+          ],
+          "within5": [
+            571,
+            573
+          ]
+        }
+      },
+      "expected": {
+        "46": {
+          "misses": [
+            18,
+            16
+          ],
+          "duplicates": [
+            15,
+            12
+          ],
+          "within5": [
+            573,
+            570
+          ]
+        },
+        "47": {
+          "misses": [
+            15,
+            16
+          ],
+          "duplicates": [
+            14,
+            11
+          ],
+          "within5": [
+            571,
+            573
+          ]
+        }
+      },
+      "source": "branch-schedule-r76/r77-return/independent-outcome-summary.json rows[r73,two_view]",
+      "evidence_scope": "prior independent outcome replays; current audit compares exact retained rows"
+    },
+    {
+      "claim": "Classification-strength miss effects reverse, duplicate counts stay equal",
+      "status": "pass",
+      "observed": {
+        "46": {
+          "misses": [
+            18,
+            17
+          ],
+          "duplicates": [
+            13,
+            13
+          ]
+        },
+        "47": {
+          "misses": [
+            15,
+            16
+          ],
+          "duplicates": [
+            14,
+            14
+          ]
+        }
+      },
+      "expected": {
+        "46": {
+          "misses": [
+            18,
+            17
+          ],
+          "duplicates": [
+            13,
+            13
+          ]
+        },
+        "47": {
+          "misses": [
+            15,
+            16
+          ],
+          "duplicates": [
+            14,
+            14
+          ]
+        }
+      },
+      "source": "classification-gain-r89/cross-seed-comparison.json within_pair_effects[r73,two_view]",
+      "evidence_scope": "two paired trials; seed 46 L4 and seed 47 T4 confound between-pair seed and GPU effects"
+    },
+    {
+      "claim": "Frozen training diagnostic has four graphs and zero optimizer updates",
+      "status": "pass",
+      "observed": [
+        4,
+        4,
+        0,
+        false
+      ],
+      "expected": [
+        4,
+        4,
+        0,
+        false
+      ],
+      "source": "training-batch-r93/audit.json graphs and returned_execution_receipts",
+      "evidence_scope": "producer execution receipts; R93 independently checked saved arrays/arithmetic, not native execution or installed checkpoint bytes"
+    },
+    {
+      "claim": "One-to-one classification has no direct shared-feature route in all saved graphs",
+      "status": "pass",
+      "observed": true,
+      "expected": true,
+      "source": "training-batch-r93/audit.json graphs.*.parameter_gram",
+      "evidence_scope": "saved connectivity and Gram evidence only; global clipping and future optimizer effects are not excluded"
+    },
+    {
+      "claim": "Expanded training inventory agrees with prior label-byte audit",
+      "status": "pass",
+      "observed": [
+        142,
+        3999,
+        7259,
+        739,
+        13
+      ],
+      "expected": [
+        142,
+        3999,
+        7259,
+        739,
+        13
+      ],
+      "source": "augmentation-audit/plan.json counts versus training-batch-r93/audit.json batches.label_census",
+      "evidence_scope": "saved evidence, no new model execution"
+    }
+  ],
+  "averaging_loss_geometry": [
+    {
+      "reference": "new_000009/R051",
+      "one2one_iou": 0.5082408145425914,
+      "one2many_iou": 0.46704089949245947,
+      "mean_iou": 0.4895728966431418
+    },
+    {
+      "reference": "new_000056/R014",
+      "one2one_iou": 0.5563715311256351,
+      "one2many_iou": 0.42839203938605896,
+      "mean_iou": 0.4905619686874572
+    }
+  ],
+  "maximum_absolute_recomputed_scalar_derivative_error": 1.1102230246251565e-16,
+  "precision_findings": [
+    {
+      "section": "7.6",
+      "finding": "Both reported miss reversals are supported on r73. Under r50 the second pair has no miss change, so name the corrected reference when discussing a strict reversal."
+    },
+    {
+      "section": "9",
+      "finding": "Both unions add five matches net. Score union gains six identities and loses one; priority union gains five and loses none. Use net wording when summarizing both."
+    }
+  ],
+  "provenance_limits": [
+    "Historical trained checkpoints, native kernels, original loader traversal and state restoration were not rerun by this audit.",
+    "Prior independent replay is explicitly identified where available; a prior receipt is not relabelled as a new R95 execution.",
+    "Current saved outputs and annotations are development evidence. Their numerical consistency does not establish annotation truth, independent-test generalization, temporal tracking or physical robotic accuracy.",
+    "Only these decisive claims and the six table rows were checked; unrelated historical experiment prose is not certified by this compact ledger."
+  ]
+}

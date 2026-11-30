@@ -1,0 +1,411 @@
+{
+  "schema": "reader-citation-audit-r95-v1",
+  "audited_on": "2026-11-30",
+  "scope": "Primary-source and claim-scope audit of references 1–8; no detector run, new measurement, or reader experiment.",
+  "audited_commit": "6ce2dd9f008f76e572f57cd1b70b759c04b34451",
+  "files": [
+    {
+      "path": "docs/thesis/report.md",
+      "sha256": "1feebe31b0af632873e7a1cf6f4a78cae428623fb0dacca8c9f2d2cac72050dc"
+    },
+    {
+      "path": "docs/thesis/bibliography-fyp-i.json",
+      "sha256": "fbebedebd0bd4a52aa2217fa6692fb2c75c32ed4eca0556b4fd2d35d37625fce"
+    }
+  ],
+  "overall": {
+    "bibliographic_errors_found": 0,
+    "material_unsupported_external_claims_found": 0,
+    "conclusion": "The cited sources support the methodological background. They do not establish cassette accuracy, unseen-session performance, annotation truth, or the benefit of an uncompleted experiment.",
+    "recommended_small_edits": [
+      {
+        "reference": 6,
+        "priority": "precision",
+        "location": "Section 3.2",
+        "replace": "Quality Focal Loss represents classification quality with a continuous target",
+        "with": "Quality Focal Loss trains a joint class and localization-quality score against a continuous target"
+      },
+      {
+        "reference": 8,
+        "priority": "scope",
+        "location": "Section 4.2",
+        "replace": "Guo et al. show that confidence can differ from observed correctness [8].",
+        "with": "For classification networks, Guo et al. show that confidence can differ from observed correctness [8]."
+      }
+    ],
+    "optional_scope_note": "ObjectLab's error-ranking evaluation uses out-of-sample predictions. The report already borrows only its review-prioritization principle; preserve that distinction instead of suggesting that project review reproduced ObjectLab.",
+    "evidence_boundary": "Published mechanisms, project implementation, project measurements, and hypotheses require different evidence. A verified citation is not proof that the project's findings generalize."
+  },
+  "references": [
+    {
+      "number": 1,
+      "key": "yolo2016",
+      "status": "supported",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "The original YOLO predicts boxes and class scores from a complete image using one neural network.",
+          "assessment": "Directly supported."
+        }
+      ],
+      "metadata_verification": "Authors, title, CVPR 2016 and pages 779–788 match CVF; DOI 10.1109/CVPR.2016.91 matches the IEEE primary record.",
+      "primary_sources": [
+        {
+          "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html",
+          "retrieval_ids": [
+            "turn179482784search0",
+            "turn980047897search4"
+          ],
+          "passage": "Official metadata and abstract"
+        },
+        {
+          "url": "https://doi.org/10.1109/CVPR.2016.91",
+          "retrieval_ids": [
+            "turn980047897search0"
+          ],
+          "passage": "IEEE metadata and abstract"
+        }
+      ],
+      "scope": "Historical architectural background only; it does not document YOLO26, two cassette landmarks, checkpoint performance, or deployment speed.",
+      "access_limits": "Direct CVF open returned HTTP 403; the search service retrieved the original CVF and IEEE records. No full-PDF review was needed for the one-network claim.",
+      "recommended_change": null
+    },
+    {
+      "number": 2,
+      "key": "yolo26docs",
+      "status": "supported_with_version_boundary",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "YOLO26 has a pose variant that predicts landmarks.",
+          "assessment": "Official model documentation and tagged source support this."
+        },
+        {
+          "location": "Section 3.2 and Appendix 11.1",
+          "claim": "The supplied checkpoint uses one class, two points, and Ultralytics 8.4.182.",
+          "assessment": "Checkpoint configuration and saved runtime evidence establish project-specific values; the general documentation cannot establish them by itself."
+        }
+      ],
+      "metadata_verification": "Corporate author, document title and URL are correct. The recorded 2026-11-28 access date is historical provenance; this audit reaccessed the live page on 2026-11-30.",
+      "primary_sources": [
+        {
+          "url": "https://docs.ultralytics.com/models/yolo26/",
+          "retrieval_ids": [
+            "turn641892617view1"
+          ],
+          "passage": "Overview and Supported Tasks and Modes"
+        },
+        {
+          "url": "https://github.com/ultralytics/ultralytics/blob/v8.4.182/ultralytics/nn/modules/head.py",
+          "retrieval_ids": [],
+          "retrieval_method": "GitHub connector fetch; no web citation ID returned",
+          "passage": "Pose26, Pose, Detect.one2many/one2one and forward",
+          "sha256": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee"
+        },
+        {
+          "url": "https://github.com/ultralytics/ultralytics/blob/v8.4.182/ultralytics/utils/loss.py",
+          "retrieval_ids": [],
+          "retrieval_method": "GitHub connector fetch; no web citation ID returned",
+          "passage": "PoseLoss26 and E2ELoss",
+          "sha256": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2"
+        }
+      ],
+      "project_crosscheck": {
+        "path": "docs/thesis/evidence/classification-gradients-r84/protocol.json",
+        "result": "Both freshly fetched official source hashes exactly match source_pins; runtime.packages.ultralytics is 8.4.182."
+      },
+      "scope": "Live documentation supports family and task availability. Tagged source and captured runtime support exact implementation behavior. Pose26 accepts a configurable keypoint shape; two cassette points are a project configuration, not a universal YOLO26 feature.",
+      "access_limits": "Search-service GitHub open failed; the GitHub connector returned the complete tagged files. The live model page is mutable and must not substitute for those pins.",
+      "recommended_change": "Retain the current narrow family/pose statement and Appendix 11.1 version. Do not import newly advertised features, NMS defaults or performance claims into historical results."
+    },
+    {
+      "number": 3,
+      "key": "objectlab2023",
+      "status": "supported_with_adaptation_limit",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "ObjectLab uses prediction-label disagreements to prioritize possible missing or misplaced boxes.",
+          "assessment": "Supported by methods and discussion; the report correctly assigns final justification to photograph review."
+        }
+      ],
+      "metadata_verification": "Three authors, title and year match arXiv; workshop acceptance independently confirmed in the official DMLR@ICML 2023 accepted-paper list.",
+      "primary_sources": [
+        {
+          "url": "https://arxiv.org/abs/2309.00832",
+          "retrieval_ids": [
+            "turn641892617view2"
+          ],
+          "passage": "Authors, title, date and workshop comment"
+        },
+        {
+          "url": "https://arxiv.org/html/2309.00832v1",
+          "retrieval_ids": [
+            "turn683282152view3",
+            "turn813667903view6"
+          ],
+          "passage": "Sections 1 and 2"
+        },
+        {
+          "url": "https://dmlr.ai/23/accepted/",
+          "retrieval_ids": [
+            "turn389212718search0",
+            "turn232062833view0"
+          ],
+          "passage": "ObjectLab accepted-paper entry"
+        }
+      ],
+      "scope": "ObjectLab ranks suspicious annotations; it does not make model agreement ground truth. Its evaluation computes label-quality scores from out-of-sample predictions using five-fold cross-validation. The project borrows a review principle, without claiming to reproduce that ranking protocol or validate corner labels.",
+      "access_limits": "No relevant primary-content access limit.",
+      "recommended_change": "No mandatory report edit. Optionally add a short note about out-of-sample predictions if automated label ranking is described or proposed later."
+    },
+    {
+      "number": 4,
+      "key": "noise2025",
+      "status": "supported",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "Uncertain box boundaries affect measured detector performance, especially for small objects and strict overlap requirements.",
+          "assessment": "Directly supported by the original abstract and introduction."
+        },
+        {
+          "location": "Section 3.2",
+          "claim": "Changing training labels should be distinguished from rescoring against another reference.",
+          "assessment": "Reasonable project-level methodological inference, signposted as motivation rather than a published cassette result."
+        }
+      ],
+      "metadata_verification": "Authors, title, WACV 2025 and DOI match IEEE and publisher-deposited Crossref data. Publisher pages are 9322–9331; CVF open-access pages are 9304–9313. The bibliography explicitly distinguishes the two, so no pagination correction is needed.",
+      "primary_sources": [
+        {
+          "url": "https://openaccess.thecvf.com/content/WACV2025/html/Llerena_Noise-Aware_Evaluation_of_Object_Detectors_WACV_2025_paper.html",
+          "retrieval_ids": [
+            "turn179482784search1"
+          ],
+          "passage": "Metadata and abstract"
+        },
+        {
+          "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Llerena_Noise-Aware_Evaluation_of_Object_Detectors_WACV_2025_paper.pdf",
+          "retrieval_ids": [
+            "turn179482784search9"
+          ],
+          "passage": "First-page abstract, author names and introduction"
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/abstract/document/10943665",
+          "retrieval_ids": [
+            "turn179482784search2",
+            "turn389212718search3"
+          ],
+          "passage": "Published venue and DOI"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/WACV61041.2025.00903",
+          "retrieval_ids": [],
+          "retrieval_method": "Python urllib HTTP retrieval; search-service open unavailable",
+          "verified_fields": {
+            "page": "9322-9331",
+            "DOI": "10.1109/wacv61041.2025.00903",
+            "published": "2025-02-26"
+          }
+        }
+      ],
+      "scope": "The study examines annotation uncertainty and evaluation on COCO. It does not establish the correctness of this project's corrected reference, permit moving boxes toward a preferred prediction, or show unseen-session improvement.",
+      "access_limits": "Direct CVF opens returned 403, but original-source search retrieval exposed relevant paper passages. Crossref was read directly over HTTP; full paper beyond those passages was not needed for the stated claim.",
+      "recommended_change": null
+    },
+    {
+      "number": 5,
+      "key": "tide2020",
+      "status": "supported_with_explicit_adaptation",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "TIDE separates error types; this project borrows diagnostic separation using fixed-threshold miss, duplicate and other-extra counts.",
+          "assessment": "Supported; the explicit statement that this is not TIDE's full AP analysis is necessary and correct."
+        }
+      ],
+      "metadata_verification": "All four authors, ECCV 2020, LNCS 12348, pages 558–573 and DOI match the Springer chapter record.",
+      "primary_sources": [
+        {
+          "url": "https://link.springer.com/chapter/10.1007/978-3-030-58580-8_33",
+          "retrieval_ids": [
+            "turn382354062view1"
+          ],
+          "passage": "Bibliographic metadata and abstract"
+        },
+        {
+          "url": "https://arxiv.org/html/2008.08115v2",
+          "retrieval_ids": [
+            "turn980047897view0",
+            "turn389212718view0"
+          ],
+          "passage": "Sections 2.1–2.3"
+        }
+      ],
+      "scope": "TIDE defines six error categories and estimates their isolated effects through AP oracles. Its missed-GT category excludes false negatives attributed to classification/localization. The project's all-unmatched-reference miss count and residual other extras therefore are not the same bins. Raw counts also cannot be interpreted as TIDE delta-AP contributions.",
+      "access_limits": "Springer full text requires subscription; the author-deposited full arXiv paper was accessible.",
+      "recommended_change": "Preserve the existing non-reproduction caveat. No new text required."
+    },
+    {
+      "number": 6,
+      "key": "gfl2020",
+      "status": "supported_precision_edit_recommended",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "QFL uses continuous quality targets and prediction-target disagreement weighting.",
+          "assessment": "Supported; 'classification quality' is less precise than the paper's joint class and localization-quality representation."
+        },
+        {
+          "location": "Section 5.3, Equation (4)",
+          "claim": "QFL-style loss is BCE multiplied by squared score-target difference, with differentiable modulation and native targets/geometry retained.",
+          "assessment": "Equation matches published QFL Equation (2) for beta=2. Retaining native pose-aware targets and losses is a project adaptation, already identified as such."
+        }
+      ],
+      "metadata_verification": "Authors, title, NeurIPS 2020 volume 33 and pages 21002–21012 match official NeurIPS metadata/BibTeX. No DOI is invented.",
+      "primary_sources": [
+        {
+          "url": "https://proceedings.neurips.cc/paper/2020/hash/f0bda020d2470f2e74990a07a607ebd9-Abstract.html",
+          "retrieval_ids": [
+            "turn382354062view2"
+          ],
+          "passage": "Official metadata"
+        },
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/f0bda020d2470f2e74990a07a607ebd9-Paper.pdf",
+          "retrieval_ids": [
+            "turn683282152view4",
+            "turn813667903view4"
+          ],
+          "passage": "Section 3, Figure 4 and Equation (2), PDF page 4"
+        },
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/11487-/bibtex",
+          "retrieval_ids": [],
+          "retrieval_method": "Python urllib HTTP retrieval after search service rejected application/x-bibtex",
+          "passage": "Official complete bibliography entry"
+        }
+      ],
+      "scope": "Published positive targets use predicted-box/reference IoU. Project targets are native pose-aware assignment scores, so this is QFL-style weighting rather than the complete GFL detector. The paper does not prove fewer cassette duplicates, calibrated probabilities, or benefit from adding BCE. The report already admits changed classification strength.",
+      "access_limits": "Full official PDF accessed. BibTeX required direct HTTP retrieval because the web parser rejected its MIME type.",
+      "recommended_change": "Use the precise joint class/localization-quality wording in Section 3.2; retain the Section 5.3 adaptation and loss-scale caveats."
+    },
+    {
+      "number": 7,
+      "key": "yolov10_2024",
+      "status": "supported_with_implementation_boundary",
+      "manuscript_uses": [
+        {
+          "location": "Section 3.2",
+          "claim": "YOLOv10 combines one-to-many supervision and a one-to-one inference head; this motivates comparing the supplied model's two heads.",
+          "assessment": "Section 3.1 directly supports the design description. The comparison is a project choice, not a promised outcome of the paper."
+        }
+      ],
+      "metadata_verification": "Authors, title, NeurIPS 2024 volume 37 and DOI match official NeurIPS; pages 107984–108011 match the publisher proceedings record.",
+      "primary_sources": [
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c34ddd05eb089991f06f3c5dc36836e0-Abstract-Conference.html",
+          "retrieval_ids": [
+            "turn683282152view0"
+          ],
+          "passage": "Metadata and DOI"
+        },
+        {
+          "url": "https://www.proceedings.com/079017-3429.html",
+          "retrieval_ids": [
+            "turn683282152view1",
+            "turn813667903view7"
+          ],
+          "passage": "Details: authors, pages, year and volume"
+        },
+        {
+          "url": "https://arxiv.org/html/2405.14458v2",
+          "retrieval_ids": [
+            "turn683282152view2",
+            "turn813667903view5"
+          ],
+          "passage": "Section 3.1"
+        }
+      ],
+      "scope": "The paper jointly trains two heads and discards one-to-many at inference. It motivates the arrangement but does not document Pose26's pose assignment or branch schedule, guarantee zero duplicate predictions, or prove this cassette model can safely omit suppression. Those implementation facts require pinned code; outcome claims require project measurements.",
+      "access_limits": "No relevant primary-content access limit.",
+      "recommended_change": "Keep the existing sentence that head names do not guarantee unique or accurate final outputs. No additional citation needed for that qualification."
+    },
+    {
+      "number": 8,
+      "key": "calibration2017",
+      "status": "supported_scope_edit_recommended",
+      "manuscript_uses": [
+        {
+          "location": "Section 4.2",
+          "claim": "Confidence can differ from observed correctness; an accepted keypoint score does not establish coordinate accuracy or the position of a hidden corner.",
+          "assessment": "Guo supports the first proposition for classification. The keypoint and observability statements are project evaluation principles, not findings measured by Guo."
+        }
+      ],
+      "metadata_verification": "Four authors, title, ICML 2017/PMLR volume 70 and pages 1321–1330 all match official PMLR metadata.",
+      "primary_sources": [
+        {
+          "url": "https://proceedings.mlr.press/v70/guo17a.html",
+          "retrieval_ids": [
+            "turn382354062view3"
+          ],
+          "passage": "Metadata and abstract"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+          "retrieval_ids": [
+            "turn683282152view6",
+            "turn813667903view8"
+          ],
+          "passage": "Section 2 problem definition and Section 5 experimental scope"
+        }
+      ],
+      "scope": "The study calibrates classification confidence on image/document classification tasks. It neither calibrates this checkpoint nor establishes a probability of satisfying a two-corner pixel tolerance. Temperature scaling or a high keypoint score cannot reveal an unobservable physical point.",
+      "access_limits": "No relevant primary-content access limit.",
+      "recommended_change": "Begin the cited sentence 'For classification networks, Guo et al. ...' to make the transfer of principle explicit without adding a long caveat."
+    }
+  ],
+  "validation": {
+    "references_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "all_manuscript_inline_uses_checked": true,
+    "active_report_or_bibliography_edited": false,
+    "raw_external_documents_republished": false,
+    "notes": "Retrieval IDs are recorded only when a tool returned one; direct HTTP and GitHub connector reads are explicitly distinguished. Small edits above are recommendations for the parent agent, not applied changes."
+  },
+  "implementation_followup": {
+    "question": "Does the native one-to-one branch guarantee a final positive for every target?",
+    "finding": "No. E2ELoss passes tal_topk=7 and tal_topk2=1. After candidate ownership resolution, select_highest_overlaps intersects the existing mask with one selected candidate index per target. The resulting mask has at most one positive per target and can have none.",
+    "recommended_report_change": {
+      "location": "Section 5.3",
+      "replace": "the one-to-one branch retains one final positive candidate per target",
+      "with": "the one-to-one branch restricts the final selection to at most one positive candidate per target"
+    },
+    "primary_sources": [
+      {
+        "url": "https://github.com/ultralytics/ultralytics/blob/v8.4.182/ultralytics/utils/loss.py",
+        "section": "E2ELoss.__init__",
+        "retrieval_ids": [],
+        "retrieval_method": "GitHub connector fetch"
+      },
+      {
+        "url": "https://github.com/ultralytics/ultralytics/blob/v8.4.182/ultralytics/utils/tal.py",
+        "section": "TaskAlignedAssigner.select_highest_overlaps",
+        "retrieval_ids": [],
+        "retrieval_method": "GitHub connector fetch",
+        "sha256": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+      }
+    ],
+    "project_crosscheck": "Freshly retrieved tal.py SHA-256 matches docs/thesis/evidence/classification-gradients-r84/protocol.json source_pins.",
+    "scope": "This is a training-assignment cardinality limit, not an inference-time guarantee of one correct output for each cassette. Observed all-target coverage remains a separately measured diagnostic result."
+  }
+}

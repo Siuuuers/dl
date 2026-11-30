@@ -1,0 +1,8 @@
+case,probability,target,native_foreground,bce,qfl,global_mixture,background_mixture,interpretation
+unassigned_at_operating_cutoff,0.25,0.0,False,0.25,0.04259519429235446,0.14629759714617724,0.14629759714617724,Background-only and global mixtures restore some native downward pressure.
+assigned_zero_target,0.25,0.0,True,0.25,0.04259519429235446,0.14629759714617724,0.04259519429235446,Foreground membership keeps QFL exactly. Testing q==0 would select the wrong treatment.
+assigned_positive_below_target,0.3,0.6,True,-0.3,-0.13599676118155288,-0.21799838059077642,-0.13599676118155288,Background-only mixture preserves the direct upward QFL logit derivative.
+assigned_positive_above_target,0.8,0.6,True,0.20000000000000007,0.05777032292877865,0.12888516146438936,0.05777032292877865,Background-only mixture preserves the direct downward QFL logit derivative.
+assigned_at_positive_target,0.6,0.6,True,0.0,0.0,0.0,0.0,Two candidates at this same above-cutoff optimum need not lose either score under any objective.
+evaluation_match_but_native_unassigned,0.3,0.0,False,0.3,0.07194104293628027,0.18597052146814014,0.18597052146814014,Synthetic counterexample: native background is not equivalent to an evaluation false positive.
+hard_background,0.99,0.0,False,0.99,1.0605695459857385,1.0252847729928694,1.0252847729928694,A convex mixture can reduce QFL pressure where QFL already exceeds BCE.
