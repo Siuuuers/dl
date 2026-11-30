@@ -4,26 +4,13 @@
 
 ## Current training experiment one-to-one background loss
 
-Use the new [four-cell notebook](../../notebooks/baomai_one2one_background_r94.ipynb), or [open it in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/cursor/r94-drive-backup-1e82/notebooks/baomai_one2one_background_r94.ipynb). Select one GPU runtime and run its four code cells in order. The notebook downloads the fixed sources, photographs, annotations and initializer. The [preparation evidence](evidence/one2one-background-r94/README.md) records exactly which local checks completed.
+The current prepared comparison is [R95 background exponent one](evidence/one2one-background-r95/README.md). [Open the pinned notebook in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/41b72c5e094bd5b90f40cef0fdbe03b2b2349178/notebooks/baomai_one2one_background_r95.ipynb), select one GPU runtime and Run all. The notebook mounts Drive and uses a separate R95 backup folder. The [protocol](evidence/one2one-background-r95/protocol.json) and [validation record](evidence/one2one-background-r95/notebook-delivery-validation.json) identify the exact prepared implementation and executed local checks.
 
-| Cell | Purpose |
-| --- | --- |
-| 1 | Load and verify the immutable implementation |
-| 2 | Prepare the exact data and check native losses, derivatives and real loaders |
-| 3 | Run a disposable resource trial, then train the two fresh thirty-epoch arms |
-| 4 | Evaluate both heads under both references, verify the saved evidence and download the result |
+The control retains QFL exponent two. The candidate changes only actual one-to-one background to `p * BCE(p,0)`, preserving foreground QFL even at zero target and the entire one-to-many objective. Both fresh arms use the same 142 photographs, 3,999 fronts, epoch173 initializer, seed46, thirty epochs and fixed output policy. The run checks identical consumed augmented inputs and the expected 1,080 batches, eighty updates and 4,260 image presentations per arm. The final cell verifies and downloads the complete bounded return. **Its training result is still pending.**
 
-Both arms use the same original 142 training photographs, 3999 fronts, thirteen empty photographs, epoch-173 initializer, seed 46 and FP32 native AdamW recipe. The control uses beta-two QFL in both heads. The candidate replaces only actual one-to-one background terms with equal BCE/QFL, preserving foreground QFL even when its quality target is zero. The native assignment algorithms, normalization, branch schedule, accumulation, clipping and EMA remain controlled. Actual training assignments may diverge after updates.
+The preceding half-BCE/QFL comparison is completed in [PR168](https://github.com/Siuuuers/dl/pull/168), with the [verified miss audit](research-r94-return-misses.md). It changes the R73 result from 24 misses / one duplicate / 27 other extras to 33 / zero / twenty at the same cutoff. All nine new losses retain eligible boxes below that cutoff. The old R94 notebook does not need another run to establish this return.
 
-The expected per-arm budget is 1080 batches, eighty optimizer updates and 4260 image presentations. Both actual exposure and consumed augmented tensors must match before evaluation. The final-epoch checkpoint is specified in advance. The primary result is original-view missed fronts, duplicate extras and other extras with existing IoU 0.50 suppression. Five-pixel precision is secondary. The evaluator freshly matches every output and records gained/lost front identities, duplicate owners, eighteen useful-background protection cases and all six original QFL recovery identities. R73 is primary and R50 is a separate sensitivity comparison.
-
-This is a prepared training experiment, not a new accuracy result. The local native CPU checks do not substitute for the paired GPU run. Completed compatible arms can be reused after verification. A partially completed arm is preserved and is not resumed as a fresh comparison. Run all mounts Google Drive and copies verified completed arms under My Drive. Drive backup does not prevent Colab from dropping the VM; it keeps those completed-arm backups.
-
-Keep the complete downloaded upload ZIP. Extract only that outer archive and return all enclosed evidence/model parts and their manifests together. The notebook handles splitting and reconstruction checks. The [protocol](evidence/one2one-background-r94/protocol.json) is fixed before training. No fusion change or exponent sweep is added to this pair.
-
-The [new research](research-next-hypotheses-r94.md) has already rejected corner-corroborated box averaging. It gives 22 misses, one duplicate and 28 other extras versus the current 21/1/27 baseline, with zero gained fronts. A background focal exponent of one remains a conditional later idea only if the half mixture exposes a specific recall or background-budget problem.
-
-The [PR166 return and original fusion comparison](training-batch-and-fusion-results-r93.md) are complete. Their old notebooks need no rerun. Historical headings below remain for links and optional reproduction.
+The [completed reference-informed ordering diagnostic](evidence/quality-ranking-r95/README.md) recovers one candidate miss at the fixed gate and can create another duplicate in the control. The [research note](research-quality-followups-r95.md) keeps that label-conditioned result distinct from learned quality estimation and from R95 training. Earlier completed notebooks below remain available for optional reproduction.
 
 ## Next diagnostic frozen training-mode batch gradients
 

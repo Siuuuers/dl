@@ -6,7 +6,7 @@ Updated 30 November 2026, Asia/Hong_Kong.
 
 The user requested a substantial reduction of the thesis on 30 November. The report must explain the problem, implemented method, decisive comparisons and supported conclusions. It is not a chronological experiment diary or a detailed development plan. This request supersedes the former requirement to retain all 29 tables, fifty headings, six equations and 41 references in the active manuscript.
 
-The concise edition targets roughly 18–24 rendered pages and 5,000–6,000 main-body words, with six data tables, four essential equations and one explanatory figure. These are editorial targets, not institutional limits. Preserve enough detail to judge the comparisons and reproduce the selected method. Summarize adverse findings when they explain a design choice. Move detailed diagnostic inventories, gradient matrices, case identities, notebook instructions and prospective protocols to supporting notes. The exact preceding manuscript, bibliography, requirements, source map and validation remain in [history](history/).
+The current revision makes Sections 4 and 5 essential for a first-time reader. Background defines the outputs and measurements. Methodology distinguishes the benchmarked reviewed-label/reflection method from later candidate experiments. Exact annotation inventories and nonselected fusion procedures belong in the appendix, while large diagnostic ledgers and prospective protocols remain in research notes. Page and word counts are editorial outcomes, not minimum targets. Keep the six decision-relevant tables, four equations and explanatory target figure without shrinking the body type. The complete preceding edition and bibliography remain in history.
 
 ## Required report structure and presentation
 
@@ -24,7 +24,7 @@ The audience is an undergraduate Final Year Project I reader in Electronic Engin
 | Discussions | Interpretation, practical limits and a brief research direction |
 | Conclusions | Supported contributions and remaining limitation |
 | References | External academic or professional works in IEEE first-citation order |
-| Appendices | Essential settings and reference sensitivity only |
+| Appendices | Reproduction settings, reference sensitivity and exact retained comparison procedures |
 
 Use Letter portrait, 25 mm margins, Times New Roman 12-point body text and 1.15 line spacing. Front matter, Introduction, References and Appendices start on fresh pages. The main body flows between sections. Do not reduce the body font to achieve the shorter length.
 
@@ -56,12 +56,12 @@ The recognition camera is mounted on a moving robotic arm and the program can re
 
 Use simple full-image inference. The completed crop and brightness comparisons remain supporting evidence. They do not justify a new crop pipeline, brightness default or rotation reduction by themselves. There is no user-imposed latency or hardware target. Record software, precision and GPU briefly for reproducibility.
 
-The completed [PR166 audit and three cached head-fusion recipes](training-batch-and-fusion-results-r93.md) remain distinct from later training. PR166 contains four frozen TRAIN-mode graphs with zero optimizer updates. The saved-record audit performed no new model forward or backward pass. The fixed fusion recipes performed no new model calls and did not jointly improve the primary vector. These findings need only a concise synthesis in the report.
+The completed [PR168 return audit](research-r94-return-misses.md) replaces the earlier pending status of the half-BCE/QFL background experiment. At the fixed cutoff, its fresh QFL control gives 24 misses, one duplicate and 27 other extras under R73. The candidate gives 33, zero and twenty. All nine new losses retain eligible top300 geometry below the cutoff. This result belongs in the report as a short measured trade-off, distinct from Table 4's earlier checkpoints.
 
-The R94 implementation prepares a fresh paired QFL control versus a one-to-one-only native-background half BCE/QFL mixture on the original 142-photo cohort, seed 46 and thirty epochs. Both heads train in both arms. The one-to-many objective, all actual foreground terms, native schedule and fixed output rules remain controlled. The assignment mask, not a zero quality target, defines background. Consumed batch tensors, final-epoch selection, update counts, source identity and data identity must be checked. A separate fusion change is excluded from this first training contrast.
+The R95 notebook tests actual one-to-one background exponent one against a fresh QFL baseline on the same 142-photo cohort. It is prepared and awaiting its training return. Do not present R95 as a completed recognition improvement or add its full protocol to the manuscript. Preserve its published source pin and all training/evaluation controls while editing the report.
 
-Preserve the eighteen useful background-assigned matches and six original QFL recoveries as case-level evaluation groups. Report gains, losses, duplicate owners and other extras under both references with fresh matching. Local preparation, scalar/native gradient checks and later trained recognition results are different evidence levels. Only a completed training return may establish the mixture's recognition effect.
+The bounded returned-checkpoint assignment diagnostic investigates current supervision on the existing PR168 models while R95 runs. Its detailed model hashes, CPU/producer numerical correspondence, owner identities and quality values belong in companion evidence. Current reference-conditioned assignments are not a replay of historical training masks.
 
 ## Authorization and preservation
 
-The user has authorized publication to public `Siuuuers/dl` and a draft pull request. Continue the existing draft PR and preserve historical source pins. Publication does not authorize a merge or an unmeasured change to live recognition defaults. The [editorial reduction record](editorial-reduction-r94.md) explains which report content was retained, merged or moved to supporting records.
+The user has authorized publication to public `Siuuuers/dl` and a draft pull request. Publish reviewable report changes in a draft PR and preserve historical source pins. Publication does not authorize a merge or an unmeasured change to live recognition defaults. The [essential-method editorial record](editorial-essential-r96.md) explains which report content and citations were retained, moved or removed.
