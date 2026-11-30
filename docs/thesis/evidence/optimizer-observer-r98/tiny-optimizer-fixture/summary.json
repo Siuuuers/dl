@@ -1,0 +1,58 @@
+{
+  "AMP_supported": false,
+  "capture_directories": [
+    "update-001",
+    "update-002"
+  ],
+  "completed_native_boundaries": 2,
+  "failures": [],
+  "files_sha256": {
+    "update-001/raw.npz": "96ef9ba26dc34bf3264e740e341e3186b49d8d833f8ab1e46c85cbafc08d0b50",
+    "update-001/record.json": "460589a7c259815df0c4814c10682149ff139dda58bf1add7e75485719960183",
+    "update-002/raw.npz": "cb158895f6174f293d685e21cdf31d9a689982f87c0c0b44bec867bb3c4fb166",
+    "update-002/record.json": "5ce213dc393321cb597b565c6412be248bf76607b7c5bcd6bdcf14120e28d916"
+  },
+  "fixture_execution_counts": {
+    "model_forwards": 2,
+    "native_Pose_forwards": 0,
+    "native_optimizer_boundaries": 2,
+    "selected_logit_autograd_calls": 2
+  },
+  "native_boundary_attempts": 2,
+  "native_sources": {
+    "adamw_step": {
+      "module": "torch.optim.adam",
+      "qualname": "Adam.step",
+      "source_sha256": "56edd31e55c3bdc5dfa8db4c334eb812fc1727872b6878831e8974b3496062ff"
+    },
+    "clip_grad_norm": {
+      "module": "torch.nn.utils.clip_grad",
+      "qualname": "clip_grad_norm_",
+      "source_sha256": "ec7e5ef692a2f1679f547a8899fd9d29e934b1f8791d78546821927483d379ca"
+    },
+    "trainer_optimizer_step": {
+      "module": "ultralytics.engine.trainer",
+      "qualname": "BaseTrainer.optimizer_step",
+      "source_sha256": "bec16cbc552a8f2dcbc5535dde4957f6e56c6d7bbf34abdaf35ba6bf648ea576"
+    }
+  },
+  "observer_autograd_calls": 0,
+  "observer_model_forwards": 0,
+  "optimizer_state_advancing_boundaries": 2,
+  "optimizer_step_invocations": 2,
+  "parameter_changing_boundaries": 2,
+  "pending_unstepped_batches": [],
+  "projection_limitation": "Classifier first-order projection at fixed detached features; not a full next-forward logit change",
+  "projection_name": "classifier_fixed_feature_first_order_projection",
+  "requested_capture_indices": [
+    1,
+    2
+  ],
+  "schema": "native-optimizer-observer-r98-v1",
+  "selected_capture_indices": [
+    1,
+    2
+  ],
+  "torch_version": "2.15.0+cpu",
+  "unscoped_optimizer_invocations": 0
+}

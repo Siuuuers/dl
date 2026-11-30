@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.section import WD_SECTION_START
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
@@ -35,11 +36,13 @@ from PIL import Image
 
 FONT = "Times New Roman"
 MATH_FONT = "Cambria Math"
-PAGE_WIDTH_MM = 215.9
-PAGE_HEIGHT_MM = 279.4
+PAGE_WIDTH_MM = 210.0
+PAGE_HEIGHT_MM = 297.0
 MARGIN_MM = 25.0
 TEXT_WIDTH_MM = PAGE_WIDTH_MM - 2 * MARGIN_MM
-FRESH_PAGE_SECTIONS = {"abstract", "table of contents", "introduction", "references", "appendices"}
+FRONT_MATTER = {"abstract", "contents", "table of contents", "list of figures", "list of tables", "acknowledgements"}
+FRESH_PAGE_SECTIONS = FRONT_MATTER | {"introduction", "references", "appendices"}
+CAPTION = re.compile(r"^(Figure|Table)\s+(\d+(?:\.\d+)*)\.\s+(.+)$")
 MATH_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 HEADING = re.compile(r"^(#{2,6})\s*(.*?)\s*#*\s*$")
 TYPED_NUMBER = re.compile(r"^(\d+(?:\.\d+)*)(?:\.)?\s+(.+)$")
@@ -110,6 +113,20 @@ def parse_markdown(path: Path) -> tuple[str, list[Block], list[dict]]:
             raw = match[2]
             explicit = TYPED_NUMBER.match(raw)
             name = strip_inline(explicit[2] if explicit else raw)
+            # Unnumbered front matter has its own pagination and never advances
+            # the chapter sequence. Explicitly numbered historic sources remain
+            # parseable for the archived report-comparison tools.
+            front = level == 1 and name.casefold() in FRONT_MATTER and explicit is None
+            if front:
+                if any(counters):
+                    raise ValueError(f"Line {line_no}: front matter must precede the main chapters")
+                item = {"id": "front_" + re.sub(r"\W+", "_", name.casefold()), "number": "",
+                        "level": 1, "title": name, "source_line": line_no,
+                        "search_text": name, "front_matter": True}
+                headings.append(item)
+                blocks.append(Block("heading", name, item, line_no))
+                i += 1
+                continue
             if level > 1 and counters[level - 2] == 0:
                 raise ValueError(f"Line {line_no}: heading hierarchy skips a level")
             counters[level - 1] += 1
@@ -185,12 +202,20 @@ def parse_markdown(path: Path) -> tuple[str, list[Block], list[dict]]:
             chunks.append(nxt)
             i += 1
         text = " ".join(chunks)
-        kind = "caption" if re.match(r"^(?:Table|Figure)\s+\d+\.", strip_inline(text)) else "paragraph"
-        blocks.append(Block(kind, text, line=line_no))
+        caption = CAPTION.match(strip_inline(text))
+        if caption:
+            label, number, description = caption.groups()
+            item = {"id": label.casefold() + "_" + number.replace(".", "_"),
+                    "kind": "caption", "label": label, "number": number,
+                    "title": re.split(r"(?<=\.)\s+", description, maxsplit=1)[0].rstrip("."),
+                    "search_text": strip_inline(text), "source_line": line_no}
+            blocks.append(Block("caption", text, item, line_no))
+        else:
+            blocks.append(Block("paragraph", text, line=line_no))
     if title is None:
         raise ValueError("The report needs a # cover title")
-    if sum(h["title"].casefold() == "table of contents" for h in headings) != 1:
-        raise ValueError("Exactly one numbered Table of Contents heading is required")
+    if sum(h["title"].casefold() in ("contents", "table of contents") for h in headings) != 1:
+        raise ValueError("Exactly one Contents or Table of Contents heading is required")
     tags = [b.data for b in blocks if b.kind == "equation"]
     if len(tags) != len(set(tags)):
         raise ValueError("Equation tags must be unique")
@@ -481,7 +506,7 @@ def set_font(style, size: float, *, bold=False):
 def setup_styles(doc):
     normal = doc.styles["Normal"]
     set_font(normal, 12)
-    normal.paragraph_format.line_spacing = 1.15
+    normal.paragraph_format.line_spacing = 2
     normal.paragraph_format.space_after = Pt(7)
     normal.paragraph_format.widow_control = True
     title = doc.styles["Title"]
@@ -490,6 +515,7 @@ def setup_styles(doc):
     title.paragraph_format.space_after = Pt(18)
     title.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
     title.paragraph_format.keep_with_next = True
+    title.paragraph_format.line_spacing = 2
     for level in range(1, 6):
         style = doc.styles[f"Heading {level}"]
         set_font(style, 15 if level == 1 else 12, bold=True)
@@ -498,43 +524,50 @@ def setup_styles(doc):
         style.paragraph_format.keep_with_next = True
         style.paragraph_format.keep_together = True
         style.paragraph_format.page_break_before = False
-        style.paragraph_format.line_spacing = 1.08
-    for name, size in (("Thesis TOC 1", 11), ("Thesis TOC 2", 11), ("Thesis TOC 3", 11),
-                       ("Thesis TOC 4", 11), ("Thesis TOC 5", 11), ("Bibliography", 10),
-                       ("Equation", 12), ("Code Block", 10.5)):
+        style.paragraph_format.line_spacing = 2
+    for name, size in (("Thesis TOC 1", 12), ("Thesis TOC 2", 12), ("Thesis TOC 3", 12),
+                       ("Thesis TOC 4", 12), ("Thesis TOC 5", 12), ("Bibliography", 12),
+                       ("Equation", 12), ("Code Block", 12), ("Front Matter Heading", 15),
+                       ("Thesis Caption List", 12)):
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style = doc.styles[name]
         style.base_style = normal
-        set_font(style, size)
-        # Compact contents spacing keeps the 50-entry report on one TOC page.
-        # Preserve the existing contents font and all body paragraph settings.
+        set_font(style, size, bold=name == "Front Matter Heading")
         style.paragraph_format.space_after = Pt(0 if "TOC" in name else 6)
-        style.paragraph_format.line_spacing = .97 if "TOC" in name else 1.1
+        style.paragraph_format.line_spacing = 2
         if "TOC" in name:
             level = int(name[-1])
             style.paragraph_format.left_indent = Mm((level - 1) * 6)
             style.paragraph_format.keep_with_next = False
             style.paragraph_format.tab_stops.add_tab_stop(Mm(TEXT_WIDTH_MM), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+        if name == "Thesis Caption List":
+            style.paragraph_format.tab_stops.add_tab_stop(Mm(TEXT_WIDTH_MM), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+            style.paragraph_format.keep_together = True
+        if name == "Front Matter Heading":
+            style.paragraph_format.keep_with_next = True
+            style.paragraph_format.keep_together = True
+            style.paragraph_format.space_after = Pt(9)
         if name == "Bibliography":
             style.paragraph_format.left_indent = Mm(8)
             style.paragraph_format.first_line_indent = Mm(-8)
             style.paragraph_format.tab_stops.add_tab_stop(Mm(8))
             style.paragraph_format.space_after = Pt(1)
-            style.paragraph_format.line_spacing = 1
+            style.paragraph_format.line_spacing = 2
             style.paragraph_format.keep_together = True
         if name == "Code Block":
             style.font.name = "Courier New"
-            style.paragraph_format.line_spacing = 1
+            style.paragraph_format.line_spacing = 2
     caption = doc.styles["Caption"]
-    set_font(caption, 10.5)
+    set_font(caption, 12)
     caption.font.italic = False
     caption.paragraph_format.space_before = Pt(5)
     caption.paragraph_format.space_after = Pt(8)
-    caption.paragraph_format.line_spacing = 1.05
+    caption.paragraph_format.line_spacing = 2
     caption.paragraph_format.keep_together = True
     for name in ("List Bullet", "List Number", "Footer"):
-        set_font(doc.styles[name], 10.5 if name == "Footer" else 12)
+        set_font(doc.styles[name], 12)
+        doc.styles[name].paragraph_format.line_spacing = 2
         if name != "Footer":
             doc.styles[name].paragraph_format.left_indent = Mm(6)
             doc.styles[name].paragraph_format.first_line_indent = Mm(-6)
@@ -679,7 +712,7 @@ def add_numbered_equation(doc, source: str, number: str, equations: dict):
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         cell.paragraphs[0].paragraph_format.space_before = Pt(0)
         cell.paragraphs[0].paragraph_format.space_after = Pt(0)
-        cell.paragraphs[0].paragraph_format.line_spacing = 1
+        cell.paragraphs[0].paragraph_format.line_spacing = 2
     table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
     paragraph = table.cell(0, 1).paragraphs[0]
     paragraph.style = "Equation"
@@ -687,7 +720,7 @@ def add_numbered_equation(doc, source: str, number: str, equations: dict):
     formatting.alignment = WD_ALIGN_PARAGRAPH.CENTER
     formatting.left_indent = formatting.right_indent = formatting.first_line_indent = Pt(0)
     formatting.keep_together = True
-    formatting.line_spacing = 1  # automatic height; never an exact point value
+    formatting.line_spacing = 2  # automatic height; never an exact point value
     formatting.space_before = Pt(8)
     formatting.space_after = Pt(12)
     formatting.tab_stops.clear_all()
@@ -749,7 +782,7 @@ def table_column_widths(rows: list[list[str]]) -> list[float]:
             font = fonts[0 if row_index == 0 else 1]
             words = re.split(r"[\s/\\\u200b–—-]+", strip_inline(text))
             for word in words:
-                word_width = max(word_width, font.text_length(word, fontsize=10.5) / 72 * 25.4)
+                word_width = max(word_width, font.text_length(word, fontsize=12) / 72 * 25.4)
         minimums.append(max(12.0, word_width * 1.20 + horizontal_padding_mm))
     if sum(minimums) > TEXT_WIDTH_MM:
         raise ValueError("A table's unbreakable words exceed the text width; revise its columns or insert explicit break opportunities")
@@ -785,7 +818,7 @@ def add_table(doc, data: dict, equations: dict):
     borders = OxmlElement("w:tblBorders")
     for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
         border = OxmlElement("w:" + side)
-        for attr, val in (("val", "single"), ("sz", "4"), ("color", "D9D9D9")):
+        for attr, val in (("val", "single"), ("sz", "4"), ("color", "000000")):
             border.set(qn("w:" + attr), val)
         borders.append(border)
     table_pr.append(borders)
@@ -810,7 +843,7 @@ def add_table(doc, data: dict, equations: dict):
             paragraph = cell.paragraphs[0]
             paragraph.paragraph_format.space_after = Pt(1)
             paragraph.paragraph_format.space_before = Pt(1)
-            paragraph.paragraph_format.line_spacing = 1.05
+            paragraph.paragraph_format.line_spacing = 2
             # Keep compact result tables on one page. Longer tables retain a
             # repeated header and do not leave a lone final data row.
             paragraph.paragraph_format.keep_with_next = (
@@ -826,10 +859,10 @@ def add_table(doc, data: dict, equations: dict):
             inline(paragraph, text, equations, bold=(row_index == 0))
             for run in paragraph.runs:
                 run.font.name = FONT
-                run.font.size = Pt(10.5)
+                run.font.size = Pt(12)
             if row_index == 0:
                 shade = OxmlElement("w:shd")
-                shade.set(qn("w:fill"), "DCEAF5")
+                shade.set(qn("w:fill"), "FFFFFF")
                 cell._tc.get_or_add_tcPr().append(shade)
     return table
 
@@ -865,42 +898,96 @@ def load_page_map(path: Path, headings: list[dict]) -> dict[str, int]:
 
 
 def pages_from_pdf(path: Path, headings: list[dict]) -> dict[str, int]:
-    """Find real bold heading text, excluding the smaller regular-font TOC."""
+    """Locate bold headings and bold caption labels, excluding navigation lists."""
     import fitz
     def normalize(value):
         return re.sub(r"[^\w]+", "", value, flags=re.UNICODE).casefold()
-    wanted = {normalize(h["search_text"]): h for h in headings}
-    titles = {normalize(h["title"]): h for h in headings}
-    candidates = {h["id"]: [] for h in headings}
+    ordinary = [h for h in headings if h.get("kind") != "caption"]
+    captions = [h for h in headings if h.get("kind") == "caption"]
+    wanted = {normalize(h["search_text"]): h for h in ordinary}
+    titles = {normalize(h["title"]): h for h in ordinary}
+    candidates = {h["id"]: set() for h in headings}
     with fitz.open(path) as pdf:
         for page_index, page in enumerate(pdf):
             for block in page.get_text("dict")["blocks"]:
                 if block.get("type") != 0:
                     continue
-                spans = [s for line in block["lines"] for s in line["spans"]]
-                visible = [s for s in spans if s["text"].strip()]
-                if not visible or max(s["size"] for s in visible) < 11.8:
-                    continue
-                if not all((s["flags"] & 16) or "bold" in s["font"].lower() for s in visible):
-                    continue
-                text = normalize(" ".join(s["text"] for s in visible))
-                heading = wanted.get(text) or titles.get(text)
-                if heading:
-                    candidates[heading["id"]].append(page_index + 1)
-    bad = {key: values for key, values in candidates.items() if len(values) != 1}
+                groups = [[s for line in block["lines"] for s in line["spans"]]]
+                groups.extend(line["spans"] for line in block["lines"])
+                for spans in groups:
+                    visible = [s for s in spans if s["text"].strip()]
+                    if not visible or max(s["size"] for s in visible) < 11.8:
+                        continue
+                    text = " ".join(s["text"] for s in visible)
+                    bold = [(s["flags"] & 16) or "bold" in s["font"].lower() for s in visible]
+                    if all(bold):
+                        heading = wanted.get(normalize(text)) or titles.get(normalize(text))
+                        if heading:
+                            candidates[heading["id"]].add(page_index + 1)
+                    if bold[0]:
+                        for caption in captions:
+                            prefix = f"{caption['label']} {caption['number']}."
+                            if text.startswith(prefix):
+                                candidates[caption["id"]].add(page_index + 1)
+    bad = {key: sorted(values) for key, values in candidates.items() if len(values) != 1}
     if bad:
         raise ValueError("PDF heading detection was incomplete or ambiguous; supply --page-map manually: " + json.dumps(bad))
-    return {key: values[0] for key, values in candidates.items()}
+    return {key: next(iter(values)) for key, values in candidates.items()}
+
+
+def configure_section(section, numbering: str | None = None):
+    """Use ordinary single-sided A4 pages with independent pagination zones."""
+    section.page_width, section.page_height = Mm(PAGE_WIDTH_MM), Mm(PAGE_HEIGHT_MM)
+    section.top_margin = section.bottom_margin = section.left_margin = section.right_margin = Mm(MARGIN_MM)
+    section.gutter = Mm(0)
+    section.header_distance = section.footer_distance = Mm(12)
+    section.different_first_page_header_footer = False
+    section.footer.is_linked_to_previous = False
+    footer = section.footer.paragraphs[0]
+    footer.clear()
+    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for old in list(section._sectPr.findall(qn("w:pgNumType"))):
+        section._sectPr.remove(old)
+    if numbering:
+        page_number = OxmlElement("w:pgNumType")
+        page_number.set(qn("w:fmt"), numbering)
+        page_number.set(qn("w:start"), "1")
+        section._sectPr.append(page_number)
+        field = OxmlElement("w:fldSimple")
+        field.set(qn("w:instr"), "PAGE \\* " + ("roman" if numbering == "lowerRoman" else "Arabic"))
+        footer._p.append(field)
+
+
+def roman(value: int) -> str:
+    result = ""
+    for count, letters in ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"),
+                           (100, "c"), (90, "xc"), (50, "l"), (40, "xl"),
+                           (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
+        repeats, value = divmod(value, count)
+        result += letters * repeats
+    return result
+
+
+def printed_page(item: dict, page_map: dict | None, headings: list[dict]) -> str:
+    if not page_map:
+        return ""
+    first_main = next(h for h in headings if not h.get("front_matter"))
+    if item.get("front_matter"):
+        first_front = next(h for h in headings if h.get("front_matter"))
+        return roman(page_map[item["id"]] - page_map[first_front["id"]] + 1)
+    return str(page_map[item["id"]] - page_map[first_main["id"]] + 1)
 
 
 def build(args):
     source, target = args.input.resolve(), args.output.resolve()
     title, blocks, headings = parse_markdown(source)
+    captions = [b.data for b in blocks if b.kind == "caption"]
+    navigation = headings + captions
     page_map = None
     if args.page_map:
-        page_map = load_page_map(args.page_map, headings)
+        page_map = load_page_map(args.page_map, navigation)
     elif args.page_map_from_pdf:
-        page_map = pages_from_pdf(args.page_map_from_pdf, headings)
+        page_map = pages_from_pdf(args.page_map_from_pdf, navigation)
         page_map_path = args.page_map_output or target.with_suffix(".pages.json")
         page_map_path.parent.mkdir(parents=True, exist_ok=True)
         page_map_path.write_text(json.dumps({"pdf": str(args.page_map_from_pdf.resolve()), "pages": page_map}, indent=2) + "\n", encoding="utf-8")
@@ -908,45 +995,63 @@ def build(args):
         raise ValueError("A final build requires --page-map or --page-map-from-pdf")
     equations = compile_equations(blocks)
     doc = Document()
-    section = doc.sections[0]
-    section.page_width, section.page_height = Mm(PAGE_WIDTH_MM), Mm(PAGE_HEIGHT_MM)
-    section.top_margin = section.bottom_margin = section.left_margin = section.right_margin = Mm(MARGIN_MM)
-    section.header_distance = section.footer_distance = Mm(12)
-    section.different_first_page_header_footer = True
     setup_styles(doc)
     create_heading_numbering(doc)
-    footer = section.footer.paragraphs[0]
-    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    field = OxmlElement("w:fldSimple")
-    field.set(qn("w:instr"), "PAGE")
-    footer._p.append(field)
+    configure_section(doc.sections[0])
+    for tag in ("mirrorMargins", "evenAndOddHeaders", "printTwoOnOne"):
+        for node in list(doc.settings.element.findall(qn("w:" + tag))):
+            doc.settings.element.remove(node)
     doc.core_properties.title = title
     doc.core_properties.subject = "Cassette front recognition and two-corner localization"
     doc.core_properties.author = ""
     doc.core_properties.keywords = "cassette recognition; pose estimation; thesis"
     doc.core_properties.comments = ""
     bibliography, cover, previous_kind = False, True, None
+    conclusion = False
+    zone, front_heading = "cover", ""
     for block_index, block in enumerate(blocks):
+        if (block.kind != "heading" and zone == "front"
+                and front_heading in ("list of figures", "list of tables")):
+            # Markdown can carry readable manual lists. Word navigation is
+            # generated from the actual caption labels and final pagination.
+            continue
         if block.kind == "title":
             doc.add_paragraph(block.text, style="Title")
         elif block.kind == "heading":
             cover = False
             h = block.data
+            front = h.get("front_matter", False)
+            front_heading = h["title"].casefold() if front else ""
+            new_section = (zone == "cover") or (zone == "front" and not front)
+            if new_section:
+                section = doc.add_section(WD_SECTION_START.NEW_PAGE)
+                configure_section(section, "lowerRoman" if front else "decimal")
+                zone = "front" if front else "body"
             if h["level"] == 1:
                 bibliography = h["title"].casefold() == "references"
-            p = doc.add_paragraph(h["title"], style=f"Heading {h['level']}")
+                conclusion = h["title"].casefold() == "conclusions"
+            p = doc.add_paragraph(h["title"], style="Front Matter Heading" if front else f"Heading {h['level']}")
             if h["level"] == 1:
                 # Keep front/back matter distinct while the concise main body
                 # flows naturally instead of leaving short continuation pages.
-                p.paragraph_format.page_break_before = h["title"].casefold() in FRESH_PAGE_SECTIONS
-                if not p.paragraph_format.page_break_before:
+                p.paragraph_format.page_break_before = not new_section and h["title"].casefold() in FRESH_PAGE_SECTIONS
+                if not new_section and not p.paragraph_format.page_break_before:
                     p.paragraph_format.space_before = Pt(18)
             bookmark(p, h["id"], headings.index(h) + 1)
-            if h["title"].casefold() == "table of contents":
-                for item in headings:
+            if h["title"].casefold() in ("contents", "table of contents"):
+                for item in (entry for entry in headings if not entry.get("front_matter")
+                             and entry["level"] <= args.toc_depth):
                     entry = doc.add_paragraph(style=f"Thesis TOC {item['level']}")
+                    if item["number"] == args.toc_page_break_before:
+                        entry.paragraph_format.page_break_before = True
                     hyperlink(entry, item["search_text"], anchor=item["id"])
-                    entry.add_run("\t" + (str(page_map[item["id"]]) if page_map else ""))
+                    entry.add_run("\t" + printed_page(item, page_map, headings))
+            elif h["title"].casefold() in ("list of figures", "list of tables"):
+                label = "Figure" if h["title"].casefold() == "list of figures" else "Table"
+                for item in (caption for caption in captions if caption["label"] == label):
+                    entry = doc.add_paragraph(style="Thesis Caption List")
+                    hyperlink(entry, f"{label} {item['number']} {item['title']}", anchor=item["id"])
+                    entry.add_run("\t" + printed_page(item, page_map, headings))
         elif block.kind in ("paragraph", "caption", "list", "code"):
             style = "Bibliography" if bibliography else "Normal"
             if block.kind == "caption":
@@ -956,6 +1061,13 @@ def build(args):
             elif block.kind == "code":
                 style = "Code Block"
             paragraph = doc.add_paragraph(style=style)
+            if conclusion and block.kind == "paragraph":
+                # The short conclusion should read as one unit instead of
+                # leaving only its last few lines on a continuation page.
+                paragraph.paragraph_format.keep_together = True
+                paragraph.paragraph_format.keep_with_next = (
+                    block_index + 1 < len(blocks)
+                    and blocks[block_index + 1].kind == "paragraph")
             if previous_kind == "heading":
                 paragraph.paragraph_format.keep_together = True
                 if (block.kind == "paragraph" and block_index + 1 < len(blocks)
@@ -975,6 +1087,7 @@ def build(args):
                 paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
             if block.kind == "caption":
                 paragraph.paragraph_format.keep_with_next = strip_inline(block.text).startswith("Table ")
+                bookmark(paragraph, block.data["id"], len(headings) + captions.index(block.data) + 1)
             if block.kind == "code":
                 paragraph.add_run(block.text)
             elif bibliography and (reference := re.match(r"^(\[\d+\])\s+(.+)$", block.text, re.S)):
@@ -983,6 +1096,10 @@ def build(args):
                 # single- and double-digit reference numbers.
                 paragraph.add_run(reference.group(1) + "\t")
                 inline(paragraph, reference.group(2), equations)
+            elif block.kind == "caption":
+                match = CAPTION.match(strip_inline(block.text))
+                paragraph.add_run(f"{match[1]} {match[2]}. ").bold = True
+                inline(paragraph, match[3], equations)
             else:
                 inline(paragraph, block.text, equations)
         elif block.kind == "table":
@@ -998,11 +1115,14 @@ def build(args):
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest = {"source": str(source), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                 "docx": str(target), "title": title, "toc_has_page_numbers": page_map is not None,
-                "page_numbering": "Physical pages counted from 1; cover footer hidden; subsequent page numbers equal PDF page indices.",
-                "section_layout": "Flowing main body; Abstract, Table of Contents, Introduction, References and Appendices start fresh pages.",
+                "toc_depth": args.toc_depth,
+                "toc_page_break_before": args.toc_page_break_before,
+                "page_numbering": "Unnumbered cover; lowercase roman front matter starts i; main matter starts Arabic 1 at Introduction. Page map records physical PDF indices.",
+                "section_layout": "Single-sided A4 with 25 mm margins, double spacing, unnumbered front headings and a flowing main body. Front sections, References and Appendices start fresh pages.",
                 "equation_representation": "Editable native Office Math (OMML), translated from bundled KaTeX MathML",
                 "equation_alignment": "Native centered display OMML inside borderless automatic-height rows with equal 10 mm side cells; the whole formula is centered on the text area and its number is separately right-aligned. No equation tabs or fixed row heights.",
-                "headings": [dict(h, **({"page": page_map[h['id']]} if page_map else {})) for h in headings]}
+                "headings": [dict(h, **({"page": page_map[h['id']], "printed_page": printed_page(h, page_map, headings)} if page_map else {})) for h in headings],
+                "captions": [dict(c, **({"page": page_map[c['id']], "printed_page": printed_page(c, page_map, headings)} if page_map else {})) for c in captions]}
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"docx": str(target), "headings_manifest": str(manifest_path),
                       "headings": len(headings), "equations": sum(b.kind == "equation" for b in blocks),
@@ -1014,6 +1134,10 @@ def main():
     parser.add_argument("input", type=Path, help="Markdown manuscript")
     parser.add_argument("--output", "-o", type=Path, required=True, help="Output DOCX")
     parser.add_argument("--headings-manifest", type=Path)
+    parser.add_argument("--toc-depth", type=int, choices=range(1, 6), default=2,
+                        help="Contents heading depth (default: chapters and subsections)")
+    parser.add_argument("--toc-page-break-before", default="5",
+                        help="Main heading number starting a fresh Contents page; empty disables (default: 5)")
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument("--page-map", type=Path, help="JSON mapping heading ID (or number/title) to physical page")
     maps.add_argument("--page-map-from-pdf", type=Path, help="Read bold heading locations from a previous render")

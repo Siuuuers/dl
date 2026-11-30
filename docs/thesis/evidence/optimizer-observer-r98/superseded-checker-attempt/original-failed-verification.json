@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "update-005/raw.npz": {
+      "bytes": 11196184,
+      "sha256": "e783c7f76edf40a90199be7b4a3a6202a41b730576c57e545aca607d297a6612"
+    },
+    "update-005/record.json": {
+      "bytes": 88037,
+      "sha256": "1edf1e0697f1a039313cbe7f7db69779e2bdb62a9daf9aa0939a77143e5cc9a0"
+    }
+  },
+  "bitwise_optimizer_replay_claimed": false,
+  "capture_count": 1,
+  "captures": [],
+  "failures": [
+    {
+      "error_type": "AuditError",
+      "message": "Native FP32 clipping coefficient: exact values differ",
+      "record_path": "update-005/record.json"
+    }
+  ],
+  "input_directory": "/workspace/scratch/0081cb4053c3/r98_native_work/cpu-guard/reference-on/observer",
+  "limits": "FP64 formula and saved-data arithmetic verification, with predeclared FP32 bounds. It does not rerun the model, prove an exact CUDA replay, independently execute restoration, or recreate missing full-model gradients.",
+  "native_optimizer_calls": 0,
+  "new_autograd_calls": 0,
+  "new_model_forwards": 0,
+  "numpy_version": "2.4.6",
+  "passed_capture_count": 0,
+  "python_version": "3.12.14",
+  "schema": "independent-optimizer-arithmetic-r98-v1",
+  "status": "failed",
+  "tolerances": {
+    "clip_coefficient_and_elementwise_product": "exact_FP32_values",
+    "exact_bitwise_optimizer_replay_claimed": false,
+    "gradient_norm_scaling_FP32_epsilon_multiplier": 8,
+    "moment_bound_includes_FP32_beta_conversion": true,
+    "moment_operand_scale_FP32_epsilon_multiplier": 16,
+    "native_FP32_norm_vs_full_FP64_norm_rtol": 3e-06,
+    "parameter_adaptive_update_relative_allowance": 0.0001,
+    "parameter_decay_relative_allowance": 2e-06,
+    "parameter_roundoff_max_spacing_multiplier": 4,
+    "policy": "predeclared_r98_v1_no_runtime_override",
+    "projection_abs_tolerance": 1e-12,
+    "projection_sum_abs_FP64_epsilon_multiplier": 256,
+    "scalar_record_atol": 1e-12,
+    "scalar_record_rtol": 1e-11,
+    "subnormal_absolute_allowance": 5.605193857299268e-45
+  },
+  "verification_script_sha256": "75e680a4dd5cd0d86f338d0526f58f5a22d99d4b515e6306101dab16c3dda573"
+}

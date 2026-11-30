@@ -1,0 +1,56 @@
+Creating new Ultralytics Settings v0.0.8 file ✅
+View Ultralytics Settings with 'yolo settings' or at '/workspace/scratch/0081cb4053c3/r98_native_work/runtime-config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+Ultralytics 8.4.182 🚀 Python-3.12.14 torch-2.15.0+cpu CPU (AMD EPYC 9V74 80-Core Processor)
+engine/trainer: agnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=4, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=0, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/workspace/scratch/0081cb4053c3/r98_native_work/datasets/reference/data.yaml, degrees=5.0, deterministic=True, device=cpu, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=30, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=0, hsv_h=0.01, hsv_s=0.2, hsv_v=0.2, imgsz=320, iou=0.7, kobj=1.0, line_width=None, lr0=0.0001, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=/workspace/scratch/0081cb4053c3/r98_native_work/initializer/cassette_lower_epoch173.pt, momentum=0.937, mosaic=0.0, multi_scale=0.0, name=fit, nbs=64, nms=None, opset=None, optimize=False, optimizer=AdamW, overlap_mask=True, patience=0, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/workspace/scratch/0081cb4053c3/r98_native_work/cpu-guard/reference-off, quantize=None, rect=True, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/workspace/scratch/0081cb4053c3/r98_native_work/cpu-guard/reference-off/fit, save_frames=False, save_json=False, save_period=10, save_txt=False, scale=0.15, seed=46, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=pose, time=None, tracker=tracktrack.yaml, translate=0.05, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.0001, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
+
+                   from  n    params  module                                       arguments
+  0                  -1  1       928  ultralytics.nn.modules.conv.Conv             [3, 32, 3, 2]
+  1                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]
+  2                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]
+  3                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+  4                  -1  1    103360  ultralytics.nn.modules.block.C3k2            [128, 256, 1, False, 0.25]
+  5                  -1  1    590336  ultralytics.nn.modules.conv.Conv             [256, 256, 3, 2]
+  6                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]
+  7                  -1  1   1180672  ultralytics.nn.modules.conv.Conv             [256, 512, 3, 2]
+  8                  -1  1   1380352  ultralytics.nn.modules.block.C3k2            [512, 512, 1, True]
+  9                  -1  1    656896  ultralytics.nn.modules.block.SPPF            [512, 512, 5, 3, True]
+ 10                  -1  1    990976  ultralytics.nn.modules.block.C2PSA           [512, 512, 1]
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 13                  -1  1    477184  ultralytics.nn.modules.block.C3k2            [768, 256, 1, True]
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 16                  -1  1    136192  ultralytics.nn.modules.block.C3k2            [512, 128, 1, True]
+ 17                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+ 18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 19                  -1  1    378880  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True]
+ 20                  -1  1    590336  ultralytics.nn.modules.conv.Conv             [256, 256, 3, 2]
+ 21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 22                  -1  1   1843712  ultralytics.nn.modules.block.C3k2            [768, 512, 1, True, 0.5, True]
+ 23        [16, 19, 22]  1   1560562  ultralytics.nn.modules.head.Pose26           [1, [2, 3], 1, True, [128, 256, 512]]
+YOLO26s-pose summary: 363 layers, 10,576,562 parameters, 10,576,562 gradients, 24.7 GFLOPs
+
+Transferred 879/879 items from pretrained weights
+train: Fast image access ✅ (ping: 0.0±0.0 ms, read: 9075.5±3222.3 MB/s, size: 885.8 KB)
+
+train: Scanning /workspace/scratch/0081cb4053c3/r98_native_work/datasets/reference/labels/train.cache... 142 images, 13 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 142/142 35.0Mit/s 0.0s
+val: Fast image access ✅ (ping: 0.0±0.0 ms, read: 6177.0±4575.8 MB/s, size: 702.3 KB)
+
+val: Scanning /workspace/scratch/0081cb4053c3/r98_native_work/datasets/reference/labels/val.cache... 20 images, 3 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 20/20 5.6Mit/s 0.0s
+optimizer: AdamW(lr=0.0001, momentum=0.937) with parameter groups 126 weight(decay=0.0), 186 weight(decay=0.0005), 186 bias(decay=0.0)
+Using 142 train, 20 val images for fraction=1.0 at imgsz=320
+Using 0 dataloader workers
+Logging results to /workspace/scratch/0081cb4053c3/r98_native_work/cpu-guard/reference-off/fit
+Starting training for 30 epochs...
+
+      Epoch    GPU_mem   box_loss  pose_loss  kobj_loss   cls_loss    l1_loss   rle_loss  Instances       Size
+
+       1/30         0G      5.138      1.194     0.6219      1.902    0.04775      10.91        105        320: 0% ──────────── 0/36  0.8s
+       1/30         0G      5.327      1.306      0.662      1.802    0.05108      11.63         97        320: 2% ──────────── 1/36 2.0s/it 1.4s<1:08
+       1/30         0G       5.57      1.373     0.6229      1.808    0.05465      10.98        133        320: 5% ╸─────────── 2/36 1.0s/it 1.8s<34.3s
+       1/30         0G      5.705      1.361      0.614      1.885    0.05548      10.58        198        320: 8% ━─────────── 3/36 1.2it/s 2.4s<26.7s
+       1/30         0G      5.466      1.212     0.5982      1.844    0.05439      10.34         55        320: 11% ━─────────── 4/36 1.6it/s 2.8s<19.8s
+       1/30         0G      5.292      1.103     0.5932      1.813    0.05462      10.19         63        320: 13% ━╸────────── 5/36 1.7it/s 3.3s<18.3s
+       1/30         0G      5.292      1.103     0.5932      1.813    0.05462      10.19         63        320: 13% ━╸────────── 5/36 1.2it/s 3.5s<26.1s
+cpu-guard/reference-off guard-complete batches 6 native updates 5

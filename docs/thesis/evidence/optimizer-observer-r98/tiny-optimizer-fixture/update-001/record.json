@@ -1,0 +1,286 @@
+{
+  "amp_enabled": false,
+  "amp_step_skip_interpretation": "not_applicable_disabled_GradScaler",
+  "amp_step_skipped": false,
+  "capture_selected": true,
+  "changed_parameter_count": 6,
+  "classifier_clipping_reconstruction_max_abs_error": 0.0,
+  "classifier_prefix": "classifier.",
+  "classifier_projections": [
+    {
+      "absent_jacobian_parameter_names": [],
+      "batch_id": "fixture-0",
+      "classifier_fixed_feature_first_order_projection": 0.035460722878782214,
+      "finite_held_feature_logit_change_measured": false,
+      "full_model_logit_change_measured": false,
+      "global_batch_index": 0,
+      "identity": {
+        "fixture_logit_row": 0
+      },
+      "jacobian_dot_negative_accumulated_gradient_after_clip": 27.346944931713665,
+      "jacobian_dot_negative_accumulated_gradient_before_clip": 644.7177900248571,
+      "jacobian_l2_fp64": 3.069245307958203,
+      "metadata": {
+        "features_detached": true,
+        "fixture_only": true
+      },
+      "pre_step_logit": -0.8021172285079956,
+      "projection_name": "classifier_fixed_feature_first_order_projection",
+      "status": "projected"
+    }
+  ],
+  "classifier_state_steps_after": {
+    "classifier.bias": 1.0,
+    "classifier.weight": 1.0
+  },
+  "classifier_state_steps_before": {
+    "classifier.bias": null,
+    "classifier.weight": null
+  },
+  "contributing_batch_count": 1,
+  "contributing_batches": [
+    {
+      "batch_id": "fixture-0",
+      "branch_schedule": {
+        "one2many": 0.8,
+        "one2one": 0.2,
+        "updates": 0
+      },
+      "fixture_only": true,
+      "global_batch_index": 0,
+      "live_accumulate": 1,
+      "live_branch_schedule": {
+        "one2many": 0.8,
+        "one2one": 0.2,
+        "updates": 0
+      }
+    }
+  ],
+  "ema_after": {
+    "enabled": true,
+    "full_state_sha256": "c48c694631a872536c2eed633ea855ed2c9ed6bb2611e815fad1fc2470589c50",
+    "present": true,
+    "updates": 1
+  },
+  "ema_before": {
+    "enabled": true,
+    "full_state_sha256": "1319fe5767295c1a6bfb6d9216aa356c34b1ead433c998629d8d492b52ca1263",
+    "present": true,
+    "updates": 0
+  },
+  "full_gradient_l2_fp64_after_clip": 9.99999959298783,
+  "full_gradient_l2_fp64_before_clip": 235.75495064258777,
+  "full_parameter_delta_l2_fp64": 0.04423044567232567,
+  "gradient_groups_after_clip": [
+    {
+      "finite": true,
+      "gradient_element_count": 16,
+      "gradient_l2_fp64": 9.959395596453007,
+      "gradient_parameter_count": 2,
+      "gradient_parameter_names": [
+        "classifier.weight",
+        "trunk.weight"
+      ],
+      "index": 0,
+      "label": "weight"
+    },
+    {
+      "finite": true,
+      "gradient_element_count": 8,
+      "gradient_l2_fp64": 0.18025251664055505,
+      "gradient_parameter_count": 2,
+      "gradient_parameter_names": [
+        "bn.weight",
+        "bn.bias"
+      ],
+      "index": 1,
+      "label": "bn"
+    },
+    {
+      "finite": true,
+      "gradient_element_count": 5,
+      "gradient_l2_fp64": 0.882009208202486,
+      "gradient_parameter_count": 2,
+      "gradient_parameter_names": [
+        "classifier.bias",
+        "trunk.bias"
+      ],
+      "index": 2,
+      "label": "bias"
+    }
+  ],
+  "gradient_groups_before_clip": [
+    {
+      "finite": true,
+      "gradient_element_count": 16,
+      "gradient_l2_fp64": 234.797691318705,
+      "gradient_parameter_count": 2,
+      "gradient_parameter_names": [
+        "classifier.weight",
+        "trunk.weight"
+      ],
+      "index": 0,
+      "label": "weight"
+    },
+    {
+      "finite": true,
+      "gradient_element_count": 8,
+      "gradient_l2_fp64": 4.249542574053722,
+      "gradient_parameter_count": 2,
+      "gradient_parameter_names": [
+        "bn.weight",
+        "bn.bias"
+      ],
+      "index": 1,
+      "label": "bn"
+    },
+    {
+      "finite": true,
+      "gradient_element_count": 5,
+      "gradient_l2_fp64": 20.793804168704092,
+      "gradient_parameter_count": 2,
+      "gradient_parameter_names": [
+        "classifier.bias",
+        "trunk.bias"
+      ],
+      "index": 2,
+      "label": "bias"
+    }
+  ],
+  "gradient_parameters_remaining_after_zero": 0,
+  "live_accumulate_at_boundary": 1,
+  "native_boundary_index": 1,
+  "native_clipping": {
+    "coefficient_epsilon": 1e-06,
+    "error_if_nonfinite": false,
+    "factor_from_native_return_and_pinned_epsilon": 0.04241692274808884,
+    "foreach": null,
+    "max_norm": 10.0,
+    "norm_type": 2.0,
+    "returned_norm_dtype": "torch.float32",
+    "returned_preclip_total_norm": 235.7549591064453
+  },
+  "native_events": [
+    "unscale",
+    "clip",
+    "scaler_step"
+  ],
+  "optimizer_after_keys": {
+    "classifier.bias": [
+      "exp_avg",
+      "exp_avg_sq",
+      "step"
+    ],
+    "classifier.weight": [
+      "exp_avg",
+      "exp_avg_sq",
+      "step"
+    ]
+  },
+  "optimizer_before_keys": {
+    "classifier.bias": [],
+    "classifier.weight": []
+  },
+  "optimizer_state_advanced": true,
+  "optimizer_state_steps_advanced_count": 6,
+  "optimizer_step_completions": 1,
+  "optimizer_step_invocations": 1,
+  "parameter_change_observed": true,
+  "parameter_group_deltas": [
+    {
+      "changed_parameter_count": 2,
+      "index": 0,
+      "label": "weight",
+      "parameter_delta_l2_fp64": 0.03976860746990938,
+      "parameter_delta_max_abs": 0.010098665952682495
+    },
+    {
+      "changed_parameter_count": 2,
+      "index": 1,
+      "label": "bn",
+      "parameter_delta_l2_fp64": 0.011181433181166503,
+      "parameter_delta_max_abs": 0.004999935626983643
+    },
+    {
+      "changed_parameter_count": 2,
+      "index": 2,
+      "label": "bias",
+      "parameter_delta_l2_fp64": 0.015803978495680424,
+      "parameter_delta_max_abs": 0.014999985694885254
+    }
+  ],
+  "parameter_groups": [
+    {
+      "amsgrad": false,
+      "betas": [
+        0.8,
+        0.97
+      ],
+      "capturable": false,
+      "decoupled_weight_decay": true,
+      "differentiable": false,
+      "eps": 1e-06,
+      "foreach": null,
+      "fused": null,
+      "index": 0,
+      "lr": 0.01,
+      "maximize": false,
+      "param_group": "weight",
+      "parameter_names": [
+        "classifier.weight",
+        "trunk.weight",
+        "unused"
+      ],
+      "weight_decay": 0.02
+    },
+    {
+      "amsgrad": false,
+      "betas": [
+        0.8,
+        0.97
+      ],
+      "capturable": false,
+      "decoupled_weight_decay": true,
+      "differentiable": false,
+      "eps": 1e-06,
+      "foreach": null,
+      "fused": null,
+      "index": 1,
+      "lr": 0.005,
+      "maximize": false,
+      "param_group": "bn",
+      "parameter_names": [
+        "bn.weight",
+        "bn.bias"
+      ],
+      "weight_decay": 0.0
+    },
+    {
+      "amsgrad": false,
+      "betas": [
+        0.8,
+        0.97
+      ],
+      "capturable": false,
+      "decoupled_weight_decay": true,
+      "differentiable": false,
+      "eps": 1e-06,
+      "foreach": null,
+      "fused": null,
+      "index": 2,
+      "lr": 0.015,
+      "maximize": false,
+      "param_group": "bias",
+      "parameter_names": [
+        "classifier.bias",
+        "trunk.bias"
+      ],
+      "weight_decay": 0.0
+    }
+  ],
+  "raw_tensor_scope": "selected_classifier_block_only",
+  "scaler_scale_after": 1.0,
+  "scaler_scale_before": 1.0,
+  "schema": "native-optimizer-observer-r98-v1",
+  "status": "completed"
+}

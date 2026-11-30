@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "synthetic_only": true,
+  "verification_script_sha256": "75e680a4dd5cd0d86f338d0526f58f5a22d99d4b515e6306101dab16c3dda573",
+  "positive_feature_hash_check": {
+    "fixed_feature_sha256": "3d05d6ca512e977088b2b00bad81588201bbad13e4e8435f8f788148e71f1a66",
+    "feature_scale_count": 3,
+    "batch_size": 1,
+    "anchor_count": 21,
+    "archived_pre_forward_buffer_count": 3,
+    "archived_feature_values_hash_verified": true,
+    "original_strides_are_metadata_only": true
+  },
+  "rejection_checks": [
+    {
+      "case": "feature_payload_hash_mismatch",
+      "status": "rejected",
+      "reason": "Saved complete feature-tree hash differs"
+    },
+    {
+      "case": "raw_logit_pair_mismatch",
+      "status": "rejected",
+      "reason": "Archived pre/post finite logits: exact values differ"
+    },
+    {
+      "case": "finite_residual_mismatch",
+      "status": "rejected",
+      "reason": "Finite-minus-linear projection: 99.0 differs from 0.025545177684440867"
+    },
+    {
+      "case": "TRAIN_mode_not_preserved",
+      "status": "rejected",
+      "reason": "Finite-probe contract missing: training_mode_preserved"
+    },
+    {
+      "case": "raw_npz_sha256_mismatch",
+      "status": "rejected"
+    },
+    {
+      "case": "raw_npz_bytes_mismatch",
+      "status": "rejected"
+    }
+  ],
+  "new_model_forwards": 0,
+  "native_optimizer_calls": 0
+}
