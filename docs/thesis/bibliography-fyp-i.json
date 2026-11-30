@@ -1,8 +1,8 @@
 {
-  "schema": "cassette-fyp-i-bibliography-v8",
+  "schema": "cassette-fyp-i-bibliography-v9",
   "revised_on": "2026-11-30",
   "numbering": "IEEE first appearance in the explanatory report",
-  "scope": "Sources retained for the concise undergraduate report. Verified source metadata is preserved from the complete R93 bibliography, which remains in history.",
+  "scope": "Fifteen sources retained for the concise undergraduate report. All were rechecked against primary sources in the R95 claim-scope audit. TOOD publisher pagination is corrected while its CVF pagination is retained separately.",
   "style_guide": {
     "title": "IEEE Reference Guide",
     "version": "3.28.2025",
@@ -247,7 +247,7 @@
       "volume": "33",
       "pages": "21002–21012",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/f0bda020d2470f2e74990a07a607ebd9-Paper.pdf",
-      "supported_claim": "Quality Focal Loss supports continuous quality targets and weights classification loss by the magnitude of score-target disagreement.",
+      "supported_claim": "Quality Focal Loss learns a joint class and localization-quality score with continuous targets, weighting classification loss by score-target disagreement.",
       "limitation": "The cassette trial retains native pose-aware target construction and changes only the classification objective. It does not reproduce the complete GFL detector or distributed box representation, and it changes aggregate loss scale. The completed paired comparison recovers misses but increases extras and duplicates.",
       "verification": [
         {
@@ -524,18 +524,35 @@
       "title": "TOOD: Task-Aligned One-Stage Object Detection",
       "year": 2021,
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-      "pages": "3510–3519",
+      "pages": "3490–3499",
       "doi": "10.1109/ICCV48922.2021.00349",
       "url": "https://doi.org/10.1109/ICCV48922.2021.00349",
       "supported_claim": "Task-aligned learning combines classification and localization in assignment and continuous score targets.",
-      "limitation": "The citation does not establish that doubling classification strength improves cassette recognition.",
+      "limitation": "TOOD supports the box-quality task-alignment principle. Native pose targets and unknown-corner handling are verified against the pinned implementation, not established by this paper. The citation does not establish a cassette accuracy improvement.",
       "reference_number": 12,
-      "ieee_entry": "C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, “TOOD: Task-aligned one-stage object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3510–3519, doi: 10.1109/ICCV48922.2021.00349.",
+      "ieee_entry": "C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, “TOOD: Task-aligned one-stage object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3490–3499, doi: 10.1109/ICCV48922.2021.00349.",
       "recovery": {
         "source": "saved report version 24",
         "docx_sha256": "38040e1268589882bb15fdf172c11906ca6a86adcbbc4155d6da2eb919facab5",
         "metadata_status": "Recovered from the supplied report, not independently reverified in this source-recovery step"
-      }
+      },
+      "open_access_pages": "3510–3519",
+      "metadata_notes": [
+        "The manuscript cites publisher pagination with the publisher DOI. The CVF open-access copy uses the separately recorded open_access_pages. Publisher-deposited Crossref metadata was reverified on 2026-11-30."
+      ],
+      "verification": [
+        {
+          "url": "https://api.crossref.org/works/10.1109/ICCV48922.2021.00349",
+          "audit": "evidence/reader-audit-r95/citations-9-15.json",
+          "supports": [
+            "publisher pagination",
+            "DOI",
+            "title",
+            "authors",
+            "year"
+          ]
+        }
+      ]
     },
     {
       "key": "solovyev2021wbf",
@@ -693,5 +710,10 @@
       ],
       "ieee_entry": "X. Bouthillier et al., “Accounting for variance in machine learning benchmarks,” in Proceedings of Machine Learning and Systems, vol. 3, 2021, pp. 747–769. [Online]. Available: https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf"
     }
-  ]
+  ],
+  "primary_source_audit": {
+    "date": "2026-11-30",
+    "references_1_to_8": "evidence/reader-audit-r95/citations-1-8.json",
+    "references_9_to_15": "evidence/reader-audit-r95/citations-9-15.json"
+  }
 }

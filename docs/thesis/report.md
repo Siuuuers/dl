@@ -50,7 +50,7 @@ Controlled comparisons show that reviewed training labels improve agreement with
 
 ### 3.1 Problem and aim
 
-The recognition system detects tissue cassette fronts and locates their lower-left and lower-right corners. These points describe the position and orientation of the front's lower edge in the camera image. The resulting image coordinates support subsequent robotic cassette localization. The camera is mounted on the robotic arm, so the view can change with its position and orientation.
+The recognition software receives a camera image and returns a rectangle, an object-confidence score and up to two accepted lower-corner coordinates for each reported cassette front. These image coordinates describe the front's lower edge and support subsequent robotic localization. The camera moves with the robotic arm. Camera-to-robot mapping and arm control lie outside this recognition study.
 
 Cassettes are closely arranged in a rack. A neighbouring cassette, gripper or image boundary may hide part of a front. Rack edges and cassette rims can resemble the required boundaries. A reliable system must distinguish an identifiable partial front from background, avoid reporting the same front twice and locate only those physical corners supported by the image. Figure 1 illustrates the target definition.
 
@@ -70,7 +70,7 @@ Annotation quality is part of the method. ObjectLab uses prediction-label disagr
 
 TIDE separates detection error types instead of relying on a single summary score [5]. The present evaluation follows that diagnostic principle with fixed-threshold counts of missed fronts, duplicates and other extras. It does not reproduce TIDE's full average-precision analysis. For this application, distinguishing a missed cassette from an additional report of the same cassette is more informative than treating both changes as an unexplained score difference.
 
-Quality Focal Loss represents classification quality with a continuous target and adjusts learning according to the difference between that target and the predicted score [6]. This provides a focused alternative to the native classification term. YOLOv10 combines one-to-many supervision with a one-to-one inference head [7]. That design motivates examining the two existing heads of the supplied model before adding another network. Their names describe training and selection procedures, rather than guaranteeing that every final output is unique or accurate.
+Quality Focal Loss learns a joint class and localization-quality score with a continuous target, adjusting learning according to the prediction-target difference [6]. It provides an alternative to the supplied trainer's standard classification term. YOLOv10 combines one-to-many supervision with a one-to-one inference head, an output branch of the network [7]. This motivates examining the supplied model's two heads before adding another network. Their names describe training and selection procedures, rather than guaranteeing unique or accurate outputs.
 
 ## 4 Background
 
@@ -100,7 +100,7 @@ $$
 
 Results use five- and ten-pixel tolerances. A predicted corner is accepted when its coordinate is finite, lies inside the image and has a score of at least 0.50. A successful complete pair requires a matched box and two accepted corners within tolerance. All reference fronts with two known corners remain in the denominator, including missed fronts. Partial fronts still contribute to detection evaluation and to measurements of any known individual corner.
 
-Annotation availability and predicted confidence have different meanings. Availability records whether a physical corner can be identified in the photograph. Confidence controls whether a predicted point is accepted. Guo et al. show that confidence can differ from observed correctness [8]. Here, confidence selects an output, while its measured pixel error determines localization accuracy. Neither an accepted score nor agreement between predictions establishes the position of an unobservable corner.
+Annotation availability records whether a physical corner can be identified in the photograph. Predicted confidence controls whether a point is accepted. Guo et al. show that classification confidence can differ from observed correctness [8]. Their study does not calibrate this model's corner scores. Here, measured pixel error determines localization accuracy. Neither an accepted score nor agreement between predictions establishes the position of an unobservable corner.
 
 ## 5 Methodology and Implementation
 
@@ -127,9 +127,9 @@ The main benchmark retains its original 654-front reference. The later head, sup
 
 ### 5.2 Recognition method
 
-The unchanged supplied YOLO26s-Pose checkpoint, saved after epoch 173, is the main benchmark and the starting point for fine-tuning. The adapted detector is trained for thirty epochs on the 142 reviewed and expanded training photographs. It uses seed 46, input size 1280, batches of four and AdamW, which separates weight decay from the adaptive gradient update [9]. Native box and pose objectives are retained, and the final epoch supplies the evaluated model. The essential reproduction settings are listed in Appendix 11.1.
+The unchanged supplied YOLO26s-Pose checkpoint, saved after epoch 173, is the main benchmark and the starting point for fine-tuning. The adapted detector trains for thirty epochs on the 142 reviewed photographs, using seed 46, input size 1280, batches of four and AdamW, which separates weight decay from the adaptive gradient update [9]. Native box and pose objectives are retained, and the final epoch supplies the evaluated model. Appendix 11.1 gives the reproduction settings. This detector, with optional reflected-corner averaging, is the method benchmarked in Section 7.1. The QFL one-to-one recipe in Section 7.3 is a separate reference for later experiments.
 
-The full-image method first predicts boxes and corners in the original photograph. An optional second pass processes its horizontal reflection. Simple Baselines combines original and reflected landmark estimates [10], while work on test-time augmentation shows that aggregation can improve overall results while worsening individual cases [11]. The cassette implementation therefore measures the added contribution of reflection against the same adapted detector without averaging.
+The full-image method predicts boxes and corners in the original photograph. An optional second pass processes its horizontal reflection. Simple Baselines averages original and reflected heatmaps before locating landmarks [10]. This implementation instead averages associated corner coordinates. A classification study shows that test-time aggregation can improve overall accuracy while worsening individual predictions [11]. Reflection is therefore compared against the same adapted detector without averaging.
 
 Equation (3) maps reflected coordinates back to the original image of width W and averages each associated corner with its original-view estimate:
 
@@ -145,7 +145,7 @@ The common benchmark uses object confidence strictly above 0.25, corner confiden
 
 Controlled pairs distinguish changes to the learning objective from changes to the annotations. Both arms in each pair share the initializer, seed, photograph order, consumed augmentations, optimizer settings, training budget and final-epoch selection. A label comparison uses the same 137 supplied photographs, excluding the five supplementary images. The supplied labels contain 3772 fronts and the reviewed labels 3784. Only those training labels change between its two arms.
 
-The classification comparison instead uses the same 142 photographs and 3999 fronts in both arms. Its candidate applies Quality Focal Loss to the native soft classification targets. With predicted probability p and detached target q, Equation (4) multiplies binary cross-entropy by the squared prediction-target difference:
+The classification comparison instead uses the same 142 photographs and 3999 fronts in both arms. Its candidate applies Quality Focal Loss to the native continuous classification targets. With predicted probability p and target q held fixed when calculating gradients, Equation (4) multiplies binary cross-entropy by the squared prediction-target difference:
 
 $$
 \mathcal L_{\mathrm{QFL}}(p,q)=-|p-q|^2\left[q\log p+(1-q)\log(1-p)\right]. \tag{4}
@@ -153,7 +153,7 @@ $$
 
 The modulation remains differentiable. Native assignment, normalization and geometry terms are retained. The intervention changes both the relative weighting of examples and classification strength relative to the other objectives. It is a QFL-style classification adaptation, rather than a reproduction of the complete Generalized Focal Loss detector [6].
 
-The native pose trainer constructs quality targets from box overlap and agreement at available corners. This follows the task-alignment principle of relating classification supervision to localization quality [12]. Unknown corners are omitted, and fronts without known corners use box quality alone. A foreground target is therefore not necessarily one. The one-to-many branch can assign multiple candidates to a target, while the one-to-one branch retains one final positive candidate per target. Assignment depends on reference annotations and is used for training or diagnosis, not as an inference-time truth label.
+TOOD relates classification supervision to box-localization quality [12]. The inspected native pose trainer extends this principle using box overlap and agreement at available corners. Unknown corners are omitted, and fronts without known corners use box quality alone. Assignment selects candidate predictions to learn from an annotated front. Selected candidates are called foreground and the others background. A foreground quality target need not equal one. One-to-many can assign several candidates to a front, while one-to-one retains at most one final positive per front. These assignments require annotations and provide training supervision or diagnosis, not inference-time truth.
 
 Two additional paired studies test broad training changes: holding the native branch weights constant instead of allowing their scheduled decay, and increasing the native classification coefficient from 0.5 to 1.0. Each uses two seeds with matched conditions within a pair. These studies assess whether a simple allocation of existing learning signals produces a repeatable detection benefit. Their decision-relevant findings are summarised in Section 7.6.
 
@@ -169,7 +169,7 @@ Error diagnosis traces eligible raw boxes through confidence filtering and suppr
 
 ## 6 Simulation Results
 
-A numerical check tests whether the local heatmap representation can express corner positions accurately enough for the five-pixel criterion. A 64 by 64 heatmap on a 256 by 256 canvas places grid locations four canvas pixels apart. Ideal Gaussian peaks centred on the reference corners are passed through the same crop and decoder used by the local heatmap models. The decoder selects the strongest valid response, adjusts it by a quarter cell toward stronger neighbouring responses and maps the result back using the actual resize scales.
+This numerical check concerns the local heatmap refiners later rejected in Section 7.1. A heatmap represents a corner by a peak on a two-dimensional grid within a cropped front. A 64 by 64 heatmap on a 256 by 256 canvas places grid locations four canvas pixels apart. Ideal Gaussian peaks centred on the reference corners pass through the same crop and decoder as the local models. The decoder selects the strongest valid response, adjusts it by a quarter cell toward stronger neighbouring responses and maps it back using the actual resize scales.
 
 All 583 complete targets pass the five-pixel criterion, with a largest corner error of approximately 1.50 pixels. This establishes that grid resolution and coordinate conversion can represent these supplied positions accurately enough. Because the correct positions are provided to the simulation, it does not measure recognition. The local models' poorer results therefore cannot be explained solely by the spacing of this output grid.
 
@@ -276,7 +276,7 @@ A fixed corner-agreement rule removes an output only when its box and both accep
 
 Global intensity changes and selective enhancement of darker regions provide no joint improvement across the tested checkpoints. A brighter or smoother image is therefore not accepted as a recognition improvement without detection evidence. The image statistics do not establish physical illumination, and original image values remain the default.
 
-Holding branch weights constant reduces duplicates in both paired seeds, but the miss and precise-corner effects reverse. Doubling native classification strength also reverses its miss effect between seeds while leaving duplicate totals unchanged within each pair. These results favour a targeted diagnosis over another broad coefficient change. They do not establish that every related weighting method would fail.
+Under the corrected 658-front reference, holding branch weights constant reduces duplicates in both paired seeds, but the miss and precise-corner effects reverse. Doubling native classification strength also reverses its miss effect between seeds while leaving duplicate totals unchanged within each pair. These results favour a targeted diagnosis over another broad coefficient change. They do not establish that every related weighting method would fail.
 
 ## 8 Discussions
 
@@ -294,7 +294,7 @@ The fusion comparison illustrates why additional predictions and averaged geomet
 
 ### 8.2 Evidence limits and further work
 
-The twenty photographs have informed annotation and method development. They are a development collection, and repeated scoring does not create independent evaluation data. Fronts within one photograph also share viewpoint, lighting and occlusion. The recognition results establish behaviour on this collection, while a later capture group is needed to estimate performance on new scenes.
+The twenty photographs have informed annotation and method development. Repeated scoring does not create independent evaluation data. Fronts within one photograph share viewpoint, lighting and occlusion. A later capture group is needed to estimate performance on new scenes. The study also does not quantify independent annotator agreement, so reference sensitivity remains a limitation of the recognition comparisons.
 
 The classification-loss and training-label studies each use one paired seed. Branch weighting and classification strength each use two. Bouthillier et al. explain how matching randomized conditions within comparison pairs reduces avoidable benchmark variation [15]. Here, the paired order and consumed augmented inputs are checked. The classification-strength pairs also use different GPU models between seeds, with hardware matched within each pair, so their between-pair difference cannot be assigned solely to the seed. Reversed effects therefore discourage selecting a broad training change from one favourable result.
 
@@ -308,7 +308,7 @@ Reviewed-label adaptation and reflected-corner averaging improve the main benchm
 
 Controlled comparisons show both benefits and costs. Reviewed training labels improve agreement with reviewed evaluation annotations, while earlier references favour supplied-label training. QFL recovers six partial fronts but adds 34 extras. Under the corrected 658-front reference, QFL with additional suppression improves the three primary counts over unchanged native output, while identical filtering reveals a remaining recall-extra trade-off. Its filtered one-to-one head reduces other extras further but loses some partial-front detections.
 
-The remaining errors concern low confidence, inaccurate visible extent and competing outputs. Native background assignments include both unwanted predictions and useful matches. Head unions recover five additional fronts at the cost of seventeen more other extras, while paired averaging loses two matches. These findings support retaining simple full-image inference, explicit partial-front annotations and separate detection-error measurements while investigating a focused confidence-learning change.
+The remaining errors concern low confidence, inaccurate visible extent and competing outputs. Native background assignments include both unwanted predictions and useful matches. Both head unions produce five more matches overall at the cost of seventeen more other extras, while paired averaging loses two matches. These findings support retaining simple full-image inference, explicit partial-front annotations and separate detection-error measurements while investigating a focused confidence-learning change.
 
 ## 10 References
 
@@ -334,7 +334,7 @@ The remaining errors concern low confidence, inaccurate visible extent and compe
 
 [11] D. Shanmugam, D. Blalock, G. Balakrishnan, and J. Guttag, “Better aggregation in test-time augmentation,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 1194–1203, doi: 10.1109/ICCV48922.2021.00125.
 
-[12] C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, “TOOD: Task-aligned one-stage object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3510–3519, doi: 10.1109/ICCV48922.2021.00349.
+[12] C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, “TOOD: Task-aligned one-stage object detection,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 3490–3499, doi: 10.1109/ICCV48922.2021.00349.
 
 [13] R. Solovyev, W. Wang, and T. Gabruseva, “Weighted boxes fusion: Ensembling boxes from different object detection models,” Image Vis. Comput., vol. 107, Art. no. 104117, 2021, doi: 10.1016/j.imavis.2021.104117.
 

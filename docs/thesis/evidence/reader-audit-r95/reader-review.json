@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "review_id": "reader-review-r95",
+  "date_utc": "2026-11-30",
+  "review_type": "assistant readability review",
+  "scope": {
+    "intended_reader": "Undergraduate Electronic Engineering reader unfamiliar with this project and computer vision",
+    "source_commit": "6ce2dd9f008f76e572f57cd1b70b759c04b34451",
+    "sources_read_in_full": [
+      {
+        "path": "docs/thesis/report.md",
+        "sha256": "1feebe31b0af632873e7a1cf6f4a78cae428623fb0dacca8c9f2d2cac72050dc"
+      },
+      {
+        "path": "docs/thesis/requirements.md",
+        "sha256": "7e9141874e68ca2cde2257f2403bde1df02605520218374fd004e6cd91f3be50"
+      }
+    ],
+    "figure_visually_inspected": {
+      "path": "docs/thesis/figures-r57/figure-1-target.png",
+      "sha256": "7ef62cd87e306f558f412766890cb24bbdbfef8362aa8a7ff5366ad9e0ae3a22"
+    },
+    "exclusions": [
+      "No human reader was recruited or observed",
+      "This review does not establish actual novice comprehension",
+      "No empirical result, source citation or code implementation was independently audited",
+      "No report, bibliography, requirements or publication was edited by this reviewer"
+    ]
+  },
+  "assessment": "The core problem, target definition, main benchmark and qualified conclusions are understandable. Four small changes would reduce the amount a newcomer must infer, without restoring the former experiment diary.",
+  "strengths": [
+    {
+      "section": "3.1 and Figure 1",
+      "observation": "The scene and enlarged front ground the task in a recognizable physical object and show the two lower corners."
+    },
+    {
+      "section": "4.1",
+      "observation": "Misses, duplicate extras, other extras, total extras and suppression are explicitly distinguished. The primary decision rule does not conceal trade-offs in one score."
+    },
+    {
+      "section": "4.2 and 5.1",
+      "observation": "Unknown physical corners, prediction confidence and partial-front inclusion are separated. The complete-pair denominator includes missed complete fronts."
+    },
+    {
+      "section": "5.1, 7.1, 7.3 and 11.2",
+      "observation": "The 654-front and 658-front references are named separately, and adverse reference-sensitivity results remain visible."
+    },
+    {
+      "section": "6 and 8.2",
+      "observation": "The report separates ideal-coordinate simulation, frozen gradient diagnostics, trained recognition results and evidence on a reused development collection."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R95-READ-01",
+      "priority": "medium",
+      "sections": [
+        "3.1 Problem and aim",
+        "8.2 Evidence limits and further work"
+      ],
+      "issue": "The opening describes detection and robotic localization, but the concrete software input/output contract and image-space boundary have to be assembled from later sections.",
+      "why_it_matters": "A reader can otherwise interpret pose estimation or localization as a complete robot-positioning result instead of per-image boxes and corner estimates.",
+      "short_fix": "Replace the opening paragraph with a compact description of one camera image in, one rectangle and object score plus up to two accepted lower-corner coordinates per reported front out. State that the camera is arm-mounted and that camera-to-robot mapping and arm control are outside this study.",
+      "suggested_text": "The project develops recognition software that receives a camera image and returns a rectangle, an object-confidence score and up to two accepted lower-corner coordinates for each reported cassette front. These image coordinates are intended to support subsequent robotic localization. The camera is mounted on the arm, while camera-to-robot mapping and arm control lie outside this recognition study.",
+      "preservation_note": "Retain the following visible-front and occlusion explanation. A separate medical description of tissue processing is not required to understand the image-recognition task."
+    },
+    {
+      "id": "R95-READ-02",
+      "priority": "medium",
+      "sections": [
+        "5.2 Recognition method",
+        "7.3 Prediction heads and suppression"
+      ],
+      "issue": "The main adapted method and the later filtered QFL one-to-one reference both receive positive conclusions. Their different roles are inferable, but not declared together in one sentence.",
+      "why_it_matters": "A newcomer may combine their reported numbers or assume that the experimental QFL output is the same model and inference recipe as the main supplied-versus-adapted benchmark.",
+      "short_fix": "Add or substitute one role-defining sentence near the start of 5.2, retaining the existing qualified recipe comparison in 7.3.",
+      "suggested_text": "This adapted detector, with optional reflected-corner averaging, is the method compared with the supplied model in Section 7.1. The QFL one-to-one recipe in Section 7.3 is a separate reference for later experiments.",
+      "preservation_note": "Do not claim a measured deployment improvement, change live defaults or describe QFL as an unconditional winner."
+    },
+    {
+      "id": "R95-READ-03",
+      "priority": "medium",
+      "sections": [
+        "3.2 Research basis",
+        "5.3 Controlled training comparisons"
+      ],
+      "issue": "Prediction head, native classification, detached target and foreground/background assignment appear before plain-language definitions sufficient for a reader without computer-vision training.",
+      "why_it_matters": "The later finding that a correct detection is assigned background sounds contradictory unless assignment is understood as selecting candidate predictions for supervision.",
+      "short_fix": "Use short inline definitions at first use rather than adding a glossary or tutorial.",
+      "suggested_replacements": [
+        {
+          "term": "native classification term",
+          "text": "the supplied trainer's standard classification term"
+        },
+        {
+          "term": "prediction head",
+          "text": "prediction head, an output branch of the same network"
+        },
+        {
+          "term": "detached target q",
+          "text": "training target q held fixed when calculating gradients"
+        },
+        {
+          "term": "foreground/background assignment",
+          "text": "Assignment selects candidate predictions to learn from an annotated front. Selected candidates are called foreground and the others background."
+        }
+      ],
+      "preservation_note": "Keep the current statement that assignment uses annotations and is unavailable as inference-time truth. Do not redefine background by q = 0."
+    },
+    {
+      "id": "R95-READ-04",
+      "priority": "medium",
+      "sections": [
+        "6 Simulation Results",
+        "7.1 Comparison with the supplied model"
+      ],
+      "issue": "Section 6 introduces a local heatmap, crop and decoder before explaining that they belong to alternative corner refiners rejected in Section 7.1.",
+      "why_it_matters": "A newcomer may think the selected full-image method uses a crop-based 64-by-64 heatmap stage or wonder why an otherwise unrelated simulation is included.",
+      "short_fix": "Replace the first sentence of Section 6 with a short identification of the tested alternative and define heatmap in the same sentence or next sentence.",
+      "suggested_text": "This numerical check concerns the local heatmap refiners later rejected in Section 7.1. A heatmap represents a corner by a peak on a two-dimensional grid within a cropped front.",
+      "preservation_note": "Retain the current explicit statement that supplied ideal corner positions make this a representation check, not a recognition-accuracy result."
+    }
+  ],
+  "editing_guidance": "Make sentence replacements and brief inline definitions. No new heading, table, figure, roadmap or expanded literature catalogue is needed."
+}

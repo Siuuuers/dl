@@ -4,6 +4,8 @@
 
 **2026-11-30，香港時間。** [論文](docs/thesis/report.md)已精簡為方法、關鍵比較與結論，保留六張表、四個可編輯公式及十五項引用。原本的完整實驗歷史移至[歷史稿](docs/thesis/history/report-r93.md)，[編輯紀錄](docs/thesis/editorial-reduction-r94.md)說明取捨。[完成驗證](docs/thesis/report-validation-fyp-i.json)記錄實際頁數與逐頁檢查。
 
+新完成的[清晰度與證據覆核](docs/thesis/clarity-and-evidence-r95.md)補明輸入輸出、主基準方法與 QFL 實驗的分別，核對十五項引用及主要實驗數字，並修正 TOOD 出版頁碼。[逐照片分析](docs/thesis/evidence/photo-concentration-r95/README.md)檢查改善是否集中於少數照片，保留逐案得失與移除單張照片的描述性範圍。論文維持精簡，正在執行的訓練 notebook 與固定來源不變。
+
 **下一步：[四格訓練 notebook](notebooks/baomai_one2one_background_r94.ipynb)。** 比較全新配對的 QFL 控制組，與僅把 one-to-one 原生背景分類項換成一半 BCE、一半 QFL 的候選組。兩組使用相同 142 張照片、seed 46、30 輪與既有推論規則。請依[操作入口](docs/thesis/experiments.md#current-training-experiment-one-to-one-background-loss)選一個 GPU runtime 並順序執行四格。[準備證據](docs/thesis/evidence/one2one-background-r94/README.md)區分已通過的 CPU 原生梯度與資料檢查，以及尚待回傳的訓練辨識結果。
 
 主要指標仍為漏檢、重複及其他未配對，五像素角點精度為次要。在修正後 658 個正面參考下，既有 QFL one-to-one 加 IoU 0.50 抑制為 **21／1／27**。新完成的[角點一致配對融合](docs/thesis/research-next-hypotheses-r94.md)得到 **22／1／28**，沒有新增找回正面，仍失去一個原有配對，因此停止這項融合方向。背景 focal 指數一僅保留為之後的條件式假設，沒有加進目前訓練。

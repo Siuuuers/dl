@@ -2,7 +2,7 @@
 
 Updated 30 November 2026, Asia/Hong_Kong.
 
-The current [report](report.md) selects the decisive findings from the previous complete manuscript. The [editorial reduction record](editorial-reduction-r94.md#section-and-table-evidence-map) is the exact section-by-section evidence map, with file paths, JSON selectors and numeric tuples for all six tables. The full preceding technical map remains in [history](https://github.com/Siuuuers/dl/blob/98d1dd582890ef741261c9302f1fe2317e18ea44/docs/thesis/report-source-map.md).
+The current [report](report.md) selects the decisive findings from the previous complete manuscript. The [editorial reduction record](editorial-reduction-r94.md#section-and-table-evidence-map) is the exact section-by-section evidence map, with file paths, JSON selectors and numeric tuples for all six tables. The [clarity and evidence review](clarity-and-evidence-r95.md) records the subsequent small wording fixes, primary-source audit and empirical checks. All table values and equations are preserved. The full preceding technical map remains in [history](https://github.com/Siuuuers/dl/blob/98d1dd582890ef741261c9302f1fe2317e18ea44/docs/thesis/report-source-map.md).
 
 ## Selected comparisons
 
@@ -28,4 +28,6 @@ The report preserves the interpretation of the returned frozen gradient diagnost
 
 ## Delivery
 
-The [R94 validator](../../scripts/verify_thesis_delivery_r94.py) checks every compact table's numeric cells against the exact previous manuscript, verifies preserved scientific artifact hashes and retained bibliography metadata, and binds the final source to the Word document and rendered page checks. It does not rerun historical models. The [delivery record](report-validation-fyp-i.json) gives the measured page and word counts, stable contents pages and artifact identities.
+The [current validator](../../scripts/verify_thesis_delivery_r95.py) checks every compact table's numeric cells against the exact previous manuscript, preserves every table and equation from the concise report, verifies historical scientific hashes and the unchanged running training source, and binds the final source to the Word document and rendered page checks. It permits only the independently verified TOOD publisher-pagination correction in retained citation entries. The [empirical audit](evidence/reader-audit-r95/empirical-claims.json) checks the six tables and decisive prose against saved source records. Neither check reruns historical models. The [delivery record](report-validation-fyp-i.json) gives the measured page and word counts, stable contents pages and artifact identities.
+
+The separate [photograph concentration diagnostic](evidence/photo-concentration-r95/README.md) measures per-photo differences and descriptive leave-one-photo-out ranges from fixed published selections. Its findings remain in supporting research. They do not add confidence intervals, independent captures or a new model-selection rule to the report.
