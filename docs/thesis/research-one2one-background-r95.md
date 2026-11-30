@@ -6,7 +6,7 @@ Run one paired training comparison: retain the established quality-focal objecti
 
 The [PR168 return audit](research-r94-return-misses.md) found that the half-BCE/QFL candidate changed the primary R73 one-to-one result from 24 misses, one duplicate and 27 other extras to 33 misses, no duplicates and 20 other extras at the same strict confidence cutoff of 0.25. All nine newly lost fronts still had an IoU-eligible raw box inside the native top300 pool, but its score was below the cutoff. This identifies the immediate failure stage; it does **not** prove that each corresponding anchor was native background during training or that a particular gradient caused its loss.
 
-The [new reference-informed suppression-order diagnostic](evidence/quality-ranking-r95/README.md) recovers only one of the candidate's 33 misses while holding that score gate fixed. It also creates an extra duplicate in the control. It strengthens the priority of examining score pressure, while preserving ranking and visible-front extent as separate questions. The [quality follow-up note](research-quality-followups-r95.md) gives their implementation conditions.
+The [new reference-informed suppression-order diagnostic](evidence/quality-ranking-r95/README.md) tests one particular ordering. It recovers one of the candidate's 33 misses while holding that score gate fixed, and creates an extra duplicate in the control. This limited result strengthens the priority of examining score pressure; it is not an optimal upper bound on other ranking methods. Ranking and visible-front extent remain separate questions. The [quality follow-up note](research-quality-followups-r95.md) gives their implementation conditions.
 
 ## Objective and mechanism
 
