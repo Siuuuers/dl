@@ -1,6 +1,14 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：精簡論文與 one-to-one 背景損失實驗
+## 目前入口：供應模型與通用預訓練起點比較
+
+**2026-12-01，香港時間。** [R104 四格 notebook](notebooks/baomai_initialization_r104.ipynb)已準備好。兩組使用相同的 142 張訓練照片、3999 個覆核正面、QFL、seed 46 與固定 200 輪，只比較供應的包埋盒模型和已核對原始檔案的通用姿態模型起點。每組固定 7200 批次、463 次更新與 28400 張次影像。[操作入口](docs/thesis/experiments.md#current-training-experiment-supplied-versus-generic-initialization)說明選擇一個 Colab GPU runtime、執行四格及回傳完整結果。
+
+[準備驗證](docs/thesis/evidence/initialization-r104/README.md)已完成兩組真正 CPU 更新、相同輸入張量核對、完成紀錄備份還原與 notebook 初始化。[訓練標註覆核](docs/thesis/evidence/initialization-r104/training-label-review.md)檢查六張原圖的十列，保留兩項物件歸屬問題，沒有修改或刪除標籤。**完整 GPU 訓練與辨識結果尚未完成。** 這是相同新訓練預算的比較，並非隨機權重從零訓練或已證明較準確。
+
+[論文與研究入口](docs/thesis.md)區分現行實驗、最新 R102 參考及保留的 R100 Word 稿。PR172／PR175 的舊實驗已完成，無需重跑。以下按當時狀態保存歷史進度。
+
+## 歷史紀錄：精簡論文與 one-to-one 背景損失實驗
 
 **2026-11-30，香港時間。** [論文](docs/thesis/report.md)已精簡為方法、關鍵比較與結論，保留六張表、四個可編輯公式及十五項引用。原本的完整實驗歷史移至[歷史稿](docs/thesis/history/report-r93.md)，[編輯紀錄](docs/thesis/editorial-reduction-r94.md)說明取捨。[完成驗證](docs/thesis/report-validation-fyp-i.json)記錄實際頁數與逐頁檢查。
 

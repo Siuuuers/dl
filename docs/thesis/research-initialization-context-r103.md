@@ -1,5 +1,8 @@
 # R103: initialization, visible targets and useful image context
 
+
+**R104 execution addendum, 1 December 2026:** the [subsequent experiment](research-initialization-r104.md) now verifies the exact generic asset and implements the declared paired training budget. Its CPU and notebook preparation checks pass. Full GPU recognition results remain pending. The following R103 investigation is preserved as the historical rationale and completed saved-output probe.
+
 Completed source audit, primary-paper review and frozen-output experiment, 1 December 2026, Asia/Hong_Kong. The recommendation is to keep the visible cassette-front target and investigate a fresh run from generic pretrained weights against the supplied cassette initializer. No new training result or inference default is claimed.
 
 The user withdrew `new_000010/R036` as a mistyped identifier. That request is closed without substituting P036, R032 or another row. R102 remains the current reference, with 658 fronts, 1224 known corners and 583 complete-corner fronts on 20 development photographs. The separate uncertainty about R034 remains recorded.

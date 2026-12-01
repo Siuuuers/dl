@@ -2,6 +2,15 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+
+## R104 execution and annotation-review addendum
+
+The user requested that the initialization hypothesis become an experiment and asked for supported training-label amendments. The [R104 notebook](../../notebooks/baomai_initialization_r104.ipynb) now implements a supplied-versus-original-generic comparison with verified checkpoint bytes. Both arms use the same final architecture, reviewed 142-photo/3999-front cohort, beta-two QFL policy and fixed 200-epoch budget. Declare 7200 batches, 463 optimizer updates and 28400 image presentations per arm. Select the final native EMA and score on R102's fixed 658 fronts and 583 complete pairs. Native supplied664 validation remains a separate monitor. This is an equal-new-budget initialization-policy comparison, not random initialization, convergence or independent-scene generalization.
+
+The [preparation evidence](evidence/initialization-r104/README.md) verifies both constructors, two published-source CPU updates per arm, exact consumed-input pairing through those prefixes, completed-prefix backup recovery and notebook setup. GPU prefixes, full training and recognition results remain pending. The ten-row visual training-label review supports no adopted coordinate, visibility or membership change. Preserve the ownership questions at `new_000041/R009` and `new_000114/R007` without calling either a certified false label. No minimum-size exclusion, rack padding or ignore-by-deletion policy is introduced. Keep training-label changes separate from the initialization treatment.
+
+This addendum closes the older R103 prerequisite to byte-verify the generic asset and declare a runnable training schedule. Historical R103 records remain dated evidence. Keep detailed preparation material in companion notes and leave the source-bound Word manuscript unchanged until measured findings justify a coherent rendered revision.
+
 ## Current editorial direction
 
 The user requested a substantial reduction of the thesis on 30 November. The report must explain the problem, implemented method, decisive comparisons and supported conclusions. It is not a chronological experiment diary or a detailed development plan. This request supersedes the former requirement to retain all 29 tables, fifty headings, six equations and 41 references in the active manuscript.

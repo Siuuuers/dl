@@ -2,6 +2,13 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+
+## R104 runnable initialization experiment
+
+The [new four-cell notebook](../notebooks/baomai_initialization_r104.ipynb) compares the supplied cassette checkpoint with the verified original generic pose initializer under identical reviewed labels and a fixed 200-epoch budget. [Constructor, paired CPU-prefix, recovery and notebook checks](thesis/evidence/initialization-r104/README.md) pass. The GPU training and its recognition result remain pending. The [research note](thesis/research-initialization-r104.md) records the hypothesis, exact budget and limits.
+
+A [focused training-label review](thesis/evidence/initialization-r104/training-label-review.md) inspects ten rows in six original photographs. Eight have no supported amendment and two need instance-ownership adjudication. No label is changed. Follow the [current experiment guide](thesis/experiments.md#current-training-experiment-supplied-versus-generic-initialization). The source-bound R100 Word manuscript below remains unchanged.
+
 ## R103 initialization and context addendum
 
 The [new investigation](thesis/research-initialization-context-r103.md) recommends preserving visible-front labels and comparing a fresh generic-pretrained start with the supplied cassette initializer. Recent paired experiments already restart independently from the supplied checkpoint. They are not random initialization. The [lineage evidence](thesis/evidence/initialization-context-r103/training-lineage.md) records the supplied model's declared COCO ancestry, actual training cohorts, native-source behavior and the current 80-update fine-tuning budget.

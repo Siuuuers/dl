@@ -2,6 +2,8 @@
 
 27 November 2026. **Status: research plan; no new model or preprocessing result.**
 
+**R104 update, 1 December 2026:** the [implemented initialization experiment](thesis/research-initialization-r104.md) now verifies the original generic checkpoint bytes and provides a fixed-label, 200-epoch paired notebook. Native CPU and delivery checks pass, while GPU recognition results remain pending. The [training-label review](thesis/evidence/initialization-r104/training-label-review.md) identifies two ownership questions and makes no edits. The prior literature motivates the comparison without predicting its outcome.
+
 **R103 update, 1 December 2026:** the [initialization and context investigation](thesis/research-initialization-context-r103.md) now audits the repository's declared original COCO initializer and distinguishes it from later fresh runs using the supplied cassette checkpoint. It completes a saved-output padding experiment and proposes a supplied-versus-generic initialization comparison under fixed reviewed labels. The historical proposals below remain dated records, not instructions to rerun completed probes or pad current labels.
 
 This evidence ledger extends the [R52 thesis plan](thesis-plan-r52.md). The

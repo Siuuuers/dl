@@ -2,9 +2,16 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+
+## Current experiment: supplied versus generic initialization
+
+Use the [four-cell notebook](../../notebooks/baomai_initialization_r104.ipynb) and [operating guide](experiments.md#current-training-experiment-supplied-versus-generic-initialization). R104 now implements the earlier proposal with verified source weights, fixed reviewed labels and 200 epochs per arm. [Preparation evidence](evidence/initialization-r104/README.md) records successful constructor, paired native CPU, completed-prefix recovery and notebook setup checks. Full GPU training and the recognition comparison remain pending.
+
+The [research note](research-initialization-r104.md) explains the controls. A [ten-row training-label review](evidence/initialization-r104/training-label-review.md) identifies two ownership questions and adopts no changes. The R103 proposal below is its historical starting point, while the source-bound Word manuscript remains the R100 edition.
+
 ## R103 initialization and image-context investigation
 
-The [completed investigation](research-initialization-context-r103.md) distinguishes a fresh optimizer run, generic pretraining and random initialization. Repository metadata declare that the supplied epoch-173 cassette model already inherited official COCO pose weights. Recent paired experiments independently restart from that cassette model. The [prospective comparison](evidence/initialization-context-r103/initialization-comparison-protocol.md) proposes supplied-versus-generic initialization on the same reviewed 142-photo cohort, with no new training result or validated runner claimed.
+The [completed investigation](research-initialization-context-r103.md) distinguishes a fresh optimizer run, generic pretraining and random initialization. Repository metadata declare that the supplied epoch-173 cassette model already inherited official COCO pose weights. Recent paired experiments independently restart from that cassette model. The historical [prospective comparison](evidence/initialization-context-r103/initialization-comparison-protocol.md) proposed supplied-versus-generic initialization on the same reviewed 142-photo cohort. R104 above now implements and checks that runner, while its full GPU recognition result remains pending.
 
 The executed [target-padding probe](evidence/initialization-context-r103/padding-summary.json) reproduces all eight R102 results and pads all 75 partial references hypothetically. Main QFL changes from 20/1/26 to 19/1/25 with 5 pixels and 48/0/55 with 10 pixels, while every prediction is unchanged. The 5-pixel case gains 4 matches and loses 3. These are changes to the evaluation target, not improved recognition. Keep the visible-front definition and full-image inference. The user withdrew R036 as a typo, without substituting any other row.
 
