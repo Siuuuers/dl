@@ -1,0 +1,280 @@
+{
+  "schema": "r102-independent-code-validation-v1",
+  "created_utc": "2026-12-01T06:58:17.226611+00:00",
+  "audited_script_sha256": "3f3e5eb9a040ceb1a62e23236dfc4859590e9acd658b95bd0826e4962dcb5617",
+  "summary_script_sha256": "3f3e5eb9a040ceb1a62e23236dfc4859590e9acd658b95bd0826e4962dcb5617",
+  "script_matches_generated_summary": true,
+  "scope": "Consequential reference immutability, identity, attribution and validity-probe checks; no inference or training.",
+  "frozen_baseline": {
+    "commit": "f6662dab095d05a85e5d73772444358d587edd97",
+    "label_files_byte_identical": 20,
+    "manifest_byte_identical": true,
+    "r101_measurements_and_per_image_scores_match_pinned_artifacts": true
+  },
+  "exported_reference": {
+    "rows": 658,
+    "unchanged_rows_byte_identical": 655,
+    "changed_rows": [
+      {
+        "reference": "new_000010/R030",
+        "tokens_changed": [
+          1,
+          3
+        ]
+      },
+      {
+        "reference": "new_000011/R059",
+        "tokens_changed": [
+          1,
+          3
+        ]
+      },
+      {
+        "reference": "new_000056/R015",
+        "tokens_changed": [
+          1,
+          3
+        ]
+      }
+    ],
+    "all_other_tokens_exact": true,
+    "max_unmarked_boundary_serialization_error_px": 5.684341886080802e-14,
+    "training_labels_edited_by_script": false,
+    "reference_deletions": 0
+  },
+  "independent_replay": {
+    "implementation": "Separate scalar IoU, confidence-ordered matching, stable original IDs, duplicate classification, and complete-pair calculation; only input loading and YOLO parsing reused. Did not call review_inclusion_r102.evaluate/report/compare/exclusions.",
+    "models": 8,
+    "subset_count": 16,
+    "subset_model_dataset_cases": 128,
+    "checks": [
+      {
+        "mask": 0,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 1,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 2,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 3,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 4,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 5,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 6,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 7,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 8,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 9,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 10,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 11,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 12,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 13,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 14,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      },
+      {
+        "mask": 15,
+        "models": 8,
+        "independent_counts_and_identity_attribution": true
+      }
+    ],
+    "common_654_front_identity_states_identical": true
+  },
+  "positive_area_probe": {
+    "models": [
+      {
+        "model": "supplied",
+        "removed_original_ids": [],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "adapted",
+        "removed_original_ids": [],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "adapted_average",
+        "removed_original_ids": [],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "main_qfl",
+        "removed_original_ids": [],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "fresh_reference",
+        "removed_original_ids": [
+          [
+            "new_000010",
+            "P035"
+          ]
+        ],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "fresh_reference_many",
+        "removed_original_ids": [
+          [
+            "new_000057",
+            "P022"
+          ]
+        ],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "fresh_candidate",
+        "removed_original_ids": [],
+        "retained_reference_prediction_ids_unchanged": true
+      },
+      {
+        "model": "fresh_candidate_many",
+        "removed_original_ids": [
+          [
+            "new_000057",
+            "P022"
+          ]
+        ],
+        "retained_reference_prediction_ids_unchanged": true
+      }
+    ],
+    "fresh_reference_R032_stays_P036_after_P035_removal": true,
+    "model_forwards": 0,
+    "training_updates": 0
+  },
+  "initial_review_observations": [
+    {
+      "id": "V1",
+      "severity": "minor_provenance",
+      "finding": "The first generated summary labels144 as reference_scenario_dataset_replays. Actual unfiltered reference/scenario calls are136;144 includes8 positive-area probes. Clarify the name/count.",
+      "reported_to_root": true,
+      "status": "resolved_in_final_script_and_regenerated_artifacts"
+    },
+    {
+      "id": "V2",
+      "severity": "minor_guard_strength",
+      "finding": "The first code version computed all_common_retained_outcomes_identical by aggregate counts. Actual independent per-ID check passes for all16 subsets/all8 models; compute the guard at identity level or rename it.",
+      "reported_to_root": true,
+      "status": "resolved_in_final_script_and_regenerated_artifacts"
+    }
+  ],
+  "result": "PASS: all substantive invariants and reviewed results reproduced; initial minor provenance/guard findings resolved; archived-image default route inspected and regenerated artifacts verified. No blocking issue remains.",
+  "initial_audited_script_sha256": "55d6be15075d88781a747f5171b5e4c2b0ee043318b66790f48852e2cedff5b5",
+  "final_validation_utc": "2026-12-01T07:03:26.931698+00:00",
+  "final_provenance_checks": {
+    "unfiltered_reference_scenario_dataset_replays": 136,
+    "separate_positive_area_dataset_replays": 8,
+    "boundary_sensitivity_image_model_replays": 72,
+    "common_retained_state_digests_recomputed_from_saved_cases": true,
+    "aggregate_and_identity_flags_distinct": true
+  },
+  "dense_stage_diagnostic": {
+    "queries_checked": 32,
+    "models": [
+      "fresh_reference",
+      "fresh_candidate"
+    ],
+    "max_raw_eligible_score_counts_and_IoU_exactly_reproduced": true,
+    "raw_array_sha256": "f754aa0ae1c0108bf7ddb410b01e065150e971f732d5c89745cbf521c04ebc53",
+    "source_array_only": true,
+    "no_historical_main_QFL_dense_claim": true,
+    "limit": "An early-stage failure label describes the gate order; a top-300 exclusion can also have no candidate above the score cutoff. The added raw-eligible score fields expose that distinction."
+  },
+  "post_audit_reproducibility_update": {
+    "previous_full_review_script_sha256": "e168cba7223c9e596be35157e19d219a467733845189122b5c53cf61871261ae",
+    "final_script_sha256": "3f3e5eb9a040ceb1a62e23236dfc4859590e9acd658b95bd0826e4962dcb5617",
+    "scope": "Inspected only feedback-file fallback/default/same-file-copy delta; all prior substantive checks stand.",
+    "default_feedback_root": "docs/thesis/evidence/annotation-inclusion-r102",
+    "fallback": "Original upload basename if present, otherwise archived user-marked-image-RID.jpg.",
+    "content_hash_check_still_precedes_copy": true,
+    "same_resolved_path_skips_copy": true,
+    "root_default_route_driver_run_passed": true,
+    "regenerated_summary_matches_final_script": true,
+    "archived_marked_image_checks": [
+      {
+        "reference": "new_000010/R030",
+        "archive_path": "docs/thesis/evidence/annotation-inclusion-r102/user-marked-new_000010-R030.jpg",
+        "sha256": "b1924f151d14e835cd5e7c83e8864246f0ca6ecd6ce41ee523058a0b21a33069",
+        "expected_sha256_verified": true
+      },
+      {
+        "reference": "new_000011/R059",
+        "archive_path": "docs/thesis/evidence/annotation-inclusion-r102/user-marked-new_000011-R059.jpg",
+        "sha256": "c25ca1da8057bddd5f999b77974ee7a4e9b9f53c2ba9e00d458141d5ca2c5976",
+        "expected_sha256_verified": true
+      },
+      {
+        "reference": "new_000056/R015",
+        "archive_path": "docs/thesis/evidence/annotation-inclusion-r102/user-marked-new_000056-R015.jpg",
+        "sha256": "5dda13417c2d9d91e851e0a9c43745faab90ba97e06f1878371619b792bb9767",
+        "expected_sha256_verified": true
+      }
+    ],
+    "no_analysis_logic_changed": true,
+    "broader_retesting": false
+  },
+  "final_evidence_sha256": {
+    "docs/thesis/evidence/annotation-inclusion-r102/summary.json": "f0978992324de2d34446f9a73fa6d074a6830dc4ae195ce041412398957a4eae",
+    "docs/thesis/evidence/annotation-inclusion-r102/cases.json.gz": "cdb2fac1c8f2b82a98fed575eeb1410f02d583afe01608d63bda6bbf28c03b97",
+    "docs/thesis/evidence/annotation-inclusion-r102/exclusion-scenarios.json": "3a8c893021e4f3ea7cde46cf6027178aee10b80463b7ba1155108686e487f8b9",
+    "docs/thesis/evidence/annotation-inclusion-r102/sensitivity.json": "deca672c7c1e3ae8e5e3548c43a00455d4f017823771ee3ebe3b0704e2ea766c",
+    "docs/thesis/evidence/annotation-inclusion-r102/positive-area-probe.json": "73df4048c229eac5d5413b2f4a55132a65608e453771ab85e4dc8ff3bc1ddc2d",
+    "docs/thesis/evidence/annotation-inclusion-r102/dense-stage-diagnostic.json": "67511711f96712650b464198b5020922bae2c13bae727c69868755f00e7dcdd8",
+    "docs/thesis/evidence/annotation-inclusion-r102/mark-mapping.json": "089735232fb3e0cb8ba99535d4c579f10dc3fc832c60709c44b1d1c331b25acb",
+    "data/reviews/fronts-2026-12-01-r102/manifest.json": "d3d5c1b57cda17f6d39564c2d86daef6c8432f1bfd7e8d093c4813294a093d00",
+    "docs/thesis/evidence/annotation-inclusion-r102/user-marked-new_000010-R030.jpg": "b1924f151d14e835cd5e7c83e8864246f0ca6ecd6ce41ee523058a0b21a33069",
+    "docs/thesis/evidence/annotation-inclusion-r102/user-marked-new_000011-R059.jpg": "c25ca1da8057bddd5f999b77974ee7a4e9b9f53c2ba9e00d458141d5ca2c5976",
+    "docs/thesis/evidence/annotation-inclusion-r102/user-marked-new_000056-R015.jpg": "5dda13417c2d9d91e851e0a9c43745faab90ba97e06f1878371619b792bb9767"
+  }
+}

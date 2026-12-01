@@ -2,6 +2,12 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+## Completed boundary and inclusion replay
+
+The [R102 review](research-inclusion-r102.md) applies three marked x-boundary corrections while retaining all 658 development fronts and 583 complete pairs. It reproduces all eight R101 output measurements, then compares R102 with unchanged predictions. Main QFL remains 20 misses / 1 duplicate / 26 other extras. The supplied benchmark changes to 38 / 5 / 56, with its additional lost match preserved in the evidence.
+
+All 16 subsets of the four resolved deletion requests have been evaluated as counterfactuals. Removing all four changes main QFL to 17 / 1 / 27 on 654 fronts, but all 654 common retained identities have exactly the same outcomes. No deletion is adopted. The [evidence](evidence/annotation-inclusion-r102/) also records a 72-replay boundary sensitivity check, saved dense-array inspection for the two fresh one-to-one models and a separate positive-area output probe. These completed analyses require no GPU training notebook or rerun of PR175.
+
 ## Current report method and diagnostic
 
 The R100 [report](report.md) retains QFL with the existing one-to-one head and post-clipping NMS at IoU 0.50 as its main detection candidate. All main-table rows use the corrected 658-front reference on the same 20 photographs. The [saved-recipe comparison](evidence/main-recipes-r97/README.md) gives 37 misses / 5 duplicate extras / 55 other extras for the supplied model, 21 / 5 / 45 for the earlier adapted detector, and 21 / 1 / 27 for historical QFL one-to-one. The latter reduces the supplied-model errors by 43.2% (37 to 21), 80.0% (5 to 1) and 50.9% (55 to 27). It gains 4 fronts and loses 4 against the adapted detector despite matching its aggregate miss count.

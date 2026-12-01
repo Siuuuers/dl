@@ -2,6 +2,14 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+## R102 boundary and inclusion review
+
+The latest [review and experiment note](research-inclusion-r102.md), [visual-review evidence](evidence/annotation-inclusion-r102/) and [R102 reference](../../data/reviews/fronts-2026-12-01-r102/manifest.json) apply three further user-marked x-boundaries. The population stays at 658 fronts, 1224 known corners and 583 complete-corner fronts. No rows are deleted. Three queried top-edge fragments remain identifiable, while image-10 R034 is retained pending adjudication and R036 remains an unresolved identifier.
+
+The unchanged main QFL outputs retain **20 misses / 1 duplicate / 26 other extras** under R102. The supplied benchmark changes from R101's **37 / 5 / 55** to **38 / 5 / 56** because its unchanged image-56 box no longer overlaps the corrected front sufficiently. All other saved output sets retain their R101 counts and assignments. All 72 discrete boundary-sensitivity replays preserve the nominal R102 detection outcome.
+
+The completed 16-subset deletion diagnostic shows why exclusion must be justified physically. Removing all four resolved requested rows would give main QFL **17 / 1 / 27 on 654 fronts**, without recovering any retained front. Exact outcomes on the common 654 identities stay fixed in every scenario and all eight output sets. A separate positive-area probe removes invalid zero-height outputs only. Neither diagnostic changes default labels or application outputs. The source-bound Word manuscript below remains the R100 edition with its R73 benchmark.
+
 ## R101 annotation-review addendum
 
 Start with the [R101 review and research note](research-annotation-targets-r101.md), [review evidence and PDF record](evidence/annotation-review-r101/) and [amended-reference manifest](../../data/reviews/fronts-2026-12-01-r101/manifest.json). Four human-marked rows in 3 images change. R101 retains the same 658 fronts on 20 development photographs, with 1224 known corners and 583 complete-corner fronts. All 8 saved output sets first reproduce their old R73 results exactly, then receive a separate reference-only rescore with no new model forwards or training updates.
@@ -60,6 +68,8 @@ The [targeted cached suppression probe](research-suppression-probe-r99.md) also 
 
 | Entry | Purpose |
 | --- | --- |
+| [R102 inclusion review](research-inclusion-r102.md) | Three boundary corrections, physical inclusion decisions, 16 exclusion subsets and output validity |
+| [R102 evidence](evidence/annotation-inclusion-r102/) | Compact visual review, exact retained identities, stage queries and sensitivity |
 | [R101 annotation review](research-annotation-targets-r101.md) | Human-marked amendments, eight-output replay, sensitivity and residual review priorities |
 | [R101 review evidence](evidence/annotation-review-r101/) | PDF coverage, original-pixel records, fixed-output results and coordinate checks |
 | [R101 reference](../../data/reviews/fronts-2026-12-01-r101/manifest.json) | Four amended rows with old/new coordinates and hashes, separate from R73 |
