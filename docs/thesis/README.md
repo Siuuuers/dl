@@ -2,9 +2,15 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+## R103 initialization and image-context investigation
+
+The [completed investigation](research-initialization-context-r103.md) distinguishes a fresh optimizer run, generic pretraining and random initialization. Repository metadata declare that the supplied epoch-173 cassette model already inherited official COCO pose weights. Recent paired experiments independently restart from that cassette model. The [prospective comparison](evidence/initialization-context-r103/initialization-comparison-protocol.md) proposes supplied-versus-generic initialization on the same reviewed 142-photo cohort, with no new training result or validated runner claimed.
+
+The executed [target-padding probe](evidence/initialization-context-r103/padding-summary.json) reproduces all eight R102 results and pads all 75 partial references hypothetically. Main QFL changes from 20/1/26 to 19/1/25 with 5 pixels and 48/0/55 with 10 pixels, while every prediction is unchanged. The 5-pixel case gains 4 matches and loses 3. These are changes to the evaluation target, not improved recognition. Keep the visible-front definition and full-image inference. The user withdrew R036 as a typo, without substituting any other row.
+
 ## R102 boundary and inclusion review
 
-The latest [review and experiment note](research-inclusion-r102.md), [visual-review evidence](evidence/annotation-inclusion-r102/) and [R102 reference](../../data/reviews/fronts-2026-12-01-r102/manifest.json) apply three further user-marked x-boundaries. The population stays at 658 fronts, 1224 known corners and 583 complete-corner fronts. No rows are deleted. Three queried top-edge fragments remain identifiable, while image-10 R034 is retained pending adjudication and R036 remains an unresolved identifier.
+The [review and experiment note](research-inclusion-r102.md), [visual-review evidence](evidence/annotation-inclusion-r102/) and [R102 reference](../../data/reviews/fronts-2026-12-01-r102/manifest.json) apply three further user-marked x-boundaries. The population stays at 658 fronts, 1224 known corners and 583 complete-corner fronts. No rows are deleted. Three queried top-edge fragments remain identifiable, while image-10 R034 is retained pending adjudication. R036 was subsequently withdrawn as a typo in R103.
 
 The unchanged main QFL outputs retain **20 misses / 1 duplicate / 26 other extras** under R102. The supplied benchmark changes from R101's **37 / 5 / 55** to **38 / 5 / 56** because its unchanged image-56 box no longer overlaps the corrected front sufficiently. All other saved output sets retain their R101 counts and assignments. All 72 discrete boundary-sensitivity replays preserve the nominal R102 detection outcome.
 

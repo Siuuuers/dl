@@ -2,6 +2,12 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+## Completed initialization audit and target-padding probe
+
+The [R103 investigation](research-initialization-context-r103.md) verifies current training lineage and completes 24 full-dataset saved-output evaluations: eight output sets with 0, 5 and 10 pixels of hypothetical padding on all 75 partial references. Main QFL gives 20/1/26, 19/1/25 and 48/0/55, respectively, with all 658 fronts retained. Predictions and weights never change. No padded labels are adopted. This measures target-definition sensitivity, not learning.
+
+The [recorded-curve audit](evidence/initialization-context-r103/recorded-training-curves.json) verifies both PR175 training CSVs and establishes that their native validation labels are the original supplied664 set. They are not R102 recognition curves. The [next initialization protocol](evidence/initialization-context-r103/initialization-comparison-protocol.md) remains prospective: compare supplied cassette initialization against the verified original generic COCO initializer under the same final architecture and reviewed 142-photo cohort. Numerical schedule declaration and actual model-construction/update preflight are still required before a runnable experiment. No new GPU training has been launched, and the prior R98 notebook needs no rerun.
+
 ## Completed boundary and inclusion replay
 
 The [R102 review](research-inclusion-r102.md) applies three marked x-boundary corrections while retaining all 658 development fronts and 583 complete pairs. It reproduces all eight R101 output measurements, then compares R102 with unchanged predictions. Main QFL remains 20 misses / 1 duplicate / 26 other extras. The supplied benchmark changes to 38 / 5 / 56, with its additional lost match preserved in the evidence.

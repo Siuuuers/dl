@@ -1,0 +1,451 @@
+{
+  "schema": "context-padding-probe-audit-r103-v1",
+  "audit_utc": "2026-12-01T07:59:12.696574+00:00",
+  "status": "pass",
+  "material_errors": [],
+  "scope": "Independent scalar geometry and greedy saved-output matching; data-only loader reused, no inference/training or full pipeline rerun.",
+  "auditor_script_path": "docs/thesis/evidence/initialization-context-r103/verify_probe.py",
+  "auditor_script_sha256": "1cd07748f30314f42de0526b49ef05df0c6237ae2b760b2d90dba91770f4f15c",
+  "reproduction_command": "python docs/thesis/evidence/initialization-context-r103/verify_probe.py --return-root /path/to/pr175-return --image-root /path/to/original-images",
+  "bindings": [
+    {
+      "path": "scripts/probe_label_context_r103.py",
+      "sha256": "8d7017b888432e129e007477c1da6d873b7c7c934a4bb8baaa510cde8139e92b"
+    },
+    {
+      "path": "scripts/review_annotations_r101.py",
+      "sha256": "19a4b17e84049fca004199d625044f974f901f06e214be255c129c6243003b71"
+    },
+    {
+      "path": "scripts/review_inclusion_r102.py",
+      "sha256": "3f3e5eb9a040ceb1a62e23236dfc4859590e9acd658b95bd0826e4962dcb5617"
+    },
+    {
+      "path": "scripts/pose_scoring.py",
+      "sha256": "04e5cdbef26df978707d0b6e4b82f05471b6012845f7986b9c05c71644ec0018"
+    },
+    {
+      "path": "scripts/run_corner_average_r58.py",
+      "sha256": "286232cf490f950b367068ea52b43078970ab27bb016169cb99159dab2fdbd88"
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "72ae8365d5abf0b45b75d400a2e6d22119c0e31b54ee33035feb8edc1f967926"
+    },
+    {
+      "path": "data/reviews/fronts-2026-12-01-r102/manifest.json",
+      "sha256": "d3d5c1b57cda17f6d39564c2d86daef6c8432f1bfd7e8d093c4813294a093d00"
+    },
+    {
+      "path": "docs/thesis/evidence/initialization-context-r103/padding-summary.json",
+      "sha256": "17b06da7e1edbffca3d0793e8aa6131b79315f21bd66eca9cad6a593dd10f32d"
+    },
+    {
+      "path": "docs/thesis/evidence/initialization-context-r103/padding-geometry.json",
+      "sha256": "fabf14d4fa7d6a49bf53a4939df768ed14eff231726c821d96b11e6d30c385f9"
+    },
+    {
+      "path": "docs/thesis/evidence/initialization-context-r103/recorded-training-curves.json",
+      "sha256": "b9021ae4c8abef564a1b7d772266809098f69d41c6331f1a8a268482c7ff8fd4"
+    },
+    {
+      "path": "docs/thesis/evidence/initialization-context-r103/target-context-example.png",
+      "sha256": "690d35b9ba8fec0674d35eaea8b4b4cc5417dac6abe662a0b688bc28cfe8c84e"
+    }
+  ],
+  "reference": {
+    "images": 20,
+    "fronts": 658,
+    "partial_fronts": 75,
+    "known_corners": 1224,
+    "complete_pairs": 583,
+    "short_side_at_most_16px_partial_fronts": 11,
+    "label_hashes_unchanged_during_audit": true,
+    "class_keypoint_fields_and_complete_boxes_unchanged_in_all_variants": true
+  },
+  "geometry_checks": [
+    {
+      "padding_px": 0,
+      "rows_independently_recomputed": 75,
+      "all_rows_and_aggregates_match": true
+    },
+    {
+      "padding_px": 5,
+      "rows_independently_recomputed": 75,
+      "all_rows_and_aggregates_match": true
+    },
+    {
+      "padding_px": 10,
+      "rows_independently_recomputed": 75,
+      "all_rows_and_aggregates_match": true
+    }
+  ],
+  "edge_examples": [
+    {
+      "reference": "new_000053/R022",
+      "boxes": [
+        [
+          639.00000704,
+          -3.5999999999786203e-06,
+          686.0,
+          9.9999972
+        ],
+        [
+          634.00000704,
+          0,
+          691.0,
+          14.9999972
+        ],
+        [
+          629.00000704,
+          0,
+          696.0,
+          19.9999972
+        ]
+      ],
+      "oracle_iou": [
+        0.999999640000029,
+        0.5497075365876579,
+        0.3507462038694523
+      ],
+      "verified": true
+    },
+    {
+      "reference": "new_000010/R034",
+      "boxes": [
+        [
+          316.5845056,
+          711.4804992,
+          458.7450048,
+          720.0
+        ],
+        [
+          311.5845056,
+          706.4804992,
+          463.7450048,
+          720
+        ],
+        [
+          306.5845056,
+          701.4804992,
+          468.7450048,
+          720
+        ]
+      ],
+      "oracle_iou": [
+        1.0,
+        0.5887494408045699,
+        0.4032911941469233
+      ],
+      "verified": true
+    },
+    {
+      "reference": "new_000008/R034",
+      "boxes": [
+        [
+          1214.0,
+          453.00000000023994,
+          1280.0,
+          487.00000000008
+        ],
+        [
+          1209.0,
+          448.00000000023994,
+          1280,
+          492.00000000008
+        ],
+        [
+          1204.0,
+          443.00000000023994,
+          1280,
+          497.00000000008
+        ]
+      ],
+      "oracle_iou": [
+        1.0,
+        0.7183098591541615,
+        0.5467836257300414
+      ],
+      "verified": true
+    },
+    {
+      "reference": "new_000011/R059",
+      "boxes": [
+        [
+          786.0,
+          447.0000001199999,
+          810.0,
+          470.99999988
+        ],
+        [
+          781.0,
+          442.0000001199999,
+          815.0,
+          475.99999988
+        ],
+        [
+          776.0,
+          437.0000001199999,
+          820.0,
+          480.99999988
+        ]
+      ],
+      "oracle_iou": [
+        1.0,
+        0.4982698947282726,
+        0.2975206598046587
+      ],
+      "verified": true
+    }
+  ],
+  "independent_saved_output_evaluations": [
+    {
+      "padding_px": 0,
+      "model": "supplied",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "adapted",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "adapted_average",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "main_qfl",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "fresh_reference",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "fresh_reference_many",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "fresh_candidate",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 0,
+      "model": "fresh_candidate_many",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "supplied",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "adapted",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "adapted_average",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "main_qfl",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "fresh_reference",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "fresh_reference_many",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "fresh_candidate",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 5,
+      "model": "fresh_candidate_many",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "supplied",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "adapted",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "adapted_average",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "main_qfl",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "fresh_reference",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "fresh_reference_many",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "fresh_candidate",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    },
+    {
+      "padding_px": 10,
+      "model": "fresh_candidate_many",
+      "all_count_fields_match": true,
+      "all_transition_ledgers_match": true,
+      "retained_reference_rows": 658,
+      "complete_front_state_changes": 0
+    }
+  ],
+  "prediction_record_sha256": {
+    "supplied": "90b1b85ad4ae58c7915a47fcce9506c013d2a3c6306cfb304ed115aca9b6954a",
+    "adapted": "ab1f5dbb29558c1c5c72b3ef4a2b5cfa302a070405b1f25905dd0ad9208dfe0b",
+    "adapted_average": "ec6b9e5ab73add107c66ac33928c190aff6b72105dd302da20ad919dafa440ab",
+    "main_qfl": "862762b7c1c031042c38d0d80afa75b9ca8556c510aa69624517212ed3cb328a",
+    "fresh_reference": "d5ba78a3e75d05381f6d0ff83dba55fe700eb11241769d66b980b64505b8b32f",
+    "fresh_reference_many": "04a8e4fc0f159e2a9cfd7884035569b24640477270c1f177252e47ef16f96882",
+    "fresh_candidate": "9ed20dbddfaf4c463f31a73e1ef38dc2e195a59f76647201a8ba78370016fd47",
+    "fresh_candidate_many": "80f85b4bbfa72225346ec1753b14b3aefa8810ac44028a93395f52be85220fd1"
+  },
+  "curve_checks": [
+    {
+      "role": "candidate",
+      "source_csv_rows_and_summaries_match": true,
+      "native_validation_images_and_label_hashes_match_original_supplied664": true,
+      "epochs": 30,
+      "optimizer_steps": 80,
+      "batches": 1080,
+      "image_presentations": 4260
+    },
+    {
+      "role": "reference",
+      "source_csv_rows_and_summaries_match": true,
+      "native_validation_images_and_label_hashes_match_original_supplied664": true,
+      "epochs": 30,
+      "optimizer_steps": 80,
+      "batches": 1080,
+      "image_presentations": 4260
+    }
+  ],
+  "figure_visual_review": {
+    "viewed_actual_image": true,
+    "reviewed_artifact_sha256": "690d35b9ba8fec0674d35eaea8b4b4cc5417dac6abe662a0b688bc28cfe8c84e",
+    "current_artifact_matches_reviewed_sha256": true,
+    "legible": true,
+    "source_original_hash_verified": true,
+    "exact_coordinate_overlay_source_verified": true,
+    "issues": []
+  },
+  "interpretation_checks": {
+    "padding_is_reference_change_only": true,
+    "all658_retained_for_matching": true,
+    "neighbour_boxes_are_original_unpadded_references": true,
+    "added_area_is_not_material_fraction": true,
+    "native_training_curves_are_supplied664_not_r102": true,
+    "curves_do_not_prove_convergence_overfitting_or_benefit_of_longer_training": true
+  },
+  "limits": [
+    "The data-only source loader is shared with the reviewed pipeline; the geometry, matcher and transition arithmetic were independently implemented.",
+    "Tiny pre-existing serialization excursions at frame boundaries are preserved in the zero-margin evaluation and clipped for geometric area descriptors; this is not a physical annotation correction.",
+    "The saved output provenance is checked by hashes; model checkpoint weights were not loaded or retrained.",
+    "No model benefit is established by altered-reference counts."
+  ],
+  "new_model_forwards": 0,
+  "new_training_updates": 0,
+  "official_label_changes": 0
+}
