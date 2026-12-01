@@ -2,6 +2,10 @@
 
 1 December 2026, Asia/Hong_Kong.
 
+## R101 addendum: 1 December 2026
+
+Subsequent user-marked boundary review identifies a narrower visible front for `new_000010/R032`. The interpretation below that its old wide rectangle encloses disconnected visible material of the same cassette is withdrawn. The original R73-reference measurements remain frozen historical results; they do not establish that physical ownership. In particular, the old width, geometry-neighbour count and description of anchor 10648 as a fragment-only extent error must be read as dependent on that old reference. The [R101 annotation review](research-annotation-targets-r101.md) records the correction, its provenance and a separate replay of unchanged predictions. The general rule that a box may span an occluder between genuinely visible pieces remains valid, but R032 should no longer be used as evidence of that case.
+
 ## Decision and scope
 
 The useful next distinction is between **visible cassette evidence, predicted box extent, and output score**. Small boxes contribute to the errors, but they do not explain all misses. A large box can enclose a gripper and disconnected visible fragments, while a complete-corner front can have an accurate low-scoring prediction. Those are different problems and should not receive the same proposed remedy.
