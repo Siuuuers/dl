@@ -1,5 +1,7 @@
 # Actual optimizer updates and partial-front classification
 
+**Status update, 1 December 2026 (R100):** the full-resolution resource trial, both 30-epoch arms and evaluation completed in [PR #175](https://github.com/Siuuuers/dl/pull/175). Read the [audited return and interpretation](research-r98-return-r100.md) for the completed findings. The notebook is now optional reproduction. The preparation record below is preserved unchanged.
+
 ## Question and scope
 
 The preceding paired result reduced duplicates and other extras but increased missed fronts from 21 to 28 at the fixed score gate. The frozen diagnostic then found adverse directions for some individual foreground logits even while aggregate foreground descent remained favourable. Those are different observations. The frozen result did not include accumulated gradients, native clipping, AdamW history or an actual parameter update. See [the returned-run audit](research-r95-return-r97.md) and [the frozen diagnostic](research-foreground-background-r97.md).

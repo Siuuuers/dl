@@ -1,5 +1,7 @@
 # Native optimizer observation evidence
 
+**Status update, 1 December 2026 (R100):** the full-resolution resource trial, both 30-epoch arms and evaluation completed in [PR #175](https://github.com/Siuuuers/dl/pull/175). The [independent return evidence](../optimizer-return-r100/README.md) records the completed audit. The notebook is now optional reproduction. The preparation record below is preserved unchanged.
+
 This follow-up prepares a fresh instrumented repeat of the fixed QFL/background pair. It measures the actual accumulated AdamW step and a bounded classifier-only score change at fixed detached features. It introduces no new loss treatment or model promotion.
 
 `protocol.json` prespecifies capture updates 5, 40 and 80, the annotation-only target rule and native accumulation behavior. The original R95 experiment, source pins and returned scientific records remain intact.

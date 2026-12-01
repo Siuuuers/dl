@@ -1,0 +1,173 @@
+{
+  "schema": "failure-properties-r100-independent-review-v1",
+  "reviewed_at_utc": "2026-12-01T03:24:31.352561+00:00",
+  "reviewer": "Independent AI agent: literature_r100",
+  "status": "passed_with_stated_scope_limits",
+  "reviewed_sha256": {
+    "scripts/profile_returned_failures_r100.py": "437c9dea4b7e00532c6e21fbfaad7189c96e972db6af4e5a4c9a221a67550b5c",
+    "docs/thesis/research-failure-properties-r100.md": "ca679a2cdd8b475e95a705d8058691a6a8b8c50836afc90363505c609767baa4",
+    "docs/thesis/evidence/visual-profile-r100/README.md": "ec72d9aab564c471c31850d11a884dcd17be10ba7bb85f207137f8d2577c5511",
+    "docs/thesis/evidence/visual-profile-r100/summary.json": "b8af77143eff5fb62ef545bfed44a013b512970293bca900f8be9166729711e0",
+    "docs/thesis/evidence/visual-profile-r100/cases.json.gz": "9fa4e1c48dfdc7746d6d00b3e8f6e6c0f9d1c82a4a46e79037478539c3761b8f",
+    "docs/thesis/evidence/visual-profile-r100/visual-review.md": "0e82d4f4b343cc2c7fe40ee6870acedfae90cfdea434de5ab7c637a5ff2ce276",
+    "docs/thesis/evidence/visual-profile-r100/visual-review-receipt.json": "0676ba6d4c7a4ef34a8f64b8a08b5f99b6ec3a9dff937c4222ae10b9261f73e1",
+    "docs/thesis/evidence/failure-profile-r100/summary.json": "645ac587a3b8df51894b71a6f622c229b10ccf940c5e2e20dd991fbaa04815d0",
+    "docs/thesis/evidence/optimizer-return-r100/observed-update-directions.json": "eed5fdd1a760eb3015a23d522bf1eddef109bf7243758dd4c42cf8fd8a096ce5"
+  },
+  "scope": {
+    "review": "Independent cached-output scalar replay, producer-code review, prose/evidence consistency, prior-work audit and primary-paper attribution.",
+    "independence": "Separate scalar IoU, normalized-label parser, greedy suppression and score-ordered matching code; producer script was inspected but not executed by this reviewer.",
+    "model_forwards": 0,
+    "training_updates": 0,
+    "annotation_changes": 0,
+    "not_claimed": [
+      "Independent capture validation",
+      "Blind physical image annotation",
+      "Independent photometric pixel remeasurement",
+      "Training or optimizer-state replay"
+    ],
+    "physical_image_interpretation": "Delegated to the visual-review agent; reviewed its written observations and receipt for consistency. See visual-review-receipt.json for viewed-image coverage.",
+    "optimizer_scope": "Quoted direction totals checked against observed-update-directions.json; raw optimizer arithmetic belongs to the separate return audit."
+  },
+  "cached_scalar_checks": {
+    "image_model_comparisons": 40,
+    "front_records": 1316,
+    "unique_role_reference_records": 1316,
+    "score_gate": "Exact selected-anchor equality with the saved top-300 pool filtered at score > 0.25; no score exactly 0.25 and no adjacent native score ties were present.",
+    "coordinate_contract": "Decoded xyxy; subtract 8 pixels from y coordinates before clipping to 1280 by 720. Raw-to-native mapping and length guards inspected.",
+    "baseline_suppression": "Independent scalar IoU > 0.50 greedy suppression reproduces all final anchor identities and prediction records in 40 comparisons.",
+    "final_matching": "Score-ordered one-to-one matching uses IoU >= 0.50; independently implemented for oracle and positive-area checks.",
+    "baseline_counts": {
+      "reference": {
+        "fn": 24,
+        "duplicate_fp": 1,
+        "other_fp": 27
+      },
+      "candidate": {
+        "fn": 29,
+        "duplicate_fp": 0,
+        "other_fp": 23
+      }
+    },
+    "reference_miss_stages": {
+      "score": 19,
+      "outside_top300": 2,
+      "geometry": 2,
+      "suppression": 1
+    },
+    "candidate_miss_stages": {
+      "score": 24,
+      "outside_top300": 2,
+      "geometry": 2,
+      "suppression": 1
+    },
+    "candidate_transition": "Five lost fronts, zero gained; all five have shorter reference side above 16 pixels.",
+    "outside_top300_limit": "Both outside-cap cases have eligible dense scores below 0.00023 in both arms; a cap-only change cannot pass the unchanged 0.25 gate.",
+    "oracle": {
+      "check": "Independently reproduced maximum-reference-IoU NMS order with original scores retained for final matching.",
+      "reference": {
+        "fn": 23,
+        "duplicate_fp": 2,
+        "other_fp": 27
+      },
+      "candidate": {
+        "fn": 28,
+        "duplicate_fp": 0,
+        "other_fp": 23
+      },
+      "gained_in_each_arm": [
+        "new_000009/R056"
+      ],
+      "lost_in_each_arm": [],
+      "limit": "Annotation-informed diagnostic, not deployable and not a maximum-recall bound; reference incurs one additional duplicate."
+    },
+    "nonpositive_area": {
+      "independent_comparisons": 40,
+      "reference": {
+        "fn": 24,
+        "duplicate_fp": 1,
+        "other_fp": 26
+      },
+      "candidate": {
+        "fn": 29,
+        "duplicate_fp": 0,
+        "other_fp": 23
+      },
+      "only_removed": {
+        "role": "reference",
+        "image": "new_000010",
+        "anchor": 14606,
+        "bbox_xyxy": [
+          324.9268798828125,
+          720.0,
+          438.47137451171875,
+          720.0
+        ]
+      },
+      "matched_reference_anchor_identities_preserved": true,
+      "limit": "Explicit alternative output-validity contract; original benchmark is unchanged. Retained matched records imply unchanged associated corner coordinates."
+    }
+  },
+  "prose_and_method_review": {
+    "numeric_consistency": "Historical/fresh partial recall, size strata, median areas, other-extra width ratios, geometric-neighbour counts and training inventory match companion evidence summaries.",
+    "training_denominator": "142 training photographs include 129 with fronts and 13 empty; 3999 fronts include 602 partial fronts across 93 photographs.",
+    "photometric_limits": "New floor/ceil rectangular ROI, mean/std, 8-pixel label-excluded ring and Sobel descriptors differ from R78. Encoded RGB is not calibrated luminance; ROI/ring content and gradient are not physical visibility, occlusion fraction or blur measurements.",
+    "descriptive_controls": "Controls can be reused and geometrically distant; pooled differences do not establish causation or independent paired observations.",
+    "case_selection_limits": "Repeated development-set use, result-visible qualitative review, shared photographs/sessions and reference uncertainty are stated.",
+    "prior_work": "R78 already profiled all 658 references and within-photo brightness patterns; horizontal overextension, scale/crop/intensity studies and their adverse trade-offs are acknowledged. Current contribution joins checkpoint-specific stages, training coverage and physical scene interpretation.",
+    "resolved_editorial_points": [
+      "Changed repeat two probes to perform two probes; the ordering probe is separately identified as a repeat mechanism check.",
+      "Independent captures are reserved for later generalization assessment when available, not required before a controlled development-set experiment.",
+      "Training denominator now explicitly identifies the 13 empty photographs within the 142-photograph set."
+    ],
+    "blocking_findings": []
+  },
+  "primary_sources_verified": [
+    {
+      "title": "Diagnosing Error in Object Detectors",
+      "authors": "D. Hoiem, Y. Chodpathumwan, Q. Dai",
+      "year": 2012,
+      "url": "https://dhoiem.web.engr.illinois.edu/publications/eccv2012_detanalysis_derek.pdf",
+      "attribution": "Size, aspect ratio, occlusion, truncation and visible-part diagnostics; benchmark-specific effects do not transfer."
+    },
+    {
+      "title": "TIDE: A General Toolbox for Identifying Object Detection Errors",
+      "authors": "D. Bolya, S. Foley, J. Hays, J. Hoffman",
+      "year": 2020,
+      "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480562.pdf",
+      "attribution": "Error decomposition and oracle correction; present fixed-count stage analysis is not full TIDE AP decomposition."
+    },
+    {
+      "title": "An Analysis of Scale Invariance in Object Detection - SNIP",
+      "authors": "B. Singh, L. S. Davis",
+      "year": 2018,
+      "url": "https://arxiv.org/pdf/1711.08189",
+      "attribution": "Detector scale sensitivity; resizing supplies no additional camera observation and is not shown to improve this project."
+    },
+    {
+      "title": "Acquisition of Localization Confidence for Accurate Object Detection",
+      "authors": "B. Jiang, R. Luo, J. Mao, T. Xiao, Y. Jiang",
+      "year": 2018,
+      "url": "https://www.ecva.net/papers/eccv_2018/papers_ECCV/papers/Borui_Jiang_Acquisition_of_Localization_ECCV_2018_paper.pdf",
+      "attribution": "Score/localization mismatch can affect NMS; does not establish success of a new quality head here."
+    },
+    {
+      "title": "A Normalized Gaussian Wasserstein Distance for Tiny Object Detection",
+      "authors": "J. Wang, C. Xu, W. Yang, L. Yu",
+      "version": "arXiv:2110.13389v2, 14 June 2022",
+      "url": "https://arxiv.org/pdf/2110.13389",
+      "attribution": "Tiny-box overlap sensitivity; assignment explanations from the aerial-detector setting cannot be assumed for these already assigned positives."
+    }
+  ],
+  "prior_work_reviewed": [
+    "scripts/analyze_size_brightness_r78.py",
+    "docs/thesis/evidence/size-brightness-r78/findings.md",
+    "docs/thesis/r53-results.md",
+    "docs/thesis/research-crop-context-r71.md",
+    "docs/thesis/research-targeted-crop-r72.md",
+    "docs/thesis/evidence/boundary-context-r73/README.md",
+    "docs/thesis/intensity-probe-r78.md",
+    "docs/thesis/research-local-enhancement-r81.md"
+  ],
+  "remaining_limits": "This review checks arithmetic, implementation contracts, literature attribution and bounded interpretation. It does not establish physical causation, unbiased population effects, independent-session generalization or that any proposed new objective would improve recognition."
+}
