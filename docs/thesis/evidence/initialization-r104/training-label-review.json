@@ -1,0 +1,554 @@
+{
+  "schema": "bounded-training-label-review-r104-v1",
+  "date": "2026-12-01",
+  "timezone": "Asia/Hong_Kong",
+  "repository_parent": "b47a1075f0f1c00af8e9e13c4a0e1bf38f7f8537",
+  "status": "completed_bounded_agent_review_no_label_amendments",
+  "staging_sha256": "e99320d759cebea32d7be25b5efe07fb3b4c9b91012dbbec72cc10272d00f959",
+  "training_cohort": {
+    "photographs": 142,
+    "fronts": 3999,
+    "known_corner_counts": {
+      "0": 137,
+      "1": 465,
+      "2": 3397
+    },
+    "partial_fronts": 602,
+    "complete_fronts": 3397
+  },
+  "review_scope": {
+    "selected_rows": 10,
+    "selected_photographs": 6,
+    "geometry_selected_partial_rows": 4,
+    "nearest_complete_corner_controls": 4,
+    "hash_ordered_unflagged_complete_rows": 2,
+    "full_photos_viewed_for_context": 6,
+    "exhaustive_photo_reannotation": false,
+    "supplementary_five_photos_visually_reviewed": false,
+    "development_photos_used_as_training": false,
+    "model_predictions_used": false,
+    "blinded_human_review": false
+  },
+  "review_sequence": {
+    "selection": "Fixed from actual training-label geometry before opening source pictures. No model scores or outcomes used.",
+    "original_pixels": "Six full originals and ten raw crops inspected before current-label overlay generation.",
+    "raw_observations_recorded_utc": "2026-12-01T09:00:15.484341+00:00",
+    "overlays": "Current training boxes/known points compared only after raw observations were recorded.",
+    "source_condition": "Original unfiltered PNG bytes verified against the returned staging image hashes."
+  },
+  "outcome": {
+    "rows_with_no_supported_change": 8,
+    "rows_held_for_instance_ownership_adjudication": 2,
+    "accepted_coordinate_edits": 0,
+    "accepted_availability_edits": 0,
+    "accepted_deletions": 0,
+    "accepted_additions": 0,
+    "label_files_written": 0,
+    "training_changes": 0,
+    "new_model_forwards": 0,
+    "new_training_updates": 0
+  },
+  "priority_identities": [
+    "new_000041/R009",
+    "new_000114/R007"
+  ],
+  "images": {
+    "new_000114": {
+      "path": "data/images/train/new_000114.png",
+      "sha256": "42ef4edb56e6cc801466aa4350b009d27ecd2524cf240778efbb3d865c3c2667",
+      "source_commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    },
+    "new_000023": {
+      "path": "data/images/train/new_000023.png",
+      "sha256": "3bb858735aa80fb8c07e19eb6c05c35cd601ef7a355bd5de0f9446d2625e895b",
+      "source_commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    },
+    "new_000014": {
+      "path": "data/images/train/new_000014.png",
+      "sha256": "802d6974b579395339fd733b448b570aab0d7311bea2f5f865f828fbbb2d709c",
+      "source_commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    },
+    "new_000041": {
+      "path": "data/images/train/new_000041.png",
+      "sha256": "4c0313f01daa3bd736f3acdf5b874847c6e46c05ec90dbb039b47416c7913b65",
+      "source_commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    },
+    "new_000075": {
+      "path": "data/images/train/new_000075.png",
+      "sha256": "361de6f8d0d75a25e67ff62146a3e8a75c64d476d4da537636c52a2e2294ea88",
+      "source_commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    },
+    "new_000024": {
+      "path": "data/images/train/new_000024.png",
+      "sha256": "10634fdefefb5d13027150a2734150271d82d8d2c39461e97fcea1d134ee96fd",
+      "source_commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    }
+  },
+  "rows": [
+    {
+      "image": "new_000114",
+      "reference_id": "R007",
+      "row": 7,
+      "known_corners": 0,
+      "box": [
+        590.7900032,
+        0.0,
+        768.5500032,
+        4.4300016
+      ],
+      "points": [
+        [
+          0.0,
+          0.0,
+          0
+        ],
+        [
+          0.0,
+          0.0,
+          0
+        ]
+      ],
+      "width": 177.76,
+      "height": 4.4300016,
+      "area": 787.477084416,
+      "label_sha256": "e8b4ea4b3aeb40bd7088695880f34d7663fa3b25b2ec3a88994725620a7b471a",
+      "image_sha256": "42ef4edb56e6cc801466aa4350b009d27ecd2524cf240778efbb3d865c3c2667",
+      "source": "data/images/train/new_000114.png",
+      "raw_label": "0 0.53099219 0.00307639 0.13887500 0.00615278 0.00000000 0.00000000 0 0.00000000 0.00000000 0",
+      "selection_reason": "Shortest partial box",
+      "crop_xyxy": [
+        545,
+        0,
+        814,
+        50
+      ],
+      "original_pixel_observation": "At the top frame border a very thin, weakly separated band is present above the broad front. Its rightward ownership/termination is not securely established by the crop alone. No lower corner can be confidently localized.",
+      "after_overlay_observation": "The current 177.76 by 4.43 pixel rectangle lies within the horizontal span of the broad R008 front. A separately owned top-strip boundary and its right termination are not securely established. Retain the legacy row in the initializer pair while requesting instance-level adjudication. No substitute coordinates or deletion are inferred from its tiny size.",
+      "decision": "hold_instance_ownership",
+      "accepted_change": null,
+      "human_adjudication_requested": true
+    },
+    {
+      "image": "new_000114",
+      "reference_id": "R008",
+      "row": 8,
+      "known_corners": 2,
+      "box": [
+        596.0000928000001,
+        0.0,
+        765.5699968,
+        43.99990416
+      ],
+      "points": [
+        [
+          599.0499968,
+          40.7299968,
+          2
+        ],
+        [
+          765.5699968,
+          30.69,
+          2
+        ]
+      ],
+      "width": 169.56990399999998,
+      "height": 43.99990416,
+      "area": 7461.0595244204,
+      "label_sha256": "e8b4ea4b3aeb40bd7088695880f34d7663fa3b25b2ec3a88994725620a7b471a",
+      "image_sha256": "42ef4edb56e6cc801466aa4350b009d27ecd2524cf240778efbb3d865c3c2667",
+      "source": "data/images/train/new_000114.png",
+      "raw_label": "0 0.53186331625 0.030555489 0.1324764875 0.061110978 0.46800781 0.05656944 2 0.59810156 0.04262500 2",
+      "selection_reason": "Nearest complete-corner geometric control for R007",
+      "crop_xyxy": [
+        551,
+        0,
+        811,
+        89
+      ],
+      "original_pixel_observation": "Broad white front below the top border, with slanted lower contour and rounded left/right lower junctions. Rectangle overlap with any top strip may arise from tilt, so overlap alone is not a duplicate test.",
+      "after_overlay_observation": "Current box and both lower points broadly follow the visible slanted front. Overlap with the questioned top-strip rectangle alone does not justify moving this front or deleting either row.",
+      "decision": "retain_no_supported_amendment",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000023",
+      "reference_id": "R032",
+      "row": 32,
+      "known_corners": 0,
+      "box": [
+        361.99999999999994,
+        714.8000016,
+        446.0,
+        720.0
+      ],
+      "points": [
+        [
+          0.0,
+          0.0,
+          0
+        ],
+        [
+          0.0,
+          0.0,
+          0
+        ]
+      ],
+      "width": 84.0,
+      "height": 5.1999984,
+      "area": 436.79986560000003,
+      "label_sha256": "66a6eb6d5274a70089a9b2395ce4e10035f03ef6ad79a959ca9e023ab69e9762",
+      "image_sha256": "3bb858735aa80fb8c07e19eb6c05c35cd601ef7a355bd5de0f9446d2625e895b",
+      "source": "data/images/train/new_000023.png",
+      "raw_label": "0 0.31562500 0.99638889 0.06562500 0.00722222 0.00000000 0.00000000 0 0.00000000 0.00000000 0",
+      "selection_reason": "Next shortest partial box in a different photograph",
+      "crop_xyxy": [
+        316,
+        669,
+        491,
+        720
+      ],
+      "original_pixel_observation": "At the bottom frame boundary, a narrow lighter band begins below the preceding front lower contour near y714. The left-side step supports a separate clipped front, while both actual lower corners are outside the photo or obscured.",
+      "after_overlay_observation": "A left-side step and lower band below the preceding front support a separate clipped front. Its absence of visible lower corners is consistent with 0 0 0 in both slots. Do not delete it merely because its height is about 5.2 pixels.",
+      "decision": "retain_identifiable_clipped_front",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000023",
+      "reference_id": "R009",
+      "row": 9,
+      "known_corners": 2,
+      "box": [
+        306.99999999999994,
+        482.99999997599997,
+        469.0,
+        523.000000008
+      ],
+      "points": [
+        [
+          311.0,
+          516.0000002400001,
+          2
+        ],
+        [
+          464.7799936,
+          514.5199992,
+          2
+        ]
+      ],
+      "width": 162.0,
+      "height": 40.000000032,
+      "area": 6480.000005184001,
+      "label_sha256": "66a6eb6d5274a70089a9b2395ce4e10035f03ef6ad79a959ca9e023ab69e9762",
+      "image_sha256": "3bb858735aa80fb8c07e19eb6c05c35cd601ef7a355bd5de0f9446d2625e895b",
+      "source": "data/images/train/new_000023.png",
+      "raw_label": "0 0.3031250000 0.6986111111 0.1265625000 0.0555555556 0.242968750 0.716666667 2 0.36310937 0.71461111 2",
+      "selection_reason": "Nearest complete-corner geometric control for R032",
+      "crop_xyxy": [
+        261,
+        437,
+        514,
+        569
+      ],
+      "original_pixel_observation": "Broad front above the exposed rack, with visible rounded lower junctions and dark rack immediately below. Both lower corners appear locatable.",
+      "after_overlay_observation": "The box and both lower points follow the broad visible front above rack. A few-pixel dark edge or soft contour should not be snapped automatically; this pass does not establish a defensible new nominal boundary.",
+      "decision": "retain_no_supported_amendment",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000014",
+      "reference_id": "R012",
+      "row": 12,
+      "known_corners": 1,
+      "box": [
+        445.0,
+        384.000000012,
+        612.5,
+        448.0000000199999
+      ],
+      "points": [
+        [
+          448.0,
+          436.99999996799994,
+          2
+        ],
+        [
+          0.0,
+          0.0,
+          0
+        ]
+      ],
+      "width": 167.5,
+      "height": 64.000000008,
+      "area": 10720.00000134,
+      "label_sha256": "650987741b034f6cdc2018a12e07576339ac8ffc7aed53c0bfb02a736a714274",
+      "image_sha256": "802d6974b579395339fd733b448b570aab0d7311bea2f5f865f828fbbb2d709c",
+      "source": "data/images/train/new_000014.png",
+      "raw_label": "0 0.413085937500 0.5777777778 0.130859375000 0.0888888889 0.3500000000 0.6069444444 2 0 0 0",
+      "selection_reason": "Largest-area interior partial box",
+      "crop_xyxy": [
+        400,
+        339,
+        658,
+        494
+      ],
+      "original_pixel_observation": "Front at the left column top beneath a vented receding surface. Its own upper rim has a step, left lower contour is clear, and the right-lower portion is interrupted by the gripper. A uniform gray or bright color threshold would not establish the top target border.",
+      "after_overlay_observation": "The step in the upper frontal rim supports the top extent, the left lower corner is visible, and the right lower junction is interrupted by the gripper. Preserve one known point and one unavailable point. The enclosing box can contain occluder pixels without licensing extension beyond observed material.",
+      "decision": "retain_visible_extent_and_missing_corner",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000014",
+      "reference_id": "R017",
+      "row": 17,
+      "known_corners": 2,
+      "box": [
+        623.0,
+        365.99999997599997,
+        791.0000000000001,
+        417.99999995999997
+      ],
+      "points": [
+        [
+          625.0,
+          402.999999984,
+          2
+        ],
+        [
+          787.0,
+          417.00000002400003,
+          2
+        ]
+      ],
+      "width": 168.0,
+      "height": 51.999999984000006,
+      "area": 8735.999997312001,
+      "label_sha256": "650987741b034f6cdc2018a12e07576339ac8ffc7aed53c0bfb02a736a714274",
+      "image_sha256": "802d6974b579395339fd733b448b570aab0d7311bea2f5f865f828fbbb2d709c",
+      "source": "data/images/train/new_000014.png",
+      "raw_label": "0 0.5523437500 0.5444444444 0.1312500000 0.0722222222 0.4882812500 0.5597222222 2 0.6148437500 0.5791666667 2",
+      "selection_reason": "Nearest complete-corner geometric control for R012",
+      "crop_xyxy": [
+        578,
+        320,
+        837,
+        463
+      ],
+      "original_pixel_observation": "Central front immediately above the gripper, with both lower corners visible. A slanted lower contour explains different corner y-coordinates.",
+      "after_overlay_observation": "Both points lie at visible lower side junctions along a slanted bottom contour. Different corner y-coordinates are expected here and do not warrant horizontal snapping.",
+      "decision": "retain_no_supported_amendment",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000041",
+      "reference_id": "R009",
+      "row": 9,
+      "known_corners": 0,
+      "box": [
+        618.00001152,
+        418.99998636000004,
+        780.9999654400001,
+        473.99998787999994
+      ],
+      "points": [
+        [
+          0.0,
+          0.0,
+          0
+        ],
+        [
+          0.0,
+          0.0,
+          0
+        ]
+      ],
+      "width": 162.99995392,
+      "height": 55.00000152,
+      "area": 8964.99771335993,
+      "label_sha256": "dcb82d5b26635606fd6e01de41adfe70c9419bd99ea5441252ba0bcfac3c4534",
+      "image_sha256": "4c0313f01daa3bd736f3acdf5b874847c6e46c05ec90dbb039b47416c7913b65",
+      "source": "data/images/train/new_000041.png",
+      "raw_label": "0 0.546484366 0.620138871 0.127343714 0.076388891 0.00000000 0.00000000 0 0.00000000 0.00000000 0",
+      "selection_reason": "Largest-area box with zero annotated corners",
+      "crop_xyxy": [
+        573,
+        373,
+        826,
+        519
+      ],
+      "original_pixel_observation": "The requested lower area is heavily covered by the gripper. White material above belongs to a readily visible front, but a second independent front across the selected lower region is not established from this source view. Left/right edge fragments and aperture background require an ownership judgment.",
+      "after_overlay_observation": "The current rectangle [618,419,781,474] spans a gripper-covered region and includes material near the lower edge of the separate R008 annotation. This pass does not establish a second identifiable front with its own visible extent. Prioritize adjudicating whether any independently owned cassette material supports R009. This is a candidate for instance-level correction after adjudication, not a certified false label or an adopted deletion.",
+      "decision": "hold_instance_ownership",
+      "accepted_change": null,
+      "human_adjudication_requested": true
+    },
+    {
+      "image": "new_000041",
+      "reference_id": "R008",
+      "row": 8,
+      "known_corners": 2,
+      "box": [
+        618.0,
+        386.2000008,
+        786.0000000000001,
+        433.5400008
+      ],
+      "points": [
+        [
+          620.0,
+          418.9999968,
+          2
+        ],
+        [
+          784.8499968,
+          433.5400008,
+          2
+        ]
+      ],
+      "width": 168.0,
+      "height": 47.34,
+      "area": 7953.120000000001,
+      "label_sha256": "dcb82d5b26635606fd6e01de41adfe70c9419bd99ea5441252ba0bcfac3c4534",
+      "image_sha256": "4c0313f01daa3bd736f3acdf5b874847c6e46c05ec90dbb039b47416c7913b65",
+      "source": "data/images/train/new_000041.png",
+      "raw_label": "0 0.54843750 0.56926389 0.13125000 0.06575000 0.48437500 0.58194444 2 0.61316406 0.60213889 2",
+      "selection_reason": "Nearest complete-corner geometric control for R009",
+      "crop_xyxy": [
+        573,
+        341,
+        832,
+        479
+      ],
+      "original_pixel_observation": "The lowest readily visible central white front has a slanted lower contour above the gripper and visible lower corners. Distinguish this material from the proposed lower heavily occluded region.",
+      "after_overlay_observation": "The visible central front and two lower junctions support this row. Its material must not be counted again as evidence for R009 solely because the rectangular regions overlap.",
+      "decision": "retain_no_supported_amendment",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000075",
+      "reference_id": "R008",
+      "row": 8,
+      "known_corners": 2,
+      "box": [
+        638.0,
+        273.00000024,
+        762.9200000000001,
+        304.99999992000005
+      ],
+      "points": [
+        [
+          641.6800000000001,
+          298.2900024,
+          2
+        ],
+        [
+          762.9200000000001,
+          301.0199976,
+          2
+        ]
+      ],
+      "width": 124.92000000000002,
+      "height": 31.99999968,
+      "area": 3997.4399600256,
+      "label_sha256": "ba78436522118594d632f5b85e402411cff064c62cef2ca3c0817186bb9fd41c",
+      "image_sha256": "361de6f8d0d75a25e67ff62146a3e8a75c64d476d4da537636c52a2e2294ea88",
+      "source": "data/images/train/new_000075.png",
+      "raw_label": "0 0.547234375 0.401388889 0.097593750 0.044444444 0.50131250 0.41429167 2 0.59603125 0.41808333 2",
+      "selection_reason": "Hash-ordered unflagged complete-corner sample",
+      "crop_xyxy": [
+        593,
+        228,
+        808,
+        350
+      ],
+      "original_pixel_observation": "A broad central front has a darker upper/frontal ledge and a bright body, with clear side terminations and lower contour. The dark strip may be its own rim/shaded material rather than rack.",
+      "after_overlay_observation": "The frontal ledge/shaded strip is continuous with the front and both lower junctions are visible. Brightness alone would risk excluding cassette material. No supported box or point edit is found.",
+      "decision": "retain_no_supported_amendment",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    },
+    {
+      "image": "new_000024",
+      "reference_id": "R002",
+      "row": 2,
+      "known_corners": 2,
+      "box": [
+        443.0,
+        187.99999999199997,
+        538.0,
+        221.999999976
+      ],
+      "points": [
+        [
+          445.5400064,
+          221.2500024,
+          2
+        ],
+        [
+          537.2899968,
+          214.7999976,
+          2
+        ]
+      ],
+      "width": 95.0,
+      "height": 33.999999984,
+      "area": 3229.9999984799997,
+      "label_sha256": "40d7d11ecb5e232c6b6ee977f4289b9af12efd4a6f39b83f2dee17a4f4b6cede",
+      "image_sha256": "10634fdefefb5d13027150a2734150271d82d8d2c39461e97fcea1d134ee96fd",
+      "source": "data/images/train/new_000024.png",
+      "raw_label": "0 0.3832031250 0.2847222222 0.0742187500 0.0472222222 0.34807813 0.30729167 2 0.41975781 0.29833333 2",
+      "selection_reason": "Hash-ordered unflagged complete-corner sample",
+      "crop_xyxy": [
+        398,
+        142,
+        583,
+        267
+      ],
+      "original_pixel_observation": "The topmost front of the left stack includes a stepped frontal lip beneath a receding vented surface. Both lower corners and the slanted lower boundary are visible. The rack vertical support lies outside the left frontal extent.",
+      "after_overlay_observation": "The top step belongs to the frontal rim below the receding surface, while the vertical rack support is outside the left extent. Both available lower points are consistent with the image. No supported edit is found.",
+      "decision": "retain_no_supported_amendment",
+      "accepted_change": null,
+      "human_adjudication_requested": false
+    }
+  ],
+  "artifacts": {
+    "review_training_labels_r104.py": {
+      "sha256": "b359cf5773e6022b4294ce36fce52d3b3dca968283e20d0bc862dfd1389d4e7f",
+      "bytes": 9206
+    },
+    "training-review-selection.json": {
+      "sha256": "57aa617ee99df3374d59498d007da2317268372addb28e6c116e00f65f9d755a",
+      "bytes": 10416
+    },
+    "training-review-originals.png": {
+      "sha256": "fa8b269cb625bc11bf1800518908491f00775a58cd181e1554205a4a84f8ae04",
+      "bytes": 543234
+    },
+    "training-review-labels.png": {
+      "sha256": "2f3afe13153735fb437011b4390901b001e59e074888c5543a8abdde9d3e45a9",
+      "bytes": 553190
+    },
+    "training-label-review-priorities.png": {
+      "sha256": "206bb026ab5cc78d3a2d7ed8978b05025e146909d35bc85028b48a5e3ad065e2",
+      "bytes": 171061
+    }
+  },
+  "visual_quality_review": {
+    "all_three_pngs_inspected": true,
+    "unclipped_legible_axes_and_titles": true,
+    "original_coordinates_retained": true,
+    "generated_content_used": false
+  },
+  "limits": [
+    "This is a 10-row directed agent review, not independent human consensus, a full training-data audit or an error-prevalence estimate.",
+    "Geometry controls are not known model hits and are not a matched causal control study.",
+    "Uncertain ownership is not a certified background label. Existing parser has no per-instance ignore state, so deletion cannot stand in for ignore.",
+    "The fresh initialization pair must keep the same current training labels. Any adjudicated annotation intervention requires a separately versioned cohort and controlled comparison.",
+    "No fixed two-pixel or colour rule, minimum size cutoff, inferred hidden corner or rack-padding policy is adopted."
+  ]
+}
