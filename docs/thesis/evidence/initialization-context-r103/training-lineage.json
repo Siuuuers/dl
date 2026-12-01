@@ -1,0 +1,407 @@
+{
+  "schema": "initialization-context-training-lineage-r103-v1",
+  "created_utc": "2026-12-01T07:49:24.779864+00:00",
+  "repository_commit": "744a513fb989ce35f50f6cf4652c96d67dab6b07",
+  "scope": "Read-only repository/source audit and deterministic budget arithmetic. No model construction, model inference, training, dependency installation or publication.",
+  "original_checkpoint": {
+    "path": "weights/cassette_lower_epoch173.pt",
+    "sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e",
+    "bytes": 106838542,
+    "epoch": 173,
+    "zero_based_epoch": 172,
+    "training_images": 137,
+    "training_labels": "supplied original labels: 3,772 fronts / 6,839 known corners / 705 unavailable; 13 empty photos",
+    "validation_images": 20,
+    "validation_fronts": 664,
+    "selection": "Minimum sum of val/*_loss across epochs 1..300; epoch 173 selected.",
+    "declared_generic_initialization": "Official COCO YOLO26s-Pose; independent fresh training, not initialized from the previous cassette epoch127 model.",
+    "declared_generic_initialization_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "training_schedule": "Trained to epoch 200, then resumed its full state through epoch 300. This retained best checkpoint is from epoch 173 of the initial 200-epoch phase.",
+    "training_initial_lr": 0.001,
+    "training_batch": 8,
+    "training_seed": 42,
+    "provenance_level": "Repository metadata declaration plus immutable domain checkpoint LFS identity and previous independent-load receipt. Original public generic checkpoint bytes were not retrieved or independently hash-verified in this audit.",
+    "original_generic_training_is_already_present_in_history": true,
+    "does_not_establish_current_reviewed_label_initializer_comparison": true
+  },
+  "generic_checkpoint_candidate": {
+    "name": "yolo26s-pose.pt",
+    "official_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s-pose.pt",
+    "expected_original_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "hash_status": "declared original initializer identity; public download bytes not verified here",
+    "source_support": "Listed by the exact pinned native downloads code; the official package describes generic pose models as COCO person-keypoint pretraining.",
+    "public_source_commit": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+    "generic_task": "pose",
+    "generic_keypoint_shape": [
+      17,
+      3
+    ],
+    "target_keypoint_shape": [
+      2,
+      3
+    ],
+    "target_names": [
+      "cassette_front"
+    ],
+    "transfer_status": "Source-level constructor compatibility verified; actual transferred-tensor inventory and initialized model not executed in this audit."
+  },
+  "architecture": {
+    "path": "models/cassette_lower_yolo26s_pose.yaml",
+    "sha256": "f913eff210db1571926fdb3c3fc6a401a8125023005d51ecddfb0bdf330e54af",
+    "scale": "s",
+    "nc": 1,
+    "kpt_shape": [
+      2,
+      3
+    ],
+    "flip_idx": [
+      1,
+      0
+    ],
+    "channels": 3,
+    "head": "Pose26",
+    "end2end": true,
+    "reg_max": 1,
+    "feature_scales": [
+      "P3/8",
+      "P4/16",
+      "P5/32"
+    ],
+    "architecture_replacement_tested_by_current_initializer_proposal": false
+  },
+  "cohorts": {
+    "original137": {
+      "images": 137,
+      "fronts": 3772,
+      "known_corners": 6839,
+      "unavailable_corners": 705,
+      "empty_images": 13
+    },
+    "reviewed137": {
+      "images": 137,
+      "fronts": 3784,
+      "known_corners": 6837,
+      "unavailable_corners": 731,
+      "empty_images": 13,
+      "original_photos_unchanged": true,
+      "changed_original_training_files": 92,
+      "source_manifest": "data/candidates/front-review-2026-11-26-r37/manifest.json"
+    },
+    "reviewed142": {
+      "images": 142,
+      "fronts": 3999,
+      "known_corners": 7259,
+      "unavailable_corners": 739,
+      "empty_images": 13,
+      "shared137_label_hashes_match_reviewed137": true,
+      "shared137_verified_count": 137,
+      "extra_images": [
+        {
+          "id": "frame_0146",
+          "source_kind": "r47_extra",
+          "image_sha256": "f3148a6be26882e9f5e9ff1ff9599be2aa3c0e01d2241fb4687bd0a21c34dae1",
+          "label_sha256": "533da8e4c77be0ecf16be8957c2e75ede93c29c9dc5e931a6337e8014177e907"
+        },
+        {
+          "id": "frame_0160",
+          "source_kind": "r47_extra",
+          "image_sha256": "08ac4c0da332a5ec6656878bde34bfcf0bbfc74ff0176edcfadf4600713608b6",
+          "label_sha256": "0fc63ecdceb96ea26ec3ae17eccb4365bb1442325de0c7076e997778e19366e3"
+        },
+        {
+          "id": "frame_0178",
+          "source_kind": "r47_extra",
+          "image_sha256": "4b66052a465a8c28af1916f840d7e63b909abf1cb309a12986ddafc27242cd95",
+          "label_sha256": "34545a83102bddfea1de5e64a4a65dabfdb2e7d2a6a21e3e3af0876c9850d5f2"
+        },
+        {
+          "id": "frame_0371",
+          "source_kind": "r47_extra",
+          "image_sha256": "4b3e9783add0776b7434ef3ee7dac769d82b68e43efd3b5a4aa2f985b2431383",
+          "label_sha256": "83c5ab727ee95c937cbc7f91afe38b832d0b0eb6a8dc25664afeb396f477e2f5"
+        },
+        {
+          "id": "frame_0383",
+          "source_kind": "r47_extra",
+          "image_sha256": "cad520edcb4299210090da752b4bdc7bd8e857651cdd2351dfe58ac9a534cbd6",
+          "label_sha256": "1848d4dad3185444726de644f5303ee548fc74e08d4361d11c8bd8220fece7b0"
+        }
+      ],
+      "extra_fronts": 215,
+      "extra_known_corners": 422,
+      "extra_unavailable_corners": 8
+    },
+    "native_training_validation": {
+      "images": 20,
+      "fronts": 664,
+      "known_corners": 1227,
+      "unavailable_corners": 101,
+      "empty_images": 3,
+      "source": "unchanged supplied data/labels/val",
+      "all20_hashes_match_original_manifest": true,
+      "actual_return_staging_sha256": "e99320d759cebea32d7be25b5efe07fb3b4c9b91012dbbec72cc10272d00f959",
+      "both_final_receipts_bind_this_staging": true,
+      "not_r50_or_r102": true
+    },
+    "current_evaluation": {
+      "version": "R102",
+      "images": 20,
+      "fronts": 658,
+      "known_corners": 1224,
+      "complete_pairs": 583,
+      "same_repeated_development_photographs": true,
+      "training_labels_changed_by_R101_R102": false
+    }
+  },
+  "current_finetune_budget": {
+    "recipe_id": "reviewed-incremental-fronts-seed46-v1",
+    "resume": false,
+    "pretrained": true,
+    "initializer_sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e",
+    "epochs": 30,
+    "batch": 4,
+    "imgsz": 1280,
+    "precision": "FP32",
+    "optimizer": "AdamW",
+    "lr0": 0.0001,
+    "lrf": 0.01,
+    "nbs": 64,
+    "warmup_epochs": 3.0,
+    "warmup_bias_lr": 0.0001,
+    "budgets": {
+      "137": {
+        "epochs": 30,
+        "batch": 4,
+        "batches_per_epoch": 35,
+        "batches": 1050,
+        "images": 4110,
+        "steps": 78
+      },
+      "142": {
+        "epochs": 30,
+        "batch": 4,
+        "batches_per_epoch": 36,
+        "batches": 1080,
+        "images": 4260,
+        "steps": 80
+      }
+    },
+    "accumulation_explanation": "With batch4/nbs64 the ordinary accumulation target is16 batches/update. First 3 epochs ramp accumulation from 1 to 16. For 142 images ceil(142/4)=36 batches/epoch,30 epochs = 1,080 batches, 4,260 presentations and 80 native updates;137 gives 35 / 1,050 / 4,110 / 78.",
+    "interpretation": "A fixed 30-epoch comparison can test short-budget initialization performance. It cannot establish convergence or maximum attainable scratch accuracy.",
+    "training_epoch_counter_restart_is_not_random_initialization": true
+  },
+  "completed_comparisons": [
+    {
+      "study": "supplied original model",
+      "starting_weights": "declared official generic COCO YOLO26s-Pose",
+      "training_photos": 137,
+      "labels": "original supplied",
+      "budget": "200 epochs then full-state resume to 300; best validation-loss checkpoint 173",
+      "isolates_current_initialization_choice": false
+    },
+    {
+      "study": "PR133 R45 and PR137 R47 additional-photo pilots",
+      "starting_weights": "same domain epoch173 independently perarm",
+      "training_photos": "137vs138;then138vs142",
+      "factor": "one additional photo, then four additional photos; image/update exposure changes documented",
+      "isolates_current_initialization_choice": false
+    },
+    {
+      "study": "PR157 native-vs-QFL",
+      "starting_weights": "same domain epoch173 independently perarm",
+      "training_photos": 142,
+      "labels": "same reviewed 142",
+      "budget": "30 epochs / 80 updates",
+      "factor": "classification objective",
+      "isolates_current_initialization_choice": false
+    },
+    {
+      "study": "PR158 original-vs-reviewed labels",
+      "starting_weights": "same domain epoch173 independently perarm",
+      "training_photos": 137,
+      "budget": "30 epochs / 78 updates",
+      "factor": "92 training-label files, same photo membership",
+      "isolates_current_initialization_choice": false
+    },
+    {
+      "study": "R76/R77 branch scheduling and later 137-photo classification-strength pairs",
+      "starting_weights": "same domain epoch173;seeds vary training randomness, not base weights",
+      "training_photos": 137,
+      "labels": "reviewed 137",
+      "factor": "loss/branch schedule and paired-seed replication",
+      "isolates_current_initialization_choice": false
+    },
+    {
+      "study": "R94/R95/R98 loss pairs and optimizer observation",
+      "starting_weights": "same domain epoch173 independently perarm",
+      "training_photos": 142,
+      "budget": "30 epochs / 80 updates",
+      "factor": "one-to-one background objective;R98 also observes accumulated optimizer updates",
+      "isolates_current_initialization_choice": false
+    }
+  ],
+  "native_source_audit": {
+    "package": "ultralytics==8.4.182",
+    "release_commit": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+    "release_provenance_url": "https://pypi.org/project/ultralytics/8.4.182/",
+    "published_wheel_sha256": "11b90b26fa30f878807b0b8c4ed1870eb3c54e7e876a17a936bd92065a7e743b",
+    "wheel_downloaded_here": false,
+    "retrieval": "GitHub connector files at exact PyPI-attested commit; trainer source SHA matches project guard.",
+    "files": [
+      {
+        "path": "ultralytics/engine/model.py",
+        "sha256": "baff966d3f3340917e4dc5e434a8211f8532bec50d4e878b65679e8c733eb5b0",
+        "functions": [
+          "Model._new",
+          "Model.reset_weights",
+          "Model.load",
+          "Model.train"
+        ],
+        "finding": "In this pinned release pretrained=False explicitly causes a fresh no-weights trainer reconstruction even from a previously loaded checkpoint. The project wrappers separately require pretrained=True.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/engine/model.py"
+      },
+      {
+        "path": "ultralytics/engine/trainer.py",
+        "sha256": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+        "matches_project_native_source_guard": true,
+        "functions": [
+          "BaseTrainer.__init__",
+          "BaseTrainer.setup_model",
+          "BaseTrainer._get_warmup_iterations"
+        ],
+        "finding": "Trainer seeds initialization; setup_model accepts a separate pretrained path or no weights. Native warmup and gradient accumulation determine actual optimizer steps.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/engine/trainer.py"
+      },
+      {
+        "path": "ultralytics/models/yolo/pose/train.py",
+        "sha256": "5a5a0fe8f913209266e60ce9620e31c1faa39734493dad593cf4ed6b8af655d2",
+        "functions": [
+          "PoseTrainer.get_model"
+        ],
+        "finding": "Rebuilds PoseModel with dataset nc, channels and kpt_shape before loading compatible pretrained tensors.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/models/yolo/pose/train.py"
+      },
+      {
+        "path": "ultralytics/nn/tasks.py",
+        "functions": [
+          "BaseModel.load",
+          "BaseModel._remap_cls_by_names",
+          "PoseModel.__init__",
+          "yaml_model_load",
+          "guess_model_scale"
+        ],
+        "finding": "Loads compatible tensor names/shapes with non-strict state transfer; adjusts pose shape from dataset. Class-name remapping is conditional, not a guarantee that every new-class tensor is random. The custom cassette filename correctly resolves scale s.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/nn/tasks.py"
+      },
+      {
+        "path": "ultralytics/nn/modules/head.py",
+        "functions": [
+          "Pose26.__init__"
+        ],
+        "finding": "Pose26 hidden keypoint width depends on kpt_shape, so adapting17 human keypoints to 2 cassette corners may reinitialize more than the final coordinate layer. Record actual transferred/remaining tensors rather than assuming output-only replacement.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/nn/modules/head.py"
+      },
+      {
+        "path": "ultralytics/utils/downloads.py",
+        "sha256": "1ea4e36ec124928722267137e906d39be3c06c9dcdefb2967f14ab42ff72c18b",
+        "functions": [
+          "GITHUB_ASSETS_NAMES",
+          "attempt_download_asset"
+        ],
+        "finding": "Lists yolo26s-pose.pt and other scales; default official asset release is v8.4.0.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/utils/downloads.py"
+      },
+      {
+        "path": "ultralytics/cfg/models/26/yolo26-pose.yaml",
+        "sha256": "07ba82d9637023f261e526c38fa9aeb8ab05d911766ffd8cf4f48cd33f27188d",
+        "finding": "Same backbone/head family and scales; public generic config defaults to17 x 3 keypoints. Dataset overrides determine final task shape.",
+        "url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/cfg/models/26/yolo26-pose.yaml"
+      }
+    ]
+  },
+  "initialization_options": {
+    "domain_restart": "Fresh optimizer/EMA/scheduler with domain epoch173 learned weights; current tested procedure.",
+    "generic_pretrained": "Start from the verified original generic pose checkpoint and rebuild target nc 1 / kpt 2 model under trainer seed; transfer compatible tensors; no cassette-training history inherited.",
+    "random": "Native source supports constructing cassette YAML and training with pretrained=False,resume=False. In8.4.182 this override is also honored after loading a.pt, but using YAML makes intended absence of learned tensor transfer easier to audit.",
+    "seed_caution": "If target YAML is constructed and .load(generic) is invoked before trainer initialization, unmatched target tensors may already be random. Explicitly seed before construction or use generic.pt\u2192PoseTrainer rebuilding so seed and initial-state provenance are controlled.",
+    "native_vs_project_support": "Native options exist; current experiment wrappers hard-code domain SHA,pretrained=True and identical paired initial states. They do not yet implement the proposed initialization intervention."
+  },
+  "minimal_next_protocol": {
+    "status": "proposal_only_not_a_validated_new_runner",
+    "question": "Does original generic COCO initialization outperform domain epoch173 initialization when both train on the same frozen reviewed 142cohort and produce the same target architecture?",
+    "arms": [
+      "domain_epoch173",
+      "verified_original_generic_COCO"
+    ],
+    "hold_fixed": [
+      "142 image and label hashes",
+      "target scale s / Pose26 / nc 1 / kpt [2,3] / end2end / reg_max 1",
+      "one predeclared loss policy, preferably identical beta-two QFL for comparison with selected method",
+      "paired seed and consumed image/augmented tensor schedule",
+      "optimizer/learning-rate/accumulation/update budget",
+      "fixed final-checkpoint selection and common R102 evaluation rules"
+    ],
+    "reusable_scaffold": "R94 staging, native-loader validation, receipt/checkpoint packaging and evaluator. Avoid adding the R98 optimizer observer unless needed for a separate hypothesis.",
+    "required_new_contracts": [
+      "initializer policy enum and separate verified source hashes",
+      "generic source contract checked before training; target2corner contract checked after PoseTrainer rebuild",
+      "record compatible/missing tensor inventory and complete initial parameter/buffer hashes",
+      "initial state hashes differ intentionally across arms; retain same architecture/image/augmentation/update pairing",
+      "explicit new recipe/protocol rather than bypassing epoch-173 guard"
+    ],
+    "budget_decision": "30 epochs / 80 updates is a bounded pilot only. A convergence comparison needs a longer predeclared schedule, matched withinpair and reported with updates/exposure/compute; do not label a short random run as a general verdict on scratch training.",
+    "independent_evaluation_limit": "These 20 development photos have been repeatedly used and participated in epoch173 selection. A true held-out claim needs capture-group exclusion across the entire checkpoint history."
+  },
+  "available_artifacts_and_concrete_gates": [
+    {
+      "artifact": "domain epoch173 weights",
+      "availability": "Tracked GitLFS pointer with correctSHA/106838542bytes; not materialized in this sparse checkout.",
+      "gate": "Retrieve immutablebytes and verifySHA before future runtime construction."
+    },
+    {
+      "artifact": "target YAML",
+      "availability": "Tracked Git blob inspected via gitshow; not materialized in sparse checkout.",
+      "gate": "Materialize exactblob for future runner."
+    },
+    {
+      "artifact": "generic original COCO weights",
+      "availability": "Expected originalSHA declared; officialasset route supported; no localfile/byte verification in this audit.",
+      "gate": "Retrieve and verifyexact hash; if download differs, identify it as a different generic initializer, not the original one."
+    },
+    {
+      "artifact": "reviewed 142staging and returned receipts",
+      "availability": "Locally available and hashchecked; contains same 137 reviewed labels plus fiveextras.",
+      "gate": "Future runtime still verifies all originalimage bytes; no label-box padding is needed to expose scene context."
+    },
+    {
+      "artifact": "runtime dependencies",
+      "availability": "Primary audit Python has neither torch nor Ultralytics installed. Source was inspected without executing models.",
+      "gate": "Pinned runtime and real model-construction/loader/finite-update preflight remain future work."
+    }
+  ],
+  "native_validation_curve_limit": "R98results.csv nativeval/*loss uses original 664 labels, not R102 658 one-to-one recognition. Changes can be reported as within-run monitor trends only; they do not on their own establish overfitting, annotation quality, or current operating-point accuracy.",
+  "evidence_sha256": {
+    "metadata/model_card.json": "636f0952e9f36e7e26b091bd0ab9b857f841317673507611e998af1ada719566",
+    "metadata/training_config.json": "b1b037038d2c21690b777406d37c6a4c089eea3ccd8b8f489a6e1420018ffb4b",
+    "data/manifest.json": "72ae8365d5abf0b45b75d400a2e6d22119c0e31b54ee33035feb8edc1f967926",
+    "models/cassette_lower_yolo26s_pose.yaml": "f913eff210db1571926fdb3c3fc6a401a8125023005d51ecddfb0bdf330e54af",
+    "weights/cassette_lower_epoch173.json": "f049aae1a4bc3e2c98b783cc691a8fd2e09c3b6c8ac69fd73447f2a1383b26a5",
+    "weights/base.json": "63cd8b6e13cecf901ea3440616ff2ba60ac1c434775836f3fb659ee3ae242c51",
+    "scripts/pose_checkpoint.py": "c1311307fd49b37e60f2939c9b084bc36690c1d13b6b31b9e4c51ea9353562d4",
+    "scripts/run_training_label_comparison_r61.py": "0dc8d5dfdd344f590f88d17ea7ced76f3fc018026fae221a4df6e25d7c807a9c",
+    "scripts/run_partial_classification_r51.py": "382b51e48013ec82b30eb1a44175546ae30ce716bd75882646338ae8b48b0852",
+    "scripts/run_one2one_background_r94.py": "ecb483239173ef8d3c46cd8e5a1e7efa3d03134f57ac21dbaa5b82d809099033",
+    "scripts/run_optimizer_observer_r98.py": "27fea58c8a5842a7f77e7f58ebe1237b95f00ae6b02fbe874c5576568ea29593",
+    "scripts/one2one_background_r94.py": "cba0c077e6f3b26c0e8d50dbb889cec7642d04608fb41421c71c3af400cca6bb",
+    "docs/thesis/training-label-results.md": "bd8f6f2fab2c1601491d21f6470ce39dbdb8b2f9691fe15a06639090819b9420",
+    "docs/thesis/quality-focal-results.md": "0910a9cecafadf00d3ad18f2e004115048d34f9e8517e8bd11b65fde1ecf8bba",
+    "docs/thesis/branch-schedule-results-r77.md": "e849564857246b00b62d8eb6ce374a780feaaece5acf2d811097c4c4ce0c4cfc",
+    "docs/thesis/research-r95-return-r97.md": "67bd625a13a8d5304315956c2a24e940f60e57586ff4af5500bd7fb6fac35972",
+    "docs/thesis/evidence/branch-schedule-r77-return/plan.json": "3e3c5f061e711c2d5096b7728061128c16c32c8a6d388019d92c7626de15af7d"
+  },
+  "model_constructions": 0,
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "new_training_results": false,
+  "external_publication": false
+}

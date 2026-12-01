@@ -1,0 +1,823 @@
+{
+  "schema": "initialization-context-review-r103-v1",
+  "created_utc": "2026-12-01T07:43:35.311735+00:00",
+  "source_parent_commit": "744a513fb989ce35f50f6cf4652c96d67dab6b07",
+  "scope": "Context versus target semantics; literature and completed crop studies; no official annotation edits.",
+  "recommendation": "Preserve the visible-front target; treat surrounding rack as available input context. Do not expand labels solely to make small fragments easier to score.",
+  "primary_sources": [
+    {
+      "id": "rcnn2014",
+      "title": "Rich feature hierarchies for accurate object detection and semantic segmentation",
+      "authors": [
+        "Ross Girshick",
+        "Jeff Donahue",
+        "Trevor Darrell",
+        "Jitendra Malik"
+      ],
+      "year": 2014,
+      "url": "https://arxiv.org/html/1311.2524v5",
+      "primary": true,
+      "sections": [
+        "2.1",
+        "Appendix A"
+      ],
+      "retrieval_refs": [
+        "turn759583570view2",
+        "turn527889309view2",
+        "turn527889309view3"
+      ],
+      "supported_claim": "Input context padding around proposals is distinct from the object extent used as a detection target. The published padding is defined in the transformed CNN input coordinates.",
+      "limits": "Different detector and task; no optimal cassette margin follows."
+    },
+    {
+      "id": "fasterrcnn2015",
+      "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+      "authors": [
+        "Shaoqing Ren",
+        "Kaiming He",
+        "Ross Girshick",
+        "Jian Sun"
+      ],
+      "year": 2015,
+      "url": "https://arxiv.org/html/1506.01497v3",
+      "primary": true,
+      "sections": [
+        "III-A",
+        "III-B"
+      ],
+      "retrieval_refs": [
+        "turn652965006view0",
+        "turn759583570view4"
+      ],
+      "supported_claim": "The RPN and detector share full-image convolutional features; local feature windows can depend on a larger image region than a small predicted object.",
+      "limits": "A conceptual precedent, not the exact YOLO-pose architecture or proof of useful rack reliance in this checkpoint."
+    },
+    {
+      "id": "fpn2017",
+      "title": "Feature Pyramid Networks for Object Detection",
+      "authors": [
+        "Tsung-Yi Lin",
+        "Piotr Dollar",
+        "Ross Girshick",
+        "Kaiming He",
+        "Bharath Hariharan",
+        "Serge Belongie"
+      ],
+      "year": 2017,
+      "url": "https://arxiv.org/html/1612.03144v2",
+      "primary": true,
+      "sections": [
+        "1",
+        "3",
+        "5.1.1"
+      ],
+      "retrieval_refs": [
+        "turn759583570view0",
+        "turn527889309view0"
+      ],
+      "supported_claim": "FPN combines coarse semantic information with finer spatial features; high-resolution feature maps matter for small-object detection.",
+      "limits": "A representation-level result on other data; enlarging reference boxes does not create these features or new source pixels, and this is not evidence that another pyramid is needed here."
+    },
+    {
+      "id": "erf2016",
+      "title": "Understanding the Effective Receptive Field in Deep Convolutional Neural Networks",
+      "authors": [
+        "Wenjie Luo",
+        "Yujia Li",
+        "Raquel Urtasun",
+        "Richard Zemel"
+      ],
+      "year": 2016,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2016/hash/c8067ad1937f728f51288b3eb986afaa-Abstract.html",
+      "primary": true,
+      "sections": [
+        "Abstract"
+      ],
+      "retrieval_refs": [
+        "turn759583570view3"
+      ],
+      "supported_claim": "Effective influence need not fill the theoretical receptive field.",
+      "limits": "Does not measure this cassette model, establish an occlusion cause, or guarantee useful context."
+    },
+    {
+      "id": "citypersons2017",
+      "title": "CityPersons: A Diverse Dataset for Pedestrian Detection",
+      "authors": [
+        "Shanshan Zhang",
+        "Rodrigo Benenson",
+        "Bernt Schiele"
+      ],
+      "year": 2017,
+      "url": "https://arxiv.org/html/1702.05693v1",
+      "primary": true,
+      "sections": [
+        "3.1",
+        "Figure 2"
+      ],
+      "retrieval_refs": [
+        "turn759583570view1",
+        "turn527889309view1"
+      ],
+      "supported_claim": "Visible and full-body/amodal boxes are separately defined annotation quantities.",
+      "limits": "Pedestrian protocol is not a cassette rule. Uniform rack padding is not an amodal annotation and supplies no hidden-corner evidence."
+    }
+  ],
+  "repository_bindings": [
+    {
+      "path": "docs/annotation-definition.md",
+      "sha256": "4a0974a14f3972fcd54f266ff76a19d77d8492d7612c3d7cf7969625ddf45d9a"
+    },
+    {
+      "path": "docs/thesis/requirements.md",
+      "sha256": "27850b7d94214fcdf57969a84aaf8fba91f31b37d0126740369acf329bf5bee2"
+    },
+    {
+      "path": "docs/thesis/research-crop-context-r71.md",
+      "sha256": "6705bb08dc9910e13b8b7ca2d7c88d94aa29ad3fe72f29afac96b924bbef5aea"
+    },
+    {
+      "path": "docs/thesis/research-targeted-crop-r72.md",
+      "sha256": "32038341722dc34ea110e35a36f463b661789d510f4401c402d39ee58562959d"
+    },
+    {
+      "path": "docs/thesis/research-boundary-context-r73.md",
+      "sha256": "807274499fd98df2aa4c5bbf179554b58f991c40ab399e43cfed3c643acd70b8"
+    },
+    {
+      "path": "docs/thesis/research-prior-findings-r91.md",
+      "sha256": "3b99789ae8493727a7bf8968b7cd1eed6548bcec99ee7169db8cb177a8882f12"
+    },
+    {
+      "path": "data/reviews/fronts-2026-12-01-r102/manifest.json",
+      "sha256": "d3d5c1b57cda17f6d39564c2d86daef6c8432f1bfd7e8d093c4813294a093d00"
+    },
+    {
+      "path": "docs/thesis/evidence/annotation-inclusion-r102/summary.json",
+      "sha256": "f0978992324de2d34446f9a73fa6d074a6830dc4ae195ce041412398957a4eae"
+    },
+    {
+      "path": "docs/thesis/research-partial-detection-r68.md",
+      "sha256": "10cfa205f0d39b338bc12717b41af37e56066cef6775fd2a8e678de4d8e1688b"
+    },
+    {
+      "path": "docs/thesis/research-detection-decisions-r69.md",
+      "sha256": "0cb770bfbb5e8969a601177c529bf197967faf510b10141aafe217757b72e0f4"
+    }
+  ],
+  "completed_crop_comparisons": [
+    {
+      "study": "R71 original-scale extra crops",
+      "reference": "R73 corrected 658-front development reference",
+      "checkpoint": "PR158 reviewed-label; fresh CPU control",
+      "baseline_missed_duplicates_other": [
+        18,
+        14,
+        36
+      ],
+      "treatment_missed_duplicates_other": [
+        17,
+        11,
+        40
+      ],
+      "five_px_complete_pairs": [
+        572,
+        572
+      ],
+      "ten_px_complete_pairs": [
+        583,
+        581
+      ],
+      "complete_pair_denominator": 583,
+      "interpretation": "One gained front, no lost box matches, but four more other extras and two lost 10px complete pairs. Context and candidate count change together."
+    },
+    {
+      "study": "R71 enlarged extra crops",
+      "reference": "R73 corrected 658-front development reference",
+      "checkpoint": "PR158 reviewed-label; same fresh CPU control",
+      "baseline_missed_duplicates_other": [
+        18,
+        14,
+        36
+      ],
+      "treatment_missed_duplicates_other": [
+        17,
+        44,
+        62
+      ],
+      "five_px_complete_pairs": [
+        572,
+        566
+      ],
+      "ten_px_complete_pairs": [
+        583,
+        581
+      ],
+      "complete_pair_denominator": 583,
+      "interpretation": "Two gained fronts and one lost; 30 more duplicates, 26 more other extras; resizing changes more than context."
+    },
+    {
+      "study": "R72 wider targeted crop confirmation",
+      "reference": "R67 in original note; R73 corrected replay in R73 matrix is identical",
+      "checkpoint": "PR158 reviewed-label; fresh CPU control",
+      "baseline_missed_duplicates_other": [
+        18,
+        14,
+        36
+      ],
+      "treatment_missed_duplicates_other": [
+        18,
+        13,
+        36
+      ],
+      "five_px_complete_pairs": [
+        572,
+        572
+      ],
+      "ten_px_complete_pairs": [
+        583,
+        583
+      ],
+      "complete_pair_denominator": 583,
+      "interpretation": "Six local views confirm one duplicate removal; cannot recover misses because rule only deletes existing outputs."
+    },
+    {
+      "study": "R73 tighter targeted crop confirmation",
+      "reference": "R73 corrected 658-front development reference",
+      "checkpoint": "PR158 reviewed-label; fresh CPU control",
+      "baseline_missed_duplicates_other": [
+        18,
+        14,
+        36
+      ],
+      "treatment_missed_duplicates_other": [
+        18,
+        14,
+        36
+      ],
+      "five_px_complete_pairs": [
+        572,
+        572
+      ],
+      "ten_px_complete_pairs": [
+        583,
+        583
+      ],
+      "complete_pair_denominator": 583,
+      "interpretation": "Zero removals; returned arrays equal full-image baseline. All requested windows reach a 256px floor; only three windows changed."
+    }
+  ],
+  "nominal_geometry_example": {
+    "reference_id": "new_000053/R022",
+    "nominal_visible_box_xyxy": [
+      639,
+      0,
+      686,
+      10
+    ],
+    "nominal_width_height": [
+      47,
+      10
+    ],
+    "note": "Rounded nominal illustration of current reference; not a new official coordinate or model prediction.",
+    "oracle_prediction": "The hypothetical prediction equals the original visible box exactly.",
+    "padding_source_px": [
+      {
+        "padding": 0,
+        "expanded_box_xyxy": [
+          639,
+          0,
+          686,
+          10
+        ],
+        "area": 470,
+        "original_oracle_iou_against_expanded_reference": 1.0,
+        "added_box_area_fraction": 0.0
+      },
+      {
+        "padding": 5,
+        "expanded_box_xyxy": [
+          634,
+          0,
+          691,
+          15
+        ],
+        "area": 855,
+        "original_oracle_iou_against_expanded_reference": 0.5497076023391813,
+        "added_box_area_fraction": 0.45029239766081874
+      },
+      {
+        "padding": 10,
+        "expanded_box_xyxy": [
+          629,
+          0,
+          696,
+          20
+        ],
+        "area": 1340,
+        "original_oracle_iou_against_expanded_reference": 0.35074626865671643,
+        "added_box_area_fraction": 0.6492537313432836
+      }
+    ]
+  },
+  "new_model_forwards": 0,
+  "new_training_updates": 0,
+  "official_label_changes": 0,
+  "limits": [
+    "No current checkpoint context-use measurement has been performed.",
+    "Paper results do not establish a cassette benefit.",
+    "Prior crop results use historical checkpoints/references and are not silently relabelled R102 outcomes.",
+    "A small box is not proof of missing data or unavoidable failure.",
+    "An evaluation-reference amendment has not changed the training labels or the learned weights."
+  ],
+  "primary_sources_selected_for_main_argument": [
+    "rcnn2014",
+    "fpn2017",
+    "citypersons2017"
+  ],
+  "additional_background_sources_checked": [
+    "fasterrcnn2015",
+    "erf2016"
+  ],
+  "earlier_context_history": [
+    {
+      "study": "R68 reflected union",
+      "reference": "R67",
+      "baseline_missed_duplicates_other": [
+        18,
+        13,
+        37
+      ],
+      "treatment_missed_duplicates_other": [
+        10,
+        18,
+        42
+      ],
+      "interpretation": "Eight partial gains, no losses, five more duplicates and five more other extras; all three restored tiny focus fronts remain missed. Does not enlarge input context or change annotation."
+    },
+    {
+      "study": "R69 proposal and corner-rule review",
+      "interpretation": "Separates score ordering, candidate availability and physical identity; reference-specific stage results must not be renamed R102."
+    }
+  ],
+  "context_review_markdown_sha256": "464aa2e020a3495dafa19426233acb2ef1d541dfb9ad09491dd77ff4bd701e15",
+  "completed_no_training_diagnostic": {
+    "status": "completed geometry and frozen-output reference-matching diagnostic; independently audited",
+    "reference": "R102, all 658 fronts across 20 development photographs",
+    "selection": "All 75 rows with fewer than two known corner slots; this is annotation availability, not measured occlusion severity.",
+    "padding_source_px": [
+      0,
+      5,
+      10
+    ],
+    "definition": "B_p=(max(0,x1-p),max(0,y1-p),min(W,x2+p),min(H,y2+p)); W=1280,H=720. Zero arm retains official reference exactly.",
+    "held": [
+      "image bytes",
+      "weights",
+      "all stored predictions and scores",
+      "native output selections and NMS",
+      "658 instance IDs",
+      "all 1224 known corners and missing slots",
+      "583 complete-pair identities",
+      "all complete-front boxes",
+      "existing matcher and its thresholds"
+    ],
+    "geometry_metrics": [
+      "expanded area / original area",
+      "added bounding-rectangle area / expanded area; do not call this a rack/background fraction",
+      "IoU(original visible box, expanded box), including whether exact visible-box oracle crosses 0.50",
+      "intersection changes against every other original reference box in same image; report identities and intersections, not proven ownership"
+    ],
+    "frozen_output_metrics": [
+      "all eight nominal R102 measurement vectors reproduced",
+      "all eight frozen output sets rematched against fixed 0/5/10px counterfactual references",
+      "matches, misses, duplicates, other extras and gained/lost/reassigned stable IDs retained",
+      "all 658 references and all original prediction records retained in every arm",
+      "complete-pair five/ten-pixel changes recorded; no complete-front state changes occurred"
+    ],
+    "forbidden_interpretations": [
+      "training accuracy gain",
+      "new image context or optical information",
+      "recovered visible material",
+      "improved NMS without changing predictions",
+      "measured rack pixel fraction without a material mask",
+      "physical ownership from rectangle overlap",
+      "a reason to export padded labels or choose a margin by better counts"
+    ],
+    "promotion": "none",
+    "descriptive_small_slice": {
+      "criterion": "original R102 min(width,height) <= 16 source pixels",
+      "role": "descriptive subset; no removal from the all-658 matcher",
+      "population_count": 11
+    },
+    "execution_owner": "root; bounded independent audit in verify_probe.py",
+    "recording_limit": "The saved comparison records complete-pair threshold transitions. It does not add a new per-partial-front known-corner error-distribution report."
+  },
+  "completed_results": {
+    "geometry_by_padding": {
+      "0": {
+        "all_partial": {
+          "fronts": 75,
+          "fronts_with_more_overlapping_neighbours": 0,
+          "median_added_box_area_fraction": 0.0,
+          "median_perfect_original_box_iou": 1.0,
+          "perfect_original_box_below_matching_iou": 0
+        },
+        "partial_short_side_at_most_16px": {
+          "fronts": 11,
+          "fronts_with_more_overlapping_neighbours": 0,
+          "median_added_box_area_fraction": 0.0,
+          "median_perfect_original_box_iou": 1.0,
+          "perfect_original_box_below_matching_iou": 0
+        }
+      },
+      "5": {
+        "all_partial": {
+          "fronts": 75,
+          "fronts_with_more_overlapping_neighbours": 44,
+          "median_added_box_area_fraction": 0.38969775593127554,
+          "median_perfect_original_box_iou": 0.6103022440687245,
+          "perfect_original_box_below_matching_iou": 12
+        },
+        "partial_short_side_at_most_16px": {
+          "fronts": 11,
+          "fronts_with_more_overlapping_neighbours": 4,
+          "median_added_box_area_fraction": 0.4502924634123421,
+          "median_perfect_original_box_iou": 0.5497075365876579,
+          "perfect_original_box_below_matching_iou": 5
+        }
+      },
+      "10": {
+        "all_partial": {
+          "fronts": 75,
+          "fronts_with_more_overlapping_neighbours": 53,
+          "median_added_box_area_fraction": 0.5855287658011505,
+          "median_perfect_original_box_iou": 0.4144712341988495,
+          "perfect_original_box_below_matching_iou": 58
+        },
+        "partial_short_side_at_most_16px": {
+          "fronts": 11,
+          "fronts_with_more_overlapping_neighbours": 8,
+          "median_added_box_area_fraction": 0.6492537961305477,
+          "median_perfect_original_box_iou": 0.3507462038694523,
+          "perfect_original_box_below_matching_iou": 11
+        }
+      }
+    },
+    "counts_by_padding": {
+      "0": {
+        "adapted": {
+          "complete_pairs": 583,
+          "duplicates": 5,
+          "fronts": 658,
+          "matched": 637,
+          "missed": 21,
+          "other_extras": 45,
+          "outputs": 687,
+          "total_extras": 50,
+          "within10": 582,
+          "within5": 565
+        },
+        "adapted_average": {
+          "complete_pairs": 583,
+          "duplicates": 5,
+          "fronts": 658,
+          "matched": 637,
+          "missed": 21,
+          "other_extras": 45,
+          "outputs": 687,
+          "total_extras": 50,
+          "within10": 583,
+          "within5": 569
+        },
+        "fresh_candidate": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 629,
+          "missed": 29,
+          "other_extras": 23,
+          "outputs": 652,
+          "total_extras": 23,
+          "within10": 581,
+          "within5": 567
+        },
+        "fresh_candidate_many": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 636,
+          "missed": 22,
+          "other_extras": 43,
+          "outputs": 679,
+          "total_extras": 43,
+          "within10": 582,
+          "within5": 566
+        },
+        "fresh_reference": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 635,
+          "missed": 23,
+          "other_extras": 26,
+          "outputs": 662,
+          "total_extras": 27,
+          "within10": 581,
+          "within5": 567
+        },
+        "fresh_reference_many": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 637,
+          "missed": 21,
+          "other_extras": 43,
+          "outputs": 680,
+          "total_extras": 43,
+          "within10": 582,
+          "within5": 566
+        },
+        "main_qfl": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 638,
+          "missed": 20,
+          "other_extras": 26,
+          "outputs": 665,
+          "total_extras": 27,
+          "within10": 582,
+          "within5": 565
+        },
+        "supplied": {
+          "complete_pairs": 583,
+          "duplicates": 5,
+          "fronts": 658,
+          "matched": 620,
+          "missed": 38,
+          "other_extras": 56,
+          "outputs": 681,
+          "total_extras": 61,
+          "within10": 577,
+          "within5": 554
+        }
+      },
+      "5": {
+        "adapted": {
+          "complete_pairs": 583,
+          "duplicates": 10,
+          "fronts": 658,
+          "matched": 642,
+          "missed": 16,
+          "other_extras": 35,
+          "outputs": 687,
+          "total_extras": 45,
+          "within10": 582,
+          "within5": 565
+        },
+        "adapted_average": {
+          "complete_pairs": 583,
+          "duplicates": 10,
+          "fronts": 658,
+          "matched": 642,
+          "missed": 16,
+          "other_extras": 35,
+          "outputs": 687,
+          "total_extras": 45,
+          "within10": 583,
+          "within5": 569
+        },
+        "fresh_candidate": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 633,
+          "missed": 25,
+          "other_extras": 18,
+          "outputs": 652,
+          "total_extras": 19,
+          "within10": 581,
+          "within5": 567
+        },
+        "fresh_candidate_many": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 642,
+          "missed": 16,
+          "other_extras": 36,
+          "outputs": 679,
+          "total_extras": 37,
+          "within10": 582,
+          "within5": 566
+        },
+        "fresh_reference": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 637,
+          "missed": 21,
+          "other_extras": 24,
+          "outputs": 662,
+          "total_extras": 25,
+          "within10": 581,
+          "within5": 567
+        },
+        "fresh_reference_many": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 642,
+          "missed": 16,
+          "other_extras": 37,
+          "outputs": 680,
+          "total_extras": 38,
+          "within10": 582,
+          "within5": 566
+        },
+        "main_qfl": {
+          "complete_pairs": 583,
+          "duplicates": 1,
+          "fronts": 658,
+          "matched": 639,
+          "missed": 19,
+          "other_extras": 25,
+          "outputs": 665,
+          "total_extras": 26,
+          "within10": 582,
+          "within5": 565
+        },
+        "supplied": {
+          "complete_pairs": 583,
+          "duplicates": 5,
+          "fronts": 658,
+          "matched": 629,
+          "missed": 29,
+          "other_extras": 47,
+          "outputs": 681,
+          "total_extras": 52,
+          "within10": 577,
+          "within5": 554
+        }
+      },
+      "10": {
+        "adapted": {
+          "complete_pairs": 583,
+          "duplicates": 3,
+          "fronts": 658,
+          "matched": 613,
+          "missed": 45,
+          "other_extras": 71,
+          "outputs": 687,
+          "total_extras": 74,
+          "within10": 582,
+          "within5": 565
+        },
+        "adapted_average": {
+          "complete_pairs": 583,
+          "duplicates": 3,
+          "fronts": 658,
+          "matched": 613,
+          "missed": 45,
+          "other_extras": 71,
+          "outputs": 687,
+          "total_extras": 74,
+          "within10": 583,
+          "within5": 569
+        },
+        "fresh_candidate": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 606,
+          "missed": 52,
+          "other_extras": 46,
+          "outputs": 652,
+          "total_extras": 46,
+          "within10": 581,
+          "within5": 567
+        },
+        "fresh_candidate_many": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 614,
+          "missed": 44,
+          "other_extras": 65,
+          "outputs": 679,
+          "total_extras": 65,
+          "within10": 582,
+          "within5": 566
+        },
+        "fresh_reference": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 609,
+          "missed": 49,
+          "other_extras": 53,
+          "outputs": 662,
+          "total_extras": 53,
+          "within10": 581,
+          "within5": 567
+        },
+        "fresh_reference_many": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 616,
+          "missed": 42,
+          "other_extras": 64,
+          "outputs": 680,
+          "total_extras": 64,
+          "within10": 582,
+          "within5": 566
+        },
+        "main_qfl": {
+          "complete_pairs": 583,
+          "duplicates": 0,
+          "fronts": 658,
+          "matched": 610,
+          "missed": 48,
+          "other_extras": 55,
+          "outputs": 665,
+          "total_extras": 55,
+          "within10": 582,
+          "within5": 565
+        },
+        "supplied": {
+          "complete_pairs": 583,
+          "duplicates": 5,
+          "fronts": 658,
+          "matched": 614,
+          "missed": 44,
+          "other_extras": 62,
+          "outputs": 681,
+          "total_extras": 67,
+          "within10": 577,
+          "within5": 554
+        }
+      }
+    },
+    "main_qfl_identity_change_counts": {
+      "0": {
+        "gained": 0,
+        "lost": 0,
+        "assignment_changes": 0
+      },
+      "5": {
+        "gained": 4,
+        "lost": 3,
+        "assignment_changes": 8
+      },
+      "10": {
+        "gained": 1,
+        "lost": 29,
+        "assignment_changes": 30
+      }
+    },
+    "independent_geometry_records_checked": 225,
+    "independent_model_margin_evaluations_checked": 24,
+    "independent_complete_front_state_changes": 0,
+    "native_training_curves": {
+      "roles": 2,
+      "epochs_per_role": 30,
+      "optimizer_steps_per_role": 80,
+      "batches_per_role": 1080,
+      "image_presentations_per_role": 4260,
+      "validation_reference": "supplied664",
+      "not_r102_recognition_metrics": true
+    },
+    "source_bindings": [
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/padding-summary.json",
+        "sha256": "17b06da7e1edbffca3d0793e8aa6131b79315f21bd66eca9cad6a593dd10f32d"
+      },
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/padding-geometry.json",
+        "sha256": "fabf14d4fa7d6a49bf53a4939df768ed14eff231726c821d96b11e6d30c385f9"
+      },
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/recorded-training-curves.json",
+        "sha256": "b9021ae4c8abef564a1b7d772266809098f69d41c6331f1a8a268482c7ff8fd4"
+      },
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/target-context-example.png",
+        "sha256": "690d35b9ba8fec0674d35eaea8b4b4cc5417dac6abe662a0b688bc28cfe8c84e"
+      },
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/probe-audit.json",
+        "sha256": "73c8c3e2ab88a00101723a309d990d01c51d7287e2dd0a3c58071cfe52a0c11c"
+      },
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/probe-audit.md",
+        "sha256": "f400daa1fc206ac246a3a3495f270d733c80857a86dd462a6d96fd2942f9639d"
+      },
+      {
+        "path": "docs/thesis/evidence/initialization-context-r103/verify_probe.py",
+        "sha256": "1cd07748f30314f42de0526b49ef05df0c6237ae2b760b2d90dba91770f4f15c"
+      }
+    ]
+  },
+  "updated_utc": "2026-12-01T07:59:55.176875+00:00"
+}

@@ -2,6 +2,12 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+## R103 initialization and context addendum
+
+The [new investigation](thesis/research-initialization-context-r103.md) recommends preserving visible-front labels and comparing a fresh generic-pretrained start with the supplied cassette initializer. Recent paired experiments already restart independently from the supplied checkpoint. They are not random initialization. The [lineage evidence](thesis/evidence/initialization-context-r103/training-lineage.md) records the supplied model's declared COCO ancestry, actual training cohorts, native-source behavior and the current 80-update fine-tuning budget.
+
+The completed geometry experiment keeps all predictions and 658 R102 references fixed in membership, then hypothetically pads the 75 partial boxes. Main QFL misses/duplicates/other extras change from 20/1/26 to 19/1/25 at 5 pixels and 48/0/55 at 10 pixels. This demonstrates sensitivity to the requested target extent, not improved recognition. The detector already receives rack pixels in its full-image input. No padded annotations or new model are adopted. The user withdrew the R036 identifier as a typo without mapping it to another row. The [prospective training protocol](thesis/evidence/initialization-context-r103/initialization-comparison-protocol.md) and literature stay outside the frozen Word manuscript.
+
 ## R101 annotation-review addendum
 
 The latest [human-marked annotation review](thesis/research-annotation-targets-r101.md) amends 4 rows in 3 photographs, preserving the same 658 fronts and 20 development images. The new [R101 reference](../data/reviews/fronts-2026-12-01-r101/manifest.json) contains 1224 known corners instead of R73's 1223, with the same 583 complete-corner fronts. Its [review evidence](thesis/evidence/annotation-review-r101/) records the missed/unmatched PDF, original-pixel amendments, saved-output replay and coordinate sensitivity. No model inference or training is repeated.

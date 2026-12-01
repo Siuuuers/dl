@@ -2,6 +2,8 @@
 
 27 November 2026. **Status: research plan; no new model or preprocessing result.**
 
+**R103 update, 1 December 2026:** the [initialization and context investigation](thesis/research-initialization-context-r103.md) now audits the repository's declared original COCO initializer and distinguishes it from later fresh runs using the supplied cassette checkpoint. It completes a saved-output padding experiment and proposes a supplied-versus-generic initialization comparison under fixed reviewed labels. The historical proposals below remain dated records, not instructions to rerun completed probes or pad current labels.
+
 This evidence ledger extends the [R52 thesis plan](thesis-plan-r52.md). The
 recommended thesis remains an empirical study of annotation quality, review
 prioritization, and their effect on cassette-front detection and corner
