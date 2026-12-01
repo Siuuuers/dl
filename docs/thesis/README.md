@@ -2,7 +2,17 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
-## Current report and experiment
+## R101 annotation-review addendum
+
+Start with the [R101 review and research note](research-annotation-targets-r101.md), [review evidence and PDF record](evidence/annotation-review-r101/) and [amended-reference manifest](../../data/reviews/fronts-2026-12-01-r101/manifest.json). Four human-marked rows in 3 images change. R101 retains the same 658 fronts on 20 development photographs, with 1224 known corners and 583 complete-corner fronts. All 8 saved output sets first reproduce their old R73 results exactly, then receive a separate reference-only rescore with no new model forwards or training updates.
+
+The amended historical main QFL result is **20 misses / 1 duplicate / 26 other extras**, or **638/658 fronts detected (96.96%)**, including **55/75 partial fronts (73.33%)**. Fresh R98 reference and candidate results are **23/1/26 → 29/0/23**, with 6 losses and no gains under R101. The same outputs retain their historical **24/1/27 → 29/0/23**, 5-loss result under R73. Both one-to-many branches instead lose a previously matched front after the correction. Adverse five-pixel pair changes are also preserved. Read the [full eight-output comparison](research-annotation-targets-r101.md#completed-findings) before comparing any reference versions.
+
+All detection counts and match assignments survive the declared discrete -2/0/+2-pixel grid across amended coordinates. One complete pair's five-pixel success varies with corner placement, while ten-pixel counts stay fixed. This is sensitivity on reused development images, not measured human uncertainty or improved learning. The [corrected residual profile](evidence/annotation-review-r101/residual-profile.json) prioritizes the remaining larger partial-front misses and wide unmatched outputs for boundary-ownership review, together with unmarked matched controls.
+
+The manuscript and Word files below remain the **R100 edition with a frozen R73 primary comparison**. The R101 addendum, labels and evidence are new, but older experiment sections and source-bound delivery validation have not been rewritten as though they used the new reference.
+
+## Retained R100 report and completed experiments
 
 The R100 [report](report.md) retains **QFL with the existing one-to-one head and post-clipping NMS at IoU 0.50** as the main detection candidate. The unchanged supplied model and earlier adapted detector are its benchmarks. Reflected-corner averaging remains a separate study on the earlier detector, without assuming that its benefit transfers to QFL. The report contains 2 data tables, 4 essential equations, 1 target figure and 10 references. Chapters 2 and 3 explain the theory, measurements, chosen method and controls for a first-time reader. Percentages accompany their underlying counts, and large experimental ledgers remain in companion evidence.
 
@@ -14,11 +24,11 @@ Misses, duplicate extras and other extras are primary. Duplicates are already in
 
 The R98 full GPU resource trial, paired 30-epoch training and recognition evaluation have **completed in [PR #175](https://github.com/Siuuuers/dl/pull/175)**. For optional reproduction, use the unchanged [pinned optimizer-observer notebook in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/d9aac18b7080c89c83d3a772d51ebf706c2f197e/notebooks/baomai_optimizer_observer_r98.ipynb), published in [draft PR #174](https://github.com/Siuuuers/dl/pull/174). The finalized notebook is also available at `notebooks/baomai_optimizer_observer_r98.ipynb` and can be uploaded directly to Colab. The notebook delivery and its executable source have separate immutable pins. The user explicitly approved publication on 1 December 2026. No rerun is required.
 
-## Findings that determine the next step
+## Historical R73 findings before the R101 amendment
 
-The [audited PR175 return](research-r98-return-r100.md) changes the fresh one-to-one pair from **24 misses / 1 duplicate / 27 other extras** to **29 / 0 / 23**. All 5 losses retain eligible top-300 boxes below 0.25, with no gained fronts. The removed duplicate belongs to `new_000010/R033`, which also becomes missed. Both arms miss the same complete-corner front, `new_000053/R002`, while the historical main candidate detects all complete fronts. These fresh endpoints do not replace the historical 21 / 1 / 27 benchmark. The [case-profile investigation](research-failure-properties-r100.md) examines size, visible material, borders and inaccurate extents without changing the evaluation set.
+This section preserves the completed studies under their declared references. The R101 replay above does not silently update experiments that have not been rescored. The [audited PR175 return](research-r98-return-r100.md) changes the fresh one-to-one pair from **24 misses / 1 duplicate / 27 other extras** to **29 / 0 / 23** under R73. All 5 losses retain eligible top-300 boxes below 0.25, with no gained fronts. The removed duplicate belongs to `new_000010/R033`, which also becomes missed. Both arms miss the same complete-corner front, `new_000053/R002`, while the historical main candidate detects all complete fronts. These fresh endpoints do not replace the historical 21 / 1 / 27 benchmark. The [case-profile investigation](research-failure-properties-r100.md) now opens with a dated withdrawal of its R032 disconnected-material interpretation, preserving the old measurements as reference-dependent history.
 
-The [completed PR172 comparison](research-r95-return-r97.md) changes one-to-one output from **21 misses / 1 duplicate / 28 other extras** to **28 / 0 / 20** under the corrected 658-front reference. Other extras decrease by 28.6% (28 to 20), but misses increase by 33.3% (21 to 28). All 7 new losses retain eligible top-300 boxes below the fixed cutoff. Retrospectively recovering all 7 gives 21 / 1 / 29, and no candidate score threshold meets all 3 primary-control error limits together. Its one-to-many output improves modestly from 21 / 0 / 45 to 20 / 0 / 44. These results do not justify replacing the main historical QFL candidate.
+The [completed PR172 comparison](research-r95-return-r97.md) changes one-to-one output from **21 misses / 1 duplicate / 28 other extras** to **28 / 0 / 20** under the historical R73 658-front reference. Other extras decrease by 28.6% (28 to 20), but misses increase by 33.3% (21 to 28). All 7 new losses retain eligible top-300 boxes below the fixed cutoff. Retrospectively recovering all 7 gives 21 / 1 / 29, and no candidate score threshold meets all 3 primary-control error limits together. Its one-to-many output improves modestly from 21 / 0 / 45 to 20 / 0 / 44. These results do not justify replacing the main historical QFL candidate.
 
 The earlier [PR168 comparison](research-r94-return-misses.md) gives **24 / 1 / 27** for its own fresh QFL control and **33 / 0 / 20** for the half-BCE/QFL candidate. All 9 new losses retain eligible boxes below the fixed cutoff. R94 and R95 have different controls and recorded runtimes, so their candidates must be judged against their respective paired controls.
 
@@ -28,9 +38,9 @@ The [ordering diagnostic](research-quality-followups-r95.md) recovers 1 candidat
 
 The completed [R98 actual-update observations](evidence/optimizer-return-r100/observed-update-directions.json) examine 9 selected training targets in each arm at updates 5, 40 and 80. In 9 of the 16 observations whose individual foreground term asks for an increase, the actual fixed-feature classifier logit decreases. All 6 ordinary-gradient/actual-step sign reversals run downward-to-upward. The reverse pattern seen in the reduced-resolution CPU prefix is absent from these full-run captures. These selected training observations are not the 5 development losses, and fixed-feature changes do not measure the complete network's next-forward score. Cross-arm differences occur at different learned states and do not isolate a same-state causal loss effect. The original [R98 preparation note](research-optimizer-observer-r98.md) remains a historical protocol record.
 
-## Main detection comparison
+## Historical main detection comparison under R73
 
-The primary reference now contains **658 fronts** on the same 20 development photographs. The [saved-recipe comparison](evidence/main-recipes-r97/README.md) first reproduces the historical measurements and then rescores the unchanged outputs consistently. Parentheses show relative error-count reductions against the supplied row.
+The R100 manuscript's primary reference is the frozen **R73 set of 658 fronts** on the same 20 development photographs. The [saved-recipe comparison](evidence/main-recipes-r97/README.md) first reproduces the historical measurements and then rescores the unchanged outputs consistently under that reference. The following table remains the R73 comparison, with the new R101 comparison separately above. Parentheses show relative error-count reductions against the supplied row.
 
 | Method | Misses | Duplicate extras | Other extras |
 | --- | ---: | ---: | ---: |
@@ -50,7 +60,10 @@ The [targeted cached suppression probe](research-suppression-probe-r99.md) also 
 
 | Entry | Purpose |
 | --- | --- |
-| [Report](report.md) | Reader-facing manuscript |
+| [R101 annotation review](research-annotation-targets-r101.md) | Human-marked amendments, eight-output replay, sensitivity and residual review priorities |
+| [R101 review evidence](evidence/annotation-review-r101/) | PDF coverage, original-pixel records, fixed-output results and coordinate checks |
+| [R101 reference](../../data/reviews/fronts-2026-12-01-r101/manifest.json) | Four amended rows with old/new coordinates and hashes, separate from R73 |
+| [Report](report.md) | Retained R100 reader-facing manuscript with R73 primary results |
 | [Completed optimizer-observer return](research-r98-return-r100.md) | Fresh paired results, gained/lost identities and actual-update interpretation |
 | [Optimizer-observer audit](evidence/optimizer-return-r100/README.md) | Source binding, raw-array verification and saved-output replay |
 | [Optional optimizer-observer reproduction](../../notebooks/baomai_optimizer_observer_r98.ipynb) | Unchanged four-cell source-pinned notebook, with no rerun required |
@@ -58,7 +71,7 @@ The [targeted cached suppression probe](research-suppression-probe-r99.md) also 
 | [Requirements](requirements.md) | Current report, measurement and application requirements |
 | [Source map](report-source-map.md) | Exact evidence behind the selected claims |
 | [Notebook guide](experiments.md) | Completed returns, optional reproduction and the bounded gradient diagnosis |
-| [Main recipe evidence](evidence/main-recipes-r97/README.md) | Consistent 658-front comparison and all 4 annotation references |
+| [Main recipe evidence](evidence/main-recipes-r97/README.md) | Historical R73 658-front comparison and all 4 then-recorded annotation references |
 | [PR172 return](research-r95-return-r97.md) | Verified exponent-one comparison, 7 losses and score sensitivity |
 | [Foreground/background diagnostic](research-foreground-background-r97.md) | Completed frozen 4-graph measurement and its local-direction limits |
 | [Returned-checkpoint supervision](research-returned-assignments-r96.md) | Current assignments of newly lost fronts and numerical limits |
