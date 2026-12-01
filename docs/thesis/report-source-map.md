@@ -8,6 +8,8 @@ The unchanged supplied checkpoint, earlier adapted checkpoint, paired native-los
 
 ## Tables and main claims
 
+The later [R102 boundary/inclusion study](research-inclusion-r102.md) is a separate research addendum, following [R101](research-annotation-targets-r101.md). Its three x-boundary corrections retain 658 fronts and leave main QFL at 20 / 1 / 26, while changing the supplied benchmark to 38 / 5 / 56. Its 16 exclusion scenarios and positive-area output probe are diagnostics. These counts have not replaced the source-bound R100 manuscript's R73 table below.
+
 Counts below use (misses, duplicate extras, other extras) unless stated otherwise. Other extras exclude duplicates; total extras include them.
 
 | Report material | Evidence and exact selection |

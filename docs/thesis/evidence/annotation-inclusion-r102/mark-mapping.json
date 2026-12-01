@@ -1,0 +1,806 @@
+{
+  "schema": "r102-user-boundary-mapping-v1",
+  "status": "proposal_only_no_official_label_change",
+  "source_git_HEAD": "f6662dab095d05a85e5d73772444358d587edd97",
+  "parent_reference": "data/reviews/fronts-2026-12-01-r101",
+  "coordinate_system": "Original 1280x720 pixels, x rightwards, y downwards; boxes xyxy; corners left/right each x,y,v.",
+  "source_pdf": {
+    "filename": "cassette-missed-unmatched-review.pdf",
+    "sha256": "ddd562c91481a4180c63a28cb0bffbc51cbcf73228bcf4fb138a00dde5990139",
+    "pages": 38,
+    "source_pdf_manifest_sha256": "b39af28253caa461b69dab2486dfc1589c6b8aa7d48ed45fc32562730bd8f335",
+    "source_pdf_builder_sha256": "4f8786203b7e54069841422e88792068c68247118a7dabb70065e703b12a9ad5",
+    "source_review_input_sha256": "e7d83a9849749e2930926078ac8a740196dcb6f338418a58539e18be905f529e"
+  },
+  "registration_method": {
+    "source": "Final R101 PDF pages12,16,18, rendered at120dpi. Source crops and page placements recovered from the manifest and PDF builder; original-image-to-PDF affine is inverted after registration.",
+    "pdf_pixel_centres": "PDF point coordinates are multiplied by120/72 and offset by-0.5 to represent raster pixel centers.",
+    "fit": "Robust soft-L1 fit of independent x/y scale and translation against grayscale pixels from the main crop plus overview locator. Grayscale weights0.2126/0.7152/0.0722; source Gaussian sigma0.65px, target sigma scaled to screenshot size; f_scale3.",
+    "fit_caveat": "Residual values are grayscale-intensity differences, not spatial coordinate error estimates. RMS includes the deliberately added bright marks.",
+    "orange_stroke_extraction": "Within narrow hand-identified ROIs use r>200,g>110,g-b>20 and r-g threshold15,25,35,45,55. Take median x of at least5 orange pixels on each attachment row and linearly fit original x against original y. Threshold35 is nominal.",
+    "physical_check": "Inspect enlarged original-source crops without labels or predictions. These support exclusion of occluding finger/gripper material, without inferring hidden full-cassette extent."
+  },
+  "cases": [
+    {
+      "reference_id": "new_000010/R030",
+      "image": "new_000010",
+      "attachment": "444698.jpg",
+      "attachment_sha256": "b1924f151d14e835cd5e7c83e8864246f0ca6ecd6ce41ee523058a0b21a33069",
+      "source_image_sha256": "31f944700b81891b8444ef140dba8441232bef6e704c8e5f448c9b23e548d6e9",
+      "source_pdf_page": 12,
+      "marked_boundary": "right",
+      "old": {
+        "bbox_xyxy": [
+          453.00000000000006,
+          607.0000003199999,
+          511.0,
+          643.00000032
+        ],
+        "class_id": 0,
+        "id": "R030",
+        "keypoints": [
+          [
+            457.0,
+            641.0000016,
+            2
+          ],
+          [
+            0.0,
+            0.0,
+            0
+          ]
+        ]
+      },
+      "proposed": {
+        "bbox_xyxy": [
+          453.00000000000006,
+          607.0000003199999,
+          493.0,
+          643.00000032
+        ],
+        "class_id": 0,
+        "id": "R030",
+        "keypoints": [
+          [
+            457.0,
+            641.0000016,
+            2
+          ],
+          [
+            0.0,
+            0.0,
+            0
+          ]
+        ]
+      },
+      "fields": {
+        "bbox.2": 493.0
+      },
+      "changed_fields": [
+        "bbox_xyxy[2]"
+      ],
+      "unmarked_fields_policy": "Preserve all remaining box components and all keypoint coordinates/visibility values exactly. The stroke is a vertical-boundary mark; its pen extensions above or below the box do not amend y edges.",
+      "nominal_selection": {
+        "line_x_at_retained_top_and_bottom": [
+          493.44041081688937,
+          493.1336108272384
+        ],
+        "retained_top_and_bottom_y": [
+          607.0000003199999,
+          643.00000032
+        ],
+        "selected_centerline_extremum_x": 493.44041081688937,
+        "rounded_original_x": 493.0,
+        "reason": "Use the minimum centerline x for a left AABB boundary, or maximum for a right boundary, over the retained vertical extent. Round nominal boundary to nearest original pixel. Do not use outer ink edges."
+      },
+      "sensitivity": {
+        "field": "bbox.2",
+        "nominal_px": 493.0,
+        "offsets_px": [
+          -2,
+          0,
+          2
+        ],
+        "interval_px": [
+          491.0,
+          495.0
+        ],
+        "meaning": "Declared coordinate-transfer sensitivity, not a confidence interval or measured annotator variance. Other fields and all visibility flags remain fixed."
+      },
+      "physical_interpretation": "The orange stroke removes the right-hand area belonging to the occluding finger from the visible cassette box. It changes only the right edge; the actual right lower corner remains unavailable.",
+      "registration_and_stroke_evidence": {
+        "attachment": "444698.jpg",
+        "reference_id": "new_000010/R030",
+        "pdf_page": 12,
+        "pdf_case_slot": 0,
+        "crop_xyxy": [
+          391,
+          567,
+          592,
+          686
+        ],
+        "pdf_image_rect_points": [
+          36.0,
+          501.32194016792687,
+          165.75853018372706,
+          98.1356472232016
+        ],
+        "source_120dpi_frame_xyxy": [
+          59.5,
+          403.55362731399873,
+          335.76421697287844,
+          567.1130393526681
+        ],
+        "source_120dpi_locator_xyxy": [
+          59.5,
+          200.64583333333334,
+          267.83333333333337,
+          317.83333333333337
+        ],
+        "registration": {
+          "x_scale": 3.296062595116721,
+          "y_scale": 3.294344785466497,
+          "x_offset": -63.01744908249975,
+          "y_offset": -351.0506002024816,
+          "initial": [
+            3.301187573233682,
+            3.3137805598852244,
+            -62.42066060740407,
+            -359.288165064296
+          ],
+          "success": true,
+          "message": "`xtol` termination condition is satisfied.",
+          "sample_count": 15852,
+          "median_abs_encoded_gray_residual": 0.8393638861793775,
+          "rms_encoded_gray_residual": 6.724146387453059
+        },
+        "orange_roi_attachment_xyxy": [
+          585,
+          1135,
+          610,
+          1328
+        ],
+        "stroke_thresholds": [
+          {
+            "threshold": 15,
+            "count": 3548,
+            "ink_original_xyxy": [
+              490.75162258909603,
+              602.6910518408885,
+              496.0493207642255,
+              643.1070640480083
+            ],
+            "x_of_y_coefficients": [
+              -0.007752100375138361,
+              498.1281785289375
+            ],
+            "center_original_xy": [
+              493.2901029646789,
+              623.0094842073094
+            ]
+          },
+          {
+            "threshold": 25,
+            "count": 3546,
+            "ink_original_xyxy": [
+              490.75162258909603,
+              602.6910518408885,
+              496.0493207642255,
+              643.1070640480083
+            ],
+            "x_of_y_coefficients": [
+              -0.00791943301388541,
+              498.23363456532576
+            ],
+            "center_original_xy": [
+              493.2901029646789,
+              623.0094842073094
+            ]
+          },
+          {
+            "threshold": 35,
+            "count": 3537,
+            "ink_original_xyxy": [
+              490.75162258909603,
+              602.6910518408885,
+              496.0493207642255,
+              643.1070640480083
+            ],
+            "x_of_y_coefficients": [
+              -0.008522221934749457,
+              498.6133995340094
+            ],
+            "center_original_xy": [
+              493.2901029646789,
+              623.0094842073094
+            ]
+          },
+          {
+            "threshold": 45,
+            "count": 3533,
+            "ink_original_xyxy": [
+              490.75162258909603,
+              602.9119043666104,
+              496.0493207642255,
+              643.1070640480083
+            ],
+            "x_of_y_coefficients": [
+              -0.008699340107925472,
+              498.72495205115507
+            ],
+            "center_original_xy": [
+              493.2901029646789,
+              623.0094842073094
+            ]
+          },
+          {
+            "threshold": 55,
+            "count": 3421,
+            "ink_original_xyxy": [
+              490.75162258909603,
+              602.9119043666104,
+              496.0493207642255,
+              643.1070640480083
+            ],
+            "x_of_y_coefficients": [
+              -0.009017369976887003,
+              498.9279125375052
+            ],
+            "center_original_xy": [
+              493.2901029646789,
+              623.0094842073094
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "positive_box_area": true,
+        "box_within_1280x720": true,
+        "unmarked_fields_identical": true,
+        "visibility_unchanged": true,
+        "unknown_coordinates_zero": true,
+        "known_points_within_revised_box": true
+      },
+      "source_page_render": {
+        "dpi": 120,
+        "sha256": "010efd1aa74fdabded71a48cb477bdb2dac6b1d58718f3ffe18c925edf3b1a2a",
+        "size_wh": [
+          993,
+          1404
+        ]
+      },
+      "attachment_size_wh": [
+        1079,
+        1536
+      ]
+    },
+    {
+      "reference_id": "new_000011/R059",
+      "image": "new_000011",
+      "attachment": "444701.jpg",
+      "attachment_sha256": "c25ca1da8057bddd5f999b77974ee7a4e9b9f53c2ba9e00d458141d5ca2c5976",
+      "source_image_sha256": "ec5ea58d2cf0e6c5a990ee892ea5df18387bcb2db2b4a77d72d2c7407ef6d1a6",
+      "source_pdf_page": 16,
+      "marked_boundary": "left",
+      "old": {
+        "bbox_xyxy": [
+          778.0000000000001,
+          447.0000001199999,
+          810.0,
+          470.99999988
+        ],
+        "class_id": 0,
+        "id": "R059",
+        "keypoints": [
+          [
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            807.0,
+            468.0,
+            2
+          ]
+        ]
+      },
+      "proposed": {
+        "bbox_xyxy": [
+          786.0,
+          447.0000001199999,
+          810.0,
+          470.99999988
+        ],
+        "class_id": 0,
+        "id": "R059",
+        "keypoints": [
+          [
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            807.0,
+            468.0,
+            2
+          ]
+        ]
+      },
+      "fields": {
+        "bbox.0": 786.0
+      },
+      "changed_fields": [
+        "bbox_xyxy[0]"
+      ],
+      "unmarked_fields_policy": "Preserve all remaining box components and all keypoint coordinates/visibility values exactly. The stroke is a vertical-boundary mark; its pen extensions above or below the box do not amend y edges.",
+      "nominal_selection": {
+        "line_x_at_retained_top_and_bottom": [
+          785.9877762028585,
+          787.3668666424335
+        ],
+        "retained_top_and_bottom_y": [
+          447.0000001199999,
+          470.99999988
+        ],
+        "selected_centerline_extremum_x": 785.9877762028585,
+        "rounded_original_x": 786.0,
+        "reason": "Use the minimum centerline x for a left AABB boundary, or maximum for a right boundary, over the retained vertical extent. Round nominal boundary to nearest original pixel. Do not use outer ink edges."
+      },
+      "sensitivity": {
+        "field": "bbox.0",
+        "nominal_px": 786.0,
+        "offsets_px": [
+          -2,
+          0,
+          2
+        ],
+        "interval_px": [
+          784.0,
+          788.0
+        ],
+        "meaning": "Declared coordinate-transfer sensitivity, not a confidence interval or measured annotator variance. Other fields and all visibility flags remain fixed."
+      },
+      "physical_interpretation": "The orange stroke moves the left edge onto the exposed cassette fragment beside the gripper. It changes only the left edge; the actual left lower corner remains unavailable.",
+      "registration_and_stroke_evidence": {
+        "attachment": "444701.jpg",
+        "reference_id": "new_000011/R059",
+        "pdf_page": 16,
+        "pdf_case_slot": 0,
+        "crop_xyxy": [
+          694,
+          400,
+          895,
+          519
+        ],
+        "pdf_image_rect_points": [
+          36.0,
+          501.32194016792687,
+          165.75853018372706,
+          98.1356472232016
+        ],
+        "source_120dpi_frame_xyxy": [
+          59.5,
+          403.55362731399873,
+          335.76421697287844,
+          567.1130393526681
+        ],
+        "source_120dpi_locator_xyxy": [
+          59.5,
+          200.64583333333334,
+          267.83333333333337,
+          317.83333333333337
+        ],
+        "registration": {
+          "x_scale": 3.127800560531407,
+          "y_scale": 3.1279085234341184,
+          "x_offset": -40.34104738809685,
+          "y_offset": -314.20876486840115,
+          "initial": [
+            3.131060582069227,
+            3.1425889442453974,
+            -40.29810463311901,
+            -321.2031676070999
+          ],
+          "success": true,
+          "message": "`xtol` termination condition is satisfied.",
+          "sample_count": 15852,
+          "median_abs_encoded_gray_residual": 0.6631911914430546,
+          "rms_encoded_gray_residual": 4.059973601858996
+        },
+        "orange_roi_attachment_xyxy": [
+          530,
+          1140,
+          562,
+          1294
+        ],
+        "stroke_thresholds": [
+          {
+            "threshold": 15,
+            "count": 2618,
+            "ink_original_xyxy": [
+              783.3781689480737,
+              446.2719195776906,
+              790.5891451353518,
+              478.37128623772503
+            ],
+            "x_of_y_coefficients": [
+              0.05746210222357618,
+              760.3022165020245
+            ],
+            "center_original_xy": [
+              786.9836570417128,
+              462.3216029077078
+            ]
+          },
+          {
+            "threshold": 25,
+            "count": 2618,
+            "ink_original_xyxy": [
+              783.3781689480737,
+              446.2719195776906,
+              790.5891451353518,
+              478.37128623772503
+            ],
+            "x_of_y_coefficients": [
+              0.05746210222357618,
+              760.3022165020245
+            ],
+            "center_original_xy": [
+              786.9836570417128,
+              462.3216029077078
+            ]
+          },
+          {
+            "threshold": 35,
+            "count": 2618,
+            "ink_original_xyxy": [
+              783.3781689480737,
+              446.2719195776906,
+              790.5891451353518,
+              478.37128623772503
+            ],
+            "x_of_y_coefficients": [
+              0.05746210222357618,
+              760.3022165020245
+            ],
+            "center_original_xy": [
+              786.9836570417128,
+              462.3216029077078
+            ]
+          },
+          {
+            "threshold": 45,
+            "count": 2607,
+            "ink_original_xyxy": [
+              783.3781689480737,
+              446.2719195776906,
+              790.5891451353518,
+              478.37128623772503
+            ],
+            "x_of_y_coefficients": [
+              0.057162704070611844,
+              760.438124533114
+            ],
+            "center_original_xy": [
+              786.9836570417128,
+              462.3216029077078
+            ]
+          },
+          {
+            "threshold": 55,
+            "count": 2486,
+            "ink_original_xyxy": [
+              783.3781689480737,
+              446.2719195776906,
+              790.5891451353518,
+              478.37128623772503
+            ],
+            "x_of_y_coefficients": [
+              0.05669796663913868,
+              760.6605132960536
+            ],
+            "center_original_xy": [
+              786.9836570417128,
+              462.3216029077078
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "positive_box_area": true,
+        "box_within_1280x720": true,
+        "unmarked_fields_identical": true,
+        "visibility_unchanged": true,
+        "unknown_coordinates_zero": true,
+        "known_points_within_revised_box": true
+      },
+      "source_page_render": {
+        "dpi": 120,
+        "sha256": "f099bed679d6cd5de5c05863ac5a952ba3729342eafdfe43893e66ebdab0274e",
+        "size_wh": [
+          993,
+          1404
+        ]
+      },
+      "attachment_size_wh": [
+        1135,
+        1536
+      ]
+    },
+    {
+      "reference_id": "new_000056/R015",
+      "image": "new_000056",
+      "attachment": "444703.jpg",
+      "attachment_sha256": "5dda13417c2d9d91e851e0a9c43745faab90ba97e06f1878371619b792bb9767",
+      "source_image_sha256": "23db7d4e7cb751db87c23b5ee0ad36eb35e7e511cd6f846c65b64d084722472b",
+      "source_pdf_page": 18,
+      "marked_boundary": "right",
+      "old": {
+        "bbox_xyxy": [
+          414.00000000000006,
+          672.00000012,
+          480.0,
+          704.99999988
+        ],
+        "class_id": 0,
+        "id": "R015",
+        "keypoints": [
+          [
+            417.1299968,
+            702.1000008,
+            2
+          ],
+          [
+            0.0,
+            0.0,
+            0
+          ]
+        ]
+      },
+      "proposed": {
+        "bbox_xyxy": [
+          414.00000000000006,
+          672.00000012,
+          473.0,
+          704.99999988
+        ],
+        "class_id": 0,
+        "id": "R015",
+        "keypoints": [
+          [
+            417.1299968,
+            702.1000008,
+            2
+          ],
+          [
+            0.0,
+            0.0,
+            0
+          ]
+        ]
+      },
+      "fields": {
+        "bbox.2": 473.0
+      },
+      "changed_fields": [
+        "bbox_xyxy[2]"
+      ],
+      "unmarked_fields_policy": "Preserve all remaining box components and all keypoint coordinates/visibility values exactly. The stroke is a vertical-boundary mark; its pen extensions above or below the box do not amend y edges.",
+      "nominal_selection": {
+        "line_x_at_retained_top_and_bottom": [
+          472.9024630783397,
+          472.0030343716053
+        ],
+        "retained_top_and_bottom_y": [
+          672.00000012,
+          704.99999988
+        ],
+        "selected_centerline_extremum_x": 472.9024630783397,
+        "rounded_original_x": 473.0,
+        "reason": "Use the minimum centerline x for a left AABB boundary, or maximum for a right boundary, over the retained vertical extent. Round nominal boundary to nearest original pixel. Do not use outer ink edges."
+      },
+      "sensitivity": {
+        "field": "bbox.2",
+        "nominal_px": 473.0,
+        "offsets_px": [
+          -2,
+          0,
+          2
+        ],
+        "interval_px": [
+          471.0,
+          475.0
+        ],
+        "meaning": "Declared coordinate-transfer sensitivity, not a confidence interval or measured annotator variance. Other fields and all visibility flags remain fixed."
+      },
+      "physical_interpretation": "The orange stroke trims the right-hand region covered by the finger. It changes only the right edge; the actual right lower corner remains unavailable.",
+      "registration_and_stroke_evidence": {
+        "attachment": "444703.jpg",
+        "reference_id": "new_000056/R015",
+        "pdf_page": 18,
+        "pdf_case_slot": 1,
+        "crop_xyxy": [
+          355,
+          629,
+          556,
+          720
+        ],
+        "pdf_image_rect_points": [
+          36.0,
+          146.92242853971618,
+          165.75853018372706,
+          75.04490670009534
+        ],
+        "source_120dpi_frame_xyxy": [
+          59.5,
+          1032.7040475661936,
+          335.76421697287844,
+          1157.7788920663527
+        ],
+        "source_120dpi_locator_xyxy": [
+          59.5,
+          810.553969816273,
+          267.83333333333337,
+          927.741469816273
+        ],
+        "registration": {
+          "x_scale": 3.21653576485733,
+          "y_scale": 3.2128964079005398,
+          "x_offset": -145.02969784166854,
+          "y_offset": -2305.244651879578,
+          "initial": [
+            3.221553662475852,
+            3.214075552974113,
+            -144.6824429173132,
+            -2306.1888327399183
+          ],
+          "success": true,
+          "message": "`xtol` termination condition is satisfied.",
+          "sample_count": 13172,
+          "median_abs_encoded_gray_residual": 0.9689891149133203,
+          "rms_encoded_gray_residual": 6.565963137135444
+        },
+        "orange_roi_attachment_xyxy": [
+          548,
+          1183,
+          582,
+          1357
+        ],
+        "stroke_thresholds": [
+          {
+            "threshold": 15,
+            "count": 3072,
+            "ink_original_xyxy": [
+              468.4697854400171,
+              668.9173582762817,
+              475.934221046736,
+              705.3760074607087
+            ],
+            "x_of_y_coefficients": [
+              -0.027255415553810253,
+              491.21810233377084
+            ],
+            "center_original_xy": [
+              472.54129577095466,
+              687.1466828684952
+            ]
+          },
+          {
+            "threshold": 25,
+            "count": 3072,
+            "ink_original_xyxy": [
+              468.4697854400171,
+              668.9173582762817,
+              475.934221046736,
+              705.3760074607087
+            ],
+            "x_of_y_coefficients": [
+              -0.027255415553810253,
+              491.21810233377084
+            ],
+            "center_original_xy": [
+              472.54129577095466,
+              687.1466828684952
+            ]
+          },
+          {
+            "threshold": 35,
+            "count": 3072,
+            "ink_original_xyxy": [
+              468.4697854400171,
+              668.9173582762817,
+              475.934221046736,
+              705.3760074607087
+            ],
+            "x_of_y_coefficients": [
+              -0.027255415553810253,
+              491.21810233377084
+            ],
+            "center_original_xy": [
+              472.54129577095466,
+              687.1466828684952
+            ]
+          },
+          {
+            "threshold": 45,
+            "count": 3072,
+            "ink_original_xyxy": [
+              468.4697854400171,
+              668.9173582762817,
+              475.934221046736,
+              705.3760074607087
+            ],
+            "x_of_y_coefficients": [
+              -0.027255415553810253,
+              491.21810233377084
+            ],
+            "center_original_xy": [
+              472.54129577095466,
+              687.1466828684952
+            ]
+          },
+          {
+            "threshold": 55,
+            "count": 3013,
+            "ink_original_xyxy": [
+              468.4697854400171,
+              669.1438095134521,
+              475.934221046736,
+              705.3760074607087
+            ],
+            "x_of_y_coefficients": [
+              -0.02829495647250794,
+              491.9577812688462
+            ],
+            "center_original_xy": [
+              472.54129577095466,
+              687.2599084870805
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "positive_box_area": true,
+        "box_within_1280x720": true,
+        "unmarked_fields_identical": true,
+        "visibility_unchanged": true,
+        "unknown_coordinates_zero": true,
+        "known_points_within_revised_box": true
+      },
+      "source_page_render": {
+        "dpi": 120,
+        "sha256": "ae53d615786a2fdedc5b16dd245c0c5b285c2c996c41bbdecde8329fea9c424b",
+        "size_wh": [
+          993,
+          1404
+        ]
+      },
+      "attachment_size_wh": [
+        962,
+        1536
+      ]
+    }
+  ],
+  "aggregate": {
+    "amended_references": 3,
+    "amended_images": 3,
+    "changed_coordinate_components": 3,
+    "new_known_corners": 0,
+    "removed_known_corners": 0,
+    "instance_rows_added_or_removed": 0,
+    "all_unmarked_fields_preserved": true,
+    "model_forwards": 0,
+    "training_updates": 0
+  },
+  "limits": [
+    "The user marks identify three selected corrections; they do not estimate the dataset-wide error rate.",
+    "Vertical pen strokes may extend beyond retained top/bottom edges. Those pen endpoints are not interpreted as new box y coordinates.",
+    "No purple corner amendment is present in these attachments. Existing known and unknown corners are all preserved.",
+    "Paint thickness is not physical boundary thickness; selecting its outer edge would shift the target.",
+    "Any score changes after adopting a new reference must be distinguished from changed model predictions or training improvement."
+  ],
+  "policy_sources": [
+    "docs/annotation-definition.md",
+    "docs/thesis/requirements.md"
+  ]
+}
