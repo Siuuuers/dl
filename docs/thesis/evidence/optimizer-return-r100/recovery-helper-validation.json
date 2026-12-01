@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-01",
+  "development_note": "An initial model-inclusive check exposed that model parts have no index field. The helper was corrected to use the hash-pinned manifest list ordering, then both modes were rerun from the final source in fresh directories.",
+  "execution_limits": [
+    "Both complete final-source runs downloaded the small pinned public manifest and reused all large wrapped parts from the existing verified cache.",
+    "Large-wrapper network downloads were not repeated by this helper validation.",
+    "The expanded-size guard was exercised with a tiny fixture and a temporarily lowered in-memory bound.",
+    "No model deserialization, inference, autograd or training occurred."
+  ],
+  "guards": {
+    "archive_symlink_rejected_before_extraction": true,
+    "archive_traversal_rejected_before_extraction": true,
+    "duplicate_archive_path_rejected_before_extraction": true,
+    "existing_nonempty_output_rejected_without_changes": true,
+    "expanded_bound_checked_before_extraction": true,
+    "expanded_bound_fixture_limit_bytes": 0,
+    "invalid_cached_hash_rejected": true,
+    "production_expanded_bound_bytes": 1073741824,
+    "symlink_output_rejected": true,
+    "unsafe_path_examples_rejected": [
+      "../escape",
+      "/absolute",
+      "a/../b",
+      "a//b",
+      "a/./b",
+      "a\\b",
+      "C:/escape"
+    ],
+    "verified_cached_manifest_reused_without_network": true
+  },
+  "helper": {
+    "bytes": 10298,
+    "file": "scripts/recover_optimizer_return_r100.py",
+    "sha256": "25473c0aa4193be8f724db496a35ac8e2ad5b12dcfa907421d9f5edad1f7e3ca"
+  },
+  "manifest": {
+    "bytes": 15539,
+    "file": "return-manifest.json",
+    "sha256": "a671f1822d4211e5c8b1936ce1beb5e7a20a650d2b50b20bff238d6ec8f94b21"
+  },
+  "modes": {
+    "evidence-only": {
+      "all_wrappers_reused_from_cache": true,
+      "archive_members": 563,
+      "assembled": [
+        {
+          "bytes": 503610280,
+          "file": "baomai-optimizer-observer-r98-results.zip",
+          "sha256": "0bb552b7d53d16baf95ff676ab918507e45143b049b4b20aef489aa8b3a146e0"
+        }
+      ],
+      "exact_extracted_file_set": true,
+      "extracted_bytes": 550479880,
+      "inventoried_file_hashes_verified": 562,
+      "manifest_source": "download",
+      "model_deserializations": 0,
+      "model_files_present": [],
+      "wrapper_count": 31
+    },
+    "with-models": {
+      "all_wrappers_reused_from_cache": true,
+      "archive_members": 563,
+      "assembled": [
+        {
+          "bytes": 503610280,
+          "file": "baomai-optimizer-observer-r98-results.zip",
+          "sha256": "0bb552b7d53d16baf95ff676ab918507e45143b049b4b20aef489aa8b3a146e0"
+        },
+        {
+          "bytes": 21704750,
+          "file": "reference-last.pt",
+          "sha256": "f79c435cf51cc4e041d5e952b3e413fe2d14686fc2da1836dfd0f32aeaa2c4da"
+        },
+        {
+          "bytes": 21704750,
+          "file": "candidate-last.pt",
+          "sha256": "386bea0f453cd7cf1dc2cc8570bf637ee7f83eb48a8b8aa9691e98ee1699e7c3"
+        }
+      ],
+      "exact_extracted_file_set": true,
+      "extracted_bytes": 550479880,
+      "inventoried_file_hashes_verified": 562,
+      "manifest_source": "download",
+      "model_deserializations": 0,
+      "model_files_present": [
+        "candidate-last.pt",
+        "reference-last.pt"
+      ],
+      "wrapper_count": 35
+    }
+  },
+  "return_commit": "7cff91176c761a871b3221ce5bd8f9057505a14a",
+  "schema": "recovery-helper-validation-r100-v1",
+  "status": "passed"
+}
