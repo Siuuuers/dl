@@ -1,0 +1,116 @@
+{
+  "analysis_type": "explicitly post hoc saved-vector attribution",
+  "budget": {
+    "autograd_calls": 0,
+    "model_forwards": 0,
+    "model_loads": 0,
+    "new_selected_targets": 0,
+    "new_weighting_candidates": 0,
+    "optimizer_updates": 0,
+    "recognition_evaluations": 0
+  },
+  "checks": "Finite arrays; a_i/anchor/probe correspondence; own-plus-residual elementwise closure; projected and aggregate dot closure within propagated floating-point envelopes; all source files unchanged.",
+  "cohort": "Only the six already saved probes in each batch. No new target, image, score, or derivative-sign selection.",
+  "definitions": {
+    "aggregate_interactions": "Report G_BG dot each vector and G_complete dot each vector. Their sum is the existing partial-weighting contribution to each objective's complete-gradient dot.",
+    "edge": "G_edge = a_i * J_i using the stored native direct logit derivative and its stored classifier Jacobian, promoted to float64.",
+    "existing_factor2_background_change": "G_BG dot G_factor2 - G_BG dot G_baseline = G_BG dot G_P; decompose that existing change into edge plus remaining contributions.",
+    "probe_projection": "For each existing probe j, report -J_j dot G_edge, -J_j dot G_remaining, and -J_j dot G_P.",
+    "remaining_partial": "G_remaining = stored G_P - G_edge. This is a saved-vector residual, not a newly differentiated loss."
+  },
+  "inputs": {
+    "classifier-mixed.json": {
+      "bytes": 44657,
+      "sha256": "27245d6c2bd0d70cc2f585f397049a9a94f79991d849030ffa9c1e59bbb4de54"
+    },
+    "classifier-mixed.npz": {
+      "bytes": 3660757,
+      "sha256": "3c95c3f77ca4b7d0df085a448d96c7e9f652bb0a88dc1bc12f61f7e6a4a99233"
+    },
+    "classifier-nonempty.json": {
+      "bytes": 63382,
+      "sha256": "561b330c3a941a393d5b33601e12672976112f89e1a45ebb2f7d99c6750bf5e1"
+    },
+    "classifier-nonempty.npz": {
+      "bytes": 4066615,
+      "sha256": "1c1bd70c6565dce8502d53a125827fe3859780aba5705e4f3d65218a4f1137ac"
+    },
+    "classifier-protocol.json": {
+      "bytes": 15599,
+      "sha256": "02a7f7537ab3a7684a388cec221fca1a714774fefef59ab2c04b53660839e1e6"
+    },
+    "classifier-results.json": {
+      "bytes": 121450,
+      "sha256": "33b3382fbffb9abddd84a3710283f6e77d7d265893b6c79ff74a541b0723f2a7"
+    },
+    "classifier-validation.json": {
+      "bytes": 4703,
+      "sha256": "6cb4804b68d3803e3767984494f6aa5244f45c7aaec3282a3186e4481c59e0a4"
+    }
+  },
+  "interpretation": "Attribution of the existing factor2 sensitivity at one frozen state. It neither tests a fragment-removal intervention nor identifies their exact unaugmented original annotation rows.",
+  "normalization": "Keep native stored gradients, original class/batch/branch scaling and target normalization; no new weighting candidate or renormalized objective.",
+  "not_claimed": [
+    "Exact provenance to original-photo R identifiers",
+    "proof that augmentation created these two edge strips",
+    "recognition gain",
+    "duplicate or miss count change",
+    "label deletion recommendation"
+  ],
+  "numerical_bounds": {
+    "dot_atol": 1e-12,
+    "dot_eps64_multiplier": 256,
+    "fraction_minimum_denominator_bounds": 10,
+    "vector_closure_atol": 1e-12,
+    "vector_closure_eps64_multiplier": 8
+  },
+  "prepared_utc": "2026-12-02T12:09:01Z",
+  "question": "How much of the already measured partial-gradient projections and partial/background/complete interactions is attributable to each specified selected edge term?",
+  "runner_sha256": "8f510c19c1e5538e595a22f08556f92b696ab1e3539a817c378ca114d9d70f7d",
+  "schema": "r108-posthoc-edge-attribution-protocol-v1",
+  "selected_existing_terms": {
+    "mixed": {
+      "anchor": 82,
+      "batch_image_index": 2,
+      "border": "top",
+      "direct_dloss_dlogit": -0.012126710265874863,
+      "geometry": {
+        "box_xyxy_pixels": [
+          615.774507522583,
+          0.0,
+          728.671293258667,
+          3.6957701444625854
+        ],
+        "height_pixels": 3.6957701444625854,
+        "width_pixels": 112.89678573608398
+      },
+      "image_id": "new_000101",
+      "jacobian_array_row": 1,
+      "known_corner_count": 1,
+      "retained_image_target_row": 3,
+      "saved_batch_global_target_row": 45
+    },
+    "nonempty": {
+      "anchor": 14571,
+      "batch_image_index": 2,
+      "border": "bottom",
+      "direct_dloss_dlogit": -0.008355984464287758,
+      "geometry": {
+        "box_xyxy_pixels": [
+          25.942625999450684,
+          733.2535381093621,
+          152.88549900054932,
+          735.9999981150031
+        ],
+        "height_pixels": 2.7464600056409836,
+        "width_pixels": 126.94287300109863
+      },
+      "image_id": "new_000069",
+      "jacobian_array_row": 1,
+      "known_corner_count": 0,
+      "retained_image_target_row": 0,
+      "saved_batch_global_target_row": 38
+    }
+  },
+  "signed_fraction": "Edge contribution divided by total partial contribution only if |total| exceeds10 declared dot-reduction bounds; allow negative or >1 fractions to reveal cancellation, never clip them."
+}

@@ -1,0 +1,48 @@
+{
+  "batch": "nonempty",
+  "conclusion": "Partial gradient and selected-logit Jacobian have disjoint classifier-level support, so this partial reweighting has exactly zero projected effect for the stored classifier derivatives.",
+  "derivation": "Split each stored flat vector using ordered parameter_shapes and group parameter_names by model.23.one2one_cv3.{0,1,2}. Then compute FP64 norms, dot products and nonzero counts.",
+  "image_id": "old_000010",
+  "jacobian_array_row": 4,
+  "levels": [
+    {
+      "dot": 0.0,
+      "jacobian_nonzero_values": 0,
+      "parameter_tensors": 14,
+      "parameter_values": 36225,
+      "partial_gradient_norm": 0.9021304889136181,
+      "partial_nonzero_values": 36225,
+      "prefix": "model.23.one2one_cv3.0.",
+      "selected_logit_jacobian_norm": 0.0
+    },
+    {
+      "dot": 0.0,
+      "jacobian_nonzero_values": 0,
+      "parameter_tensors": 14,
+      "parameter_values": 54017,
+      "partial_gradient_norm": 0.3158705249310267,
+      "partial_nonzero_values": 54017,
+      "prefix": "model.23.one2one_cv3.1.",
+      "selected_logit_jacobian_norm": 0.0
+    },
+    {
+      "dot": 0.0,
+      "jacobian_nonzero_values": 89601,
+      "parameter_tensors": 14,
+      "parameter_values": 89601,
+      "partial_gradient_norm": 0.0,
+      "partial_nonzero_values": 0,
+      "prefix": "model.23.one2one_cv3.2.",
+      "selected_logit_jacobian_norm": 51.814676950387444
+    }
+  ],
+  "model_forwards": 0,
+  "model_loads": 0,
+  "new_autograd_calls": 0,
+  "raw_sha256": "1c1bd70c6565dce8502d53a125827fe3859780aba5705e4f3d65218a4f1137ac",
+  "record_sha256": "561b330c3a941a393d5b33601e12672976112f89e1a45ebb2f7d99c6750bf5e1",
+  "retained_image_target_row": 0,
+  "schema": "classifier-r108-posthoc-level-support-v1",
+  "selection": "Post hoc explanation of the preselected old_000010/local0 zero partial-gradient projection; no new target, model or gradient sampling.",
+  "status": "derived_from_saved_vectors"
+}

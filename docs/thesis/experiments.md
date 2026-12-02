@@ -2,7 +2,15 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current investigation: optimizer mechanisms, completed
+## Current investigation: prior methods and classifier balance, completed
+
+**Completed on CPU. No new GPU notebook is required.** The [R108 research note](research-prior-methods-r108.md) revisits earlier PRs and reports two native TRAIN graphs at the R104 supplied-start final EMA. The one factor-2 sensitivity doubles partial-foreground QFL in the one-to-one classifier with fixed native ownership, detached targets and unchanged normalization. Label-only selection retains six partial and six complete probes. Five under-target partial directions strengthen, but all were already upward; none of the 12 signs changes.
+
+The study locates two complete controls with stronger opposing background contributions, and documents adverse over-target score movement and aggregate objective trade-offs. It supports further mechanism investigation rather than blanket reweighting. All original labels and recognition defaults remain in place. The [evidence index](evidence/prior-methods-r108/README.md) includes recovery and optional CPU reproduction commands. A preserved export error is repaired without repeating the first graph: cumulative totals are 2 forwards, 8 component/native classifier derivatives, 2 direct-logit derivatives and 12 Jacobians, with zero optimizer/EMA updates or recognition evaluations.
+
+The resumed work completes the saved edge attribution and independently verifies its small minority contribution, then describes all current duplicate-owner pairs and all 30,785 retained-pair overlaps without another model call. The [next diagnostic design](evidence/prior-methods-r108/next-diagnostic.md) is prospective: link the eight actual supplied-model misses and two duplicate owners to fixed-state classification groups and inference statistics before selecting another trained candidate. No new GPU notebook is presented as ready or required.
+
+## Completed investigation: optimizer mechanisms
 
 **Completed on saved arrays. No new GPU run is required.** The [R107 research note](research-optimizer-mechanisms-r107.md) and [evidence index](evidence/optimizer-mechanisms-r107/README.md) report six actual R98 update captures and all 18 preselected partial-training probes. The unchanged independent verifier passes before decomposition. The only counterfactual removes inherited first moment at the recorded updated second moment. It turns six positive projections negative and turns no negative projection positive. Among 16 foreground requests to raise the score, actual responses rise in 7, while the ablated projection rises in 2.
 

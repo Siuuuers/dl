@@ -2,7 +2,15 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current findings: recorded optimizer mechanisms
+## Current findings: prior methods and classifier balance
+
+Start with the [R108 synthesis](research-prior-methods-r108.md) and [evidence index](evidence/prior-methods-r108/README.md). The completed two-batch CPU study revisits partial-foreground weighting at the current R104 supplied-start checkpoint. Factor 2 strengthens all five selected under-target partial directions, but they already point upward. It changes none of the 12 probe signs, drives three over-target scores farther upward, and trades complete/background objective progress for partial-group progress.
+
+Two under-target complete controls have background contributions that outweigh favorable foreground contributions. One has no partial-gradient effect because the selected Jacobian and partial gradient occupy disjoint classifier levels. These are fixed-state training derivatives, not a recognition gain. The original serialization failure, unchanged raw arrays and non-repeating continuation are documented. Exactly 2 model forwards and no optimizer updates or recognition evaluations occur. Keep the current defaults and the separate R100 Word edition; no new GPU notebook is pending.
+
+The completed [edge attribution](evidence/prior-methods-r108/edge-note.md) leaves more than 84% of the measured partial/background opposition in other partial terms. The [duplicate audit](evidence/prior-methods-r108/duplicate-pairs-note.md) verifies all 30,785 retained same-image pairs and distinguishes prediction/reference overlap from mutual prediction overlap. These explain why neither deleting two thin strips nor appending the older corner filter is a supported solution. The [next diagnostic](evidence/prior-methods-r108/next-diagnostic.md) focuses on actual current missed fronts and competing outputs under matched inference conditions.
+
+## Completed findings: recorded optimizer mechanisms
 
 Start with the [R107 synthesis](research-optimizer-mechanisms-r107.md) and [evidence index](evidence/optimizer-mechanisms-r107/README.md). The completed saved-array study uses all 18 partial-training probes from six actual R98 updates. The sole counterfactual removes inherited first moment while retaining the recorded second moment and step. It changes six upward projections downward and changes no downward projection upward. Five reversals remove a direction that agreed with a score-raising foreground request. One target instead asks for a decrease, so the six cases are not uniformly beneficial upward movements.
 
