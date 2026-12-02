@@ -2,6 +2,12 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R109 completed original-image failure review
+
+The [R109 research addendum](thesis/research-failure-properties-r109.md) reviews all 8 current misses and all 28 extras using the exact original PNGs, with a separately delivered 49-page annotated PDF and 8 geometry-selected detected-partial comparisons. Its [evidence index](thesis/evidence/failure-properties-r109/README.md) retains all 658 reference descriptors, all 678 supplied prediction-region descriptors and the current R102 label identities. The misses are not uniformly darker; four touch an image boundary and the other four lie near the gripper. These are descriptive image properties, not measured lighting or occlusion causes.
+
+The completed one-pixel, one-reference-at-a-time boundary experiment retains all 658 fronts and 53,298 grid points. Both duplicate subtypes can become other extras while their owners remain detected and both predicted boxes stay present. Two nominal misses and three detected partials have coverage sensitivity; all 583 complete fronts remain stable. Accepted recognition stays **8 misses / 2 duplicates / 26 other extras**. No image, annotation, prediction or model changes. The next mechanism question concerns competing visible extents and their score ordering under matched inference conditions. No new GPU notebook is needed; the R100 Word manuscript remains source-bound.
+
 ## R108 completed review and classifier experiment
 
 The [R108 synthesis](thesis/research-prior-methods-r108.md) revisits earlier PRs and completes a two-batch CPU classifier study at the R104 supplied-start checkpoint. Doubling partial-foreground QFL strengthens the upward directions of five under-target partial probes, but all five already point upward. No selected direction sign changes among 12 fixed probes. Three over-target scores move farther upward, complete-group descent per unit gradient norm weakens in both batches, and one batch develops background-objective ascent.

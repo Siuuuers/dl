@@ -1,0 +1,70 @@
+{
+  "schema": "failure-properties-r109-appearance-protocol-v1",
+  "frozen_date": "2026-12-02",
+  "status": "Frozen before computing new appearance associations; current outcomes and prior R78/R100/R108 findings already known. Retrospective development diagnostic.",
+  "parent_commit": "104d840d9e4226427e66b4c0a22fa64d915df1c9",
+  "inventory_sha256": "89df3748e274215fbb5d9c9650ff2de28cd074f394a825793535631f7d0d6649",
+  "cohort": {
+    "images": 20,
+    "references": 658,
+    "complete_two_known": 583,
+    "partial_fewer_than_two_known": 75,
+    "primary_misses": 8,
+    "primary_duplicates": 2,
+    "primary_other_extras": 26,
+    "primary_predictions": 678
+  },
+  "primary": "R104 supplied cassette initializer, one-to-one, unchanged R102 reference and saved output gates",
+  "geometry": [
+    "unchanged floating box edges",
+    "width",
+    "height",
+    "shorter side",
+    "area",
+    "width / height",
+    "minimum distance of box edges to image boundary",
+    "touches an image boundary within 1 pixel plus 0.00001-pixel serialization tolerance",
+    "known-corner count"
+  ],
+  "pixel_region": "R78 pixel-center rule: each clipped integer slice boundary = ceil(floating_edge - 0.5); half-open rectangle. Original stored coordinates remain unchanged.",
+  "encoded_brightness": "Y' = (2126 R' + 7152 G' + 722 B') / 10000 with integer numerator, stored RGB channel values 0..255; no colour profile conversion, gamma linearization or camera response assumption.",
+  "appearance": [
+    "median encoded brightness",
+    "10th and 90th quantiles and their difference",
+    "median of a five-original-pixel surrounding ring excluding the reference or prediction rectangle",
+    "signed rectangle-minus-ring median",
+    "absolute rectangle-minus-ring median"
+  ],
+  "region_limits": "A rectangle can contain occluder/background pixels; the surrounding ring can contain neighbours, rack, gripper and shadows. Neither is a material segmentation. These descriptors do not measure illumination, reflectance, blur, sensor saturation or physical occlusion fraction.",
+  "ranks": "Midranks within photo x known-corner count for reference height, brightness, range and absolute ring contrast; singleton rank 0.5 explicitly uninformative.",
+  "summaries": "All658 reference rows, all678 supplied final prediction rows, all8 misses and all28 extras; pooled zero/one/two-known strata, partial misses vs67 detected partials, and each photo x corner-count block containing both outcomes. Report full min/q25/median/q75/max; no p-values, fitted thresholds or causal estimates.",
+  "controls": {
+    "candidates": "Detected partial references only; one selected comparison per missed partial, controls may be reused.",
+    "hierarchy": [
+      "same image, same known-corner count, same boundary-touch boolean",
+      "same image and known-corner count",
+      "same image and any partial",
+      "any image, same known-corner count and boundary-touch boolean",
+      "any detected partial"
+    ],
+    "distance": "Euclidean distance in log(width), log(height) to missed reference; tie by stable reference ID. Report pool size, tier, distance and reuse. Brightness, ring contrast and model confidence do not select the control.",
+    "interpretation": "Illustrative geometry matching on an already known development outcome, not randomized, propensity-matched or independent control evidence."
+  },
+  "exclusions": [
+    "No new model loads, forwards, backwards or optimizer updates",
+    "No image enhancement",
+    "No image or annotation edits",
+    "No postprocessing changes",
+    "No recognition-improvement claim",
+    "No optimized threshold or hypothesis sweep"
+  ],
+  "outputs": [
+    "all-reference-descriptors.json.gz",
+    "all-prediction-descriptors.json.gz",
+    "appearance-summary.json",
+    "matched-controls.json",
+    "appearance-validation.json",
+    "appearance-inputs.json"
+  ],
+  "prior_definition": "scripts/analyze_size_brightness_r78.py at parent commit, rectangle and region_features definitions"
+}
