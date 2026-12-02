@@ -1,0 +1,159 @@
+{
+  "base_project_commit": "fab10edc10d1207005d9eb98b5c23e4d71d48a3e",
+  "cohort": {
+    "all_retained_observations_required": true,
+    "expected_captures": 6,
+    "expected_observations": 18,
+    "full_resolution": "Original imgsz1280 native rectangular batches; never substitute reduced CPU-prefix captures.",
+    "observations_per_capture": 3,
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "selection": "Reuse every prespecified R98 selected training target; no prediction-based replacement or post-hoc case selection.",
+    "updates": [
+      5,
+      40,
+      80
+    ]
+  },
+  "formulas": {
+    "actual": "A=recorded_parameter_after-recorded_parameter_before, exactly as saved in parameter_delta_fp64",
+    "current": "C=-(lr/(1-beta1**t))*((1-beta1)*g)/Dobs",
+    "decay": "W=-lr*weight_decay*theta_before",
+    "denominator": "Dobs=sqrt(observed_updated_v/(1-beta2**t))+eps, or recorded updated max_exp_avg_sq for AMSGrad. This is explicitly conditioned on the actual updated second moment.",
+    "g": "Recorded accumulated gradient after native clipping; negate for a maximize group.",
+    "grad_None": "Native AdamW skips the parameter: all modelled components and all counterfactual components are zero, including decay. Preserve actual zero delta.",
+    "gradient_comparators": "Project both negative raw accumulated gradient and negative clipped gradient; additionally project the group-learning-rate weighted clipped gradient and the group scalar k=lr*(1-beta1)/(1-beta1**t) weighted clipped gradient before division by Dobs.",
+    "history": "H=-(lr/(1-beta1**t))*(beta1*m_before)/Dobs",
+    "modelled_total": "T=C+H+W",
+    "one_counterfactual": "Ablation=C+W; remove inherited first moment only. Preserve actual Dobs, step, current clipped gradient, learning rates, betas, epsilon, decay, parameters, assignments, inputs and Jacobians.",
+    "projection": "Saved Jacobian of selected logit with respect to whole one-to-one classifier, dotted with each vector; absent Jacobians contribute zero.",
+    "t": "Recorded post-step parameter state step; require previous step plus one for every present gradient.",
+    "zero_gradient": "A present zero gradient still updates moments/decay according to recorded groups."
+  },
+  "inputs": {
+    "candidate": {
+      "capture_artifacts": {
+        "update-005/raw.npz": {
+          "bytes": 55339575,
+          "sha256": "0a2eeda85169a0c34a19a8034bc40bbf0d5e51edc042739e00130693b3b22d40"
+        },
+        "update-005/record.json": {
+          "bytes": 88052,
+          "sha256": "54b7065b462724efd0c7dc670c3b7dbe6629773d56d1fea5700f0ad4da455d7c"
+        },
+        "update-040/raw.npz": {
+          "bytes": 55464761,
+          "sha256": "f6c882fe9a226fa479949de383c2636b78296ba41057777cbc3d5516737bdddd"
+        },
+        "update-040/record.json": {
+          "bytes": 98152,
+          "sha256": "ba458124f90a06a57a53cf9712e586db4b98a0d5cf0a2e538c0f45a4d7441d42"
+        },
+        "update-080/raw.npz": {
+          "bytes": 55235942,
+          "sha256": "dc06caa411ae6aa5de32b6c541b1a6ec699961f0501674387b116ebb50097553"
+        },
+        "update-080/record.json": {
+          "bytes": 97276,
+          "sha256": "85d2edf8aa2aef084ce21024241543791db8f78f9c489e75c9e4953236a9a84d"
+        }
+      },
+      "prior_audit_path": "docs/thesis/evidence/optimizer-return-r100/candidate-independent-arithmetic.json",
+      "prior_audit_sha256": "a702ceeaf8c9674471c0c3cdaa9af8f3d7e590ad9f68376207975b56015fa7ee"
+    },
+    "reference": {
+      "capture_artifacts": {
+        "update-005/raw.npz": {
+          "bytes": 55328526,
+          "sha256": "7b9acf26f462e6d419a06bef1e658a6e48f15d0a65e610522b777d90946afa10"
+        },
+        "update-005/record.json": {
+          "bytes": 88049,
+          "sha256": "535ab1e825e64b8e7e3d2fb5ab9ee9bcfc5cf35fa3a21b611e4a97d0b3eb8892"
+        },
+        "update-040/raw.npz": {
+          "bytes": 55466661,
+          "sha256": "de9c7392f80b2037ea25e8384e7a31c4acb89704dce241fe20fbdd609aba6f62"
+        },
+        "update-040/record.json": {
+          "bytes": 98151,
+          "sha256": "8ac0c2b349495abf48ad6f6f67867b88fe4ef18d1c33a1324266ff01be4b2ea0"
+        },
+        "update-080/raw.npz": {
+          "bytes": 55238318,
+          "sha256": "0b9773009fa9bb5ac7b00d5f9d934e0d2e298049c15d38d8a57bf73e379ef70c"
+        },
+        "update-080/record.json": {
+          "bytes": 97269,
+          "sha256": "57f7e354289d29cc6fb4ca0b19d54e55cc76f90b3a6d2d5c36342cae7b78d10d"
+        }
+      },
+      "prior_audit_path": "docs/thesis/evidence/optimizer-return-r100/reference-independent-arithmetic.json",
+      "prior_audit_sha256": "bc125785338bca37e8f69c31c7535f0090582224fe0348c730762549f495f2f8"
+    }
+  },
+  "limits": [
+    "R98 training captures are not current R104 historical states.",
+    "R104 final last.pt is stripped EMA and cannot supply historical raw training parameters or Adam moments.",
+    "The first-moment ablation is a conditional saved-array first-order counterfactual, not a fresh optimizer, finite model evaluation, training trajectory, or recognition result.",
+    "The fixed observed denominator retains history through the second moment.",
+    "The classifier block is nonlinear; actual finite replay and first-order projection need not agree in magnitude.",
+    "No training labels, development references, default model or inference rules change.",
+    "No independent-scene generalization is established."
+  ],
+  "numerical_contract": {
+    "actual_v_comparison_bound": "Original inherited parameter_bound + abs((canonical_parameter-theta_before)-actual_v_modelled_total), projected by abs(J), plus original FP64 reduction bound. This derived bridge does not relax the original canonical gate.",
+    "canonical_bridge": "Recompute the inherited canonical FP64 parameter formula using reconstructed v; report separately the actual-v modelled parameter delta, canonical formula delta, their elementwise absolute difference and projected difference.",
+    "finite_probe": "Preserve recorded actual fixed-feature finite logit change and its difference from actual first-order projection; do not claim finite counterfactual replay or exact final-linear-layer response.",
+    "no_tolerance_override": true,
+    "reduction_bound": "Use original projection_abs_tolerance + original projection_sum_abs_FP64_epsilon_multiplier * eps64 * sum(abs(products)).",
+    "signs": "Report algebraic signs from recorded-array FP64 reduction bounds and a separate conservative bridge-envelope sign for mechanism projections and ablation; intervals containing zero are indeterminate. The common bridge envelope is a sensitivity screen, not a statistical confidence interval or a componentwise native optimizer error theorem.",
+    "sum_closure": "Report C+H+W against direct modelled-total projection, and C+W against direct ablation projection, with original FP64 reduction bounds propagated across sums.",
+    "unchanged_inherited_gate": true
+  },
+  "operation_budget": {
+    "counterfactual_policies": 1,
+    "gpu_required": false,
+    "native_optimizer_calls": 0,
+    "new_autograd_calls": 0,
+    "new_model_forwards": 0,
+    "new_model_loads": 0,
+    "new_optimizer_steps": 0,
+    "new_training_updates": 0,
+    "threshold_sweeps": 0
+  },
+  "original_executable_source_commit": "c8046572228878e283380a2a0467898769ea1cf9",
+  "original_verifier_sha256": "8c7ebf06b39179f21cf2646e60081ba6696440840a685ffb4237d3dff7a5d053",
+  "prepared_date_hong_kong": "2026-12-02",
+  "prerequisite": "Run the unchanged hash-pinned independent R98 NumPy verifier on all six captures before any new mechanism calculation. Any failed capture stops the audit.",
+  "purpose": "Describe the recorded full-resolution R98 classifier updates and one fixed inherited-first-moment ablation using saved arrays only.",
+  "reporting": {
+    "compare_roles": "Descriptive only: evolved parameters, features, assignments and moments differ; no same-state causal loss comparison.",
+    "per_observation_fields": [
+      "role",
+      "update",
+      "identity",
+      "foreground derivative",
+      "ordinary gradient projections",
+      "LR-weighted gradient projection",
+      "bias-factor-weighted gradient projection",
+      "current component",
+      "inherited first-moment component",
+      "decay component",
+      "actual-v modelled total",
+      "observed actual first-order projection",
+      "history-ablated first-order projection",
+      "actual finite fixed-feature change",
+      "finite-minus-first-order residual",
+      "canonical-v bridge",
+      "numerical bounds",
+      "sign uncertainty"
+    ],
+    "preconditioning_language": "A sign change between ordinary gradient and current component can include group LR/bias factors and denominator scaling. Report intermediate comparators and per-group projections; do not attribute it solely to preconditioning without those distinctions.",
+    "preserve_all_controls": true
+  },
+  "return_commit": "7cff91176c761a871b3221ce5bd8f9057505a14a",
+  "schema": "optimizer-mechanisms-r107-protocol-v1"
+}

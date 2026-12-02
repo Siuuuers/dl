@@ -2,7 +2,13 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current findings: quality, extent and score investigation
+## Current findings: recorded optimizer mechanisms
+
+Start with the [R107 synthesis](research-optimizer-mechanisms-r107.md) and [evidence index](evidence/optimizer-mechanisms-r107/README.md). The completed saved-array study uses all 18 partial-training probes from six actual R98 updates. The sole counterfactual removes inherited first moment while retaining the recorded second moment and step. It changes six upward projections downward and changes no downward projection upward. Five reversals remove a direction that agreed with a score-raising foreground request. One target instead asks for a decrease, so the six cases are not uniformly beneficial upward movements.
+
+The current-gradient contribution is already negative in all nine score-raising cases whose actual classifier response decreases. This narrows the next question to classification contributions and feature changes. It does not justify resetting momentum or claim improved recognition. The evidence includes unchanged inherited numerical checks, an independent calculation, all-case results and a preserved output-label correction. No new model calls or training occur, and no GPU notebook is pending. Keep R98 mechanism observations distinct from the newer R104 recognition result and retain the source-bound R100 manuscript.
+
+## Completed findings: quality, extent and score investigation
 
 Start with the [R106 synthesis](research-quality-extent-r106.md) and [evidence index](evidence/quality-extent-r106/README.md). The saved-output and native-assignment studies retain all 658 R102 references. Every current miss in both initializers has a native positive with score below its target. Box-only reassignment changes 19/658 supplied-start anchors and 40/658 generic-start anchors, including detected controls. It improves selected extent in one concrete case but does not train or improve a detector by itself.
 

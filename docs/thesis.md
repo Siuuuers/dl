@@ -2,6 +2,12 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R107 completed optimizer-mechanism investigation
+
+The [new research synthesis](thesis/research-optimizer-mechanisms-r107.md) analyzes six actual R98 updates and all 18 retained partial-training probes. At the recorded second-moment scaling, removing inherited first moment turns six upward first-order responses downward and rescues no downward direction. Five of those six upward responses agree with the individual foreground request. Among the 16 score-raising foreground observations, actual responses rise in 7, while the ablated projection rises in 2. These are classifier-logit observations, not recognition rates or a trained optimizer comparison.
+
+All nine observations with a score-raising foreground request and a decreasing actual response have negative current and inherited contributions. The next diagnostic should separate foreground/background classification contributions and full-model feature changes. The [evidence index](thesis/evidence/optimizer-mechanisms-r107/README.md) retains the fixed protocol, all cases, original numerical gates, independent review and primary literature. R104's stripped final EMA does not contain its historical optimizer state, so the R98 findings are not transferred to its remaining misses. No new model call, training run, label edit or GPU notebook is required. The source-bound R100 Word edition stays unchanged.
+
 ## R106 quality, extent and score investigation
 
 The [completed research addendum](thesis/research-quality-extent-r106.md) investigates all 658 R102 fronts using the saved PR181 outputs. All 8 supplied-start misses and 13 generic-start misses have current native positives with scores below their targets. Two supplied assigned boxes still fail the evaluation overlap requirement, although eligible dense boxes exist. The [native study](thesis/evidence/quality-extent-r106/assignment-note.md) distinguishes absent assignment, extent selection and low scores without claiming historical training replay.

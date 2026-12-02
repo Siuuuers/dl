@@ -2,6 +2,16 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R107 optimizer-mechanism addendum
+
+The user requested continued investigation and experiments with the existing repository photographs. The [completed R107 study](research-optimizer-mechanisms-r107.md) uses six actual full-resolution R98 updates and all 18 retained partial-training probes. Preserve the pre-scoring protocol, original verifier tolerances, actual per-group settings, observed-second-moment conditioning, explicit canonical-formula bridge and one first-moment ablation. The ablation retains second-moment history and step-dependent bias correction. It is not a full optimizer reset or a trained detector comparison.
+
+The calculation turns six positive total projections negative and turns no negative projection positive. Five reversals involve foreground terms requesting a score increase. The sixth requests a decrease. Among the 16 score-raising observations, actual finite responses increase in 7 and decrease in 9, while the ablated first-order projection increases in 2. All nine adverse cases have negative current and inherited contributions. Retain the magnitude example where inherited history amplifies a drop without reversing the current-gradient direction. Do not infer that background terms specifically caused the combined direction without separating their contributions.
+
+The captured classifier is nonlinear and has separate parameters from box, corner and one-to-many heads. Its one-to-one feature inputs are detached in native training. Preserve first-order versus finite fixed-feature versus full-model distinctions and the direct-gradient dataflow boundary. The partial-only training probes are not complete-front controls or the current development misses. R104 exports stripped final EMA weights without historical optimizer state. A new continuation from them is a new trajectory, not a replay of its late training.
+
+The first complete output applied the native-update discrepancy envelope to differently scaled gradient comparators. Preserve it with the exact executed source and correction record. The final generation uses FP64 reduction bounds for those comparators, with all numerical projections and algebraic signs unchanged. Record two production executions over six unique captures and 18 unique probes. No model forward, autograd or native optimizer call occurs. Do not adopt a momentum reset, add another long run, alter labels or change defaults from this result. Keep the R100 Word manuscript and page-validation records intact until a coherent rendered revision.
+
 ## R106 quality, extent and score addendum
 
 The user requested deeper investigation and useful experiments after R105. The [R106 studies](research-quality-extent-r106.md) keep all R102 references and use saved predictions. Record 602 partial training fronts across 93 photographs as evidence of presence, not data sufficiency. Partial still means fewer than 2 known reference corners, not measured visible area. The supplied model's one-to-many head raises the highest eligible-box score for 69/75 partial fronts, but the heads also differ in geometry and this diagnostic uses references unavailable during deployment.

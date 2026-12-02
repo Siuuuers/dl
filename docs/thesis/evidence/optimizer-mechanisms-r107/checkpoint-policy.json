@@ -1,0 +1,115 @@
+{
+  "schema": "r107-checkpoint-source-policy-v1",
+  "date_hong_kong": "2026-12-02",
+  "verification_mode": "immutable-source inspection; no checkpoint deserialization or model call",
+  "project_executable_commit": "007cecb6e3918b1a1299c31a647648915aa2f0e0",
+  "native_commit": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+  "sources": [
+    {
+      "file": "run_initialization_r104.py",
+      "url": "https://raw.githubusercontent.com/Siuuuers/dl/007cecb6e3918b1a1299c31a647648915aa2f0e0/scripts/run_initialization_r104.py",
+      "sha256": "86132486c11682b0ccab22765c5e83bd00bb708fd6a7ba81f527266bb69beb34",
+      "bytes": 63079
+    },
+    {
+      "file": "trainer.py",
+      "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/engine/trainer.py",
+      "sha256": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+      "bytes": 72571
+    },
+    {
+      "file": "torch_utils.py",
+      "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/utils/torch_utils.py",
+      "sha256": "274357cc6841205d1eb5a6016ff81bfd2ec961c53d1f689380bd0222ec3b1c33",
+      "bytes": 57025
+    }
+  ],
+  "verified_expressions": [
+    {
+      "file": "run_initialization_r104.py",
+      "source_expression": "trainer.train()",
+      "lines": [
+        441
+      ]
+    },
+    {
+      "file": "run_initialization_r104.py",
+      "source_expression": "'fixed_final_epoch_200_native_EMA_last_pt'",
+      "lines": [
+        83
+      ]
+    },
+    {
+      "file": "run_initialization_r104.py",
+      "source_expression": "('fit/weights/last.pt', 'fit/results.csv')",
+      "lines": [
+        447
+      ]
+    },
+    {
+      "file": "trainer.py",
+      "source_expression": "self.final_eval()",
+      "lines": [
+        699
+      ]
+    },
+    {
+      "file": "trainer.py",
+      "source_expression": "strip_optimizer(self.last)",
+      "lines": [
+        1008
+      ]
+    },
+    {
+      "file": "trainer.py",
+      "source_expression": "\"optimizer\": convert_optimizer_state_dict_to_fp16(deepcopy(self.optimizer.state_dict()))",
+      "lines": [
+        807
+      ]
+    },
+    {
+      "file": "torch_utils.py",
+      "source_expression": "x[\"model\"] = x[\"ema\"]",
+      "lines": [
+        930
+      ]
+    },
+    {
+      "file": "torch_utils.py",
+      "source_expression": "x[\"model\"].half()",
+      "lines": [
+        943
+      ]
+    },
+    {
+      "file": "torch_utils.py",
+      "source_expression": "for k in \"optimizer\", \"best_fitness\", \"stopper\", \"ema\", \"updates\", \"scaler\":",
+      "lines": [
+        949
+      ]
+    },
+    {
+      "file": "torch_utils.py",
+      "source_expression": "x[k] = None",
+      "lines": [
+        950
+      ]
+    },
+    {
+      "file": "torch_utils.py",
+      "source_expression": "x[\"epoch\"] = -1",
+      "lines": [
+        951
+      ]
+    }
+  ],
+  "project_final_eval_overrides": [],
+  "supported_source_path": [
+    "The task runner calls trainer.train() and declares the fixed final native EMA last.pt selection.",
+    "The native training path invokes final_eval, which strips last.pt.",
+    "The strip function replaces model with EMA when present, converts it to FP16, clears optimizer/scaler/EMA/update-count state, and sets epoch=-1.",
+    "The task runner retains and returns this final last.pt rather than a separately captured historical raw-weight and optimizer-state pair."
+  ],
+  "interpretation": "The R104 return is suitable for inference or a newly defined continuation, but its exported model does not reproduce historical late-training AdamW updates. R107 therefore analyzes the separately retained real R98 optimizer captures and makes no claim to replay R104 history.",
+  "limitation": "This receipt records source-path evidence, not an additional binary checkpoint inventory. The R105 return audit binds the published model identities and completed recipe."
+}
