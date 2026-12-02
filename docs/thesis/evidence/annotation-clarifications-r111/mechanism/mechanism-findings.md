@@ -1,0 +1,76 @@
+# R111 current-case classifier diagnosis
+
+## Main finding
+
+The present misses do not share one classifier failure. The saved R104 supplied model has eight current R111 misses whose eligible boxes remain below the score gate, two whose eligible outputs are removed by the existing suppression step, and one with no dense box reaching the recognition IoU requirement. In a fixed-state diagnostic using the corrected R111 annotations, the combined classifier gradient points upward at eight of the ten geometry-eligible selected miss anchors and downward at two. This calculation does not update the model or recover any detection. [Frozen cohort](mechanism-cohort.json), [executed results](mechanism-results.json).
+
+The two suppression cases illustrate why an individual score direction is insufficient. The local eligible-minus-suppressor logit margin improves in both cases. In new86/R057, the eligible anchor's own combined logit direction is slightly downward, but its suppressor moves farther downward. Conversely, the surviving extra in the one current duplicate pair has a larger upward direction than its matched representative. A treatment should therefore be judged on competition between outputs as well as their individual scores. These are first-order observations, not finite ranking changes or recognition gains. [Saved suppression competitors](saved-suppression-competitors.json), [executed results](mechanism-results.json).
+
+## Frozen scope and execution
+
+The study uses the supplied R104 `reference-last.pt`, SHA256 `532faf2b091a9dcd24859c5819bf5a9e5fe1776d311296a95d08eb3204c629b3`, and native Ultralytics commit `ee00414e1d86e111ab17fe2aa12a29452eb4b55d`. All eleven current primary misses are retained. The no-geometry case remains explicit and receives no substituted classifier anchor. The single current duplicate contributes its extra and matched representative. One detected partial and one complete control are selected per source image where available; new53 has no detected partial control. Two suppressors were added prospectively after inspecting the already saved suppression ledger and before any model execution. Both earlier preparations are preserved under `preparation-history/`. [Protocol](mechanism-protocol.json), [freeze](mechanism-freeze.json).
+
+There are 32 cohort rows, of which 31 have measured anchors, across nine original photographs. The executed budget is one checkpoint load, nine full model forwards, 140 component-gradient calls, nine native-gradient calls, nine direct-logit-gradient calls, and 31 selected-logit Jacobians. There are no optimizer updates, EMA updates, new recognition evaluations, training-BN sweeps or loss candidates. The sum of measured per-image compute time is 17.731 seconds; this excludes import and artifact compression time. Peak process RSS is 737,021,952 bytes. The nine retained compressed NumPy files total 78,568,225 bytes. [Execution record](mechanism-execution.json), [runtime](mechanism-runtime.json), [results](mechanism-results.json).
+
+Each graph uses the exact original image, native letterboxing and FP32 input. The model is unfused and in evaluation mode, with stored BatchNorm statistics held fixed. Only the 42 one-to-one classifier parameter tensors require gradients. This is the current R111 single-image classification objective at the supplied checkpoint, not the gradient of a historical training batch or an AdamW update. The target assignment is computed natively from the corrected annotations and detached current predictions. [Protocol](mechanism-protocol.json), [runner](../../../../../scripts/probe_current_failures_r111.py).
+
+Before any derivative in each image, the runner checks correspondence to the saved dense R104 predictions. The largest decoded-coordinate difference is 0.000579834 pixels, within the predeclared 0.05-pixel bound. The largest probability/visibility difference is 0.0000212193, within the predeclared 0.0001 bound. Every input hash, all-anchor strict score-gate mask, selected-anchor geometry status and selected-anchor top-300 membership passes. The complete top-300 set and order also happen to agree in all nine images. These results establish the specified numerical correspondence, not bit equality between CPU and GPU computations. [Results](mechanism-results.json).
+
+All independently differentiated five-component gradients reconstruct the native gradient within the fixed bounds. The largest coordinate error is 0.00000138698, and the largest fraction of its coordinate-specific envelope is 0.08325. The maximum direct QFL derivative error against the FP64 analytic expression is approximately 1.052e-9. All reported total directions and both paired-margin directions exceed the propagated closure envelope. Parameters, buffers, module modes, gradient flags, head caches and RNG state are restored after each image. Independent retained-array arithmetic review passes: 173,880 direct-logit derivative coordinates, 28 groups containing 140 component vectors, 31 probe Jacobians and both margins were recomputed. The maximum projection discrepancy is 2.843e-14. Every Jacobian is exactly zero outside its classifier level. [Results](mechanism-results.json), [independent review](independent-arithmetic-review.md).
+
+## Current miss table
+
+The chosen miss anchor is the highest saved score among all dense boxes with clipped original-coordinate IoU at least 0.50 to that reference. The maximum IoU column may belong to a different anchor. Scores in this table are the original saved predictions, not scores after a proposed change. A positive direction means the infinitesimal direction under the negative current classification gradient increases that selected logit. The numeric convention uses unit gradient scale; it is not a proposed learning rate.
+
+| Reference | Saved stage | Maximum dense IoU | Chosen anchor / score | Native status of chosen anchor | Combined logit direction |
+|---|---|---:|---|---|---:|
+| new8/R001 | Score gate | 0.902602 | A240 / 0.216269 | Background | +183.326543 |
+| new8/R007 | Score gate | 0.962923 | A14877 / 0.037443 | Background | −22.473519 |
+| new8/R033 | Score gate | 0.926494 | A8957 / 0.132410 | Own-reference foreground | +175.316806 |
+| new9/R057 | Suppression | 0.591225 | A10328 / 0.267135 | Background | +9.426680 |
+| new11/R055 | Score gate | 0.743381 | A9038 / 0.204949 | Background | +53.681489 |
+| new53/R022 | Score gate | 0.759695 | A242 / 0.000354481 | Background | +16.960719 |
+| new58/R019 | Score gate | 0.841218 | A9207 / 0.114895 | Own-reference foreground | +47.605645 |
+| new58/R020 | Score gate | 0.510228 | A9687 / 0.182423 | Own-reference foreground | +35.197251 |
+| new86/R057 | Suppression | 0.541166 | A12383 / 0.259714 | Own-reference foreground | −0.104641 |
+| new87/R048 | Score gate | 0.884868 | A9209 / 0.238186 | Own-reference foreground | +55.574351 |
+| new88/R057 | No eligible geometry | 0.358516 | None | No substituted probe | Not measured |
+
+Sources: [cohort stages](mechanism-cohort.json), [executed probe results](mechanism-results.json).
+
+## What the components say
+
+Each reference has five disjoint, exhaustive classification groups: its native-owned foreground; other foreground; native-background boxes geometrically owned by that reference; native-background boxes geometrically owned by another reference; and remaining native background. Geometric ownership means greatest clipped-box IoU, requiring at least 0.50, with stable reference order breaking ties. It does not certify the physical material inside a box. The selected anchor's own scalar derivative is recorded independently because it need not belong to the target-owned foreground group. [Protocol](mechanism-protocol.json).
+
+Five of the ten eligible miss anchors are native background, so their own scalar terms request lower logits. This does not mean their cassette labels are false. A one-to-one objective assigns a foreground role to a particular prediction; other overlapping predictions can be treated as background. Four of those five selected background miss anchors nevertheless receive an upward combined classifier direction through shared parameters. All five selected foreground miss anchors have quality targets above their scores and request increases; four combined directions agree and one, new86/R057, disagrees. [Results](mechanism-results.json).
+
+For new86/R057, target-owned foreground contributes +26.916263 and other foreground +6.079980. Geometrically other-reference background contributes −21.573780 and background without qualifying reference overlap −11.527102. There are no same-reference background anchors in that partition. Their combination is slightly negative. This is a measured foreground/background trade-off at this fixed state. It does not support an all-purpose reduction of background loss: the combined background contribution is negative at all 31 selected probes, including controls, duplicate outputs and suppressors. Reducing it could raise undesirable predictions too. [Results](mechanism-results.json).
+
+Two assignment correspondences deserve separate attention. In new8/R007, the selected A14877 is on classifier level 1, while its native-owned foreground A474 is on level 0. The native-owned anchor has score 0.020686 and quality target 0.895744. Its own-reference gradient has exactly zero projection onto the selected level 1 logit because the classifier parameters are separate across levels. In new53/R022, the native-owned A245 has score 0.185079 but clipped recognition IoU 0.397901, while the best recognition-eligible A242 has score 0.000354481. Native assignment and the recognition acceptance rule are distinct. [Assignment correspondence](assignment-correspondence.json).
+
+## Suppression and duplicate ordering
+
+The existing post-clipping rule removes a lower-scored output when its box overlaps an earlier retained box at IoU greater than 0.50. The saved ledger contains the actual suppressors; no new suppression policy was applied for this analysis.
+
+| Reference | Eligible output | Surviving suppressor | Pair IoU | Suppressor IoU to reference | Current eligible-minus-suppressor logit margin | Local margin direction |
+|---|---|---|---:|---:|---:|---:|
+| new9/R057 | A10328, score 0.267135 | A10168, score 0.298968 | 0.721381 | 0.458044 | −0.156992 | +0.689064 |
+| new86/R057 | A12383, score 0.259714 | A12384, score 0.272277 | 0.555928 | 0.328669 | −0.064358 | +2.238871 |
+
+Both suppressors remain unmatched “other” outputs under R111. Image9 also has a second eligible native output, A10169, removed by A10168. The native gradient improves the selected eligible-versus-suppressor ordering locally in both pairs. In new86, the eligible direction is −0.104641 and the suppressor direction is −2.343512, yielding the positive margin direction. A local margin improvement does not show that a finite update would reverse the ranking, maintain geometry or recover the target after the full selection process. [Suppression ledger audit](saved-suppression-competitors.json), [paired derivatives](mechanism-results.json).
+
+The sole current formal duplicate is new89/R049, extra A9861, with matched representative A9863. Both are native background in the current diagnostic. The foreground assignment for their owner is a third anchor, A9862, with score 0.412696, quality target 0.909240 and clipped IoU 0.825319; it is absent from the final retained outputs. The extra's combined direction is +1.785758 and the matched representative's is +0.204473. Their own background terms each request decreases, while the shared foreground contributions outweigh background contributions. These observations give a specific reason to preserve duplicate-owner and competing-output measurements in a future training comparison. They do not establish that a particular loss or suppression alteration improves duplication. [Assignment correspondence](assignment-correspondence.json), [results](mechanism-results.json).
+
+## Controls and limits
+
+Eight detected partial controls have seven upward and one downward total directions. Nine complete controls have three upward and six downward directions. Those counts are descriptive only. All eight complete controls for images with an eligible subject are on a different classifier level from their selection subject; the new88 subject has no eligible level for comparison. The new58 partial control is also on a different level. Several complete controls are above their own quality targets and therefore individually request decreases. This cohort does not isolate partial visibility as a causal variable, and a detected output can itself be native background. Per-level support and projections are retained in the [independent arithmetic review](independent-arithmetic-review.json). [Cohort](mechanism-cohort.json), [results](mechanism-results.json).
+
+This study uses repeatedly inspected development photographs, corrected annotations, one checkpoint, frozen inference statistics and single-image objectives. It does not reconstruct training minibatches, historical assignments, augmentation, optimizer history or changing backbone features. The no-geometry miss cannot be recovered by raising one fixed classifier score while holding its boxes unchanged. A selected positive logit direction is also insufficient where suppression, ranking, matching or corners determine the outcome. No trained method or evaluation threshold is promoted by these results.
+
+## Recommended next decision
+
+R111 changes a validation/reference artifact, and these photographs are outside the actual 142-image TRAIN cohort. Accepting R111 alone therefore creates no consumed-TRAIN label treatment and does not justify a labels-only refresh or another unchanged 200-epoch run. First audit actual TRAIN annotations under the same visible-front/unknown-corner contract. Only if consumed TRAIN labels change should a labels-only comparison be defined, with equal initialization, image order, recipe, update budget and a common frozen evaluation reference. Keep continuation and a fresh run from the established initializer distinct. [TRAIN-membership audit](../../annotation-amendments-r110/training-membership-audit.json).
+
+For the next mechanism question, a separately frozen comparison of batch normalization statistics can examine the current cases at unchanged weights and inputs before choosing a loss modification. It must distinguish stored inference statistics from statistics of one declared image batch, restore every buffer, and retain changed geometry, assignments and score ordering as separate observations. It would be a new diagnostic, not a continuation of the completed nine-graph study or a reconstruction of historical training. See the [prospective next diagnostic](../next-diagnostic.md).
+
+If a later trained comparison still leaves the two suppression patterns, evaluate the actual competing outputs and recognition outcomes. If new88/R057 remains geometry-limited, investigate geometry and image evidence before treating it as a score-only problem. Preserve the duplicate-owner case, complete controls, corner outcomes and all unmatched outputs. The present findings do not justify simultaneously weakening background loss or changing suppression. These are proposed next tests, not results of the present calculation.

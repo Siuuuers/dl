@@ -1,5 +1,8 @@
 # Next diagnostic: connect classifier mechanisms to current recognition failures
 
+**R111 completion update, 3 December 2026:** the [current-case study](../../research-annotation-clarifications-r111.md) executes the inference-correspondence and classification-component portions below under the subsequently clarified R111 reference. It retains all 11 current misses, the current duplicate pair, fixed controls and two prospectively added suppressors; nine inference-statistics graphs complete with no optimizer update. The original R102 identities and counts below describe this earlier design. Training/batch-statistics sensitivity remains a [separate prospective diagnostic](../annotation-clarifications-r111/next-diagnostic.md), not a completed mode sweep.
+
+
 Prepared 2 December 2026, Asia/Hong_Kong. **Design only: no new model execution, trained candidate or ready-to-run notebook is claimed here.**
 
 ## Purpose
