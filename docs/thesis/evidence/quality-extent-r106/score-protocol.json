@@ -1,0 +1,60 @@
+{
+  "acceptance": "Do not adopt unless misses, duplicate extras and other extras are all no worse, with at least one strictly better; retain corner changes and empty-image outcomes even if primary counts pass.",
+  "additional_nms_iou_strict": 0.5,
+  "algorithm": [
+    "Pair one-to-one and one-to-many dense predictions at the same anchor index; do not perform nearest-box matching.",
+    "Decode each head using its own xyxy/xywh convention and map/clip boxes to original-image pixels.",
+    "Compute same-anchor cross-head box IoU in float64. If IoU>=0.50, replace the one-to-one score by an equal arithmetic mean of the two float32 scores; otherwise retain its original score.",
+    "Retain each anchor's one-to-one box, class and all keypoint values.",
+    "Recompute one-to-one top300 by descending modified score, apply the existing strict score>0.25 gate and the existing postclip hard NMS with IoU>0.50."
+  ],
+  "arithmetic": "Supported score = float32((one2one_score + one2many_score) * 0.5); all input probabilities are float32.",
+  "evaluation": "Both initializers, fixed R102658 references, all583 complete pairs, empty images and invalid outputs retained.",
+  "executed_model_source": "007cecb6e3918b1a1299c31a647648915aa2f0e0",
+  "ground_truth_use": "Reference labels are used only for scoring and later diagnostics; the operational rule receives no reference boxes, corners, visibility or identity.",
+  "inherited_source": {
+    "scripts/audit_initialization_cases_r105.py": {
+      "commit": "3d22a96d4764469fa3b712519e717a374642239a",
+      "sha256": "f550b6e831eaca7318eba3ab564fb9bc7d6c41302aaecfe4c2eb7d02a5dd13ba"
+    },
+    "scripts/run_current_heads_r75.py": {
+      "commit": "007cecb6e3918b1a1299c31a647648915aa2f0e0",
+      "sha256": "94495bb7ddb9f987b643fc742a751465a966cd595722ac9eec2bdb8cd58b918f"
+    },
+    "scripts/run_initialization_r104.py": {
+      "commit": "007cecb6e3918b1a1299c31a647648915aa2f0e0",
+      "sha256": "86132486c11682b0ccab22765c5e83bd00bb708fd6a7ba81f527266bb69beb34"
+    },
+    "scripts/run_one2one_background_r94.py": {
+      "commit": "007cecb6e3918b1a1299c31a647648915aa2f0e0",
+      "sha256": "ecb483239173ef8d3c46cd8e5a1e7efa3d03134f57ac21dbaa5b82d809099033"
+    }
+  },
+  "input_sha256": {
+    "evaluation/details.json.gz": "1d07bb3aec86c9b4e39730fcbf4a3f9fb563b24a8036100a14e9a37cf5d5acac",
+    "evaluation/native-predictions.json.gz": "03204f0a79a0dc9142f4de8928ae276c4c1862abdd9ffd70cef191615073ea84",
+    "evaluation/native-stage-arrays.npz": "c4c260a06f042aab9e6eaefe8ce92055d96437397c0c3a972e6c37e2ae6a5270",
+    "evaluation/summary.json": "94add1259a806f81939fca7ba1e29c115a9cac49073e707f38fee5e8fb3e2226",
+    "evaluation/traces.json": "550ab3eb87d5be07ad0d9a252b5ded29d823dce7de1655fbb7e6586af3e8c7cf",
+    "references/r102/manifest.json": "d3d5c1b57cda17f6d39564c2d86daef6c8432f1bfd7e8d093c4813294a093d00"
+  },
+  "limits": "Heads share a model and are not independent evidence. A box-overlap gate does not guarantee correct physical extent. Final selected boxes/corners can change because anchor representatives change.",
+  "no_geometry_or_keypoint_averaging": true,
+  "no_known_corner_gate": true,
+  "no_max_score_rule": true,
+  "no_model_calls": true,
+  "no_training": true,
+  "no_variants_or_sweep": true,
+  "prior_difference": "R93 paired-box averaging and R94 corner-corroborated averaging paired selected rows, changed box coordinates and retained one-to-one scores. This rule instead changes dense same-anchor scores and therefore may change threshold passage, suppression order and final representatives.",
+  "result_commit": "e6a08a907bf674f25ede7ee793621e5311230297",
+  "roles": [
+    "reference",
+    "candidate"
+  ],
+  "schema": "r106-same-anchor-score-protocol-v1",
+  "scope": "One retrospective fixed-output operational diagnostic; defined after baseline/full-cohort inspection and before candidate execution",
+  "score_cutoff_strict": 0.25,
+  "support_iou_inclusive": 0.5,
+  "top300_gate": "Before candidate execution, exact full300 original-anchor order, selected preclip rows, mapped records, suppression and complete scoring must replay. Candidate execution stops if selected300 scores or the300/301 boundary have unresolved ties.",
+  "top300_tie_policy": "Stable score sort by original dense index; no unresolved candidate top300/boundary tie is accepted as native-equivalent."
+}

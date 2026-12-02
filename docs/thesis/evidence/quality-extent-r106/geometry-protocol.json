@@ -1,0 +1,37 @@
+{
+  "controls": "All 583 complete-corner and all detected partial references remain in the cohort; no hand-picked control exclusion",
+  "fixed_eligible_score_bands": [
+    "[0,0.01]",
+    "(0.01,0.05]",
+    "(0.05,0.20]",
+    "(0.20,0.25]",
+    "(0.25,1]"
+  ],
+  "geometry_eligibility": "Mapped/clipped box IoU >= 0.50 with the reference; all 19320 dense boxes inspected",
+  "groups": {
+    "corner_availability": "0 known, 1 known, 2 known; partial means fewer than 2 known",
+    "partial_boundary": "Any reference box side within 0.001px of an image boundary, allowing normalized-label rounding",
+    "partial_short_box_side_px": [
+      "<16",
+      "[16,32)",
+      ">=32"
+    ],
+    "size_bin_rounding": "Round the short box side to 0.001px only for bin membership, so normalized-label rounding does not put nominal 16px/32px boxes below their boundary; raw dimensions remain in the ledger"
+  },
+  "local_inadequate_box": "IoU >=0.25 and <0.50; this reference is its maximum-IoU reference in the same image; ties use the lowest reference index",
+  "no_annotation_edits": true,
+  "no_model_calls": true,
+  "no_operational_rule_change": true,
+  "no_threshold_sweep": true,
+  "operating_score": "Strictly > 0.25; never varied",
+  "paired_comparisons": [
+    "Generic minus supplied at each head",
+    "One-to-many minus one-to-one within each initializer"
+  ],
+  "rank_comparison": "Compare the highest score among local inadequate boxes with the highest score among eligible boxes; no correction to outputs",
+  "reference": "R102; 658 references on the same 20 development images",
+  "retained_association": "A final unmatched nonduplicate box with this reference as maximum-overlap reference and IoU in [0.25,0.50)",
+  "schema": "r106-full-cohort-geometry-protocol-v1",
+  "scope": "Retrospective descriptive development analysis; definitions written before computing this full-cohort profile",
+  "selection_ties": "Highest value, then lowest dense anchor index"
+}

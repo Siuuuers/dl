@@ -2,6 +2,14 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## Current investigation: quality, extent and score
+
+**Completed CPU studies, no new GPU notebook required.** The [R106 research note](research-quality-extent-r106.md) and [evidence index](evidence/quality-extent-r106/README.md) record a full 658-front geometry/score profile, native assignment with frozen-mask and full box-only counterfactuals, and one fixed same-anchor score-sharing replay. They use the unchanged R104 return and R102 reference. The native audit makes 80 assigner calls per generation, 160 across its two preserved generations, with 0 model forwards or optimizer updates.
+
+The evidence index gives optional reproduction commands and input identities. Reproductions should use new output directories to preserve the published records. A low score below its target does not establish that another long run will fix it. Future trained comparisons must declare the exact objective change, paired control, update budget and per-arm/total expected time before execution. The older R104 notebook below remains a completed experiment rather than a pending task.
+
+The fixed score-sharing result is rejected: supplied 8/2/26 becomes 10/1/16, and generic 13/0/30 becomes 19/2/23. The supplied arm's 4 newly lost fronts retain eligible scores above 0.25 but fall outside the native top-300 pool. No larger cap or alternative score rule is tested. See the [complete score note](evidence/quality-extent-r106/score-note.md) for gains, losses, corner changes and selected representatives.
+
 
 ## Current training experiment supplied versus generic initialization
 

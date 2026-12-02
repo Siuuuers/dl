@@ -2,8 +2,16 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## Current findings: quality, extent and score investigation
 
-## Current findings: completed initialization return and saved-output experiments
+Start with the [R106 synthesis](research-quality-extent-r106.md) and [evidence index](evidence/quality-extent-r106/README.md). The saved-output and native-assignment studies retain all 658 R102 references. Every current miss in both initializers has a native positive with score below its target. Box-only reassignment changes 19/658 supplied-start anchors and 40/658 generic-start anchors, including detected controls. It improves selected extent in one concrete case but does not train or improve a detector by itself.
+
+The full-cohort comparison finds higher one-to-many eligible scores for 69/75 partial fronts, alongside a different pattern for complete-corner fronts. A fixed score-sharing experiment tests an operational implication without using reference labels in its rule. The training cohort already contains 602 partial fronts across 93 photographs, which establishes their presence but not coverage of all difficult appearances. Keep the visible-front annotation definition and the separate R100 Word manuscript. There is no new GPU run to execute.
+
+The score-sharing rule is rejected under its declared joint-improvement criterion. Supplied misses/duplicates/other extras change from 8/2/26 to 10/1/16, and generic counts from 13/0/30 to 19/2/23. All 4 newly lost supplied fronts fail top-300 selection while retaining above-cutoff eligible scores. The record preserves that mechanism and the generic corner losses, without a cap or threshold sweep.
+
+
+## R105 completed initialization return and saved-output experiments
 
 Start with the [R105 research note](research-initialization-return-r105.md) and [evidence index](evidence/initialization-return-r105/README.md). [PR181](https://github.com/Siuuuers/dl/pull/181) completes the R104 comparison: supplied-start primary output gives **8 misses / 2 duplicates / 26 other extras** and generic-start gives **13 / 0 / 30**, on the same R102 reference. Complete-pair success within 5 pixels is 573/583 and 560/583, respectively. All 583 complete-corner fronts are detected; all remaining misses are partial-reference fronts.
 

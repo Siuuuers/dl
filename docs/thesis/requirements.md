@@ -2,6 +2,18 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R106 quality, extent and score addendum
+
+The user requested deeper investigation and useful experiments after R105. The [R106 studies](research-quality-extent-r106.md) keep all R102 references and use saved predictions. Record 602 partial training fronts across 93 photographs as evidence of presence, not data sufficiency. Partial still means fewer than 2 known reference corners, not measured visible area. The supplied model's one-to-many head raises the highest eligible-box score for 69/75 partial fronts, but the heads also differ in geometry and this diagnostic uses references unavailable during deployment.
+
+All 658 references in each initializer receive a current native positive. All 8 supplied and 13 generic misses have assigned scores below their targets. The supplied assigned boxes for image 11 R060 and image 53 R022 fail ordinary evaluation IoU 0.50, despite eligible dense geometry elsewhere. Preserve the distinctions between ordinary IoU, native mixed pair quality Q, normalized target q, frozen-mask recalculation and full reassignment. The 16-pixel minimum extent affects candidate-center eligibility only and does not justify padding labels.
+
+The fixed box-only counterfactual changes selected anchors for 19/658 supplied and 40/658 generic references, including detected controls. Its improved selected extent for R022 is not a trained recognition gain. For image 89 R048, both the useful suppressed box and broad suppressor are native background, while a different tight box is the foreground positive. Do not infer the cause of a historical optimizer update from these current reference-conditioned assignments.
+
+The separate fixed score-sharing recipe uses only predicted cross-head overlap and scores. It retains per-anchor one-to-one geometry but can change selected representatives. Preserve every recall, duplicate, other-extra, corner and empty-scene outcome, including adverse results. Do not tune a sweep around the result or promote a new application default from this development check. R106 records 160 native CPU assigner calls across 2 generations and 0 model forwards or optimizer updates. Keep the Word manuscript and source/page validation unchanged until a coherent rendered revision.
+
+The completed score-sharing candidate is rejected under the declared joint criterion: supplied 8/2/26 becomes 10/1/16, and generic 13/0/30 becomes 19/2/23. All 4 newly lost supplied fronts remain above the score cutoff but fall outside top 300. Generic complete-pair successes change from 560 to 552 at 5 pixels and 583 to 577 at 10 pixels, each out of 583. Keep this newly introduced candidate-pool bottleneck distinct from the original model's failure stages. The cap is not changed after seeing these failures.
+
 
 ## R105 return, cost and failure-analysis addendum
 
