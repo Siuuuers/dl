@@ -1,0 +1,71 @@
+{
+  "coordinate_mapping": "Exact R105 dense_boxes: one2one decoded xyxy float32, subtract 8 from y, clip x to [0,1280] and y to [0,720]; IoU evaluated in float64.",
+  "dense_anchor_count_per_image": 19320,
+  "execution_order": "Protocol written and hashed before new R110 residual-reference dense geometry calculations. Prior R102 stage evidence already exists.",
+  "frozen_at_utc": "2026-12-02T16:13:39.691228+00:00",
+  "head": "one2one",
+  "image_dimensions_wh": [
+    1280,
+    720
+  ],
+  "limits": [
+    "A geometric proposal is not a returned detection.",
+    "A low eligible score localizes the fixed-output rejection stage; it does not identify why training produced the score.",
+    "No claim that lowering the score gate alone improves recognition.",
+    "No candidate arm, one2many head, additional references or threshold alternatives are computed."
+  ],
+  "matching_iou_inclusive": 0.5,
+  "measurements": [
+    "maximum IoU and anchor across all saved dense boxes",
+    "highest stored score among boxes with current-reference IoU >= 0.5, with anchor and original mapped box",
+    "number of geometry-eligible anchors and geometry-eligible anchors above the fixed score gate",
+    "membership of selected anchors in saved top-300 pool, native outputs and final postclip outputs",
+    "counts at each saved stage and saved postclip blockers where present",
+    "same selected reference box/keypoint comparison against R102 to identify unchanged references; no new old-reference dense geometry calculation"
+  ],
+  "native_selection": "Saved top-300 anchors whose stored scores are strictly above 0.25; exact reconstruction checked against saved native IDs and rows.",
+  "no_label_edits": true,
+  "no_model_calls": true,
+  "no_threshold_sweep": true,
+  "no_training_comparison": true,
+  "pool": "Saved native top-300 anchor IDs; no reselection by reference overlap.",
+  "postclip_selection": "Saved existing hard-NMS decisions and final anchor IDs; checked against existing fixed_suppression.",
+  "reference_ids": [
+    "new_000008/R001",
+    "new_000008/R007",
+    "new_000008/R033",
+    "new_000011/R055",
+    "new_000053/R022",
+    "new_000087/R048"
+  ],
+  "reference_release": "fronts-2026-12-02-r110",
+  "role": "reference",
+  "role_meaning": "supplied cassette initializer, completed R104 run",
+  "schema": "r110-residual-stage-protocol-v1",
+  "score_strictly_above": 0.25,
+  "selection": "The six remaining primary misses selected after the R110 reference replay; this is a targeted post-result diagnostic, not independent confirmation.",
+  "source_sha256": {
+    "r102/labels/new_000008.txt": "879fb5ecedae5697553c8a9e1b87707126201a7b86abba6bb48e55166e6ddca6",
+    "r102/labels/new_000011.txt": "2019682d0b51820b6c5477b58ae23e37616fde51d2d05afd27650ae68b984521",
+    "r102/labels/new_000053.txt": "f29a76cb77b81027e6ef7d889727cddd6e8aa345e20933dcb4c16193833585d2",
+    "r102/labels/new_000087.txt": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675",
+    "r110/labels/new_000008.txt": "a66b3a20b593d36192f6b2787afe0fdc2c86df48db7b40ae48832970a1c10e81",
+    "r110/labels/new_000011.txt": "1253b67bcee3e0948b4a0f8c4139028490e57eca1457e3f35608d9f3a4230469",
+    "r110/labels/new_000053.txt": "f29a76cb77b81027e6ef7d889727cddd6e8aa345e20933dcb4c16193833585d2",
+    "r110/labels/new_000087.txt": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675",
+    "r110/manifest.json": "80136b8596e5a4425d4ca8800871f1b0e5e58df517eb75d394b744bfa140113f",
+    "r110/replay-details.json.gz": "286fad1421307c9f47d65866b511c0674ca8ef5ff6eab173c24ee7d32738626a",
+    "r110/summary.json": "050afa8ac8505a81532caf099806cc17f63295d17099885706bd94cabd03d9c1",
+    "repo/scripts/audit_initialization_cases_r105.py": "f550b6e831eaca7318eba3ab564fb9bc7d6c41302aaecfe4c2eb7d02a5dd13ba",
+    "repo/scripts/evaluate_pose.py": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0",
+    "repo/scripts/pose_scoring.py": "04e5cdbef26df978707d0b6e4b82f05471b6012845f7986b9c05c71644ec0018",
+    "repo/scripts/run_current_heads_r75.py": "94495bb7ddb9f987b643fc742a751465a966cd595722ac9eec2bdb8cd58b918f",
+    "repo/scripts/run_one2one_background_r94.py": "ecb483239173ef8d3c46cd8e5a1e7efa3d03134f57ac21dbaa5b82d809099033",
+    "return/evaluation/details.json.gz": "1d07bb3aec86c9b4e39730fcbf4a3f9fb563b24a8036100a14e9a37cf5d5acac",
+    "return/evaluation/native-predictions.json.gz": "03204f0a79a0dc9142f4de8928ae276c4c1862abdd9ffd70cef191615073ea84",
+    "return/evaluation/native-stage-arrays.npz": "c4c260a06f042aab9e6eaefe8ce92055d96437397c0c3a972e6c37e2ae6a5270",
+    "return/evaluation/summary.json": "94add1259a806f81939fca7ba1e29c115a9cac49073e707f38fee5e8fb3e2226",
+    "return/evaluation/traces.json": "550ab3eb87d5be07ad0d9a252b5ded29d823dce7de1655fbb7e6586af3e8c7cf"
+  },
+  "tie_rule": "Highest relevant value, then lowest dense anchor ID."
+}

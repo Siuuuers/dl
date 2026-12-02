@@ -2,7 +2,13 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current findings: original-image properties and boundary sensitivity
+## Current findings: marked references corrected before retraining
+
+Start with the [R110 synthesis](research-annotation-amendments-r110.md) and [evidence index](evidence/annotation-amendments-r110/README.md). Six existing boxes and five added/restored instances yield a 663-front reference with 1226 known corners and the same 583 complete pairs. All 16 uploaded screenshots are mapped to native pixels; three identity questions remain open. Earlier R26/R38 exclusions are retained as history where the present evidence reverses them.
+
+The unchanged supplied primary gives **6/2/19**, detecting 657/663 fronts and all five additions. Generic primary becomes **18/0/30**, with an existing R043 loss and four missed additions. Preserve those adverse outcomes and the sensitivity of two thin restored fronts to small boundary shifts. All complete-front detection and complete-pair outcomes are preserved. The edits affect evaluation labels; none of the atlas photographs is in the actual 142-image TRAIN cohort. No further 200-epoch run or GPU notebook is needed for this replay. The source-bound R100 Word edition remains separate.
+
+## R109 findings under the preceding R102 reference
 
 Start with the [R109 synthesis](research-failure-properties-r109.md) and [evidence index](evidence/failure-properties-r109/README.md). The separately delivered 49-page PDF shows every current supplied-start miss and extra, with original pixels, current R102 references, known corners, saved candidates and a separate generic comparison. Eight detected-partial comparison pages disclose one cross-photograph control, one reused control and coarse geometric matches. All 20 source PNGs and both independent decoders agree exactly.
 

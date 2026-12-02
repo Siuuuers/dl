@@ -2,6 +2,12 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## Completed investigation: supported annotation amendments
+
+**Completed with saved predictions; no new GPU notebook or 200-epoch run is required.** The [R110 study](research-annotation-amendments-r110.md) changes six existing boxes and appends five visible-front instances, with three physical-identity questions retained. Its 663-front reference preserves 583 complete pairs. Supplied primary moves from R102 8/2/26 to R110 6/2/19; generic primary worsens from 13/0/30 to 18/0/30. The comparison uses identical output bytes and all four R104 output sets.
+
+The [evidence index](evidence/annotation-amendments-r110/README.md) provides the frozen protocol, original-result gate, label-byte checks, full outcomes, 360 one-scalar sensitivity matches, literature and optional CPU reproduction. Evaluation amendments do not change TRAIN supervision: all 20 atlas photographs are outside the actual 142 training identities. Resolve the three ownership questions and review concrete TRAIN cases before designing a labels-only paired training treatment. A candidate receiving extra training must have an equally continued control. Keep prior reference versions, corner denominators and the R100 manuscript separately identified.
+
 ## Current investigation: original-image failure properties, completed
 
 **Completed on CPU and saved outputs. No new GPU notebook is required.** The [R109 research note](research-failure-properties-r109.md) and [evidence index](evidence/failure-properties-r109/README.md) record all current supplied-start 8 misses and 28 extras, all 658 current reference-region descriptors, all 678 final prediction-region descriptors, a 49-page original-pixel atlas and 8 fixed geometry comparisons. The R78 pixel-center brightness/ring definitions are reused, without treating encoded RGB as physical illumination.
