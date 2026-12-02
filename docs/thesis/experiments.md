@@ -2,7 +2,13 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current investigation: quality, extent and score
+## Current investigation: optimizer mechanisms, completed
+
+**Completed on saved arrays. No new GPU run is required.** The [R107 research note](research-optimizer-mechanisms-r107.md) and [evidence index](evidence/optimizer-mechanisms-r107/README.md) report six actual R98 update captures and all 18 preselected partial-training probes. The unchanged independent verifier passes before decomposition. The only counterfactual removes inherited first moment at the recorded updated second moment. It turns six positive projections negative and turns no negative projection positive. Among 16 foreground requests to raise the score, actual responses rise in 7, while the ablated projection rises in 2.
+
+The result does not support a general momentum reset. It motivates separating classification contributions at fixed state and measuring feature changes separately. This is not R104 historical replay, finite counterfactual inference or a trained recognition comparison. The final CPU calculation took about 8.3 seconds after evidence recovery. Recovery downloads about 504 MB, excluding models. Optional reproduction commands and the preserved first-generation output correction are in the evidence index. Keep all original model, label and output defaults.
+
+## Completed investigation: quality, extent and score
 
 **Completed CPU studies, no new GPU notebook required.** The [R106 research note](research-quality-extent-r106.md) and [evidence index](evidence/quality-extent-r106/README.md) record a full 658-front geometry/score profile, native assignment with frozen-mask and full box-only counterfactuals, and one fixed same-anchor score-sharing replay. They use the unchanged R104 return and R102 reference. The native audit makes 80 assigner calls per generation, 160 across its two preserved generations, with 0 model forwards or optimizer updates.
 
