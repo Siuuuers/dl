@@ -1,0 +1,205 @@
+{
+  "status": "verified",
+  "source_archive": {
+    "path": "/workspace/scratch/fe275009c6d1/analysis-r111/mechanism/r104-return/baomai-initialization-r104-results.zip",
+    "bytes": 94002584,
+    "sha256": "8e2c825bd0d67627ceeeec2cdb764dfac2a334ceb2ed309d1079b921fe8986d8",
+    "entries": 503,
+    "images_in_archive": 0,
+    "models_extracted": 0
+  },
+  "staging_sha256": "0dc05dc79a7b877cbb26925067fd95db5fad00d9ad758a060292fc056565edca",
+  "source_commit": "007cecb6e3918b1a1299c31a647648915aa2f0e0",
+  "input_archive": {
+    "bytes": 42395650,
+    "head": "dcb43d7ad061fc3a43f1392398bb8794d9d7168d",
+    "pr": 137,
+    "sha256": "fc8c40357c83831d17f88b0bb5a5ecd2e0cb1a8128be697e37e80620e4981023",
+    "staging_sha256": "6440e7e75976ac7b8f9bd94651c8c9b4a9443a972f4bc2d68f8573871954ae29"
+  },
+  "source_files_verified": 111,
+  "counts": {
+    "train": [
+      142,
+      3999,
+      7259,
+      739,
+      13
+    ],
+    "val": [
+      20,
+      664,
+      1227,
+      101,
+      3
+    ]
+  },
+  "count_fields": [
+    "photos",
+    "fronts",
+    "locatable_corner_slots",
+    "missing_corner_slots",
+    "empty_photos"
+  ],
+  "training_images_verified": 142,
+  "native_validation_images_verified": 20,
+  "train_label_directory": "/workspace/scratch/bcf185354db3/analysis-r113/recovery/train-labels",
+  "native_val_label_directory": "/workspace/scratch/bcf185354db3/analysis-r113/recovery/native-val-labels",
+  "image_manifest": "/workspace/scratch/bcf185354db3/analysis-r113/recovery/image-manifest.json",
+  "same_arm_labels": true,
+  "same_arm_consumed_trace_bytes": true,
+  "consumed_trace_sha256": "53310504b4cf9250736c4be32da5e570f5d4ad40813ca86e6d0892250727c3c3",
+  "consumed_batches_per_arm": 7200,
+  "epochs_per_arm": 200,
+  "images_per_arm": 28400,
+  "every_train_image_consumed_once_each_epoch": true,
+  "optimizer_updates_per_arm": 463,
+  "initializers": {
+    "candidate": {
+      "file": "yolo26s-pose.pt",
+      "sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646"
+    },
+    "reference": {
+      "file": "cassette_lower_epoch173.pt",
+      "sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e"
+    }
+  },
+  "verified_local_initializer": {
+    "path": "/workspace/scratch/f0caf40aa0bb/pr101/initializer/cassette_lower_epoch173.pt",
+    "bytes": 106838542,
+    "sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e"
+  },
+  "initializer_lookup_note": "The repository weights path is a Git LFS pointer. The previously recovered binary under pr101/initializer matches the required frozen SHA-256.",
+  "recipe": {
+    "id": "equal-budget-initialization-r104-v1",
+    "settings": {
+      "amp": false,
+      "batch": 4,
+      "box": 7.5,
+      "cache": false,
+      "close_mosaic": 0,
+      "cls": 0.5,
+      "compile": false,
+      "copy_paste": 0.0,
+      "cos_lr": false,
+      "cutmix": 0.0,
+      "degrees": 5.0,
+      "deterministic": true,
+      "dfl": 1.5,
+      "epochs": 200,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "fraction": 1.0,
+      "freeze": 0,
+      "hsv_h": 0.01,
+      "hsv_s": 0.2,
+      "hsv_v": 0.2,
+      "imgsz": 1280,
+      "kobj": 1.0,
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "mixup": 0.0,
+      "momentum": 0.937,
+      "mosaic": 0.0,
+      "multi_scale": 0.0,
+      "nbs": 64,
+      "optimizer": "AdamW",
+      "patience": 0,
+      "perspective": 0.0,
+      "pose": 12.0,
+      "pretrained": true,
+      "rect": true,
+      "resume": false,
+      "save": true,
+      "save_period": -1,
+      "scale": 0.15,
+      "seed": 46,
+      "shear": 0.0,
+      "single_cls": false,
+      "split": "val",
+      "translate": 0.05,
+      "val": true,
+      "warmup_bias_lr": 0.001,
+      "warmup_epochs": 3.0,
+      "warmup_momentum": 0.8,
+      "weight_decay": 0.0005
+    }
+  },
+  "runtime": {
+    "cuda": "13.0",
+    "cudnn": 92800,
+    "device": "0",
+    "gpu": "Tesla T4",
+    "native": {
+      "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+      "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+      "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+      "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "psutil": "5.9.5",
+      "torchvision": "0.29.1+cu130",
+      "ultralytics": "8.4.182"
+    },
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130"
+  },
+  "final_architecture": {
+    "buffer_tensors": 381,
+    "classes": 1,
+    "end2end": true,
+    "head": "Pose26",
+    "inference_one2one_enabled": false,
+    "input_channels": 3,
+    "keypoint_shape": [
+      2,
+      3
+    ],
+    "model": "PoseModel",
+    "module_structure_sha256": "c99b64cfcd2fa216d72b45d31e91fcea5dc4a84de3200fefe1bcfe889d299e03",
+    "one2one_branches_present": true,
+    "parameter_elements": 10576562,
+    "parameter_tensors": 498,
+    "reg_max": 1,
+    "scale": "s",
+    "state_tensors": 879,
+    "strides": [
+      8,
+      16,
+      32
+    ],
+    "tensor_schema_sha256": "95a3897ae2e2d139650654f5a593781eb27ec71084b9a6707e2df87846453d03"
+  },
+  "target_rows": {
+    "new_000041": {
+      "R009": "0 0.546484366 0.620138871 0.127343714 0.076388891 0.00000000 0.00000000 0 0.00000000 0.00000000 0"
+    },
+    "new_000114": {
+      "R007": "0 0.53099219 0.00307639 0.13887500 0.00615278 0.00000000 0.00000000 0 0.00000000 0.00000000 0",
+      "R008": "0 0.53186331625 0.030555489 0.1324764875 0.061110978 0.46800781 0.05656944 2 0.59810156 0.04262500 2"
+    }
+  },
+  "supplementary_capsule": {
+    "git_blob_sha": "c93f72f95d4b323c8b085a4994b363d862d5a788",
+    "sha256": "100bfaceb9281bcf8c37c48eaaacf5159df14b0d04dd0ec37d5dcd4fc89c672d",
+    "bytes": 6599840,
+    "source_commit": "61c04d6a6dcb7e9f01ca99c603148b7f1506766b",
+    "member": "history/pr131-r43.zip",
+    "extracted_images": 5
+  },
+  "local_input_cache": {
+    "path": "/workspace/scratch/bcf185354db3/analysis-r113/recovery/input-cache",
+    "kind": "symlinks_to_already_hash_verified_image_and_initializer_files",
+    "image_links": 162,
+    "initializer_links": 1,
+    "copy_of_large_model_made": false
+  },
+  "target_model_yaml": {
+    "archive_member": "source/models/cassette_lower_yolo26s_pose.yaml",
+    "local_path": "/workspace/scratch/bcf185354db3/analysis-r113/recovery/provenance/source/models/cassette_lower_yolo26s_pose.yaml",
+    "sha256": "f913eff210db1571926fdb3c3fc6a401a8125023005d51ecddfb0bdf330e54af"
+  }
+}
