@@ -2,6 +2,14 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R108 completed review and classifier experiment
+
+The [R108 synthesis](thesis/research-prior-methods-r108.md) revisits earlier PRs and completes a two-batch CPU classifier study at the R104 supplied-start checkpoint. Doubling partial-foreground QFL strengthens the upward directions of five under-target partial probes, but all five already point upward. No selected direction sign changes among 12 fixed probes. Three over-target scores move farther upward, complete-group descent per unit gradient norm weakens in both batches, and one batch develops background-objective ascent.
+
+The [evidence index](thesis/evidence/prior-methods-r108/README.md) identifies opposing background contributions in two complete controls and a classifier-level reason why partial weighting cannot affect one of them. It preserves all raw derivatives, original numerical gates, independent review and the bounded recovery from a report-serialization error. Total model forwards remain 2, with zero optimizer updates or recognition evaluations. No new GPU notebook is needed. These findings do not justify blanket factor-2 retraining, label changes or a recognition-improvement claim; the R100 Word manuscript remains source-bound.
+
+The completed continuation attributes 15.54% and 15.69% of the respective partial/background opposition to the two selected thin edge terms; their projections onto all six complete controls are zero. A separate audit of all 30,785 retained prediction pairs explains the current two formal duplicates: reference overlap exceeds 0.50 but mutual prediction overlap is only 0.41206 and 0.47631, and only one corresponding corner is confidently available. The [next diagnostic design](thesis/evidence/prior-methods-r108/next-diagnostic.md) connects the actual current misses and duplicate owners to classifier contributions and inference statistics. It is a design, not a newly executed model comparison.
+
 ## R107 completed optimizer-mechanism investigation
 
 The [new research synthesis](thesis/research-optimizer-mechanisms-r107.md) analyzes six actual R98 updates and all 18 retained partial-training probes. At the recorded second-moment scaling, removing inherited first moment turns six upward first-order responses downward and rescues no downward direction. Five of those six upward responses agree with the individual foreground request. Among the 16 score-raising foreground observations, actual responses rise in 7, while the ablated projection rises in 2. These are classifier-logit observations, not recognition rates or a trained optimizer comparison.

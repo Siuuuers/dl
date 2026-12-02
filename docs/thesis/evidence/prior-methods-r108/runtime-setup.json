@@ -1,0 +1,42 @@
+{
+  "schema": "r108-runtime-setup-v1",
+  "device": "cpu",
+  "python": "3.12",
+  "native_ultralytics_commit": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+  "environment": "Task-local venv with system site packages; source checkout installed editable without dependency auto-resolution.",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "ultralytics": "8.4.182",
+    "numpy": "2.3.5",
+    "opencv-python-headless": "5.1.0.95",
+    "polars": "2.2.0",
+    "polars-runtime-32": "2.2.0",
+    "ultralytics-thop": "2.2.5",
+    "requests": "2.34.2",
+    "matplotlib": "3.10.8",
+    "Pillow": "13.0.0",
+    "PyYAML": "6.0.3",
+    "psutil": "7.2.2",
+    "scipy": "1.17.0"
+  },
+  "import_check": {
+    "status": "passed",
+    "modules": [
+      "torch",
+      "torchvision",
+      "cv2",
+      "polars",
+      "requests",
+      "ultralytics",
+      "ultralytics.nn.tasks"
+    ],
+    "model_loads": 0,
+    "model_forwards": 0
+  },
+  "dependency_boundary": "Headless OpenCV supplies cv2 in place of the distribution named opencv-python in native metadata. nvidia-ml-py and ultralytics-platform are not installed; the selected CPU imports and diagnostic do not use their features. This is not a claim that every optional Ultralytics workflow is supported.",
+  "automatic_package_installation": false,
+  "recovery_model_loads": 0,
+  "recovery_model_forwards": 0,
+  "source_of_run_versions": "classifier-runtime.json records actual Python version and model-execution environment."
+}
