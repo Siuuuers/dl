@@ -1,0 +1,26 @@
+{
+  "complete_pair_denominator": 583,
+  "declared_before_execution": true,
+  "fronts": 658,
+  "matching_iou_inclusive": 0.5,
+  "methods": {
+    "baseline": "Original native one2one output plus existing hard postclip NMS IoU>.50.",
+    "linear_soft_nms": "Replace only the extra hard postclip .50 stage by linear Soft-NMS. Repeatedly select the highest current score, breaking ties by original native index. For remaining boxes with IoU>.50, multiply their score by 1-IoU. Retain selected rows only while current score>.25.",
+    "no_extra_nms": "Use original native one2one outputs with the extra hard postclip NMS omitted.",
+    "positive_area_only": "Filter nonpositive-area boxes from the original baseline final outputs. Do not rerun suppression or change scores."
+  },
+  "motivation": "The stage audit identifies a genuine supplied-start one2one suppression miss at new_000089/R048. Separately, generic one2one returns two invalid nonpositive-area boxes.",
+  "no_cross_head_fusion": true,
+  "no_model_calls_or_updates": true,
+  "no_reference_guided_selection": true,
+  "no_threshold_sweep": true,
+  "operating_score_strictly_above": 0.25,
+  "point_confidence_inclusive": 0.5,
+  "primary_head": "one2one",
+  "reference": "r102",
+  "roles": [
+    "reference",
+    "candidate"
+  ],
+  "schema": "r105-fixed-output-diagnostics-v1"
+}

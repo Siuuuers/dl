@@ -1,0 +1,47 @@
+{
+  "schema": "r105-public-reassembly-helper-validation-v1",
+  "status": "passed",
+  "script": "scripts/obtain_initialization_return_r105.py",
+  "script_sha256": "0ea0a6c98fa2ad28bed207eec9fb799a1d797d7f41e91e6161d63be38d9be441",
+  "result_commit": "e6a08a907bf674f25ede7ee793621e5311230297",
+  "manifest_sha256": "3f71859626957f6a9391d5282e053b694b362a3fe085ed68f4efad3d6fdf0bbc",
+  "command": "python -B scripts/obtain_initialization_return_r105.py --work-dir /workspace/scratch/f1b9c49890c2/analysis-r105",
+  "cached_files_checked": 518,
+  "runs": [
+    {
+      "run": 1,
+      "elapsed_seconds": 2.742345283000077,
+      "file_actions": {
+        "downloads": 0,
+        "created_files": 0,
+        "reused_files": 518
+      },
+      "all_original_bytes_and_mtimes_unchanged": true
+    },
+    {
+      "run": 2,
+      "elapsed_seconds": 1.8361382309999499,
+      "file_actions": {
+        "downloads": 0,
+        "created_files": 0,
+        "reused_files": 518
+      },
+      "all_original_bytes_and_mtimes_unchanged": true
+    }
+  ],
+  "negative_fixture_checks": [
+    "rejected ZIP path '../escape.txt'",
+    "rejected ZIP path '/absolute.txt'",
+    "rejected ZIP path 'bad\\\\path.txt'",
+    "rejected ZIP symlink",
+    "refused overwrite of conflicting existing file",
+    "rejected cached hash mismatch without download or overwrite"
+  ],
+  "reassembled_evidence_bytes": 94002584,
+  "extracted_evidence_files": 503,
+  "model_files_verified": 2,
+  "model_deserialization": false,
+  "model_inference": false,
+  "training_updates": 0,
+  "scope": "Two complete public-CLI runs reuse the previously verified real return and preserve all existing artifact bytes and modification times. Negative checks use temporary synthetic files. No fresh network download was needed or claimed in these public-helper runs."
+}

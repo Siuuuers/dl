@@ -1,13 +1,21 @@
 # Final Year Project I report requirements
 
-Updated 1 December 2026, Asia/Hong_Kong.
+Updated 2 December 2026, Asia/Hong_Kong.
 
+
+## R105 return, cost and failure-analysis addendum
+
+The user returned [PR181](https://github.com/Siuuuers/dl/pull/181) and noted the unexpected cost of 200 epochs. The [R105 audit](research-initialization-return-r105.md) verifies both completed arms and records 105.71 and 113.56 minutes of training, approximately 3 hours 39 minutes combined before setup and previous failed attempts. Future training instructions must show epochs, expected per-arm time and estimated total time prominently before execution. This preference does not impose an invented hard time limit. No further long training run is requested by the current guide.
+
+Keep the paired R102 primary results **8/2/26 versus 13/0/30** separate from older checkpoints and reference versions. R104 changes both duration and initial learning rate relative to the preceding 30-epoch recipe; do not attribute historical improvement solely to epochs. Native supplied664 monitor curves are not intermediate R102 recognition results. Both arms are pretrained initialization policies, not random starts.
+
+Preserve the completed saved-output findings: supplied primary has seven score-limited misses and one added-suppression miss; removing added NMS changes its counts to 7/95/41; fixed linear Soft-NMS returns the original outputs; a separate positive-area check changes generic primary from 13/0/30 to 13/0/28 without changing matches or corners. These are retrospective development diagnostics, not a new independent test. All references remain fixed and no label changes are adopted. Retain the two R104 training ownership questions and the prior R102 development adjudication. Keep the R100 Word edition and its source/page validation intact until a coherent manuscript revision is rendered.
 
 ## R104 execution and annotation-review addendum
 
 The user requested that the initialization hypothesis become an experiment and asked for supported training-label amendments. The [R104 notebook](../../notebooks/baomai_initialization_r104.ipynb) now implements a supplied-versus-original-generic comparison with verified checkpoint bytes. Both arms use the same final architecture, reviewed 142-photo/3999-front cohort, beta-two QFL policy and fixed 200-epoch budget. Declare 7200 batches, 463 optimizer updates and 28400 image presentations per arm. Select the final native EMA and score on R102's fixed 658 fronts and 583 complete pairs. Native supplied664 validation remains a separate monitor. This is an equal-new-budget initialization-policy comparison, not random initialization, convergence or independent-scene generalization.
 
-The [preparation evidence](evidence/initialization-r104/README.md) verifies both constructors, two published-source CPU updates per arm, exact consumed-input pairing through those prefixes, completed-prefix backup recovery and notebook setup. GPU prefixes, full training and recognition results remain pending. The ten-row visual training-label review supports no adopted coordinate, visibility or membership change. Preserve the ownership questions at `new_000041/R009` and `new_000114/R007` without calling either a certified false label. No minimum-size exclusion, rack padding or ignore-by-deletion policy is introduced. Keep training-label changes separate from the initialization treatment.
+The [preparation evidence](evidence/initialization-r104/README.md) verifies both constructors, two published-source CPU updates per arm, exact consumed-input pairing through those prefixes, completed-prefix backup recovery and notebook setup. GPU prefixes, full training and recognition were pending at preparation; R105 above now audits their return. The ten-row visual training-label review supports no adopted coordinate, visibility or membership change. Preserve the ownership questions at `new_000041/R009` and `new_000114/R007` without calling either a certified false label. No minimum-size exclusion, rack padding or ignore-by-deletion policy is introduced. Keep training-label changes separate from the initialization treatment.
 
 This addendum closes the older R103 prerequisite to byte-verify the generic asset and declare a runnable training schedule. Historical R103 records remain dated evidence. Keep detailed preparation material in companion notes and leave the source-bound Word manuscript unchanged until measured findings justify a coherent rendered revision.
 

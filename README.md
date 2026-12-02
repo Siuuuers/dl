@@ -1,12 +1,12 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：供應模型與通用預訓練起點比較
+## 目前入口：PR181 起點比較與剩餘錯誤分析已完成
 
-**2026-12-01，香港時間。** [R104 四格 notebook](notebooks/baomai_initialization_r104.ipynb)已準備好。兩組使用相同的 142 張訓練照片、3999 個覆核正面、QFL、seed 46 與固定 200 輪，只比較供應的包埋盒模型和已核對原始檔案的通用姿態模型起點。每組固定 7200 批次、463 次更新與 28400 張次影像。[操作入口](docs/thesis/experiments.md#current-training-experiment-supplied-versus-generic-initialization)說明選擇一個 Colab GPU runtime、執行四格及回傳完整結果。
+**2026-12-02，香港時間。** [PR181](https://github.com/Siuuuers/dl/pull/181) 的兩組 200 輪訓練及辨識回傳已核對，**無需重跑 notebook**。[R105 分析](docs/thesis/research-initialization-return-r105.md)在固定 658 個 R102 正面下，確認供應包埋盒起點為 **8 個漏檢／2 個重複／26 個其他未配對**，通用姿態起點為 **13／0／30**。兩組各完成 7200 批次、463 次更新；完整訓練紀錄合計約 **3 小時 39 分鐘**，不包括設定、下載及先前失敗嘗試。相較舊 30 輪設定，初始學習率亦提高十倍，不能把歷史改善全部歸因於訓練輪數。
 
-[準備驗證](docs/thesis/evidence/initialization-r104/README.md)已完成兩組真正 CPU 更新、相同輸入張量核對、完成紀錄備份還原與 notebook 初始化。[訓練標註覆核](docs/thesis/evidence/initialization-r104/training-label-review.md)檢查六張原圖的十列，保留兩項物件歸屬問題，沒有修改或刪除標籤。**完整 GPU 訓練與辨識結果尚未完成。** 這是相同新訓練預算的比較，並非隨機權重從零訓練或已證明較準確。
+[完整證據](docs/thesis/evidence/initialization-return-r105/README.md)包含來源與模型雜湊、獨立計分、訓練曲線及逐案階段分析。供應模型剩餘 8 個漏檢中，7 個有符合幾何條件但低於分數門檻的框，1 個被較寬且分數較高的框抑制。已完成的固定輸出實驗顯示：取消額外抑制只找回 1 個正面，卻把重複由 2 增至 95；固定 linear Soft-NMS 沒有改善。另移除通用模型的兩個零高度輸出，可將其他未配對降至 28，配對與角點結果不變。本輪沒有新增模型推論、訓練或標註改動。
 
-[論文與研究入口](docs/thesis.md)區分現行實驗、最新 R102 參考及保留的 R100 Word 稿。PR172／PR175 的舊實驗已完成，無需重跑。以下按當時狀態保存歷史進度。
+[論文與研究入口](docs/thesis.md)保留 R100 Word 稿的版本界線，最新結果另存研究筆記。[原 R104 notebook](notebooks/baomai_initialization_r104.ipynb)及[操作入口](docs/thesis/experiments.md#current-training-experiment-supplied-versus-generic-initialization)供自願重現；沒有新的長時間訓練待執行。以下按當時狀態保存歷史進度。
 
 ## 歷史紀錄：精簡論文與 one-to-one 背景損失實驗
 
