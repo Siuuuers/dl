@@ -1,0 +1,202 @@
+{
+  "budget": {
+    "maximum_grid_image_matching_replays": 53298,
+    "maximum_total_image_matching_replays": 53318,
+    "model_backwards": 0,
+    "model_forwards": 0,
+    "model_loads": 0,
+    "nominal_image_matching_replays": 20,
+    "optimizer_updates": 0,
+    "persisted_reference_changes": 0,
+    "prediction_changes": 0,
+    "suppression_runs": 0
+  },
+  "cohort": {
+    "complete_references": 583,
+    "head": "one2one",
+    "images": 20,
+    "initializer": "supplied cassette",
+    "nominal_counts": {
+      "duplicate_fp": 2,
+      "fn": 8,
+      "fp": 28,
+      "gold_count": 658,
+      "other_fp": 26,
+      "prediction_count": 678,
+      "tp": 650
+    },
+    "partial_references": 75,
+    "reference": "r102",
+    "references": 658,
+    "retained_predictions": 678,
+    "role": "reference"
+  },
+  "grid": {
+    "cartesian_points_per_reference": 81,
+    "clip_bounds": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "coordinate_order": [
+      "x0",
+      "y0",
+      "x1",
+      "y1"
+    ],
+    "deduplication": "Deduplicate identical clipped float-coordinate tuples within a reference; retain all 81 point-to-variant mappings.",
+    "invalid_rule": "Skip a grid point if clipped x1 <= x0 or y1 <= y0; retain its mapping and reason.",
+    "offsets_px": [
+      -1,
+      0,
+      1
+    ],
+    "one_reference_at_a_time": true,
+    "zero_offset": "Compare clipped zero-offset state with the exact unmodified nominal separately; do not silently snap nominal boxes."
+  },
+  "held_fixed": [
+    "all other reference boxes",
+    "all reference class IDs and known corners",
+    "all prediction boxes, scores, classes, corners, indices and anchors",
+    "existing score, selection and suppression outcomes",
+    "matching IoU 0.50",
+    "endpoint confidence 0.50 and existing endpoint validity rules"
+  ],
+  "hypothesis": "At least one current near-threshold duplicate category changes on this grid; the full cohort prevents selecting only those examples.",
+  "inputs": {
+    "repo/scripts/evaluate_pose.py": {
+      "bytes": 28973,
+      "sha256": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0"
+    },
+    "repo/scripts/pose_checkpoint.py": {
+      "bytes": 37234,
+      "sha256": "c1311307fd49b37e60f2939c9b084bc36690c1d13b6b31b9e4c51ea9353562d4"
+    },
+    "repo/scripts/pose_scoring.py": {
+      "bytes": 9827,
+      "sha256": "04e5cdbef26df978707d0b6e4b82f05471b6012845f7986b9c05c71644ec0018"
+    },
+    "return/evaluation/details.json.gz": {
+      "bytes": 831307,
+      "sha256": "1d07bb3aec86c9b4e39730fcbf4a3f9fb563b24a8036100a14e9a37cf5d5acac"
+    },
+    "return/evaluation/summary.json": {
+      "bytes": 38609,
+      "sha256": "94add1259a806f81939fca7ba1e29c115a9cac49073e707f38fee5e8fb3e2226"
+    },
+    "return/references/r102/labels/new_000007.txt": {
+      "bytes": 5575,
+      "sha256": "def064435049f2216024200eb45fcd91f3ce044fd767082ff017f38314e78ff1"
+    },
+    "return/references/r102/labels/new_000008.txt": {
+      "bytes": 3861,
+      "sha256": "879fb5ecedae5697553c8a9e1b87707126201a7b86abba6bb48e55166e6ddca6"
+    },
+    "return/references/r102/labels/new_000009.txt": {
+      "bytes": 5838,
+      "sha256": "ec430fab2c7fd455dbd956797e31219c122a722c00e80d7b7a4de2a4b9317fe5"
+    },
+    "return/references/r102/labels/new_000010.txt": {
+      "bytes": 3572,
+      "sha256": "a579cdf8e3f955a61e88628bcd8a5378d477785dc775f1191aa7170c0283d3ad"
+    },
+    "return/references/r102/labels/new_000011.txt": {
+      "bytes": 6274,
+      "sha256": "2019682d0b51820b6c5477b58ae23e37616fde51d2d05afd27650ae68b984521"
+    },
+    "return/references/r102/labels/new_000053.txt": {
+      "bytes": 2120,
+      "sha256": "f29a76cb77b81027e6ef7d889727cddd6e8aa345e20933dcb4c16193833585d2"
+    },
+    "return/references/r102/labels/new_000054.txt": {
+      "bytes": 2116,
+      "sha256": "7df21b71d428028c3224739eb2efe13858032d8832ed89e2adc6ff963938e6ac"
+    },
+    "return/references/r102/labels/new_000055.txt": {
+      "bytes": 2540,
+      "sha256": "ab1a7a39857f58214809dbf467917551597738379f1e181570bf9dd25205e2f7"
+    },
+    "return/references/r102/labels/new_000056.txt": {
+      "bytes": 2105,
+      "sha256": "76a21c96ad4833b4115c186846db68e34e503d3112c7021882180c5024b7bd08"
+    },
+    "return/references/r102/labels/new_000057.txt": {
+      "bytes": 2044,
+      "sha256": "6b6613daaa78b1ab7ad415e629baeb4a74223be96373c3293a8527808970fe01"
+    },
+    "return/references/r102/labels/new_000058.txt": {
+      "bytes": 1776,
+      "sha256": "d99b48a7d1fdcb943defd5e01f6c233223c0586ea95e5aa7d21d9ea851b20aa5"
+    },
+    "return/references/r102/labels/new_000059.txt": {
+      "bytes": 1804,
+      "sha256": "2e1687ab851db6a756a5be84aa1f4705082cdf5e62b8a0400231d3fc8ccde62d"
+    },
+    "return/references/r102/labels/new_000086.txt": {
+      "bytes": 5709,
+      "sha256": "7ac900b13abf7e8aaa0db4c5a178251f346c25a3d581a1689815e6b40305d3a3"
+    },
+    "return/references/r102/labels/new_000087.txt": {
+      "bytes": 5563,
+      "sha256": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675"
+    },
+    "return/references/r102/labels/new_000088.txt": {
+      "bytes": 5663,
+      "sha256": "d02e5bd9f0a740ba3b6b52ed0b960fddf650fb0893d326bb5530fed015e74b49"
+    },
+    "return/references/r102/labels/new_000089.txt": {
+      "bytes": 5431,
+      "sha256": "af920442abf47544f01c30c5487b9bbfa4d980273d69b91beb351d61eb61fafd"
+    },
+    "return/references/r102/labels/new_000090.txt": {
+      "bytes": 5036,
+      "sha256": "794d4cdcc7962f5ead3e8430051bed8abff5153f5e5d8cb2a747e14041a4e35b"
+    },
+    "return/references/r102/labels/new_000146.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "return/references/r102/labels/new_000147.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "return/references/r102/labels/new_000148.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "return/references/r102/manifest.json": {
+      "bytes": 13133,
+      "sha256": "d3d5c1b57cda17f6d39564c2d86daef6c8432f1bfd7e8d093c4813294a093d00"
+    }
+  },
+  "interpretation_limits": [
+    "Discrete evaluated grid extrema are not continuous bounds.",
+    "The one-pixel choice is a sensitivity scale, not measured annotator uncertainty.",
+    "Gridpoint counts are not probabilities; clipped duplicates are separately reported.",
+    "No actual labels, predictions, score thresholds or suppression rules are changed.",
+    "A changed category is measurement sensitivity, not detection improvement or physical ownership evidence.",
+    "Known corners stay fixed even when a hypothetical box boundary crosses them.",
+    "These reused development photographs provide no independent generalization estimate."
+  ],
+  "matching": {
+    "assignment": "Eligible unmatched same-class reference with largest IoU >= 0.50, then smallest reference index.",
+    "duplicates": "Unmatched output overlapping at least one matched same-class reference at IoU >= 0.50.",
+    "implementation": "pose_scoring.score_image",
+    "nominal_gate": "All 20 image score records, all 658 reference identities and matched indices/anchors, and all 28 extra categories/indices/anchors must agree with the saved return before any perturbation scoring.",
+    "order": "Descending prediction confidence, then original prediction index."
+  },
+  "outputs": [
+    "exact nominal replay verification",
+    "all 658 reference summaries",
+    "all 81 mappings and every unique valid image-match result in gzip JSON lines",
+    "all 28 original extras' category stability",
+    "both original duplicate-owner summaries"
+  ],
+  "prepared_utc": "2026-12-02T14:30:04.186501+00:00",
+  "question": "Are current reference coverage, matched representatives and extra categories stable on a fixed one-pixel coordinate grid?",
+  "retrospective_disclosure": "R108 already reported duplicate/reference IoUs about 0.50748 and 0.51092. The two cases motivated this hypothesis; this is not preregistration or independent validation. Before freezing, nine nominal boxes were observed to extend outside the frame by at most 0.0000057600002 px because of label serialization. No grid matches have been calculated.",
+  "runner_sha256": "c41455e9fa731a959581c4dcba6b45da41acc3cdb43543a4d1f1d5ac8bf72990",
+  "schema": "r109-discrete-reference-sensitivity-protocol-v1",
+  "status": "fixed_before_new_grid_execution"
+}

@@ -2,7 +2,13 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current findings: prior methods and classifier balance
+## Current findings: original-image properties and boundary sensitivity
+
+Start with the [R109 synthesis](research-failure-properties-r109.md) and [evidence index](evidence/failure-properties-r109/README.md). The separately delivered 49-page PDF shows every current supplied-start miss and extra, with original pixels, current R102 references, known corners, saved candidates and a separate generic comparison. Eight detected-partial comparison pages disclose one cross-photograph control, one reused control and coarse geometric matches. All 20 source PNGs and both independent decoders agree exactly.
+
+The current misses do not share a uniform darkness explanation. Four of eight lie at an image boundary, while the four remaining misses lie near the gripper; detected controls also exhibit difficult appearance. The one-pixel reference-grid experiment changes both formal duplicate subtypes without removing their boxes. Two misses and three detected partials change coverage in some settings; all 583 complete references remain stable. The accepted primary result remains **8 / 2 / 26**, with no inference, training, accepted annotation change or model promotion. Preserve total extras alongside their duplicate/other subdivision. No new GPU notebook is pending.
+
+## Completed findings: prior methods and classifier balance
 
 Start with the [R108 synthesis](research-prior-methods-r108.md) and [evidence index](evidence/prior-methods-r108/README.md). The completed two-batch CPU study revisits partial-foreground weighting at the current R104 supplied-start checkpoint. Factor 2 strengthens all five selected under-target partial directions, but they already point upward. It changes none of the 12 probe signs, drives three over-target scores farther upward, and trades complete/background objective progress for partial-group progress.
 

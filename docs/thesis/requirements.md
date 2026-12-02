@@ -2,6 +2,16 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R109 original-pixel failure-property addendum
+
+The user requested physical, optical and geometrical analysis of missed/extra cassettes and a detailed annotation PDF. The [completed R109 study](research-failure-properties-r109.md) uses all 20 SHA-verified original RGB PNGs and the current R102 reference. Show all 8 misses, both duplicates and all 26 other extras; preserve raw versus returned output status, original R identifiers, dense-anchor identities, crop bounds, known/unknown corners and original unmarked pixels. The 49-page atlas is a research companion and does not revise the source-bound R100 Word manuscript. Render and inspect every delivered PDF page.
+
+Appearance analysis retains all 658 reference regions and all 678 supplied final prediction regions. Reuse R78's pixel-center inclusion, integer encoded RGB weights and five-pixel ring. These are image descriptors, not calibrated illumination, reflectance, blur or physical occlusion measurements. Keep zero/one/two-known strata and within-photo comparisons. The eight geometry-selected controls have seven unique identities, seven same-image pairs, one cross-image pair and a disclosed coarse strip match. They are not causal controls. The mixed brightness directions do not justify a universal enhancement treatment.
+
+The separate one-pixel grid perturbs each of four edges by -1/0/+1, one reference at a time, while all predictions, other labels and corners remain fixed. Keep all 53,298 grid mappings, clipping/deduplication records, exact nominal gate and adverse detected-partial changes. The two duplicate outputs become other extras in some settings without disappearing; two nominal misses and three detected partials have coverage sensitivity. All 583 complete references retain their representatives. Preserve **8/2/26** as the accepted operating result. Grid frequencies are not probabilities, the scale is not measured annotator uncertainty, and discrete extrema are not continuous bounds.
+
+Do not treat zero reference overlap as verified physical background, or maximum reference overlap as ownership. Upper-rack surfaces and gripper-opening pieces remain review questions before hard-negative mining. Preserve current R032 and its withdrawn historical interpretation, unresolved R034, and the withdrawn R036 typo without substitution. No source label, image, model, threshold or application default changes; no new GPU notebook is required. Detailed source, numerical and PDF review records remain in companion evidence.
+
 ## R108 prior-method and classifier-balance addendum
 
 The user requested continued investigation, revisiting earlier PRs and literature, and notice if another notebook is needed. The [completed R108 study](research-prior-methods-r108.md) uses two saved R93 training batches at the current R104 supplied-start final EMA. Keep the prediction-independent target selection, actual native assignment masks, unchanged detached quality targets and unweighted denominator, declared final branch coefficient, and one factor-2 partial-QFL sensitivity. Partial means fewer than two consumed known corners, not measured occlusion or visible-material fraction.

@@ -2,7 +2,15 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
-## Current investigation: prior methods and classifier balance, completed
+## Current investigation: original-image failure properties, completed
+
+**Completed on CPU and saved outputs. No new GPU notebook is required.** The [R109 research note](research-failure-properties-r109.md) and [evidence index](evidence/failure-properties-r109/README.md) record all current supplied-start 8 misses and 28 extras, all 658 current reference-region descriptors, all 678 final prediction-region descriptors, a 49-page original-pixel atlas and 8 fixed geometry comparisons. The R78 pixel-center brightness/ring definitions are reused, without treating encoded RGB as physical illumination.
+
+The separate frozen reference-boundary experiment evaluates all 81 coordinate-offset points for each of 658 references. It uses 52,515 unique perturbed image matches plus 20 nominal matches, taking about 177.23 seconds, with zero model calls. Both duplicate subtypes are sensitive but their owners' matched representatives stay fixed. Two nominal misses and three detected partials change coverage; all 583 complete fronts remain stable. The accepted reference, saved outputs and **8/2/26** operating result remain unchanged. Independent review and its bounded helper correction are recorded. Optional reproduction uses fresh output directories and no GPU.
+
+The next bounded model diagnostic remains the [R108 design](evidence/prior-methods-r108/next-diagnostic.md), refined by the current pixels and sensitivity flags: compare eligible candidates with competing returned extents at the same inference state. Do not begin another broad threshold, contrast, suppression or partial-weight sweep merely because one isolated error label can change.
+
+## Completed investigation: prior methods and classifier balance
 
 **Completed on CPU. No new GPU notebook is required.** The [R108 research note](research-prior-methods-r108.md) revisits earlier PRs and reports two native TRAIN graphs at the R104 supplied-start final EMA. The one factor-2 sensitivity doubles partial-foreground QFL in the one-to-one classifier with fixed native ownership, detached targets and unchanged normalization. Label-only selection retains six partial and six complete probes. Five under-target partial directions strengthen, but all were already upward; none of the 12 signs changes.
 
