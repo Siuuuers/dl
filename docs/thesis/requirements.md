@@ -1,6 +1,18 @@
 # Final Year Project I report requirements
 
-Updated 2 December 2026, Asia/Hong_Kong.
+Updated 3 December 2026, Asia/Hong_Kong.
+
+## R111 blue/green clarification addendum, 3 December 2026
+
+The user supplied eight box-marked screenshots in amend1.zip and authorized the further corrections and investigation. The [R111 reference review](research-annotation-clarifications-r111.md) amends seven existing boxes and appends three fronts. It supersedes the R110 open-hold status for U03/U09/U12: V01 specifies one R033 target, V05 an existing upper and separate lower target, and V06 two targets. Preserve the distinction between user ownership adjudication and independent physical proof from a single RGB view. Keep R041 xmax 664.14 and frame-edge R033 xmax 1280; manual screenshot strokes do not justify spurious subpixel changes. Preserve all existing corner tokens and all unamended row bytes. New R057 in image 9 and R019/R020 in image 58 have both corners unknown.
+
+The R111 reference has 666 fronts, 1226 known corners, 583 complete pairs and 83 partial fronts. Retain the adverse unchanged-output replay: supplied primary 6/2/19 becomes 11/1/22 because two existing strip matches are lost and three additions are missed. One duplicate becomes another unmatched output; total extras increase from 21 to 23 and no prediction is removed. Generic primary 18/0/30 becomes 20/1/28, including a new R020 match. All complete pairs retain their prior outcomes, but primary returned known endpoints fall from 1216 to 1214. Preserve all four output sets, category changes, old releases and the original prediction/anchor hash.
+
+Current failure analysis must use the new R111 identities. Keep no-eligible-geometry cases rather than substituting a convenient anchor. Preselect controls and record missing or cross-level controls; a classifier-level mismatch prevents attributing a contrast solely to partial/complete status. Any new derivative study must first establish saved dense-output correspondence with predeclared bounds, retain native assignment/targets and verify scalar/gradient reconstruction. Keep inference-statistics derivatives separate from native training-batch gradients, optimizer history, finite steps and recognition gains. Preserve any pre-execution preparation fixes and failed attempts without silently relaxing gates.
+
+These are evaluation-reference amendments, not TRAIN changes. Do not rerun unchanged 200-epoch training to attribute a label benefit, silently delete tiny targets, introduce an ignore policy or alter application defaults. A later trained intervention needs its own frozen treatment, equal-budget control and full recognition/corner accounting. The PDF must show all eight marks, original pixels, accepted boxes, saved predictions and all current failures, with every delivered page rendered and inspected. Keep the R100 Word manuscript and its validation bound to its historical edition.
+
+The completed classifier execution retains 32 cohort rows and measures 31 anchors across nine original images, with the no-geometry image-88 miss explicit. Preserve the two pre-execution preparation versions and the prospective two-suppressor amendment. Executed work is nine forwards, 140 component gradients, nine native gradients, nine direct-logit gradients and 31 Jacobians. Eight eligible miss directions are upward and two downward; both suppression margins improve locally, while the duplicate extra and its matched representative both rise. The eight complete controls with a defined comparison level differ from their predefined per-image selection subjects; this does not describe every miss in those images. The independent vector review passes. Do not turn these fixed-state results into a trained improvement, a visibility-causal claim or a reason to weaken background loss globally. The separate next normalization-statistics design remains unexecuted.
 
 ## R110 marked-reference amendment addendum
 

@@ -1,0 +1,245 @@
+{
+  "bounds": {
+    "analytic_derivative_atol": 2e-08,
+    "analytic_derivative_rtol": 1e-05,
+    "decoded_coordinate_atol_px": 0.05,
+    "decoded_probability_atol": 0.0001,
+    "dot_atol": 1e-12,
+    "dot_epsilon64_multiplier": 256,
+    "gradient_closure_atol": 2e-06,
+    "gradient_closure_operand_rtol": 5e-05,
+    "native_scalar_atol": 1e-05,
+    "native_scalar_rtol": 3e-06
+  },
+  "budget": {
+    "BN_mode_sweeps": 0,
+    "EMA_updates": 0,
+    "component_parameter_calls": 140,
+    "direct_logit_calls": 9,
+    "model_forwards": 9,
+    "model_loads": 1,
+    "native_parameter_calls": 9,
+    "new_recognition_evaluations": 0,
+    "optimizer_updates": 0,
+    "selected_jacobian_calls": 29
+  },
+  "checkpoint_sha256": "532faf2b091a9dcd24859c5819bf5a9e5fe1776d311296a95d08eb3204c629b3",
+  "closure": "Five components independently differentiated and compared against a separate native classifier gradient for each target group; native scalar and direct QFL derivative checks; FP64 projections with closure envelopes.",
+  "head": "one2one",
+  "input": "Exact original 1280x720 PNG; native LetterBox1280,auto=True,stride32,scaleup=False; BGR to RGB CHW FP32/255;1x3x736x1280; exact saved input hash. Current R111 labels transformed by +8 vertical pixels, then normalized to the padded tensor.",
+  "limits": [
+    "Reused development photographs; no independent test.",
+    "Single-image diagnostic classification objective; not the accumulated training gradient or AdamW response.",
+    "Inference statistics only; native training-BN comparison is deferred.",
+    "No geometry-eligible anchor means no substituted classifier probe.",
+    "First-order shared-classifier projections do not establish a finite detection gain."
+  ],
+  "model_mode": "Unfused model.eval(), all BatchNorm eval; one shared full-model forward with head.end2end=False returns raw branches, then decode raw one2one with head.end2end=True. Only the42 one2one classifier parameter tensors require gradients; feature tensors have no graph.",
+  "native_commit": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+  "objective": "Current R111 labels, fresh native PoseTaskAlignedAssigner at this fixed CPU state, beta2 QFL, unchanged unweighted target-score normalizer, class gain0.5, declared final branch coefficient0.9, batch multiplier1. This is a per-image development-label diagnostic, not a historical TRAIN update.",
+  "parity_gate": "Before any gradient in each image: exact source/input hashes, full19320-anchor decoded coordinate/probability bounds, exact all-anchor score>0.25 mask, selected probes' IoU eligibility and top300 membership preserved. Report top300 overlap/order and CPU/GPU differences; do not claim bit equality. Any failure stops without relaxing tolerances.",
+  "partition": "Target-owned foreground; all other foreground; native-background anchors whose decoded clipped boxes have maximum IoU>=0.50 with target; native-background owned geometrically by another reference; remaining native-background. Geometric ownership uses greatest current CPU box IoU, then lowest R ID. These are geometric groups, not certified physical background. The probe's individual scalar derivative and native foreground/owner are recorded separately.",
+  "reference": "r111",
+  "restoration": "Restore all parameters,buffers,module modes,requires_grad flags,RNG and head shape/anchor/stride/end2end cache. No optimizer,EMA,finite step,score threshold change or loss treatment.",
+  "role": "reference",
+  "runtime": {
+    "interop_threads": 1,
+    "minimum_available_memory_bytes": 4294967296,
+    "threads": 2,
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "ultralytics": "8.4.182"
+  },
+  "schema": "r111-current-failure-classifier-protocol-v1",
+  "selection": "All current supplied-primary misses; highest saved score among IoU>=0.50 anchors, lower anchor ID breaks exact score ties; retain absent eligible candidates. Every current duplicate extra and its matched representative. One detected partial and one complete control per image, excluding all subjects; compare to lowest stable subject ID, same level first, then partial known-corner-count distance, then sum absolute log-width/log-height ratios, then stable R ID. No replacement after gradients.",
+  "sources": {
+    "checkpoint": {
+      "bytes": 21740718,
+      "sha256": "532faf2b091a9dcd24859c5819bf5a9e5fe1776d311296a95d08eb3204c629b3"
+    },
+    "dense": {
+      "bytes": 90915930,
+      "sha256": "c4c260a06f042aab9e6eaefe8ce92055d96437397c0c3a972e6c37e2ae6a5270"
+    },
+    "image/new_000008": {
+      "bytes": 655029,
+      "sha256": "ebef5e0445a967b8f129ce6e485c8f4a67fb0bdac37e5ad8d69c770121b286ca"
+    },
+    "image/new_000009": {
+      "bytes": 677085,
+      "sha256": "1646139bcae5901401e94d5b6bf0198aeec257ea13e9c9e012773fa696e3917f"
+    },
+    "image/new_000011": {
+      "bytes": 631605,
+      "sha256": "ec5ea58d2cf0e6c5a990ee892ea5df18387bcb2db2b4a77d72d2c7407ef6d1a6"
+    },
+    "image/new_000053": {
+      "bytes": 637963,
+      "sha256": "dfc3621b0387b0da774001334c12c65574ae0084131b154d2f6216e420573d72"
+    },
+    "image/new_000058": {
+      "bytes": 885653,
+      "sha256": "c40da8e147fad2ea7eb6dc23345e447586e6e01611144ad50bf084369a2e50eb"
+    },
+    "image/new_000086": {
+      "bytes": 667727,
+      "sha256": "9e88f5a49659fdef560157b1100bd11651f6123d82c2aa55a6ccbcf43381d755"
+    },
+    "image/new_000087": {
+      "bytes": 663384,
+      "sha256": "7bf9f9a116099ebf4788790dda58e8d01d987b3ce78dbdb6f964752cb8e6c10c"
+    },
+    "image/new_000088": {
+      "bytes": 680409,
+      "sha256": "d3c287c9b493b35ab70abfc9cb75e3e4b8fffc0a46282c8203cb0f9ecfc5e01a"
+    },
+    "image/new_000089": {
+      "bytes": 669049,
+      "sha256": "9e4381bde5b63e2e6f64142dddcd0cd05b894205a05b6945590adc54237dcf4d"
+    },
+    "label/new_000007": {
+      "bytes": 5575,
+      "sha256": "def064435049f2216024200eb45fcd91f3ce044fd767082ff017f38314e78ff1"
+    },
+    "label/new_000008": {
+      "bytes": 4127,
+      "sha256": "40222935892215790f6c02dfd02c03042cf79dc1fae2fb6ab123b8549ecc62c4"
+    },
+    "label/new_000009": {
+      "bytes": 5976,
+      "sha256": "40ff01e930ef2f36e8d5d66d58bf8aa3eb342b4aeea2c0a79f288c6b1c3b30d3"
+    },
+    "label/new_000010": {
+      "bytes": 3572,
+      "sha256": "a579cdf8e3f955a61e88628bcd8a5378d477785dc775f1191aa7170c0283d3ad"
+    },
+    "label/new_000011": {
+      "bytes": 6286,
+      "sha256": "1253b67bcee3e0948b4a0f8c4139028490e57eca1457e3f35608d9f3a4230469"
+    },
+    "label/new_000053": {
+      "bytes": 2120,
+      "sha256": "f29a76cb77b81027e6ef7d889727cddd6e8aa345e20933dcb4c16193833585d2"
+    },
+    "label/new_000054": {
+      "bytes": 2116,
+      "sha256": "7df21b71d428028c3224739eb2efe13858032d8832ed89e2adc6ff963938e6ac"
+    },
+    "label/new_000055": {
+      "bytes": 2540,
+      "sha256": "ab1a7a39857f58214809dbf467917551597738379f1e181570bf9dd25205e2f7"
+    },
+    "label/new_000056": {
+      "bytes": 2117,
+      "sha256": "24e47e6e86fed07fceca89184482d1b843b3ce548947ad0034f8b39ff87e4e25"
+    },
+    "label/new_000057": {
+      "bytes": 2044,
+      "sha256": "6b6613daaa78b1ab7ad415e629baeb4a74223be96373c3293a8527808970fe01"
+    },
+    "label/new_000058": {
+      "bytes": 2028,
+      "sha256": "736f863bb8ceaee7d522556a558ae4692b23206864d9d8410eab0f1674fdaee3"
+    },
+    "label/new_000059": {
+      "bytes": 1804,
+      "sha256": "2e1687ab851db6a756a5be84aa1f4705082cdf5e62b8a0400231d3fc8ccde62d"
+    },
+    "label/new_000086": {
+      "bytes": 5835,
+      "sha256": "c2baae983e328090f865a93d438b41f610940aaca94d9b3b9d487935881b081b"
+    },
+    "label/new_000087": {
+      "bytes": 5563,
+      "sha256": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675"
+    },
+    "label/new_000088": {
+      "bytes": 5797,
+      "sha256": "a3ff6fb2fb92bfd089fd0bd4e6ec534f036e5cab3eaf1f5a7d3ab926b503cc93"
+    },
+    "label/new_000089": {
+      "bytes": 5565,
+      "sha256": "6afca85bc57616c21f984f4565f704ca46f4e61b3025757fde716f78a5e7c7e8"
+    },
+    "label/new_000090": {
+      "bytes": 5036,
+      "sha256": "794d4cdcc7962f5ead3e8430051bed8abff5153f5e5d8cb2a747e14041a4e35b"
+    },
+    "label/new_000146": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "label/new_000147": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "label/new_000148": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/cfg/default.yaml": {
+      "bytes": 10368,
+      "sha256": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f"
+    },
+    "native/data/augment.py": {
+      "bytes": 148519,
+      "sha256": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3"
+    },
+    "native/nn/modules/block.py": {
+      "bytes": 77635,
+      "sha256": "3be57fed557f10f76701f66cf91788bc6ec9ce1683f1a34b407aba65847c744f"
+    },
+    "native/nn/modules/conv.py": {
+      "bytes": 21569,
+      "sha256": "927d511e0b494307e5e8104893f28addf27425999eab0ec83452bbf1f3b4df17"
+    },
+    "native/nn/modules/head.py": {
+      "bytes": 88835,
+      "sha256": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee"
+    },
+    "native/nn/tasks.py": {
+      "bytes": 103670,
+      "sha256": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a"
+    },
+    "native/utils/loss.py": {
+      "bytes": 71210,
+      "sha256": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2"
+    },
+    "native/utils/metrics.py": {
+      "bytes": 92581,
+      "sha256": "e2f216964bb0d89ac26efecb4e0a76750b554d2e670a27e6ed4a8f42d998b2a0"
+    },
+    "native/utils/ops.py": {
+      "bytes": 37657,
+      "sha256": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089"
+    },
+    "native/utils/tal.py": {
+      "bytes": 29815,
+      "sha256": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "qfl": {
+      "bytes": 22653,
+      "sha256": "18105030962dead359ccab0aca74af050a184cd0544f1f510f0e0464343bca34"
+    },
+    "r104_summary": {
+      "bytes": 38609,
+      "sha256": "94add1259a806f81939fca7ba1e29c115a9cac49073e707f38fee5e8fb3e2226"
+    },
+    "reference_manifest": {
+      "bytes": 26793,
+      "sha256": "1a1d4860d74a32317a5ad0dc3c849ea3a0bacac807059cd3640ce49960a236c9"
+    },
+    "replay": {
+      "bytes": 777255,
+      "sha256": "2aa42cf85386a7c9c392e50e0862eebaa161e88a3e49b8383fbdfa8dd84725b1"
+    },
+    "staging": {
+      "bytes": 217690,
+      "sha256": "0dc05dc79a7b877cbb26925067fd95db5fad00d9ad758a060292fc056565edca"
+    },
+    "traces": {
+      "bytes": 44830,
+      "sha256": "550ab3eb87d5be07ad0d9a252b5ded29d823dce7de1655fbb7e6586af3e8c7cf"
+    }
+  }
+}

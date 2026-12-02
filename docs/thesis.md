@@ -1,6 +1,14 @@
 # Embedding cassette recognition thesis
 
-Updated 2 December 2026, Asia/Hong_Kong.
+Updated 3 December 2026, Asia/Hong_Kong.
+
+## R111 clarified boxes and current failure audit
+
+The [R111 addendum](thesis/research-annotation-clarifications-r111.md) applies the user's eight blue/green mark panels as seven existing-box corrections and three appended fronts. It resolves the three preceding ownership holds as explicit user adjudications, preserves all existing corners and leaves all three new fronts' corners unknown. The separately versioned reference contains **666 fronts, 1226 known corners and 583 complete pairs**.
+
+The exact same supplied-start primary predictions give **11 misses / 1 duplicate / 22 other extras**, compared with R110's 6/2/19. Two narrowed strips lose their former matches and all three additions are missed. One former duplicate becomes another extra without disappearing. All complete-front detections and complete-pair counts remain unchanged; two known endpoints become unavailable through lost box matches. Generic primary is **20/1/28**, including a match to one newly added front. The [evidence index](thesis/evidence/annotation-clarifications-r111/README.md) preserves all four output sets, favorable/adverse transitions, native pixels and the updated PDF. These evaluation amendments do not change TRAIN supervision or justify another unchanged 200-epoch run. The R100 Word edition remains source-bound.
+
+The completed current-case classifier study adds nine fixed-inference-statistics CPU graphs, with no optimizer update. Eight of ten eligible missed candidates have upward combined directions; two point downward. Both suppression-pair logit margins improve locally, while both surviving duplicate outputs rise. Native assignment roles differ from evaluation matches, and complete controls are confounded with classifier level. These derivatives are not detection gains. Full source/input parity, state restoration and independent retained-array arithmetic pass; no GPU notebook is required for this completed result. The [next normalization-statistics design](thesis/evidence/annotation-clarifications-r111/next-diagnostic.md) is prospective only.
 
 ## R110 supported annotation amendments and replay
 

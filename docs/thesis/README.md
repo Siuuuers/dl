@@ -1,8 +1,16 @@
 # Cassette vision Final Year Project I
 
-Updated 2 December 2026, Asia/Hong_Kong.
+Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current findings: marked references corrected before retraining
+## Current findings: clarified boxes and current error mechanisms
+
+Start with the [R111 synthesis](research-annotation-clarifications-r111.md) and [evidence index](evidence/annotation-clarifications-r111/README.md). Eight blue/green screenshots refine seven existing boxes and identify three added fronts, resolving the three R110 holds as user ownership decisions. The new reference has 666 fronts, 1226 known corners, 583 complete pairs and 83 partial fronts. Existing corner tokens remain fixed; new hidden corners remain unknown.
+
+The unchanged supplied primary gives **11/1/22**, detecting 655/666 fronts. Its three additions are missed and two narrowed existing strips lose their matches. The former image-89 R041 duplicate becomes another extra; no output disappears. Generic primary gives **20/1/28**, including a new R020 match. All complete-front detections and complete-pair counts stay fixed. The companion PDF shows all eight marks with original pixels and before/after boxes. Preserve adverse changes, total extras and the distinction between corrected evaluation and model learning. No 200-epoch rerun follows from validation-only annotation changes; the source-bound R100 Word edition remains separate.
+
+The completed current-case classifier study adds nine fixed-inference-statistics CPU graphs, with no optimizer update. Eight of ten eligible missed candidates have upward combined directions; two point downward. Both suppression-pair logit margins improve locally, while both surviving duplicate outputs rise. Native assignment roles differ from evaluation matches, and complete controls are confounded with classifier level. These derivatives are not detection gains. Full source/input parity, state restoration and independent retained-array arithmetic pass; no GPU notebook is required for this completed result. The [next normalization-statistics design](evidence/annotation-clarifications-r111/next-diagnostic.md) is prospective only.
+
+## Historical R110 findings under the preceding reference
 
 Start with the [R110 synthesis](research-annotation-amendments-r110.md) and [evidence index](evidence/annotation-amendments-r110/README.md). Six existing boxes and five added/restored instances yield a 663-front reference with 1226 known corners and the same 583 complete pairs. All 16 uploaded screenshots are mapped to native pixels; three identity questions remain open. Earlier R26/R38 exclusions are retained as history where the present evidence reverses them.
 
