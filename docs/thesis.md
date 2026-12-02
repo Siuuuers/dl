@@ -2,6 +2,12 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R110 supported annotation amendments and replay
+
+The [R110 research addendum](thesis/research-annotation-amendments-r110.md) implements six supported box corrections and five added/restored visible fronts from the user's 16 marked screenshots. The new evaluation reference has **663 fronts, 1226 known corners and 583 complete pairs**; three object-identity questions remain explicitly unresolved. The [evidence index](thesis/evidence/annotation-amendments-r110/README.md) preserves the marks, original-pixel decisions, prior exclusion history, frozen protocol, all four saved-output comparisons and PDF companion.
+
+Unchanged supplied-start primary predictions now give **6 misses / 2 duplicates / 19 other extras**, compared with **8/2/26 under R102**. All five additions are already detected. Generic primary worsens from 13/0/30 to 18/0/30, including one lost existing front. Complete-pair outcomes remain unchanged. These are corrected measurements, not newly trained improvements. All marked photographs are outside the actual R104 TRAIN split; no new 200-epoch run or GPU notebook is required. The R100 Word manuscript remains bound to its historical reference.
+
 ## R109 completed original-image failure review
 
 The [R109 research addendum](thesis/research-failure-properties-r109.md) reviews all 8 current misses and all 28 extras using the exact original PNGs, with a separately delivered 49-page annotated PDF and 8 geometry-selected detected-partial comparisons. Its [evidence index](thesis/evidence/failure-properties-r109/README.md) retains all 658 reference descriptors, all 678 supplied prediction-region descriptors and the current R102 label identities. The misses are not uniformly darker; four touch an image boundary and the other four lie near the gripper. These are descriptive image properties, not measured lighting or occlusion causes.
