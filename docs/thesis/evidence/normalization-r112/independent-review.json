@@ -1,0 +1,226 @@
+{
+  "findings": {
+    "control_probes_crossing_down_score_gate": [
+      {
+        "batch_iou": 0.5993712001758966,
+        "batch_score": 0.23647859692573547,
+        "logit_change": -0.2339739203453064,
+        "reference_id": "new_000008/R036",
+        "role": "partial_control",
+        "stored_iou": 0.5835997030653104,
+        "stored_score": 0.28128236532211304
+      }
+    ],
+    "duplicate_probes_crossing_down_score_gate": [
+      {
+        "batch_iou": 0.47829853771096714,
+        "batch_score": 0.2414621114730835,
+        "logit_change": -0.4323652982711792,
+        "reference_id": "new_000089/R049",
+        "role": "duplicate_extra",
+        "stored_iou": 0.5109229396509568,
+        "stored_score": 0.3290875554084778
+      }
+    ],
+    "eligible_miss_logit_directions": {
+      "down": 6,
+      "up": 4
+    },
+    "fixed_pair_margins": [
+      {
+        "batch_logit_margin": -0.182428777217865,
+        "first_anchor": 10328,
+        "kind": "eligible_minus_suppressor",
+        "logit_margin_change": -0.025436997413635254,
+        "reference_id": "new_000009/R057",
+        "second_anchor": 10168,
+        "stored_logit_margin": -0.15699177980422974
+      },
+      {
+        "batch_logit_margin": 0.1732890009880066,
+        "first_anchor": 12383,
+        "kind": "eligible_minus_suppressor",
+        "logit_margin_change": 0.23764687776565552,
+        "reference_id": "new_000086/R057",
+        "second_anchor": 12384,
+        "stored_logit_margin": -0.06435787677764893
+      },
+      {
+        "batch_logit_margin": 0.9094180762767792,
+        "first_anchor": 9863,
+        "kind": "matched_minus_duplicate_extra",
+        "logit_margin_change": 0.35327598452568054,
+        "reference_id": "new_000089/R049",
+        "second_anchor": 9861,
+        "stored_logit_margin": 0.5561420917510986
+      }
+    ],
+    "miss_probes_crossing_up_score_gate": [
+      {
+        "batch_iou": 0.8695008036200333,
+        "batch_score": 0.3598390817642212,
+        "logit_change": 0.5865857601165771,
+        "reference_id": "new_000087/R048",
+        "role": "miss",
+        "stored_iou": 0.8848678199957013,
+        "stored_score": 0.23818637430667877
+      }
+    ],
+    "miss_probes_losing_geometry_eligibility": [
+      {
+        "batch_iou": 0.4647503904184144,
+        "batch_score": 0.1442704200744629,
+        "logit_change": -0.28025031089782715,
+        "reference_id": "new_000058/R020",
+        "role": "miss",
+        "stored_iou": 0.5102276294890006,
+        "stored_score": 0.18242333829402924
+      },
+      {
+        "batch_iou": 0.47248898770377445,
+        "batch_score": 0.34258148074150085,
+        "logit_change": 0.39564770460128784,
+        "reference_id": "new_000086/R057",
+        "role": "miss",
+        "stored_iou": 0.541166112785823,
+        "stored_score": 0.25971338152885437
+      }
+    ],
+    "no_geometry_cases": [
+      {
+        "batch": {
+          "anchor": null,
+          "dense_geometry_eligible_count": 0,
+          "maximum_dense_reference_iou": 0.34122949934587227
+        },
+        "reference_id": "new_000088/R057",
+        "stored": {
+          "anchor": null,
+          "dense_geometry_eligible_count": 0,
+          "maximum_dense_reference_iou": 0.3585161334581088
+        }
+      }
+    ]
+  },
+  "inputs": {
+    "cohort": "da2315128b1197bfbb7e3817d80ec55e0ff803b5211f63b004513cc56c6b5fd4",
+    "execution": "add4d74fcc953b7943fd1bdcfc40ff58c6373e3e62f239b6f76867fcbc41783e",
+    "freeze": "a680d70343339e3c13d9e4bd5b255a94b34077c9edcdd541a76c69eaae2654cc",
+    "protocol": "d5f321f9caf0cfdca75351e102933746053629610d4fae6ecaca3c5de6962546",
+    "replay": "2aa42cf85386a7c9c392e50e0862eebaa161e88a3e49b8383fbdfa8dd84725b1",
+    "results": "54fe1c7945b1caee8e113956bf1423c0714c765a4ac6a24a13213f1422c9ff6e",
+    "runner": "56ebb7e8ae4e62834f8cb6a49d7784c792f878dcc7d66dc58fb4e859f83f2a0d",
+    "saved_dense": "c4c260a06f042aab9e6eaefe8ce92055d96437397c0c3a972e6c37e2ae6a5270"
+  },
+  "limits": [
+    "This review recomputes arithmetic from retained arrays; it does not independently observe the earlier execution or re-run the model.",
+    "Recorded state hashes and restoration receipts agree; per-layer observed moments were not recomputed from unavailable activation tensors.",
+    "Fixed-anchor gate/overlap changes and pair margins are not post-suppression detection totals or a deployed accuracy gain.",
+    "The nine reused development images and fixed 4/4/1 batches do not establish generalization or a historical training cause.",
+    "All normalization layers changed together; later-layer moments cannot identify a causal layer."
+  ],
+  "maximum_independent_corner_unpadding_error_px": 0.0,
+  "maximum_independent_iou_error": 0.0,
+  "maximum_independent_sigmoid_error": 8.073916235584733e-08,
+  "production_arithmetic_helpers_imported": false,
+  "raw_arrays": [
+    {
+      "bytes": 3613625,
+      "path": "batch-1-stored-arrays.npz",
+      "sha256": "0894fa145c68910c36c8fc403477152a526c8716245fa610a1be359e26bb1849"
+    },
+    {
+      "bytes": 3620115,
+      "path": "batch-1-batch-arrays.npz",
+      "sha256": "93de2e1240cbb6b25916f4988aae239e3de53f46cf5806e6d3eed7af34e83db9"
+    },
+    {
+      "bytes": 3627297,
+      "path": "batch-2-stored-arrays.npz",
+      "sha256": "917d964129aa21498d407e412eb218258006b9069a894b74461973757d555fb2"
+    },
+    {
+      "bytes": 3627237,
+      "path": "batch-2-batch-arrays.npz",
+      "sha256": "de06181e370a31d8ea53a561a3d3c49991b90196928d7675f550abb59b652635"
+    },
+    {
+      "bytes": 1185929,
+      "path": "batch-3-stored-arrays.npz",
+      "sha256": "d7b8d811f93e70303bc13278492fe404f889eb672092cd3f922eae5b233c31bb"
+    },
+    {
+      "bytes": 1185126,
+      "path": "batch-3-batch-arrays.npz",
+      "sha256": "c5b6c24e80c72366572bd1e895b931892602db139f9850cc4d02fa0133c7b285"
+    }
+  ],
+  "recorded_execution_budget": {
+    "EMA_updates": 0,
+    "backwards": 0,
+    "batch_forwards": 3,
+    "model_forwards": 6,
+    "model_loads": 1,
+    "new_recognition_evaluations": 0,
+    "optimizer_updates": 0,
+    "stored_forwards": 3
+  },
+  "restoration_receipts_consistent": true,
+  "review_model_forwards": 0,
+  "review_model_loads": 0,
+  "reviewer_sha256": "b8cc75c6474e3d968aedea02bea497645fd2a86982325c673465cd8c642865f4",
+  "schema": "r112-independent-retained-array-review-v1",
+  "status": "passed",
+  "stored_parity": [
+    {
+      "coordinate_max_error_px": 0.0004119873046875,
+      "image": "new_000008",
+      "probability_max_error": 2.1219253540039062e-05
+    },
+    {
+      "coordinate_max_error_px": 0.0003662109375,
+      "image": "new_000009",
+      "probability_max_error": 9.298324584960938e-06
+    },
+    {
+      "coordinate_max_error_px": 0.0004119873046875,
+      "image": "new_000011",
+      "probability_max_error": 5.4389238357543945e-06
+    },
+    {
+      "coordinate_max_error_px": 0.0002593994140625,
+      "image": "new_000053",
+      "probability_max_error": 7.3909759521484375e-06
+    },
+    {
+      "coordinate_max_error_px": 0.00030517578125,
+      "image": "new_000058",
+      "probability_max_error": 2.2649765014648438e-06
+    },
+    {
+      "coordinate_max_error_px": 0.0003662109375,
+      "image": "new_000086",
+      "probability_max_error": 2.8908252716064453e-06
+    },
+    {
+      "coordinate_max_error_px": 0.000579833984375,
+      "image": "new_000087",
+      "probability_max_error": 2.384185791015625e-06
+    },
+    {
+      "coordinate_max_error_px": 0.0003662109375,
+      "image": "new_000088",
+      "probability_max_error": 4.589557647705078e-06
+    },
+    {
+      "coordinate_max_error_px": 0.00042724609375,
+      "image": "new_000089",
+      "probability_max_error": 1.1265277862548828e-05
+    }
+  ],
+  "verified_cohort_rows": 32,
+  "verified_fixed_anchors": 31,
+  "verified_forward_artifacts": 6,
+  "verified_images": 9,
+  "verified_pair_margins": 3
+}

@@ -1,0 +1,315 @@
+{
+  "batches": [
+    {
+      "images": [
+        "new_000008",
+        "new_000009",
+        "new_000011",
+        "new_000053"
+      ],
+      "individual_inputs": [
+        {
+          "image": "new_000008",
+          "sha256": "ad34519d6dcd192f9056c6ee1ab63cb1e4e43c1218eeef3e1be9cbc32bf939a1"
+        },
+        {
+          "image": "new_000009",
+          "sha256": "2ff688df343360846131c87e2b71094de2899146faadf0cad6a740d0898675f4"
+        },
+        {
+          "image": "new_000011",
+          "sha256": "9a68e197f27d6f394d9e165d13e604a73e9766fe079c8c381d51aebc11acf8a8"
+        },
+        {
+          "image": "new_000053",
+          "sha256": "e08e8b9671b6f95f25905a9283f1a47c45d491bb00114d0df3e65668506dd9fe"
+        }
+      ],
+      "input_sha256": "dd9079eff020d6a29320be388be7141b57d39a80cc9f6e85fb566ca7bf470e6a",
+      "shape": [
+        4,
+        3,
+        736,
+        1280
+      ]
+    },
+    {
+      "images": [
+        "new_000058",
+        "new_000086",
+        "new_000087",
+        "new_000088"
+      ],
+      "individual_inputs": [
+        {
+          "image": "new_000058",
+          "sha256": "b2533d4238711f1e2cacf528234bc4e5c61a388a7118bcd0b8f5ea3202c67878"
+        },
+        {
+          "image": "new_000086",
+          "sha256": "2c81ddfb65ba9ccffe07efcff427303584acff54b27260ff5d7dcddaad9ae8a4"
+        },
+        {
+          "image": "new_000087",
+          "sha256": "06c0f940414c29e3b5c2dfec19e8b9883e6ba215a1f3e5af22bdfeac426e4f09"
+        },
+        {
+          "image": "new_000088",
+          "sha256": "1f1a6491adc13d3733d2fb1403679b1977c143bbd05ee4df41514219a898073a"
+        }
+      ],
+      "input_sha256": "beb1a4c06d326a54f2526d046ff671a498f43b8abc92a7bd4357ed2156c927ef",
+      "shape": [
+        4,
+        3,
+        736,
+        1280
+      ]
+    },
+    {
+      "images": [
+        "new_000089"
+      ],
+      "individual_inputs": [
+        {
+          "image": "new_000089",
+          "sha256": "1d5235e6ad282c3767745d6f14780a9a7f45ce75e9221338eeb559253bb938bd"
+        }
+      ],
+      "input_sha256": "1d5235e6ad282c3767745d6f14780a9a7f45ce75e9221338eeb559253bb938bd",
+      "shape": [
+        1,
+        3,
+        736,
+        1280
+      ]
+    }
+  ],
+  "bounds": {
+    "decoded_coordinate_atol_px": 0.05,
+    "decoded_probability_atol": 0.0001
+  },
+  "budget": {
+    "EMA_updates": 0,
+    "backwards": 0,
+    "batch_forwards": 3,
+    "model_forwards": 6,
+    "model_loads": 1,
+    "new_recognition_evaluations": 0,
+    "optimizer_updates": 0,
+    "stored_forwards": 3
+  },
+  "cohort": "All 32 R111 rows, including the no-eligible-geometry miss. The same 31 anchor IDs, two suppression pairs and sole duplicate pair remain fixed. No response-based reselection.",
+  "limits": [
+    "Reused development images, not an independent test or a calibration cohort.",
+    "Batch composition is fixed for this diagnostic and is not historical augmented TRAIN data. The final batch has only one image, though each channel still has spatial samples.",
+    "Forward-only normalization sensitivity does not identify a historical cause, gradient direction or better deployable detector.",
+    "The original supplied-primary 11 misses/1 duplicate/22 other extras remains the accepted measurement. No batch-statistics output or buffer is promoted.",
+    "The complete controls and most missed probes occupy different classifier levels, preventing a visibility-only interpretation."
+  ],
+  "measurements": "Fixed-anchor scores, logits, boxes, reference overlap and corner positions/confidences; fixed eligible-minus-suppressor margins; matched-minus-duplicate margin; all-anchor score/logit/geometry changes. Above-cutoff anchor counts and geometric eligibility describe candidates only. No NMS, new matching, recognition totals, assignment or gradient is computed.",
+  "mode_contrast": "Unfused FP32 model.eval() throughout. Stored mode calls each BatchNorm2d normally. Batch mode overrides only those modules' forward with functional batch_norm(running_mean=None,running_var=None,weight=module.weight,bias=module.bias,training=True,momentum=0,eps=module.eps). Other modules and the head remain in eval. The functional estimator uses biased within-batch variance and does not update running buffers.",
+  "order": "For each fixed batch, stored mode first, then batch-statistics mode at restored identical parameters, buffers, modes, head caches and RNG. No alternative batch grouping is tried.",
+  "parity_gate": "Before the batch-statistics forward, require all stored decoded coordinates and probabilities within the fixed bounds of the saved R104 arrays. Require exact all-anchor score>0.25 masks, fixed measured probes' IoU>=0.50 eligibility and top300 membership, and preservation of the no-eligible-geometry status. Report complete top300 overlap/order. Stop on any failure without relaxing gates.",
+  "restoration": "Restore model parameters, all buffers, modes, requires_grad flags, head shape/anchor/stride/end2end caches and Python/NumPy/Torch RNG after every forward, including failures. Remove temporary BN forward overrides and hooks. Require no gradients and exact parameter/buffer equality before restoration as well as after it.",
+  "retained_arrays": "For each batch retain both full decoded arrays, raw classifier logits and top300 anchor IDs. Save each completed forward before its following checks so a failed gate preserves its output. Retain running means/variances and observed per-channel input means/biased variances at every executed BN in each mode, plus module names, eps, input shapes and call counts. Observed moments use torch.var_mean(input,dim=(0,2,3),correction=0); these separate FP32 reductions need not be bit-identical to internal BN kernels. Original-image coordinates subtract 8 from y and clip boxes to the image. Fixed-anchor corner coordinates are unpadded and not clipped.",
+  "runtime": {
+    "anticipated_forward_loop_seconds": 45,
+    "bn_inventory": "At least 11 live BatchNorm2d modules required. Complete names, settings and count are recorded after the sole checkpoint load and before any forward. Each mode must execute the same BN module call-count mapping for its fixed batch.",
+    "interop_threads": 1,
+    "maximum_forward_loop_seconds": 300,
+    "minimum_available_memory_bytes": 4294967296,
+    "threads": 2,
+    "time_guard": "Checked around each forward. In-flight native kernels are not interrupted.",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "ultralytics": "8.4.182"
+  },
+  "schema": "r112-fixed-batch-normalization-protocol-v1",
+  "sources": {
+    "checkpoint": {
+      "bytes": 21740718,
+      "sha256": "532faf2b091a9dcd24859c5819bf5a9e5fe1776d311296a95d08eb3204c629b3"
+    },
+    "cohort": {
+      "bytes": 45150,
+      "sha256": "da2315128b1197bfbb7e3817d80ec55e0ff803b5211f63b004513cc56c6b5fd4"
+    },
+    "dense": {
+      "bytes": 90915930,
+      "sha256": "c4c260a06f042aab9e6eaefe8ce92055d96437397c0c3a972e6c37e2ae6a5270"
+    },
+    "helper": {
+      "bytes": 45115,
+      "sha256": "8908a5fcbd401a70b313c112ec3c78216cd6b887d57d5252b3230f17d0ce89bc"
+    },
+    "image/new_000008": {
+      "bytes": 655029,
+      "sha256": "ebef5e0445a967b8f129ce6e485c8f4a67fb0bdac37e5ad8d69c770121b286ca"
+    },
+    "image/new_000009": {
+      "bytes": 677085,
+      "sha256": "1646139bcae5901401e94d5b6bf0198aeec257ea13e9c9e012773fa696e3917f"
+    },
+    "image/new_000011": {
+      "bytes": 631605,
+      "sha256": "ec5ea58d2cf0e6c5a990ee892ea5df18387bcb2db2b4a77d72d2c7407ef6d1a6"
+    },
+    "image/new_000053": {
+      "bytes": 637963,
+      "sha256": "dfc3621b0387b0da774001334c12c65574ae0084131b154d2f6216e420573d72"
+    },
+    "image/new_000058": {
+      "bytes": 885653,
+      "sha256": "c40da8e147fad2ea7eb6dc23345e447586e6e01611144ad50bf084369a2e50eb"
+    },
+    "image/new_000086": {
+      "bytes": 667727,
+      "sha256": "9e88f5a49659fdef560157b1100bd11651f6123d82c2aa55a6ccbcf43381d755"
+    },
+    "image/new_000087": {
+      "bytes": 663384,
+      "sha256": "7bf9f9a116099ebf4788790dda58e8d01d987b3ce78dbdb6f964752cb8e6c10c"
+    },
+    "image/new_000088": {
+      "bytes": 680409,
+      "sha256": "d3c287c9b493b35ab70abfc9cb75e3e4b8fffc0a46282c8203cb0f9ecfc5e01a"
+    },
+    "image/new_000089": {
+      "bytes": 669049,
+      "sha256": "9e4381bde5b63e2e6f64142dddcd0cd05b894205a05b6945590adc54237dcf4d"
+    },
+    "label/new_000007": {
+      "bytes": 5575,
+      "sha256": "def064435049f2216024200eb45fcd91f3ce044fd767082ff017f38314e78ff1"
+    },
+    "label/new_000008": {
+      "bytes": 4127,
+      "sha256": "40222935892215790f6c02dfd02c03042cf79dc1fae2fb6ab123b8549ecc62c4"
+    },
+    "label/new_000009": {
+      "bytes": 5976,
+      "sha256": "40ff01e930ef2f36e8d5d66d58bf8aa3eb342b4aeea2c0a79f288c6b1c3b30d3"
+    },
+    "label/new_000010": {
+      "bytes": 3572,
+      "sha256": "a579cdf8e3f955a61e88628bcd8a5378d477785dc775f1191aa7170c0283d3ad"
+    },
+    "label/new_000011": {
+      "bytes": 6286,
+      "sha256": "1253b67bcee3e0948b4a0f8c4139028490e57eca1457e3f35608d9f3a4230469"
+    },
+    "label/new_000053": {
+      "bytes": 2120,
+      "sha256": "f29a76cb77b81027e6ef7d889727cddd6e8aa345e20933dcb4c16193833585d2"
+    },
+    "label/new_000054": {
+      "bytes": 2116,
+      "sha256": "7df21b71d428028c3224739eb2efe13858032d8832ed89e2adc6ff963938e6ac"
+    },
+    "label/new_000055": {
+      "bytes": 2540,
+      "sha256": "ab1a7a39857f58214809dbf467917551597738379f1e181570bf9dd25205e2f7"
+    },
+    "label/new_000056": {
+      "bytes": 2117,
+      "sha256": "24e47e6e86fed07fceca89184482d1b843b3ce548947ad0034f8b39ff87e4e25"
+    },
+    "label/new_000057": {
+      "bytes": 2044,
+      "sha256": "6b6613daaa78b1ab7ad415e629baeb4a74223be96373c3293a8527808970fe01"
+    },
+    "label/new_000058": {
+      "bytes": 2028,
+      "sha256": "736f863bb8ceaee7d522556a558ae4692b23206864d9d8410eab0f1674fdaee3"
+    },
+    "label/new_000059": {
+      "bytes": 1804,
+      "sha256": "2e1687ab851db6a756a5be84aa1f4705082cdf5e62b8a0400231d3fc8ccde62d"
+    },
+    "label/new_000086": {
+      "bytes": 5835,
+      "sha256": "c2baae983e328090f865a93d438b41f610940aaca94d9b3b9d487935881b081b"
+    },
+    "label/new_000087": {
+      "bytes": 5563,
+      "sha256": "ff4c6cbe7709314b35b4db810f049df9e6aab27d568562e701e3993d39771675"
+    },
+    "label/new_000088": {
+      "bytes": 5797,
+      "sha256": "a3ff6fb2fb92bfd089fd0bd4e6ec534f036e5cab3eaf1f5a7d3ab926b503cc93"
+    },
+    "label/new_000089": {
+      "bytes": 5565,
+      "sha256": "6afca85bc57616c21f984f4565f704ca46f4e61b3025757fde716f78a5e7c7e8"
+    },
+    "label/new_000090": {
+      "bytes": 5036,
+      "sha256": "794d4cdcc7962f5ead3e8430051bed8abff5153f5e5d8cb2a747e14041a4e35b"
+    },
+    "label/new_000146": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "label/new_000147": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "label/new_000148": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/cfg/default.yaml": {
+      "bytes": 10368,
+      "sha256": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f"
+    },
+    "native/data/augment.py": {
+      "bytes": 148519,
+      "sha256": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3"
+    },
+    "native/nn/modules/block.py": {
+      "bytes": 77635,
+      "sha256": "3be57fed557f10f76701f66cf91788bc6ec9ce1683f1a34b407aba65847c744f"
+    },
+    "native/nn/modules/conv.py": {
+      "bytes": 21569,
+      "sha256": "927d511e0b494307e5e8104893f28addf27425999eab0ec83452bbf1f3b4df17"
+    },
+    "native/nn/modules/head.py": {
+      "bytes": 88835,
+      "sha256": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee"
+    },
+    "native/nn/tasks.py": {
+      "bytes": 103670,
+      "sha256": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a"
+    },
+    "native/utils/loss.py": {
+      "bytes": 71210,
+      "sha256": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2"
+    },
+    "native/utils/metrics.py": {
+      "bytes": 92581,
+      "sha256": "e2f216964bb0d89ac26efecb4e0a76750b554d2e670a27e6ed4a8f42d998b2a0"
+    },
+    "native/utils/ops.py": {
+      "bytes": 37657,
+      "sha256": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089"
+    },
+    "native/utils/tal.py": {
+      "bytes": 29815,
+      "sha256": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "previous_freeze": {
+      "bytes": 765,
+      "sha256": "869d91731863e03d782cb12c5e209964b2dda26b9020a59042afb1aa9b4be633"
+    },
+    "reference_manifest": {
+      "bytes": 26793,
+      "sha256": "1a1d4860d74a32317a5ad0dc3c849ea3a0bacac807059cd3640ce49960a236c9"
+    },
+    "replay": {
+      "bytes": 777255,
+      "sha256": "2aa42cf85386a7c9c392e50e0862eebaa161e88a3e49b8383fbdfa8dd84725b1"
+    }
+  }
+}
