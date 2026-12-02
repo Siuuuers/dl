@@ -1,17 +1,21 @@
 # Cassette vision Final Year Project I
 
-Updated 1 December 2026, Asia/Hong_Kong.
+Updated 2 December 2026, Asia/Hong_Kong.
 
 
-## Current experiment: supplied versus generic initialization
+## Current findings: completed initialization return and saved-output experiments
 
-Use the [four-cell notebook](../../notebooks/baomai_initialization_r104.ipynb) and [operating guide](experiments.md#current-training-experiment-supplied-versus-generic-initialization). R104 now implements the earlier proposal with verified source weights, fixed reviewed labels and 200 epochs per arm. [Preparation evidence](evidence/initialization-r104/README.md) records successful constructor, paired native CPU, completed-prefix recovery and notebook setup checks. Full GPU training and the recognition comparison remain pending.
+Start with the [R105 research note](research-initialization-return-r105.md) and [evidence index](evidence/initialization-return-r105/README.md). [PR181](https://github.com/Siuuuers/dl/pull/181) completes the R104 comparison: supplied-start primary output gives **8 misses / 2 duplicates / 26 other extras** and generic-start gives **13 / 0 / 30**, on the same R102 reference. Complete-pair success within 5 pixels is 573/583 and 560/583, respectively. All 583 complete-corner fronts are detected; all remaining misses are partial-reference fronts.
 
-The [research note](research-initialization-r104.md) explains the controls. A [ten-row training-label review](evidence/initialization-r104/training-label-review.md) identifies two ownership questions and adopts no changes. The R103 proposal below is its historical starting point, while the source-bound Word manuscript remains the R100 edition.
+The [training audit](evidence/initialization-return-r105/training-audit.md) verifies 200 epochs and 463 updates per arm, with completed-arm durations of 105.71 and 113.56 minutes. Both learning rate and duration changed from the recent 30-epoch recipe. Native supplied664 curves cannot establish earlier R102 recognition outcomes. Future training instructions must make the per-arm and total expected time prominent.
+
+The [case study](evidence/initialization-return-r105/cases-note.md) finds 7 score-limited supplied-primary misses and 1 suppression loss. Three fixed-output experiments are complete: removing added NMS produces 95 supplied-model duplicates, linear Soft-NMS preserves exactly the baseline outputs, and a separate positive-area rule removes 2 invalid generic outputs without changing matches or corners. These diagnostics require no new training or inference.
+
+Use the [unchanged R104 notebook](../../notebooks/baomai_initialization_r104.ipynb) and [guide](experiments.md#current-training-experiment-supplied-versus-generic-initialization) only for optional reproduction. The [ten-row training-label review](evidence/initialization-r104/training-label-review.md) still has two ownership questions and no amendments. The source-bound Word manuscript remains the R100 edition; R105 is a separate measured research addendum.
 
 ## R103 initialization and image-context investigation
 
-The [completed investigation](research-initialization-context-r103.md) distinguishes a fresh optimizer run, generic pretraining and random initialization. Repository metadata declare that the supplied epoch-173 cassette model already inherited official COCO pose weights. Recent paired experiments independently restart from that cassette model. The historical [prospective comparison](evidence/initialization-context-r103/initialization-comparison-protocol.md) proposed supplied-versus-generic initialization on the same reviewed 142-photo cohort. R104 above now implements and checks that runner, while its full GPU recognition result remains pending.
+The [completed investigation](research-initialization-context-r103.md) distinguishes a fresh optimizer run, generic pretraining and random initialization. Repository metadata declare that the supplied epoch-173 cassette model already inherited official COCO pose weights. Recent paired experiments independently restart from that cassette model. The historical [prospective comparison](evidence/initialization-context-r103/initialization-comparison-protocol.md) proposed supplied-versus-generic initialization on the same reviewed 142-photo cohort. R104 implemented that comparison, whose completed return is audited in R105 above.
 
 The executed [target-padding probe](evidence/initialization-context-r103/padding-summary.json) reproduces all eight R102 results and pads all 75 partial references hypothetically. Main QFL changes from 20/1/26 to 19/1/25 with 5 pixels and 48/0/55 with 10 pixels, while every prediction is unchanged. The 5-pixel case gains 4 matches and loses 3. These are changes to the evaluation target, not improved recognition. Keep the visible-front definition and full-image inference. The user withdrew R036 as a typo, without substituting any other row.
 

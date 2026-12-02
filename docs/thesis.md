@@ -1,13 +1,15 @@
 # Embedding cassette recognition thesis
 
-Updated 1 December 2026, Asia/Hong_Kong.
+Updated 2 December 2026, Asia/Hong_Kong.
 
 
-## R104 runnable initialization experiment
+## R105 completed initialization return and failure investigation
 
-The [new four-cell notebook](../notebooks/baomai_initialization_r104.ipynb) compares the supplied cassette checkpoint with the verified original generic pose initializer under identical reviewed labels and a fixed 200-epoch budget. [Constructor, paired CPU-prefix, recovery and notebook checks](thesis/evidence/initialization-r104/README.md) pass. The GPU training and its recognition result remain pending. The [research note](thesis/research-initialization-r104.md) records the hypothesis, exact budget and limits.
+[PR181](https://github.com/Siuuuers/dl/pull/181) completes both 200-epoch R104 arms. The [audited result](thesis/research-initialization-return-r105.md) is **8 misses / 2 duplicates / 26 other extras** from the supplied cassette start and **13 / 0 / 30** from the generic pose start, under the same 658-front R102 reference. Both are pretrained initialization policies. The [training audit](thesis/evidence/initialization-return-r105/training-audit.md) verifies 463 updates per arm and approximately 3 hours 39 minutes of combined completed-arm training time. The new recipe also raises the initial learning rate tenfold relative to recent 30-epoch experiments; historical differences do not isolate duration.
 
-A [focused training-label review](thesis/evidence/initialization-r104/training-label-review.md) inspects ten rows in six original photographs. Eight have no supported amendment and two need instance-ownership adjudication. No label is changed. Follow the [current experiment guide](thesis/experiments.md#current-training-experiment-supplied-versus-generic-initialization). The source-bound R100 Word manuscript below remains unchanged.
+The [saved-output investigation](thesis/evidence/initialization-return-r105/cases-note.md) localizes supplied-primary misses to 7 score-limited cases and 1 additional-suppression case. Omitting suppression recovers 1 front but increases duplicates from 2 to 95. A predefined linear Soft-NMS substitution returns the same outputs. A separate positive-area check removes 2 invalid generic outputs without altering matches or corners. All audit and diagnostic work uses saved evidence, with no new model inference or training.
+
+The [original R104 notebook](../notebooks/baomai_initialization_r104.ipynb) remains available for optional reproduction; no rerun is needed. The [focused training-label review](thesis/evidence/initialization-r104/training-label-review.md) still has two unresolved ownership questions and no adopted amendments. The [current experiment guide](thesis/experiments.md#current-training-experiment-supplied-versus-generic-initialization) now leads to the completed return. The source-bound R100 Word manuscript below remains unchanged.
 
 ## R103 initialization and context addendum
 

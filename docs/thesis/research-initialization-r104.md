@@ -1,5 +1,7 @@
 # R104: a controlled initialization experiment and focused training-label review
 
+**Completion update, 2 December 2026:** [PR181](https://github.com/Siuuuers/dl/pull/181) has returned both full arms and recognition evidence. The [R105 audit](research-initialization-return-r105.md) verifies the result, training time and saved-output follow-ups. No rerun is required. The following preparation record preserves what was known on 1 December; its pending statements are historical.
+
 Prepared 1 December 2026, Asia/Hong_Kong. The supplied-versus-generic initialization experiment is implemented and its source is published. Both starting files are byte-verified. Constructor, published-source CPU-prefix and notebook checks pass. A directed training-label review is complete. **The paired GPU training and its recognition comparison have not run.** Completed-prefix recovery also passes, as scoped below.
 
 ## 1. Hypothesis and intervention

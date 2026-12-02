@@ -1,11 +1,15 @@
 # Experiment guide and completed runs
 
-Updated 1 December 2026, Asia/Hong_Kong.
+Updated 2 December 2026, Asia/Hong_Kong.
 
 
 ## Current training experiment supplied versus generic initialization
 
-**Ready for one GPU run. Full training and recognition results are pending.** Open the [R104 notebook](../../notebooks/baomai_initialization_r104.ipynb), select one Colab GPU runtime and run all four code cells. The final draft PR provides an immutable Colab delivery link. The notebook itself pins executable source `007cecb6e3918b1a1299c31a647648915aa2f0e0` and verifies its full Python dependency inventory.
+**Completed in [PR181](https://github.com/Siuuuers/dl/pull/181); no rerun is required.** The [R105 audit and investigation](research-initialization-return-r105.md) verifies the returned models, full training records, scoring and saved native stages. Supplied-start primary recognition is **8 misses / 2 duplicates / 26 other extras**; generic-start is **13 / 0 / 30**, on all 658 R102 fronts. Both arms complete the declared 200 epochs and 463 updates. Three subsequent saved-output experiments are also complete, with no new inference or training; see the [evidence index](evidence/initialization-return-r105/README.md).
+
+**Observed training cost:** 105.71 minutes for the supplied arm and 113.56 minutes for the generic arm, approximately **3 hours 39 minutes combined**, before setup, downloads and prior failed attempts. The final return session reused the verified completed reference. The two arm durations are not a guarantee for another Colab runtime. Relative to recent 30-epoch experiments, initial learning rate also changed tenfold; this is not a duration-only comparison.
+
+For optional reproduction, open the [R104 notebook](../../notebooks/baomai_initialization_r104.ipynb), select one Colab GPU runtime and run all four code cells. The [pinned delivery](https://colab.research.google.com/github/Siuuuers/dl/blob/79caf3bbce9ba6c698a259523ad237e412e4b3cd/notebooks/baomai_initialization_r104.ipynb) retains executable source `007cecb6e3918b1a1299c31a647648915aa2f0e0` and its full Python dependency inventory. The original preparation and execution description below is preserved for reproduction, not a request for another run.
 
 The reference starts from the supplied cassette epoch-173 checkpoint. The candidate starts from the byte-verified original generic COCO pose checkpoint. Both reconstruct the same cassette architecture and train on the same reviewed 142 photographs and 3999 fronts, using beta-two QFL, seed 46, batch 4, initial learning rate 0.001 and 200 epochs. The fixed budget is 7200 batches, 463 optimizer updates and 28400 image presentations per arm. Evaluation uses each final EMA checkpoint and all 658 R102 fronts, with the common one-to-one output policy and all 583 complete pairs retained in corner denominators.
 
@@ -26,7 +30,7 @@ The [research note](research-initialization-r104.md) and [training-label review]
 
 The [R103 investigation](research-initialization-context-r103.md) verifies current training lineage and completes 24 full-dataset saved-output evaluations: eight output sets with 0, 5 and 10 pixels of hypothetical padding on all 75 partial references. Main QFL gives 20/1/26, 19/1/25 and 48/0/55, respectively, with all 658 fronts retained. Predictions and weights never change. No padded labels are adopted. This measures target-definition sensitivity, not learning.
 
-The [recorded-curve audit](evidence/initialization-context-r103/recorded-training-curves.json) verifies both PR175 training CSVs and establishes that their native validation labels are the original supplied664 set. They are not R102 recognition curves. The [R103 initialization protocol](evidence/initialization-context-r103/initialization-comparison-protocol.md) recorded the proposed supplied-versus-generic comparison and its preparation prerequisites. The R104 notebook above now implements the declared schedule and verified model-construction/update checks. Full R104 GPU training remains pending, and the completed R98 notebook needs no rerun.
+The [recorded-curve audit](evidence/initialization-context-r103/recorded-training-curves.json) verifies both PR175 training CSVs and establishes that their native validation labels are the original supplied664 set. They are not R102 recognition curves. The [R103 initialization protocol](evidence/initialization-context-r103/initialization-comparison-protocol.md) recorded the proposed supplied-versus-generic comparison and its preparation prerequisites. The R104 notebook above implemented the declared schedule, and R105 now audits its completed return. Neither the R104 nor the R98 notebook needs a rerun.
 
 ## Completed boundary and inclusion replay
 

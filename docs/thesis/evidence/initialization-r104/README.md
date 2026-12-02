@@ -1,5 +1,7 @@
 # R104 initialization experiment: preparation evidence
 
+**Completion update, 2 December 2026:** both GPU arms and recognition have returned in [PR181](https://github.com/Siuuuers/dl/pull/181). The [R105 evidence](../initialization-return-r105/README.md) verifies the return and subsequent saved-output diagnostics. This page retains the dated preparation checks below; no rerun is needed.
+
 Prepared 1 December 2026, Asia/Hong_Kong. **The four-cell notebook is runnable. Paired full GPU training and recognition results remain pending.**
 
 Use the [notebook](../../../../notebooks/baomai_initialization_r104.ipynb), [experiment guide](../../experiments.md#current-training-experiment-supplied-versus-generic-initialization) and [research note](../../research-initialization-r104.md). The immutable executable source is `007cecb6e3918b1a1299c31a647648915aa2f0e0`, with driver SHA-256 `86132486c11682b0ccab22765c5e83bd00bb708fd6a7ba81f527266bb69beb34`.
