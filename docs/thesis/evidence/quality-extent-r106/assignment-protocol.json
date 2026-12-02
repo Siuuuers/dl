@@ -1,0 +1,40 @@
+{
+  "all_other_assigner_parameters": {
+    "alpha": 0.5,
+    "beta": 6.0,
+    "eps": 1e-09,
+    "num_classes": 1,
+    "stride": [
+      8,
+      16,
+      32
+    ],
+    "topk": 7,
+    "topk2": 1
+  },
+  "comparisons": [
+    "native pose quality",
+    "box-only quality with full reassignment",
+    "box-only quality with native final positive/owner mask frozen"
+  ],
+  "interpretation": "Current reference-conditioned CPU assignment from returned un-clipped predictions; not historical training masks or a trained improvement",
+  "model_backwards": 0,
+  "model_forwards": 0,
+  "model_loads": 0,
+  "native_assignment_calls_expected": 80,
+  "no_threshold_sweep": true,
+  "nominal_evaluator_overlap_check": "Existing parse_pose_labels and _box_iou on mapped/clipped float32 predictions; compare every native and counterfactual assigned box with float32-reference IoU at the fixed0.50 boundary",
+  "numpy_validation": {
+    "foreground_and_foreground_owner": "exact",
+    "q_atol": 2e-06,
+    "q_rtol": 2e-05
+  },
+  "optimizer_updates": 0,
+  "r96_validation_not_used": "R96 original_predictions clip boxes and corners irreversibly; they cannot validate native un-clipped assignment without changed inputs. No tolerance is widened to compensate.",
+  "schema": "r106-native-quality-protocol-v1",
+  "scope": "all20 R104 original-view one2one arrays in both arms; unchanged R102 references",
+  "sigmas": [
+    0.5,
+    0.5
+  ]
+}

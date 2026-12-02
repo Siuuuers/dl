@@ -2,6 +2,14 @@
 
 Updated 2 December 2026, Asia/Hong_Kong.
 
+## R106 quality, extent and score investigation
+
+The [completed research addendum](thesis/research-quality-extent-r106.md) investigates all 658 R102 fronts using the saved PR181 outputs. All 8 supplied-start misses and 13 generic-start misses have current native positives with scores below their targets. Two supplied assigned boxes still fail the evaluation overlap requirement, although eligible dense boxes exist. The [native study](thesis/evidence/quality-extent-r106/assignment-note.md) distinguishes absent assignment, extent selection and low scores without claiming historical training replay.
+
+The [full-cohort profile](thesis/evidence/quality-extent-r106/geometry-note.md) finds higher one-to-many eligible scores for 69/75 partial fronts, and verifies 602 partial training fronts in 93 photographs. Presence is not proof of sufficient coverage. A separate fixed score-sharing replay tests whether cross-head agreement can help without changing per-anchor box coordinates. The [evidence index](thesis/evidence/quality-extent-r106/README.md) retains all outcomes, source checks and relevant primary literature. No new model inference, optimizer update, annotation edit or GPU notebook is required. The R100 Word edition remains source-bound below.
+
+The fixed score rule is rejected: supplied counts change from 8/2/26 to 10/1/16, and generic counts from 13/0/30 to 19/2/23. All 4 newly lost supplied fronts remain above the score cutoff but fall outside the top-300 pool. The rule creates a selection bottleneck despite preserving each anchor's geometry. No cap or threshold is retuned around this result.
+
 
 ## R105 completed initialization return and failure investigation
 
