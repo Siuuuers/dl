@@ -2,6 +2,12 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R112 normalization investigation addendum, 3 December 2026
+
+The [completed R112 comparison](research-normalization-r112.md) makes six CPU forwards and no training updates. Preserve its mixed fixed-anchor responses, including the missed candidate that crosses the cutoff upward, the detected-partial control that crosses downward, both losses of box eligibility and the unchanged no-geometry failure. The favorable image-86 ranking reversal occurs with inadequate box overlap. No final matching or recognition improvement is measured. Keep ordinary inference, all labels and the accepted 11/1/22 R111 result. Independent review recomputes retained-array arithmetic and checks consistent execution receipts without claiming to observe the original runtime anew.
+
+Current-batch statistics use the development inputs and couple images within each declared batch. Do not describe this as TRAIN-only calibration, historical training replay or independent validation. Per-layer moments do not identify a causal layer when all BN layers change together. The two existing TRAIN ownership questions remain unadjudicated in this study. No new GPU notebook or unchanged 200-epoch rerun follows from this completed result. Preserve the separately validated R100 manuscript and use the new research companion for current evidence.
+
 ## R111 blue/green clarification addendum, 3 December 2026
 
 The user supplied eight box-marked screenshots in amend1.zip and authorized the further corrections and investigation. The [R111 reference review](research-annotation-clarifications-r111.md) amends seven existing boxes and appends three fronts. It supersedes the R110 open-hold status for U03/U09/U12: V01 specifies one R033 target, V05 an existing upper and separate lower target, and V06 two targets. Preserve the distinction between user ownership adjudication and independent physical proof from a single RGB view. Keep R041 xmax 664.14 and frame-edge R033 xmax 1280; manual screenshot strokes do not justify spurious subpixel changes. Preserve all existing corner tokens and all unamended row bytes. New R057 in image 9 and R019/R020 in image 58 have both corners unknown.

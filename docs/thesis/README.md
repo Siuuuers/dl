@@ -2,13 +2,19 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current findings: clarified boxes and current error mechanisms
+## Current findings: normalization sensitivity is mixed
+
+Start with the [R112 synthesis](research-normalization-r112.md) and [evidence index](evidence/normalization-r112/README.md). The fixed stored-versus-batch-statistics comparison completes six CPU forwards, with no training. It retains all 32 existing cases. One missed candidate crosses the score cutoff upward, one detected-partial control crosses downward, and two missed candidates lose box-overlap eligibility. One pair's score ordering improves while its box becomes unsuitable. Independent saved-array arithmetic agrees with the report.
+
+Keep ordinary stored-statistics inference. The current **11 misses / 1 duplicate / 22 other extras on 666 fronts** remains the accepted R111 measurement. No final recognition comparison or model promotion occurs in R112. The prior handoff is published in [draft PR #188](https://github.com/Siuuuers/dl/pull/188). No new GPU notebook is needed. The next label decision concerns actual-TRAIN ownership at new_000041/R009 and new_000114/R007, not the recently amended development photographs. The formal Word manuscript retains its separately validated R100 edition.
+
+## R111 findings: clarified boxes and current error mechanisms
 
 Start with the [R111 synthesis](research-annotation-clarifications-r111.md) and [evidence index](evidence/annotation-clarifications-r111/README.md). Eight blue/green screenshots refine seven existing boxes and identify three added fronts, resolving the three R110 holds as user ownership decisions. The new reference has 666 fronts, 1226 known corners, 583 complete pairs and 83 partial fronts. Existing corner tokens remain fixed; new hidden corners remain unknown.
 
 The unchanged supplied primary gives **11/1/22**, detecting 655/666 fronts. Its three additions are missed and two narrowed existing strips lose their matches. The former image-89 R041 duplicate becomes another extra; no output disappears. Generic primary gives **20/1/28**, including a new R020 match. All complete-front detections and complete-pair counts stay fixed. The companion PDF shows all eight marks with original pixels and before/after boxes. Preserve adverse changes, total extras and the distinction between corrected evaluation and model learning. No 200-epoch rerun follows from validation-only annotation changes; the source-bound R100 Word edition remains separate.
 
-The completed current-case classifier study adds nine fixed-inference-statistics CPU graphs, with no optimizer update. Eight of ten eligible missed candidates have upward combined directions; two point downward. Both suppression-pair logit margins improve locally, while both surviving duplicate outputs rise. Native assignment roles differ from evaluation matches, and complete controls are confounded with classifier level. These derivatives are not detection gains. Full source/input parity, state restoration and independent retained-array arithmetic pass; no GPU notebook is required for this completed result. The [next normalization-statistics design](evidence/annotation-clarifications-r111/next-diagnostic.md) is prospective only.
+The completed current-case classifier study adds nine fixed-inference-statistics CPU graphs, with no optimizer update. Eight of ten eligible missed candidates have upward combined directions; two point downward. Both suppression-pair logit margins improve locally, while both surviving duplicate outputs rise. Native assignment roles differ from evaluation matches, and complete controls are confounded with classifier level. These derivatives are not detection gains. Full source/input parity, state restoration and independent retained-array arithmetic pass. The preceding [prospective normalization design](evidence/annotation-clarifications-r111/next-diagnostic.md) is now followed by the separately frozen R112 comparison above.
 
 ## Historical R110 findings under the preceding reference
 

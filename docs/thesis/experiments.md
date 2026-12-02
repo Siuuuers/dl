@@ -2,13 +2,21 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## Completed R112 normalization comparison
+
+**Completed on CPU. No new notebook or training run is required.** The [R112 study](research-normalization-r112.md) tests only stored versus fixed-batch BatchNorm statistics in three predetermined batches of four, four and one original images. It makes six forwards with unchanged parameters and zero optimizer steps. Full decoded arrays, the 31 fixed anchors plus one no-geometry case, both suppression pairs and the duplicate pair remain in the [evidence](evidence/normalization-r112/README.md).
+
+The result is mixed: one score-gated miss candidate crosses upward, one detected-partial control crosses downward, two missed candidates lose box eligibility and the no-geometry miss remains ineligible. A ranking reversal in image 86 accompanies insufficient reference overlap. Independent arithmetic agrees. These are fixed-candidate responses, not new final-output counts. Keep stored-statistics inference and the accepted R111 11/1/22 result.
+
+Optional reproduction uses the pinned CPU runtime and existing R111 assets, with a fresh output directory. Actual-TRAIN ownership questions at new_000041/R009 and new_000114/R007 remain pending. A labels-only training comparison needs an accepted changed TRAIN release. A separate TRAIN-only normalization calibration would require its own predetermined cohort and full paired output evaluation, and is not a ready notebook or completed experiment here.
+
 ## Completed R111 reference clarification and current-case investigation
 
 The [R111 study](research-annotation-clarifications-r111.md) applies seven box corrections and three additions from eight blue/green screenshots, with all three preceding holds resolved. Its 666-front reference preserves 1226 known corners and 583 complete pairs. The saved-output replay changes supplied primary **6/2/19 to 11/1/22** and generic primary **18/0/30 to 20/1/28**. Keep the two primary sliver losses, all new misses, the generic R020 match and duplicate-to-other transitions. Neither labels nor model outputs are chosen to improve reported counts.
 
 The [evidence index](evidence/annotation-clarifications-r111/README.md) gives the pre-scoring freeze, exact 80-image R110 gate, 80 revised image scores, stable existing row identities and appended targets and bounded independent checks. No repeated boundary sweep is included. The separately frozen current-case diagnostic uses this new reference; older R108 training probes and R110 failure lists remain historical. These evaluation changes do not alter the actual 142-photo TRAIN cohort. A new long training comparison requires an explicit supervision or objective treatment with a paired control and declared time/update budget.
 
-The completed current-case classifier study adds nine fixed-inference-statistics CPU graphs, with no optimizer update. Eight of ten eligible missed candidates have upward combined directions; two point downward. Both suppression-pair logit margins improve locally, while both surviving duplicate outputs rise. Native assignment roles differ from evaluation matches, and complete controls are confounded with classifier level. These derivatives are not detection gains. Full source/input parity, state restoration and independent retained-array arithmetic pass; no GPU notebook is required for this completed result. The [next normalization-statistics design](evidence/annotation-clarifications-r111/next-diagnostic.md) is prospective only.
+The completed current-case classifier study adds nine fixed-inference-statistics CPU graphs, with no optimizer update. Eight of ten eligible missed candidates have upward combined directions; two point downward. Both suppression-pair logit margins improve locally, while both surviving duplicate outputs rise. Native assignment roles differ from evaluation matches, and complete controls are confounded with classifier level. These derivatives are not detection gains. Full source/input parity, state restoration and independent retained-array arithmetic pass. The preceding [prospective normalization design](evidence/annotation-clarifications-r111/next-diagnostic.md) is now followed by the completed R112 comparison above.
 
 ## Completed investigation: supported annotation amendments
 
