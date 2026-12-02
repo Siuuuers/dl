@@ -96,6 +96,8 @@ No extra sampling of the amended images, new loss, threshold tuning, normalizati
 
 ## Reading the returned result
 
+The preparation checks pass on the exact staged inputs. Both CPU arms make two disposable training updates from identical initial states, for four training batches and updates in total. A separate augmentation-only check includes both edited photographs and verifies identical paired pixels while retaining the intended label differences. Independent review checks the annotation bytes, native parser, runner and notebook contract. The new scoring path reproduces all four archived R111 measurements exactly using saved predictions. The final notebook is pinned to the published, tree-identical execution source. These checks support software readiness, not a completed GPU comparison or recognition gain.
+
 The causal comparison is the two freshly run arms. The older R104 final model supplies historical context and is not a substitute for the fresh control. Evaluate both final checkpoints against exactly the same R111 references and output rules. Report misses, duplicate extras, other extras, total outputs, empty-scene outputs, per-reference gains and losses, and the existing corner availability and error measurements. Retain the 583 complete-pair denominator, including failures to return a usable pair.
 
 A favorable result supports this combined annotation treatment under the tested initializer, recipe, seed and development cohort. A null result does not make the corrected physical ownership false. A mixed result is a trade-off, with no invented numerical exchange rate between misses and extras and no automatic five-pixel corner veto.

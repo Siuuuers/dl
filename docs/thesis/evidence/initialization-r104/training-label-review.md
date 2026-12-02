@@ -1,5 +1,7 @@
 # R104 bounded review of the current training labels
 
+**Follow-up, 3 December 2026:** the user has now adjudicated both held cases. R009 in image 41 is a separate front with a tighter right extent at the gripper's inner aperture. R007 in image 114 is the retained R008 cassette's cap. The [R113 review and export](../../research-training-labels-r113.md) apply the supported nominal boundaries and preserve all retained corners. The [new paired experiment](../training-labels-r113/README.md) compares these two corrected TRAIN files with the exact historical labels. The original 1 December review below is preserved as the pre-adjudication record, and the completed R104 initialization pair remains unchanged.
+
 Completed 1 December 2026, Asia/Hong_Kong. **Ten training rows in six photographs were reviewed against the original pixels. Eight have no supported amendment from this pass. Two need instance-ownership adjudication. No label is changed or exported.** The initialization comparison should use the same current labels in both arms.
 
 This is a directed agent review, not independent human consensus, an exhaustive audit of 3999 fronts or a label-error prevalence estimate. Its purpose is to identify a concrete next annotation question without mixing a supervision change into the initialization experiment.

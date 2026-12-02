@@ -24,10 +24,22 @@ The candidate retains 142 photographs, 3998 fronts, 7259 known corners, 3397 com
 - [Notebook generator](../../../../scripts/build_training_labels_r113_notebook.py).
 - [Notebook](../../../../notebooks/baomai_training_labels_r113.ipynb).
 - [Research rationale, controls and interpretation](../../research-training-labels-r113.md).
+- [Saved-output scoring integration check](scoring-check.json), reproducing all four complete R111 measurements through the new runner without model inference.
+- [Independent runner and notebook review](independent-runner-review.md).
+- [CPU prefix and targeted augmentation checks](validation.json), [their executed checker](check_consumed_treatment.py), and [published source/notebook validation](publication-validation.json).
+- [Final delivery checks and remaining execution limits](delivery-checks.json).
 
 Both arms use the same supplied epoch-173 checkpoint, the unchanged 200-epoch R104 recipe, beta-two QFL and native normalization. Budget 7200 batches, 28400 image presentations and 463 updates per arm. Estimated T4 training time is 105–120 minutes per arm, approximately 3.5–4 hours for the pair before setup and evaluation. The new final models are evaluated against the common R111 666-front development reference. Native training validation continues to use its common supplied664 monitor.
 
 The trace checks identical initial model states, image order and actual augmented pixels. It checks exact class/box/keypoint tensor equality for all unaffected images and retains treatment-aware label hashes for both amended images. The return archive preserves both final models, actual staged labels, consumed traces, software/source identities and dense evaluation stages. No automatic model promotion is performed.
+
+## Completed preparation checks
+
+Both disposable CPU prefixes completed two training batches and two optimizer updates from identical parameter/buffer states. Their [control receipt](cpu-prefix-reference/receipt.json) and [candidate receipt](cpu-prefix-candidate/receipt.json) retain the actual loaders and execution. The [control trace](cpu-prefix-reference/consumed-batches.jsonl) and [candidate trace](cpu-prefix-candidate/consumed-batches.jsonl) preserve consumed inputs. Across this preparation there are four training batches, four backwards, four optimizer updates and eight image presentations, with no completed full-training epoch. These training-batch counters do not count internal construction/stride forwards.
+
+Those prefix batches contain neither amended photograph. A separate targeted check therefore transforms both actual edited images under the shared seed 46 and full 1280 training recipe. All four augmentation-only samples preserve exact paired image tensors and the intended label differences, including 26 versus 25 rows in image 114. This is one bounded augmentation check, not proof about every possible future random draw. The full-run trace checks remain required. Negative checks reject altered pixels, image order, batch count and unaffected-image labels.
+
+The [published execution source](source-publication.json) is `c9390e0f4f03ec1fce69006091f5bdade5ac085f`. Its tree exactly matches the locally tested source. The [source check log](published-source-check.log) and notebook validation confirm the actual published pin and four syntax-valid, unexecuted code cells. Colab setup, the GPU resource prefix, full training and new recognition remain to be executed in the user's GPU runtime. No accuracy improvement is claimed by these preparation checks.
 
 ## Export reproduction
 

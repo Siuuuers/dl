@@ -2,7 +2,13 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current findings: normalization sensitivity is mixed
+## Current work: reviewed TRAIN labels and one paired comparison
+
+Start with the [R113 study](research-training-labels-r113.md), [native-pixel review](evidence/training-labels-r113/training-ownership-review.png) and [evidence index](evidence/training-labels-r113/README.md). The user resolves the two actual-TRAIN ownership holds. Image 41 R009 remains a separate front with a tighter right edge. Image 114's old R007 labels the retained R008 cassette's cap and is merged into that instance. The two-file release has 3998 fronts on the same 142 photographs. All 7259 known corner tokens and all unamended row bytes are preserved. The nominal blurred-edge extrema are annotation decisions, not model-selected physical measurements.
+
+The [new notebook](../../notebooks/baomai_training_labels_r113.ipynb) tests this annotation treatment with a fresh, equally trained control. Both arms use the same supplied epoch-173 initializer and unchanged 200-epoch recipe. Allow approximately **3.5–4 hours of T4 training for the pair**, plus setup and evaluation. The [experiment guide](experiments.md#current-training-experiment-two-reviewed-label-files) gives the steps and return package. No GPU result is included yet. Accepted recognition remains **11 misses / 1 duplicate / 22 other extras on the separate R111 666-front development reference**. Ordinary stored-statistics inference and the source-bound R100 Word edition remain in place.
+
+## R112 findings: normalization sensitivity is mixed
 
 Start with the [R112 synthesis](research-normalization-r112.md) and [evidence index](evidence/normalization-r112/README.md). The fixed stored-versus-batch-statistics comparison completes six CPU forwards, with no training. It retains all 32 existing cases. One missed candidate crosses the score cutoff upward, one detected-partial control crosses downward, and two missed candidates lose box-overlap eligibility. One pair's score ordering improves while its box becomes unsuitable. Independent saved-array arithmetic agrees with the report.
 

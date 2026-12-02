@@ -2,6 +2,12 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R113 training ownership corrections and paired experiment
+
+The [R113 study](thesis/research-training-labels-r113.md) resolves the two actual-TRAIN questions. Retain image 41 R009 as a separate front with nominal xmax 720 pixels at the inner gripper aperture. Merge image 114's old R007 cap into R008 and include its visible left edge with nominal xmin 595 pixels. All retained corner tokens and unamended rows remain unchanged. The [versioned overlay](../data/reviews/training-fronts-2026-12-03-r113/manifest.json) changes two of 142 files, reducing 3999 fronts to 3998 while retaining 7259 known corners, 3397 complete fronts and all 13 empty photographs. Independent byte and native-loader review passes.
+
+The [new paired notebook](../notebooks/baomai_training_labels_r113.ipynb) compares these labels with the exact consumed original release. Both arms start from identical supplied epoch-173 weights and retain the R104 architecture, beta-two QFL and 200-epoch recipe. Budget 463 updates and approximately 105–120 minutes per arm on a comparable T4, about 3.5–4 hours for the training pair plus setup and evaluation. Actual augmented pixels and unaffected-image label tensors must agree. The final comparison uses the same R111 666-front reference. This is prepared training work, not a completed recognition improvement. The accepted 11/1/22 result and separately validated R100 Word edition remain unchanged. See the [evidence index](thesis/evidence/training-labels-r113/README.md).
+
 ## R112 completed normalization comparison
 
 The [R112 study](thesis/research-normalization-r112.md) completes the normalization comparison proposed in R111. Six CPU forwards compare stored statistics with fixed-batch statistics at identical learned parameters and the same nine original images. One missed candidate crosses the score cutoff upward, one detected-partial control crosses downward, and two missed candidates lose the required box overlap. One suppression-pair ordering reverses while its selected box becomes ineligible. These mixed fixed-anchor responses do not establish recovered detections or a better inference policy.

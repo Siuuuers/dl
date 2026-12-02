@@ -2,6 +2,27 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## Current training experiment: two reviewed label files
+
+The [R113 ownership review](research-training-labels-r113.md) supplies an actual TRAIN treatment, resolving the earlier two open questions. The [new notebook](../../notebooks/baomai_training_labels_r113.ipynb) compares the exact R104 labels with the [two-file overlay](../../data/reviews/training-fronts-2026-12-03-r113/manifest.json). Control and candidate contain 3999 and 3998 fronts respectively, on the same 142 images, with the same 7259 known corners. The corrected separate front remains included and the redundant cap instance is represented within its existing owner.
+
+**Planned cost:** 200 epochs, 7200 batches, 28400 image presentations and 463 optimizer updates per arm. The preceding comparable T4 runs took 105.71 and 113.56 minutes. Budget approximately **105–120 minutes per arm, or 3.5–4 hours of training for the pair**, plus setup, evaluation and packaging. No full training result is included in this preparation.
+
+Both arms start from identical supplied epoch-173 tensors with fresh optimization and the established R104 recipe. Keep architecture, beta-two QFL, sampling, native normalization and final output rules fixed. Native validation retains its common historical supplied664 labels. Final recognition uses the same R111 666-front development reference, with all 583 complete pairs in the corner denominator. The labels-only treatment can affect box-area-dependent pose supervision even though corner coordinates stay fixed.
+
+Select one Colab GPU runtime and run the four code cells:
+
+| Cell | Action |
+| --- | --- |
+| 1 | Mount Drive backups and verify the immutable source and dependencies. |
+| 2 | Stage the exact inputs and run two disposable CPU batches per arm. |
+| 3 | Check four disposable full-resolution GPU batches per arm, then train both fresh arms for 200 epochs. |
+| 4 | Evaluate both final EMA checkpoints, verify the evidence package and download it. |
+
+Keep `baomai-training-labels-r113-upload.zip`. Extract only this outer ZIP and return every enclosed manifest, verification file and wrapped part ZIP. The package includes both final models, actual training labels, consumed-batch traces and dense evaluation evidence. Completed compatible arms can be recovered from verified Drive backups. Interrupted partial arms are preserved and are not silently resumed.
+
+The pairing check requires identical initial states, image order and actual augmented image tensors. Transformed labels for all unaffected photographs must agree, while the two intended label changes are recorded separately and must both be consumed. The comparison is the fresh control versus fresh candidate, not the new candidate versus an older historical run. There is no automatic model promotion or invented error trade-off. The [frozen protocol](evidence/training-labels-r113/protocol.json) and [preparation evidence](evidence/training-labels-r113/README.md) preserve the scope and checks.
+
 ## Completed R112 normalization comparison
 
 **Completed on CPU. No new notebook or training run is required.** The [R112 study](research-normalization-r112.md) tests only stored versus fixed-batch BatchNorm statistics in three predetermined batches of four, four and one original images. It makes six forwards with unchanged parameters and zero optimizer steps. Full decoded arrays, the 31 fixed anchors plus one no-geometry case, both suppression pairs and the duplicate pair remain in the [evidence](evidence/normalization-r112/README.md).
