@@ -1,0 +1,948 @@
+{
+  "budget": {
+    "EMA_updates": 0,
+    "autograd_calls": 0,
+    "backwards": 0,
+    "images_per_role": 28,
+    "model_forwards": 14,
+    "model_loads": 2,
+    "native_E2E_calls": 28,
+    "native_PoseLoss26_calls": 56,
+    "native_assignment_calls": 56,
+    "optimizer_updates": 0,
+    "parameter_sweeps": 0,
+    "recognition_evaluations": 0
+  },
+  "candidate_primary": true,
+  "conditions": [
+    "native_pose",
+    "single_corner_ciou"
+  ],
+  "confirmed_capture_overlap": {
+    "consequence": "At least some TRAIN/development recording overlap is confirmed: the current split is not recording-disjoint. Individual recording membership and the extent of overlap are unknown. This TRAIN mechanism screen makes no independent-recording generalization claim.",
+    "recording_membership_available": false,
+    "user_statement": "Yes, some recordings are shared"
+  },
+  "criterion": "Actual native E2ELoss.__call__ invokes both PoseLoss26 branches with passive loss capture and existing beta2 QFL on both heads. Native final schedule updates199, one2one0.9/one2many0.1, including native FP32 weighted aggregation. One2one is primary; one2many remains native and its full loss/assignment is required identical between conditions.",
+  "execution_performed": false,
+  "execution_prerequisites": [
+    "Implement and review a dedicated runner derived from R116; freeze its source hash and complete environment/source inventory before any detector load.",
+    "Regenerate the prescribed R116 native augmentation pass without loading a detector. Verify all 142 source image/label hashes, all 36 batch identities, all saved batch tensor hashes, all retained-row/visibility logs, and selected 7 batches. Stop on any mismatch; no new seed or image substitution.",
+    "Save selected full batch tensors and source-to-retained mappings; freeze their file hashes and execution protocol before any forward. The expected per-array hashes are already fixed above.",
+    "Retain both dropped cohort rows in accounting; do not force an invisible front into training targets or resample its transform.",
+    "Check CPU memory budget and use the same pinned runtime as R116; do not begin a GPU training notebook for this diagnostic."
+  ],
+  "interpretation_rules": [
+    "No assignment/IoU improvement on these 8 targets provides no positive evidence for this intervention in the prescribed thin cohort; do not claim a population-wide null.",
+    "An assigned-IoU gain for a target already above 0.50 is a geometric preference result, not a demonstrated recovery of a missed detection.",
+    "A gain across IoU 0.50 identifies a candidate assignment mechanism for later study. Its preexisting score, all competing-target regressions and normalization effects remain part of the result; no automatic promotion.",
+    "If no raw box has IoU >= 0.50, changing quality alone cannot create suitable geometry in this fixed forward. If suitable raw boxes exist but none passes the native center-eligibility gate, this intervention alone cannot assign them because that gate remains fixed; report the two situations separately.",
+    "No conclusions about learned scores, gradient directions, optimized weights, final missed/extras counts, or unseen recordings are possible without a separate experiment."
+  ],
+  "intervention": "Only one2one GT rows with exactly one post-augmentation visibility>0 corner use nonnegative CIoU instead of native mean(nonnegative CIoU,known-corner OKS). Recompute full competition, top7/conflicts/top1/quality normalization. Zero/two-known pair formulas and all one2many formulas remain native. No GT deletion, corner invention, threshold or architecture change.",
+  "limits": [
+    "Training-data reuse and small prescribed batch selection prevent generalization claims.",
+    "Final stripped EMA in TRAIN mode is a diagnostic state, not the historical online model.",
+    "No gradient/optimizer direction or updated detection accuracy is measured.",
+    "One2many stays native; this does not test applying the alternative to both training branches.",
+    "Zero/two-known ownership may change indirectly through competition and all normalized magnitudes may change.",
+    "A single seeded augmentation realization with 8 retained thin fronts; no multiple-seed or per-recording uncertainty estimate.",
+    "The provided source checkpoint exposure must be resolved separately for any future unseen-recording claim."
+  ],
+  "model_mode": "Unfused FP32 model.train() including ordinary TRAIN BatchNorm. Each selected batch starts from the identical original checkpoint state; restore all parameters, persistent/nonpersistent buffers, module modes, requires_grad flags, RNG and head caches after its forward and criterion calls. No accumulated BN adaptation.",
+  "observed_this_preparation": {
+    "model_forwards": 0,
+    "model_loads": 0,
+    "native_assignment_calls": 0,
+    "optimizer_updates": 0
+  },
+  "primary_outputs": [
+    "For each of 8 retained thin sources and each role/condition: native center-eligibility count, maximum IoU among all raw boxes and separately among native-eligible boxes, selected positive count and anchor IDs, assigned IoU, existing score p, pair quality, final target q; preserve unassigned cases explicitly.",
+    "Count anchors changed; assigned-IoU increases, ties, decreases; gains/losses crossing IoU >= 0.50; rows without positives. Report all 8 rows and both per-role denominators, with undefined IoU for no selected positive.",
+    "Show whether the chosen anchor existing score crosses the fixed 0.25 display threshold, explicitly as a diagnostic on unupdated TRAIN predictions, not a new final detection or confidence calibration result.",
+    "Report source and reconstructed post-augmentation thin dimensions, all 10 source dispositions, and 2 dropped boxes separately; dropped rows are not model false negatives."
+  ],
+  "promotion": false,
+  "question": "On actual thin one-known TRAIN fronts under the already traced native augmentation pass, does CIoU-only one2one assignment select more suitable existing box candidates, and what collateral target/loss effects occur?",
+  "recipe": {
+    "amp": false,
+    "batch": 4,
+    "box": 7.5,
+    "cache": false,
+    "close_mosaic": 0,
+    "cls": 0.5,
+    "compile": false,
+    "copy_paste": 0.0,
+    "cos_lr": false,
+    "cutmix": 0.0,
+    "degrees": 5.0,
+    "deterministic": true,
+    "dfl": 1.5,
+    "epochs": 200,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "fraction": 1.0,
+    "freeze": 0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.2,
+    "hsv_v": 0.2,
+    "imgsz": 1280,
+    "kobj": 1.0,
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "mixup": 0.0,
+    "momentum": 0.937,
+    "mosaic": 0.0,
+    "multi_scale": 0.0,
+    "nbs": 64,
+    "optimizer": "AdamW",
+    "patience": 0,
+    "perspective": 0.0,
+    "pose": 12.0,
+    "pretrained": true,
+    "rect": true,
+    "resume": false,
+    "save": true,
+    "save_period": -1,
+    "scale": 0.15,
+    "seed": 46,
+    "shear": 0.0,
+    "single_cls": false,
+    "split": "val",
+    "translate": 0.05,
+    "val": true,
+    "warmup_bias_lr": 0.001,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "weight_decay": 0.0005
+  },
+  "resource_budget": {
+    "anticipated_loop_seconds": 90,
+    "anticipated_peak_RSS_bytes": 3221225472,
+    "estimate_basis": "The R116 four-forward loop measured 19.71s; 14 forwards may need roughly 70s but this is not a benchmark or guarantee.",
+    "estimates_are_unmeasured_for_this_protocol": true,
+    "interop_threads": 1,
+    "maximum_loop_seconds": 300,
+    "maximum_peak_RSS_bytes": 8589934592,
+    "minimum_available_memory_bytes": 4294967296,
+    "stop_policy": "Guard before/after each forward/loss; in-flight native kernels are not interrupted. No automatic retry, seed change, reduced resolution, extra batch or relaxed gate.",
+    "threads": 2
+  },
+  "roles": [
+    "candidate",
+    "reference"
+  ],
+  "schema": "r117-thin-front-train-protocol-v1",
+  "secondary_outputs": [
+    "All 104 other one-known, 26 zero-known and 769 two-known targets, including changed ownership/assigned-IoU/q; native formulas in zero/two-known do not imply unchanged competition.",
+    "Both empty images all-anchor q/foreground ownership and losses; do not count the source-dropped fronts as negative-image cases.",
+    "Per-batch target_scores_sum and native loss vector/QFL scalar, including global rescaling of unchanged groups. Keep existing beta-2 QFL and all native gains fixed.",
+    "Full one2many assignment arrays and loss vector must be exactly equal across conditions because its intervention is disabled.",
+    "Record resource use, every model/native-loss/native-assignment call, finite-array checks, and exact parameter/buffer/mode/RNG/cache restoration after each batch."
+  ],
+  "selected_batches": [
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "8227d8ffd750c9b687b0022bb6a7c534e63d1d5fc18fdcc8b7b880770b82dcf9",
+          "shape": [
+            199
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "34823c31d60d6eaddbb9a100c4de85b9a5835e3928a89518aa1b887f5cf7bf5c",
+          "shape": [
+            199,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "ff8a7cfd199be01b74d6c4c0994cc26bbe4dde81714da2b933d075dcc2088920",
+          "shape": [
+            199,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "5022fbe8de40d23c3d07486e95eaa14f6c3baa430919951c3af5b142b6bb8798",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "58c6095898d6e07a591d644ae1f51f62f3281513f2b902e500d778f85a2631ec",
+          "shape": [
+            199,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 3,
+      "image_ids": [
+        "new_000120",
+        "new_000036",
+        "new_000003",
+        "new_000096"
+      ],
+      "known_corner_counts": [
+        4,
+        24,
+        171
+      ],
+      "target_counts": [
+        56,
+        36,
+        61,
+        46
+      ]
+    },
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "1ffb6a4ec84113b57d496ecbe4be0c5c81696017cb4210ec2dd3a0d6b78c0cb0",
+          "shape": [
+            54
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "1adacb4bf3bf0cc0e72282be1801c0fd928f115e5d377e5c270025475699a674",
+          "shape": [
+            54,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+          "shape": [
+            54,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "3752367135a9c5d90643f34b7c418a2f8ba892ffe51feab0bb9caa7470b0cb57",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "36a317af53813c58e0d4d58b4f4a69b167ffd671adfeea67d3f0e87a29ce04fe",
+          "shape": [
+            54,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 10,
+      "image_ids": [
+        "new_000136",
+        "old_000042",
+        "new_000084",
+        "new_000027"
+      ],
+      "known_corner_counts": [
+        0,
+        5,
+        49
+      ],
+      "target_counts": [
+        0,
+        10,
+        30,
+        14
+      ]
+    },
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "34d3353b99f5dce634b1d8bf0c886c64a6e3b83f39c63d5c163adf02d65df1ee",
+          "shape": [
+            163
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "a28871894bda50beb6a7b9b62c4e5f6405c6534b87cbea48a4fd07a1061b0ced",
+          "shape": [
+            163,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "ff851fd853ed0307abd0224fe62418ca7d8c3c19e5a70a67ccd5740717d24681",
+          "shape": [
+            163,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "1630e468b16379d94e7d635b3f3f317b8739b69213a3b6ac53b13c9a92680898",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "312f112bfbee55fc70af3ae9f0eb97978f5269b22d9eac2a60643aa595ec6e3d",
+          "shape": [
+            163,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 16,
+      "image_ids": [
+        "new_000125",
+        "old_000087",
+        "new_000020",
+        "new_000126"
+      ],
+      "known_corner_counts": [
+        4,
+        12,
+        147
+      ],
+      "target_counts": [
+        54,
+        8,
+        54,
+        47
+      ]
+    },
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "f263b584290201b00b52a6d139eee16c004de7763ff81b5faaccd70580866e56",
+          "shape": [
+            172
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "683b7da10a863bd4a7653f5ca2c41781f5e357b82a623a8672a15e5e2776c5d9",
+          "shape": [
+            172,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "334e61fade598d87a35822d34aaa6adec70d9edb5a441ea134552eeb2afd813e",
+          "shape": [
+            172,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "baef6625ea24a18f2281c7e188c3aafdfe8569c139fb0130c13f6ce230c4912d",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "2b4dc714c837b0bd02cdaaa119a4cae0d62bc0ce70d004fc3e1cd9e1891998fb",
+          "shape": [
+            172,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 19,
+      "image_ids": [
+        "frame_0371",
+        "new_000039",
+        "new_000026",
+        "frame_0146"
+      ],
+      "known_corner_counts": [
+        3,
+        10,
+        159
+      ],
+      "target_counts": [
+        43,
+        30,
+        56,
+        43
+      ]
+    },
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "c1402888d4dc7944015643dc1d1341dd5624ec16020f742fa4f29e7148706a90",
+          "shape": [
+            131
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "267c853e14d1fa9ac54bb5ab4ddc27f07f1fa1e749a3701fb0413e53753ee895",
+          "shape": [
+            131,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "c1dcdd7d8c2a5d273f73cca0b55d798344bf94f5834c1a6b852cb0ee709278d7",
+          "shape": [
+            131,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "297fe71a52e69d8595dcf7b0b7dc7443eeafcc05b341210b36abd686c7610141",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "36ad2ecc937d64cee2e9f9bad8c90500d8d9e720c46b047c647897dbcacaded5",
+          "shape": [
+            131,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 20,
+      "image_ids": [
+        "new_000041",
+        "new_000031",
+        "new_000118",
+        "frame_0160"
+      ],
+      "known_corner_counts": [
+        4,
+        25,
+        102
+      ],
+      "target_counts": [
+        15,
+        41,
+        32,
+        43
+      ]
+    },
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "3c4d1c7c886f86eb71357a1953956467a85e98d2ce5704eae5020c72d711fb34",
+          "shape": [
+            87
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "4639bbf2e2f079f872d70f76d4ffcae052fb7f1f738d09d2f4cb2cf830f192b1",
+          "shape": [
+            87,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "2e384af86a480f952aa16443fd29646a9063865e62d7c403fc7ed697bb771243",
+          "shape": [
+            87,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "32b4e7c79781ea2907c1c2a960d50e973a7c1d04e0ff845710cbd1377ef316e7",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "db881e45cfc6231f1deff466d09378550c18e32aa3c0627dc3ae6a5104d8cff8",
+          "shape": [
+            87,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 21,
+      "image_ids": [
+        "new_000062",
+        "new_000063",
+        "new_000131",
+        "new_000130"
+      ],
+      "known_corner_counts": [
+        5,
+        11,
+        71
+      ],
+      "target_counts": [
+        14,
+        14,
+        0,
+        59
+      ]
+    },
+    {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "2612ec8262c4905f4f1896fdc0583a48730cb758fba2c19ab1a771a0291e736d",
+          "shape": [
+            101
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "52b872c1bdc5e2cc3300a98067f77dec2d5d57344b06558d84b300a4136898b9",
+          "shape": [
+            101,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "0441772f66559a1c71f4559dc4405438fc9b8383ce1229139257a7fe6d7b8de9",
+          "shape": [
+            101,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "fbfd46ad1828575baa54f813f146e61d51d80ad0f497c527709890295aeb8d00",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "346c04de3719be2d856aaa73646eec04d3b40228b3d48dd38c209633aadd25cd",
+          "shape": [
+            101,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 29,
+      "image_ids": [
+        "new_000066",
+        "new_000051",
+        "new_000037",
+        "new_000095"
+      ],
+      "known_corner_counts": [
+        6,
+        25,
+        70
+      ],
+      "target_counts": [
+        19,
+        23,
+        16,
+        43
+      ]
+    }
+  ],
+  "selected_population": {
+    "batches": 7,
+    "empty_images": [
+      "new_000136",
+      "new_000131"
+    ],
+    "images_per_role": 28,
+    "known_corner_counts_per_role": {
+      "one": 112,
+      "two": 769,
+      "zero": 26
+    },
+    "other_one_known_secondary": 104,
+    "retained_targets_per_role": 907,
+    "thin_one_known_primary": 8
+  },
+  "selected_source_inputs": [
+    {
+      "id": "new_000120",
+      "image": "images/train/new_000120.png",
+      "image_sha256": "a3b62d42ae251f198115e7f7fd246161daa58a9afc8aec4cefb939a9c63309ad",
+      "label": "labels/train/new_000120.txt",
+      "label_sha256": "ec3777fc63d738b37e01cc3bedd59743f7edd8c3dd30dd8dbae74ac564eace7c"
+    },
+    {
+      "id": "new_000036",
+      "image": "images/train/new_000036.png",
+      "image_sha256": "ca0b88fe03f395c06fbc875d8aa06b67302d6013857dfd9326908f91597aa012",
+      "label": "labels/train/new_000036.txt",
+      "label_sha256": "fb49994d401490dea6e4d56280464512014cda3b9dc3e31da3d87c772d24854f"
+    },
+    {
+      "id": "new_000003",
+      "image": "images/train/new_000003.png",
+      "image_sha256": "dff9cbf866dccc910c44843e5771d5434cbe4d082682282a0cabfb77dd94b5f9",
+      "label": "labels/train/new_000003.txt",
+      "label_sha256": "86392d112fc73ba58aa86d12bb6bc972659fd1f0acffa7212ce0afd7efb74ee6"
+    },
+    {
+      "id": "new_000096",
+      "image": "images/train/new_000096.png",
+      "image_sha256": "fd69bf9e5afe7725d68d65eec21dfc59da8d9efc16f0c98d562f3c9c069463d5",
+      "label": "labels/train/new_000096.txt",
+      "label_sha256": "697811dbf1a947486c7cda565c1b8655f7398862b28f839640cbe84166ed6ded"
+    },
+    {
+      "id": "new_000136",
+      "image": "images/train/new_000136.png",
+      "image_sha256": "f2564b961fa5e53d50c936c6ce67a6416876a100566ee36f7924f9d0e49d1bd8",
+      "label": "labels/train/new_000136.txt",
+      "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "old_000042",
+      "image": "images/train/old_000042.png",
+      "image_sha256": "b4fb62065fd129594eefe15210fbae200f4c59932dab3574f73e03704af2c42e",
+      "label": "labels/train/old_000042.txt",
+      "label_sha256": "b0260b793f5196c174f7cb3142fb93a2b6d9c439150598446b75cfea9979af01"
+    },
+    {
+      "id": "new_000084",
+      "image": "images/train/new_000084.png",
+      "image_sha256": "3d017f02c02a9d37350c22d839ec821a661c8adb2d8051a26b877cffc3b4c606",
+      "label": "labels/train/new_000084.txt",
+      "label_sha256": "3379eb15f423a5ed0092eb2c7d044e5e3126c4a6635182aa5b6f950efc989b4b"
+    },
+    {
+      "id": "new_000027",
+      "image": "images/train/new_000027.png",
+      "image_sha256": "2ba9189c0c4df270dd33afb61e6efe3a4d5551244ca97ac6152c1e394dc0a8f8",
+      "label": "labels/train/new_000027.txt",
+      "label_sha256": "bf5feb0e2213aa75066a1b03f571fd32eb86e6668f212616d1a7baea359704e5"
+    },
+    {
+      "id": "new_000125",
+      "image": "images/train/new_000125.png",
+      "image_sha256": "7c222cd020ba60723fe876a0ccf7256f6d146df488477dc7e0ca865e4dd32a5a",
+      "label": "labels/train/new_000125.txt",
+      "label_sha256": "b78942bcf5cca2918a5ba5cd0103964609948d50f40a50495082fa5dc19f6c41"
+    },
+    {
+      "id": "old_000087",
+      "image": "images/train/old_000087.png",
+      "image_sha256": "b598bfedf0fa51ffaecf67c57eb5e347512a34f3d833963d400765b9c5474e8e",
+      "label": "labels/train/old_000087.txt",
+      "label_sha256": "696dad50bed5e220d993253ec27dd5166b940862ebdb9cfd1bf3ed55933edea4"
+    },
+    {
+      "id": "new_000020",
+      "image": "images/train/new_000020.png",
+      "image_sha256": "ecad93d57dd88733c05e252338810d6f47662b08b67cebb3603b02ede19cdec9",
+      "label": "labels/train/new_000020.txt",
+      "label_sha256": "4a16fe193191afa9bb9c88b18ce7679914cd55c91f6a44ab7fffbab2db6257e3"
+    },
+    {
+      "id": "new_000126",
+      "image": "images/train/new_000126.png",
+      "image_sha256": "3f8b8e4788a59e7238276c40d0f528705f16cec6c9b0e18d81b31451bc34f3f5",
+      "label": "labels/train/new_000126.txt",
+      "label_sha256": "2ad7cd686b54e8c92378c1ff8e1d69466a75860d70248a98d5f58c816c0dbda1"
+    },
+    {
+      "id": "frame_0371",
+      "image": "images/train/frame_0371.jpg",
+      "image_sha256": "4b3e9783add0776b7434ef3ee7dac769d82b68e43efd3b5a4aa2f985b2431383",
+      "label": "labels/train/frame_0371.txt",
+      "label_sha256": "83c5ab727ee95c937cbc7f91afe38b832d0b0eb6a8dc25664afeb396f477e2f5"
+    },
+    {
+      "id": "new_000039",
+      "image": "images/train/new_000039.png",
+      "image_sha256": "8d77c37330fd78456bb1391653bdac33665ad9c7facf79de1ab8d6739818c974",
+      "label": "labels/train/new_000039.txt",
+      "label_sha256": "f16ed89838054f350dcc8a80dd07d87d2c99f5a07a49b99dca4f29989ae964b2"
+    },
+    {
+      "id": "new_000026",
+      "image": "images/train/new_000026.png",
+      "image_sha256": "304d648d7382d01b3326039c38ebcc92bfa0341aa2b55be7c5e32aea0cce8179",
+      "label": "labels/train/new_000026.txt",
+      "label_sha256": "0d527e88db0e5b81e7711d2379b748e5dfc03a0b3a3f15135cb6b432ef8478c3"
+    },
+    {
+      "id": "frame_0146",
+      "image": "images/train/frame_0146.jpg",
+      "image_sha256": "f3148a6be26882e9f5e9ff1ff9599be2aa3c0e01d2241fb4687bd0a21c34dae1",
+      "label": "labels/train/frame_0146.txt",
+      "label_sha256": "533da8e4c77be0ecf16be8957c2e75ede93c29c9dc5e931a6337e8014177e907"
+    },
+    {
+      "id": "new_000041",
+      "image": "images/train/new_000041.png",
+      "image_sha256": "4c0313f01daa3bd736f3acdf5b874847c6e46c05ec90dbb039b47416c7913b65",
+      "label": "labels/train/new_000041.txt",
+      "label_sha256": "9661779688482eb625cf563fb9577016c1075154b1e6c94063f924a427169549"
+    },
+    {
+      "id": "new_000031",
+      "image": "images/train/new_000031.png",
+      "image_sha256": "2c4e6aa89838565285e3cbeddb0d24809acb63140d9b7510f09c9290cf019750",
+      "label": "labels/train/new_000031.txt",
+      "label_sha256": "760cceab36f9db87ed8f2fc9baf3db78a3946cfd037b1fc11fd73e116ff4cb1c"
+    },
+    {
+      "id": "new_000118",
+      "image": "images/train/new_000118.png",
+      "image_sha256": "346aee491ea67198875060780ba55503b05b74305555c419d0ecd0a2a58b9630",
+      "label": "labels/train/new_000118.txt",
+      "label_sha256": "dac160f9a656b7a6fc5ef45e7ab177c162682f7d97550974314c4b2be39943b1"
+    },
+    {
+      "id": "frame_0160",
+      "image": "images/train/frame_0160.jpg",
+      "image_sha256": "08ac4c0da332a5ec6656878bde34bfcf0bbfc74ff0176edcfadf4600713608b6",
+      "label": "labels/train/frame_0160.txt",
+      "label_sha256": "0fc63ecdceb96ea26ec3ae17eccb4365bb1442325de0c7076e997778e19366e3"
+    },
+    {
+      "id": "new_000062",
+      "image": "images/train/new_000062.png",
+      "image_sha256": "d7b5230f6480ee91d78f8225cebc89bc50fc70f7d7795801f763bb422b236e30",
+      "label": "labels/train/new_000062.txt",
+      "label_sha256": "d135cb876533f79ef11547aec56a1779c1beb2809fceec2ccd96dc902eba425d"
+    },
+    {
+      "id": "new_000063",
+      "image": "images/train/new_000063.png",
+      "image_sha256": "e74372f2efbdea19e451e0cc900f16412c63813f66dbc8904d0f4c03b89a709e",
+      "label": "labels/train/new_000063.txt",
+      "label_sha256": "7290512c6cc2015695ba18b75652aa6d7b860ad1858738101b2fd6bd52c9a77c"
+    },
+    {
+      "id": "new_000131",
+      "image": "images/train/new_000131.png",
+      "image_sha256": "3cdcf73523b155a542606da63cfb301a33c3e14ee8cba7319ae342e6a4a806b4",
+      "label": "labels/train/new_000131.txt",
+      "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "new_000130",
+      "image": "images/train/new_000130.png",
+      "image_sha256": "936e0ca813c3a2a8c81c0c56a6a952093ffb4d42827e3d308cd1adfd8bac80c1",
+      "label": "labels/train/new_000130.txt",
+      "label_sha256": "bad33ec7c32d781c5460add83167f360f0ad55ab361383ca7e0dc9a736b31b3a"
+    },
+    {
+      "id": "new_000066",
+      "image": "images/train/new_000066.png",
+      "image_sha256": "5d8dbff97a314d99116508adee3e1d4b84a0fa2762aeea7ef888cfb794db5075",
+      "label": "labels/train/new_000066.txt",
+      "label_sha256": "f2cbeaf7e555960640706cefca5fe9a5027f190bbfef8d2dd8228099eaab97fc"
+    },
+    {
+      "id": "new_000051",
+      "image": "images/train/new_000051.png",
+      "image_sha256": "20f88ffce13f091b3f64d1d4549c91d415be59844ecbc1e29b8b7ef7bdb14da2",
+      "label": "labels/train/new_000051.txt",
+      "label_sha256": "b7b1280b86ee78800875e66fd181746ad26ba2220081b3d43c271e8505fbca7f"
+    },
+    {
+      "id": "new_000037",
+      "image": "images/train/new_000037.png",
+      "image_sha256": "1156cb99a9f00f3ba861775662eab1f41a1457c9a4f52019f0ae55f8b8ae22c3",
+      "label": "labels/train/new_000037.txt",
+      "label_sha256": "d4edbc10d2ff724958b83b2b4801b99f4ed4b33c03d830031150781f7224565b"
+    },
+    {
+      "id": "new_000095",
+      "image": "images/train/new_000095.png",
+      "image_sha256": "2793186ed90f5031230a0df19830c2ef91deeae45910189510678c9c421a2d72",
+      "label": "labels/train/new_000095.txt",
+      "label_sha256": "a057de84df433ce50597e8f28a2532a0fb54f79581c6e37b81d06d4600cec4dc"
+    }
+  ],
+  "selection_history": "The <=12px source definition was proposed after the R116 broad-cohort outcome revealed a thin-front coverage gap. These 7 batches have not been forwarded in R116. This is a prospective mechanism follow-up, not an independently held-out validation study.",
+  "selection_rule": "Reuse every full native batch containing any of the 8 retained source-cohort rows in the frozen R116 seed-46 pass. Keep all four original images and every retained target, unchanged order. Batch 31 contains only a dropped cohort row; audit its geometry without a detector call. Batch 29 also contains a dropped source row, which remains excluded exactly as native augmentation prescribed.",
+  "source_cohort": {
+    "dropped_targets": 2,
+    "images": 9,
+    "retained_one_known_targets": 8,
+    "rows": [
+      {
+        "image": "new_000020",
+        "retained_target_row_zero_based": 14,
+        "source_id": "new_000020/train-line15",
+        "source_line_one_based": 15,
+        "source_row_zero_based": 14,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 16,
+        "traced_pass_image_index": 2
+      },
+      {
+        "image": "new_000024",
+        "retained_target_row_zero_based": null,
+        "source_id": "new_000024/train-line1",
+        "source_line_one_based": 1,
+        "source_row_zero_based": 0,
+        "survives_as_one_known_target": false,
+        "survives_native_affine": false,
+        "traced_pass_batch_index": 31,
+        "traced_pass_image_index": 0
+      },
+      {
+        "image": "new_000026",
+        "retained_target_row_zero_based": 50,
+        "source_id": "new_000026/train-line51",
+        "source_line_one_based": 51,
+        "source_row_zero_based": 50,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 19,
+        "traced_pass_image_index": 2
+      },
+      {
+        "image": "new_000026",
+        "retained_target_row_zero_based": 52,
+        "source_id": "new_000026/train-line53",
+        "source_line_one_based": 53,
+        "source_row_zero_based": 52,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 19,
+        "traced_pass_image_index": 2
+      },
+      {
+        "image": "new_000027",
+        "retained_target_row_zero_based": 13,
+        "source_id": "new_000027/train-line14",
+        "source_line_one_based": 14,
+        "source_row_zero_based": 13,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 10,
+        "traced_pass_image_index": 3
+      },
+      {
+        "image": "new_000031",
+        "retained_target_row_zero_based": 40,
+        "source_id": "new_000031/train-line41",
+        "source_line_one_based": 41,
+        "source_row_zero_based": 40,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 20,
+        "traced_pass_image_index": 1
+      },
+      {
+        "image": "new_000051",
+        "retained_target_row_zero_based": 22,
+        "source_id": "new_000051/train-line24",
+        "source_line_one_based": 24,
+        "source_row_zero_based": 23,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 29,
+        "traced_pass_image_index": 1
+      },
+      {
+        "image": "new_000066",
+        "retained_target_row_zero_based": null,
+        "source_id": "new_000066/train-line19",
+        "source_line_one_based": 19,
+        "source_row_zero_based": 18,
+        "survives_as_one_known_target": false,
+        "survives_native_affine": false,
+        "traced_pass_batch_index": 29,
+        "traced_pass_image_index": 0
+      },
+      {
+        "image": "new_000120",
+        "retained_target_row_zero_based": 3,
+        "source_id": "new_000120/train-line4",
+        "source_line_one_based": 4,
+        "source_row_zero_based": 3,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 3,
+        "traced_pass_image_index": 0
+      },
+      {
+        "image": "new_000130",
+        "retained_target_row_zero_based": 57,
+        "source_id": "new_000130/train-line58",
+        "source_line_one_based": 58,
+        "source_row_zero_based": 57,
+        "survives_as_one_known_target": true,
+        "survives_native_affine": true,
+        "traced_pass_batch_index": 21,
+        "traced_pass_image_index": 3
+      }
+    ],
+    "rule": "All corrected TRAIN fronts with exactly one visibility > 0 source corner and min(original-image width, height) <= 12px.",
+    "targets": 10
+  },
+  "sources": {
+    "augmentation_audit_sha256": "44c3c24ca0a8f519099dd0516999152e51fe7d74e33c5c2eb882b327af739579",
+    "checkpoints": {
+      "candidate": {
+        "bytes": 21740718,
+        "path": "/workspace/scratch/bcf185354db3/analysis-r114/return/models/candidate-last.pt",
+        "sha256": "8f80e4ed6746f1dd2e7d23b524954f04c548c98cd8a999e6015861ab3b23222f"
+      },
+      "reference": {
+        "bytes": 21740718,
+        "path": "/workspace/scratch/bcf185354db3/analysis-r114/return/models/reference-last.pt",
+        "sha256": "43bbe3e276a91aa55e0ad7ceb88b268df324fa05971e605006b3519c5a77d8ff"
+      }
+    },
+    "r116_geometry_coverage_sha256": "a736a3d8cd6ffe8be66a68a86fa820c374c3fa5eea5bb8d39e3b40e4d111bb3b",
+    "r116_input_validation_sha256": "0fe133a8545feb22b5889aa8b4c898dfa632af9b75903e4b3f29f01ac288a1dc",
+    "r116_protocol_sha256": "8f9d41f9a2566277432773e9ca290e0d7bbbca4e27a46f618687ac3c9753f610",
+    "r116_runner_sha256": "0d0eab4d0f41331dee607ff54604a6bec3cc801c5d1119975fbba99f20353e8d"
+  },
+  "status": "design_frozen_not_executed_runner_and_tensor_materialization_pending"
+}

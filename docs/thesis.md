@@ -2,6 +2,12 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R117 confirmed recording overlap and next-study preparation
+
+The user confirms that some of the **142 TRAIN and 20 development photographs originate from the same video recordings**. The [R117 validation note](thesis/research-recording-validation-r117.md) records this provenance correction. The split has distinct image identities, but it is not recording-disjoint. Current recognition counts remain valid descriptions of the fixed development photographs, including candidate **10 misses / 0 duplicate extras / 15 other extras**. They do not establish performance on unseen recordings. The exact recording membership, overlap proportion and temporal separation remain unresolved.
+
+The inspected metadata do not supply a photograph-to-recording map. The supplied epoch-173 initializer was already selected by validation loss on these same development photographs. A future grouped comparison therefore needs verified recording membership and suitable initialization provenance before fitting, without relabeling already inspected photographs as an untouched test. The [evidence package](thesis/evidence/recording-validation-r117/README.md) provides a fillable membership inventory and a prospective thin-front TRAIN protocol. No new detector execution, weight update or recognition measurement occurs in R117. The assignment mechanism remains a useful research question while recording-disjoint validation is prepared.
+
 ## R116 marked-reference corrections and actual-TRAIN assignment test
 
 The [R116 study](thesis/research-annotation-assignment-r116.md) corrects three existing boxes across images 53 and 88. The green image-53 wedge is already R022, and the purple image-88 lower front is already R051; neither requires a new instance. The [two-page review](thesis/evidence/annotation-assignment-r116/marked-review/marked-front-amendments-r116.pdf) shows all neighboring reference IDs and unchanged predictions. The new reference retains **666 fronts and every corner token**. All four saved-output measurements and all eight fixed one-edge sensitivity variants retain their complete detection and corner outcomes. Candidate recognition remains **10 misses / 0 duplicate extras / 15 other extras**.
