@@ -1,0 +1,73 @@
+{
+  "schema": "r115-postprocess-protocol-v1",
+  "status": "frozen_before_alternative_outputs",
+  "date": "2026-12-03",
+  "source_return_commit": "b8afadf45667d936866471ad812a8bdc502f7b69",
+  "reviewed_source_commit": "e28411474bb8acf33afa50708c33c40fc0e3fbe9",
+  "question": "Can a source-defined replacement of postclip hard suppression improve the current detection vector without changing the detector, confidence cutoff or box/keypoint predictions?",
+  "roles": ["reference", "candidate"],
+  "head": "one2one",
+  "reference": "unchanged R111: all 20 development photographs, 666 fronts, 1226 known corners, 583 complete pairs",
+  "inputs": {
+    "evaluation/summary.json": "e3934b7f7e6481d4222032754fa1b49ffcf1c6b29ca88ce5f58e0c5508743476",
+    "evaluation/details.json.gz": "98534eff3b5939019ac4731b045321ea68f8b4eae4f9bfff650076917ac84f0a",
+    "evaluation/native-predictions.json.gz": "0dac4f48d03801f655b09306d8d13f61f68d54ac53e7e3182ca126ded7c6457f"
+  },
+  "analysis_helper": {
+    "path": "scripts/analyze_training_label_return_r114.py",
+    "sha256": "047c552ca402001defaaaa62ff9ba1f4251bb6b4f1cebe6e618d730900cda94a"
+  },
+  "unchanged": [
+    "Both exact final checkpoints' saved native primary records, anchor identities and native top300 pools",
+    "Strict confidence cutoff greater than 0.25 before and after suppression",
+    "Existing inverse letterbox and clipped source coordinates",
+    "One class, all box and keypoint coordinates, keypoint confidence channels",
+    "Frozen project matcher at reference IoU at least 0.50 and existing corner acceptance"
+  ],
+  "baseline": {
+    "name": "hard_iou_050",
+    "criterion": "Suppress later proposal when mutual continuous-coordinate IoU is strictly greater than 0.50",
+    "gate": "Both primary arms' full predictions, retained native identities, suppression audit, measurements and per-reference details must match the returned baseline exactly before alternatives execute"
+  },
+  "alternatives": [
+    {
+      "name": "gaussian_soft_nms_050",
+      "sigma": 0.5,
+      "update": "score_i *= exp(-IoU(selected, i)^2 / 0.5) for every remaining proposal",
+      "selection": "Recompute maximum after every round, break ties by original native index, stop when maximum is not strictly greater than 0.25",
+      "source": "Bodla et al., ICCV 2017, Equation 4 and Section 6.1, https://arxiv.org/pdf/1704.04503",
+      "adaptation": "Use this project's continuous-coordinate IoU without inclusive-pixel +1, FP64 scalar arithmetic and fixed strict 0.25 final cutoff. This is a specified project implementation, not byte-equivalence to the authors' historical detector code."
+    },
+    {
+      "name": "diou_nms_050",
+      "epsilon": 0.5,
+      "criterion": "D = IoU - squared_center_distance / squared_enclosing_diagonal; suppress when D is greater than or equal to 0.50",
+      "distance_coefficient": 1.0,
+      "distance_exponent": 1.0,
+      "selection": "Descending unchanged score, ties by original native index",
+      "source": "Zheng et al., AAAI 2020, Equation 13 and Discussion on DIoU-NMS, https://cdn.aaai.org/ojs/6999/6999-13-10228-1-10-20200525.pdf",
+      "adaptation": "Retain the project's numerical threshold 0.50, use the paper's greater-than-or-equal comparator explicitly, and preserve continuous coordinates. Record any exact-threshold ties."
+    }
+  ],
+  "outcomes": [
+    "Full misses/duplicate-extras/other-extras vector and empty/invalid outputs for each role and policy",
+    "Every gained/lost reference and changed output anchor, including all baseline failures",
+    "Full known-endpoint availability, conditional error, and 5/10px complete-pair counts and transitions",
+    "Suppression/decay traces and the fate of candidate image8/R001 anchors239 and14759"
+  ],
+  "interpretation": [
+    "This is an exploratory development study proposed after the baseline failures were known. Only the two named alternatives are frozen before their outcomes are computed.",
+    "Neither method increases a score or creates a new box. The eight score-gated candidate misses and the no-geometry miss therefore cannot be recovered by promoting an excluded proposal.",
+    "Soft-NMS changes confidence meaning through overlap-dependent decay, so compare its full fixed-cutoff outcomes rather than calling decayed scores calibrated probabilities.",
+    "A null result rejects only these fixed implementations and settings on these models, not every form of suppression or another dataset.",
+    "Do not choose additional sigma, distance, confidence or overlap settings after viewing results. No automatic adoption or new trained-model claim."
+  ],
+  "budget_per_execution": {
+    "baseline_image_scores": 40,
+    "alternative_policies": 2,
+    "alternative_image_scores": 80,
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "optimizer_updates": 0
+  }
+}

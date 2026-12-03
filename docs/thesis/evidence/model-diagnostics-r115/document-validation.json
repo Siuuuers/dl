@@ -1,0 +1,59 @@
+{
+  "schema": "r115-document-artifact-validation-v1",
+  "passed": true,
+  "date": "2026-12-03",
+  "timezone": "Asia/Hong_Kong",
+  "python_syntax_files": [
+    "scripts/build_missed_extras_review_r115.py",
+    "scripts/describe_assignment_r115.py",
+    "scripts/numpy_quality_r115.py",
+    "scripts/probe_postprocessing_r115.py",
+    "scripts/review_postprocessing_r115.py",
+    "scripts/review_saved_assignment_r115.py",
+    "scripts/run_assignment_quality_r115.py"
+  ],
+  "new_markdown_files": 9,
+  "local_links_verified": 60,
+  "missing_local_links": [],
+  "json_and_gzip_json_valid": true,
+  "source_and_protocol_hashes_preserved": true,
+  "postprocess_result_and_independent_review_hashes_pass": true,
+  "assignment_result_and_independent_review_hashes_pass": true,
+  "pdf_source_manifest_artifact_hashes_pass": true,
+  "pdf_pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "recognition_tables_checked": true,
+  "source_copy_manifest_verified": true,
+  "formal_source_preservation": {
+    "docs/thesis/report.md": {
+      "head_and_index_blob": "a70c00ccbee0524103708ab3eae709dda703e662",
+      "worktree_present": true,
+      "sparse_skip_worktree": false
+    },
+    "docs/thesis/report-validation-fyp-i.json": {
+      "head_and_index_blob": "5e0238807f87f2ef9d7269488d281c6f228098f8",
+      "worktree_present": false,
+      "sparse_skip_worktree": true
+    }
+  },
+  "scientific_review": "Independent final read passed after clarifying already-detected references versus formal controls, all60 denominator, and magnitude-only effect of unchanged-target normalization.",
+  "model_forwards_in_this_validation": 0,
+  "native_assignment_calls_in_this_validation": 0,
+  "prior_document_check_attempt": {
+    "status": "stopped",
+    "reason": "FileNotFoundError reading existing R100 validation JSON absent from sparse worktree",
+    "resolution": "Verified existing HEAD/index blob identity and observed skip-worktree status. Present formal source also checked by blob hash. No scientific gate or result changed."
+  },
+  "whitespace_review": {
+    "scope": "Python, Markdown and JSON sources. Generated PDF bytes are checked by the PDF hash, native crop and rendered-page reviews, not by text whitespace rules.",
+    "default_source_diff_check": "One extra blank EOF line in executed scripts/review_postprocessing_r115.py. No other source whitespace diagnostics.",
+    "decision": "Preserve exact executed reviewer bytes and its verified receipt hash.",
+    "remaining_source_whitespace_check": "git -c core.whitespace=-blank-at-eof diff --cached --check -- *.py *.md *.json passes.",
+    "scientific_protocol_or_numerical_gate_changed": false
+  }
+}
