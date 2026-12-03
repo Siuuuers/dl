@@ -1,5 +1,7 @@
 # R53: is target size enough to explain the misses?
 
+**R117 update, 3 December 2026:** the [next-study preparation](thesis/research-recording-validation-r117.md) retains all ten thin one-known source fronts. The saved affine transforms move both dropped cases completely above the image, leaving zero clipped height. This supports keeping their drop accounting and does not justify relaxing the retention filter. A prospective comparison will use full native batches containing the eight survivors. The user's confirmed source-recording overlap limits the separate development results and does not turn this TRAIN mechanism study into a generalization test.
+
 **R116 update, 3 December 2026:** the [actual-TRAIN assignment screen](thesis/research-annotation-assignment-r116.md#5-the-consequential-coverage-blind-spot) exposes a coverage gap in its selected examples. Its nineteen one-known targets have transformed shorter sides at least 25.86 pixels, while the actual 465 one-known source TRAIN fronts include ten with shorter sides at most 12 pixels, across nine photographs. None of those ten was model-forwarded; eight survive the already traced augmentation and two are dropped. This is post-outcome descriptive coverage, not a causal size experiment or a new trained result. A separately frozen thin-source comparison is needed before generalizing the screen's weak reassignment effect to the missed ten-pixel-high image-53 wedge. The R116 reference retains that wedge as existing R022, all 666 fronts and all original corner tokens.
 
 ## Historical R53 analysis

@@ -1,0 +1,197 @@
+{
+  "schema": "recording-lineage-audit-r117-v1",
+  "source_commit": "8c7f90e01bdc7ee757dc56f3a316b4e113f1ebda",
+  "scope": "Read-only inspection of the actual142 TRAIN plus20development identity inventories, relevant original/model/additional-image provenance, and all162 local original image headers. No complete upstream-history search or source-video reconstruction.",
+  "result": "No exact image-to-recording or capture-session mapping found in the inspected sources. Some cross-split recording overlap is separately confirmed by the user.",
+  "inventories": {
+    "original_manifest": {
+      "path": "data/manifest.json",
+      "sha256": "72ae8365d5abf0b45b75d400a2e6d22119c0e31b54ee33035feb8edc1f967926",
+      "record_count": 157,
+      "record_fields": [
+        "annotated",
+        "annotated_sha256",
+        "annotated_size",
+        "annotation_kind",
+        "id",
+        "image",
+        "image_sha256",
+        "instances",
+        "label",
+        "label_sha256",
+        "missing_endpoints",
+        "original_size",
+        "source_group",
+        "split",
+        "visible_endpoints"
+      ],
+      "source_bucket_counts": [
+        {
+          "bucket": "new",
+          "split": "train",
+          "images": 106
+        },
+        {
+          "bucket": "new",
+          "split": "val",
+          "images": 20
+        },
+        {
+          "bucket": "old",
+          "split": "train",
+          "images": 31
+        }
+      ]
+    },
+    "actual_r113_training_return": {
+      "path_in_return": "staging.json",
+      "sha256": "4d1fb4b206838047eb4d8e15a43676a1d8035d477d563140b928ba14770c438a",
+      "records_per_role": {
+        "candidate": 162,
+        "reference": 162
+      },
+      "record_fields": [
+        "id",
+        "image",
+        "image_sha256",
+        "image_source",
+        "label",
+        "label_sha256",
+        "label_source",
+        "source_kind",
+        "split"
+      ]
+    },
+    "r116_actual_train_inputs": {
+      "path_in_r116_evidence_capsule": "input-validation.json",
+      "sha256": "0fe133a8545feb22b5889aa8b4c898dfa632af9b75903e4b3f29f01ac288a1dc",
+      "record_count": 142,
+      "record_fields": [
+        "actual_image_source",
+        "actual_label_source",
+        "id",
+        "image",
+        "image_sha256",
+        "image_source",
+        "label",
+        "label_sha256",
+        "label_source",
+        "source_kind",
+        "source_known_counts",
+        "split"
+      ]
+    }
+  },
+  "image_header_inspection": {
+    "images": 162,
+    "encoded_files_hash_checked": 162,
+    "encoded_bytes": 141797205,
+    "exif_images": 0,
+    "metadata_signatures": [
+      {
+        "format": "JPEG",
+        "keys": [
+          "comment",
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ],
+        "count": 5
+      },
+      {
+        "format": "PNG",
+        "keys": [],
+        "count": 126
+      },
+      {
+        "format": "PNG",
+        "keys": [
+          "aspect"
+        ],
+        "count": 31
+      }
+    ],
+    "metadata_values": {
+      "aspect": [
+        "(1, 1)"
+      ],
+      "comment": [
+        "b'Lavc63.1.100\\x00'"
+      ],
+      "jfif": [
+        "258"
+      ],
+      "jfif_density": [
+        "(1, 1)"
+      ],
+      "jfif_unit": [
+        "0"
+      ],
+      "jfif_version": [
+        "(1, 2)"
+      ]
+    },
+    "limit": "Pillow-exposed header fields inspected; this is not a claim that a mapping cannot exist in external acquisition logs or the original videos."
+  },
+  "prior_exact_identity_audit": {
+    "path": "docs/thesis/evidence/report-r99/split-audit.json",
+    "sha256": "c0188fc42bcca77d38aa36615d9126c60770a04db8a9816a802c82cc8be44a60",
+    "recorded_cross_split_overlap": {
+      "id": [],
+      "image_sha256": [],
+      "decoded_rgb_sha256": []
+    },
+    "current_membership_and_encoded_image_hashes_equal_previous": true,
+    "fresh_decoded_rgb_recomputation": false,
+    "limit": "Exact-photo nonidentity and shared-recording origin are compatible; the former never proves session independence."
+  },
+  "initializer_history": {
+    "model_card_path": "metadata/model_card.json",
+    "model_card_sha256": "636f0952e9f36e7e26b091bd0ab9b857f841317673507611e998af1ada719566",
+    "training_config_path": "metadata/training_config.json",
+    "training_config_sha256": "b1b037038d2c21690b777406d37c6a4c089eea3ccd8b8f489a6e1420018ffb4b",
+    "cassette_epoch173_checkpoint_sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e",
+    "original_initializer_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "documented_original_initializer": "Official COCO YOLO26s-Pose; independent fresh training, not initialized from the previous cassette epoch127 model.",
+    "original_train_images": 137,
+    "original_development_images": 20,
+    "checkpoint_selection": "Minimum sum of val/*_loss over epochs 1..300; first epoch wins ties.",
+    "r113_pair_initializers": {
+      "candidate": {
+        "file": "cassette_lower_epoch173.pt",
+        "sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e"
+      },
+      "reference": {
+        "file": "cassette_lower_epoch173.pt",
+        "sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e"
+      }
+    },
+    "implication": "Reusing cassette epoch173 retains its original137 training exposure and20-development checkpoint selection. A later group-held-out fine-tune cannot erase that history. A genuinely recording-disjoint trained evaluation must audit the complete initialization chain and start before any cassette exposure to its held-out groups.",
+    "limit": "Original COCO initialization is documented by source metadata and hash here; its training data are not newly audited or downloaded."
+  },
+  "historical_provenance": {
+    "r43_path": "data/reviews/additional-fronts-2026-11-26-r43/provenance.json",
+    "r43_sha256": "952d9b59ef3118e0b74b1225e6ec97b384f0c37125ae65771a67bc7c90082165",
+    "r44_path": "data/reviews/additional-fronts-2026-11-26-r44/provenance.json",
+    "r44_sha256": "686202c14c56adaabeeea2823ec29423895852fb30d5f5da8b801d09beec81a0",
+    "extra_pool_session_limit": "Capture/session grouping is not available. Exact file/RGB nonidentity from157 does not establish independent scenes. The mined selection is development material.",
+    "extra_namespace_note": "No one-to-one new_/old_ to frame_* rename relationship is established. Namespaces and exact file/pixel identities differ; scene independence is a separate unproven claim.",
+    "extra_export_time_note": "320 existing JPEG originals, each1280x720;320 labels. Package export timestamp2026-10-28T14:50:12+08:00 is not capture time.",
+    "video_origin_note": "data/candidates/video-continuity-proposal-2026-11-14/README.md records earlier user identification of new_ images as video frames and explicitly says filename proximity does not prove sampling timestamps."
+  },
+  "missing_information": [
+    "Exact image-to-recording mapping for162images.",
+    "Session relationships between recordings.",
+    "Original frame indices/times and extraction identity evidence, if available."
+  ],
+  "not_inferred": [
+    "Number of independent recordings or sessions.",
+    "Overlap proportion.",
+    "Any individual same-recording pair.",
+    "Near-duplicate status.",
+    "Magnitude of optimistic generalization bias."
+  ],
+  "repository_mutations": 0,
+  "model_forwards": 0
+}

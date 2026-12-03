@@ -2,7 +2,13 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current work: marked boxes and an actual-TRAIN assignment check
+## Current work: recording provenance and a focused next comparison
+
+The [R117 note](research-recording-validation-r117.md) records the user's confirmation that some source video recordings are shared between the 142 TRAIN and 20 development photographs. Keep the current **10/0/15** result as a development measurement under recording overlap. Distinct file identities do not make the split recording-disjoint, and the shared-recording proportion is unknown. The supplied epoch-173 initializer was also selected using the same development photographs.
+
+The [evidence package](evidence/recording-validation-r117/README.md) inventories the missing recording membership and prepares a thin-front TRAIN assignment comparison. These are provenance and protocol updates, with no new model run or claimed gain. Recover the original recording groups before designing a fresh grouped comparison, and keep the repeatedly inspected photographs classified as development material. The source-bound R100 Word edition remains separate.
+
+## R116: marked boxes and an actual-TRAIN assignment check
 
 Start with the [R116 synthesis](research-annotation-assignment-r116.md) and [two-page review](evidence/annotation-assignment-r116/marked-review/marked-front-amendments-r116.pdf). Three existing boxes are amended; the small marked regions already have identities R022 and R051. Every corner token and all 666 instances remain fixed. The unchanged-output replay and eight one-edge sensitivity variants preserve all matching, extra-category and corner outcomes. Candidate counts remain **10/0/15**.
 

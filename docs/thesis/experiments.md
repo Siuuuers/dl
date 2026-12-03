@@ -2,6 +2,12 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R117 preparation: recording membership and thin TRAIN fronts
+
+**Prepared, not executed.** The [R117 note](research-recording-validation-r117.md) records confirmed source-recording overlap between TRAIN and development. Existing paired counts remain descriptive development results. A future recording-held-out comparison needs an explicit group map and initialization excluded from those groups at the relevant fitting and selection stages. The inspected collection is not converted into an untouched test by a new folder split. The [membership inventory and protocol](evidence/recording-validation-r117/README.md) keep unresolved groups explicit.
+
+The next bounded assignment comparison can still use the ten thin one-known TRAIN source fronts identified in R116. Preserve both dropped cases in the accounting and use the complete recorded native batches of the eight survivors. Freeze the cohort, baseline and CIoU-only contrast before new predictions. This remains a TRAIN mechanism study, not a recognition evaluation or evidence of unseen-recording generalization. No new GPU notebook, detector forward or optimizer update has been executed in R117.
+
 ## Completed R116 reference replay and actual-TRAIN assignment screen
 
 **Completed locally; no GPU notebook is required.** The [R116 synthesis](research-annotation-assignment-r116.md) separates three development box amendments from an actual-TRAIN assignment experiment. [Reference replay](evidence/annotation-assignment-r116/reference/replay/README.md) preserves every prediction and checks all four sets against the new 666-front reference. Nominal and eight fixed edge-perturbation results retain all detection and corner outcomes, including candidate **10/0/15**. No TRAIN label changes follow from those development-only edits.
