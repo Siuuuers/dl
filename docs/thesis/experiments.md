@@ -2,7 +2,19 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## Completed R114 review of the R113 training return
+
+**Completed. No new GPU notebook is required for this analysis.** [PR191](https://github.com/Siuuuers/dl/pull/191) returns both full 200-epoch arms. The [R114 study](research-training-label-return-r114.md) confirms exact image pairing, treatment-only label differences, 463 optimizer updates per arm, final model identity and all four returned measurements. Actual L4 full-training time was 109.37 and 109.55 minutes, approximately 3 hours 38 minutes 55 seconds together. This includes trainer setup and native finalization, and excludes notebook installation, staging, final offline evaluation and packaging.
+
+Primary misses/duplicates/other extras improve from **11/3/18 to 10/0/15**. Complete-pair success improves from 567/583 to 570/583 within 5 pixels, but endpoint median error increases, including on the same 1211 available reference slots. Preserve both detection gains, the new loss and all adverse corner transitions.
+
+The [frozen saved-output diagnostic](evidence/training-label-return-r114/protocol.json) performs exactly two score/geometry swaps with zero model loads, forwards or optimizer updates. Candidate geometry with control scores gives 11/0/17. Control geometry with candidate scores gives 10/4/17. Both hybrids have worse 5-pixel pair success than the real candidate. Current misses are eight score-gated, one suppressed and one without eligible dense geometry. The [evidence index](evidence/training-label-return-r114/README.md) gives reproduction and independent review.
+
+A second paired seed with unchanged labels and recipe would test seed sensitivity. It is a proposed confirmation, not a ready or executed notebook. Do not combine it with a loss, augmentation or threshold treatment. The two label corrections remain one intervention, and the twenty reused photographs remain development data.
+
 ## Current training experiment: two reviewed label files
+
+This is the preserved R113 launch protocol. Its completed return is reviewed above.
 
 The [R113 ownership review](research-training-labels-r113.md) supplies an actual TRAIN treatment, resolving the earlier two open questions. The [new notebook](../../notebooks/baomai_training_labels_r113.ipynb) compares the exact R104 labels with the [two-file overlay](../../data/reviews/training-fronts-2026-12-03-r113/manifest.json). Control and candidate contain 3999 and 3998 fronts respectively, on the same 142 images, with the same 7259 known corners. The corrected separate front remains included and the redundant cap instance is represented within its existing owner.
 

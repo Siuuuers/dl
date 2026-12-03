@@ -1,0 +1,94 @@
+{
+  "adjacent_score_ties_in_donor_pools": 0,
+  "all_reference_stage_rows_verified": 1332,
+  "analysis_script_sha256": "047c552ca402001defaaaa62ff9ba1f4251bb6b4f1cebe6e618d730900cda94a",
+  "common_endpoint_comparison_independently_verified": true,
+  "decoded_arrays_sha_verified": 80,
+  "donor_pools_monotonically_sorted_and_top300": true,
+  "exact_non_numeric_values_compared": 22354,
+  "exact_primary_stage_and_mapping_diagonals": 40,
+  "existing_conditions_reviewed": {
+    "candidate_geometry_reference_scores": {
+      "all_detected_reference_ids_equal_score_donor": true,
+      "exact_native_donor_record_reconstruction": true,
+      "full_independent_measurement_and_details_check": true,
+      "missed_duplicates_other": [
+        11,
+        0,
+        17
+      ]
+    },
+    "reference_geometry_candidate_scores": {
+      "all_detected_reference_ids_equal_score_donor": true,
+      "exact_native_donor_record_reconstruction": true,
+      "full_independent_measurement_and_details_check": true,
+      "missed_duplicates_other": [
+        10,
+        4,
+        17
+      ]
+    }
+  },
+  "failure_counts": {
+    "candidate": {
+      "matched": 656,
+      "no_eligible_geometry": 1,
+      "postclip_suppression": 1,
+      "score": 8
+    },
+    "reference": {
+      "matched": 655,
+      "no_eligible_geometry": 1,
+      "postclip_suppression": 1,
+      "score": 9
+    }
+  },
+  "hybrid_native_records_verified_against_declared_donors": 1547,
+  "limitations": [
+    "The score donor changes the entire score vector, strict-gate selection and top300 pool, and downstream ordering; it is not an isolated score-calibration test.",
+    "Geometry donor includes all box coordinates, both keypoint coordinates and both keypoint confidence channels.",
+    "Shared dense anchors establish spatial indexing only; they do not establish shared physical-object ownership.",
+    "Earliest-failure categories describe the fixed saved outputs, not the training cause; a box crossing IoU 0.5 would change its category.",
+    "No eligible box above score was lost to top300 in either actual arm; raising top300 has no observed recall benefit here.",
+    "Zero formal duplicates does not prove all physical duplicate predictions are gone: matching uses annotated ownership and IoU at least 0.5.",
+    "The two hybrids are synthetic interventions on one development run; their results are nonadditive and are not deployable detector results."
+  ],
+  "maximum_absolute_numeric_difference": 5.551115123125783e-16,
+  "maximum_difference_path": "dense-stage-audit/candidate/349/highest_iou",
+  "minimum_dense_iou_distance_to_match_cutoff": 2.6458490728353823e-06,
+  "minimum_dense_score_distance_to_cutoff": 0.00020040571689605713,
+  "model_forwards": 0,
+  "model_imports": 0,
+  "model_loads": 0,
+  "new_conditions": 0,
+  "numeric_values_compared": 64999,
+  "optimizer_updates": 0,
+  "output_hashes": {
+    "actual-extras.json": "293139edd74d56ead2f1b46f7ea84829e95fe898f6d2b66dee02bf6a3a69bf1b",
+    "all-reference-stages.json.gz": "8a48f7b77825dede9a755ef21228739328ba7f95f8c24107674e0ef6381aa4d4",
+    "common-endpoint-errors.json.gz": "7785c971fc280718ce8c392057dd63f40d6a532294613d6a98553d32c36d42cc",
+    "counterfactual-details.json.gz": "726a983735e35c8f61a4f329970d1074f383c5ef06c8ac6803ce98bffc2380c0",
+    "summary.json": "4b4284c64a622701d8c92baed562baf60d9736c920a64f7839df2704f9ea3a78"
+  },
+  "passed": true,
+  "protocol_sha256": "57024f898a46ddc8bbe98996771f0087904fb1e622fcb0ceae235ab5d5e14073",
+  "review_script_sha256": "12fb581a6eb9dc4853113efcd7fa7deb9b811915a88bcec38abb80584e63a203",
+  "same_anchor_duplicate_fates_verified": [
+    {
+      "anchor": 17008,
+      "image": "new_000086",
+      "suppressed": true
+    },
+    {
+      "anchor": 9195,
+      "image": "new_000089",
+      "suppressed": true
+    },
+    {
+      "anchor": 9861,
+      "image": "new_000089",
+      "suppressed": true
+    }
+  ],
+  "schema": "r114-independent-root-diagnostics-review-v1"
+}

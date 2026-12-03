@@ -1,0 +1,65 @@
+{
+  "schema": "training-label-return-r114-v1",
+  "status": "frozen_before_counterfactual_execution",
+  "date": "2026-12-03",
+  "return_pr": 191,
+  "return_commit": "b8afadf45667d936866471ad812a8bdc502f7b69",
+  "execution_source_commit": "c9390e0f4f03ec1fce69006091f5bdade5ac085f",
+  "review_checkout_commit": "a15ddaf8b2f40b4d98cd358b0d15520f96d80a68",
+  "inputs": {
+    "evaluation/summary.json": "e3934b7f7e6481d4222032754fa1b49ffcf1c6b29ca88ce5f58e0c5508743476",
+    "evaluation/details.json.gz": "98534eff3b5939019ac4731b045321ea68f8b4eae4f9bfff650076917ac84f0a",
+    "evaluation/native-predictions.json.gz": "0dac4f48d03801f655b09306d8d13f61f68d54ac53e7e3182ca126ded7c6457f",
+    "evaluation/native-stage-arrays.npz": "4a29fb16fabdf33aac58dcd81368863da7055b6f42a81158407fed5b7517daeb",
+    "evaluation/traces.json": "29dd0804379e4a970ff9114184e26151e363cfcfc2aef92f6dd5f678ddee8d5f"
+  },
+  "primary_head": "one2one",
+  "reference": "unchanged R111, all 20 development photographs, 666 fronts, 1226 known corner slots, 583 complete pairs",
+  "output_rules": {
+    "score": "strictly greater than 0.25",
+    "native_pool": "stored score-donor top300 dense anchor indices and order",
+    "inverse_letterbox": "unchanged FP32, subtract 8 from y, clip to 1280 by 720",
+    "postclip_suppression": "unchanged score-descending, strict mutual IoU greater than 0.50",
+    "matching": "unchanged frozen project matcher at box IoU at least 0.50",
+    "corner_acceptance": "unchanged project rules and 5/10 pixel thresholds"
+  },
+  "baseline_gates": [
+    "Verify all five input hashes and all trace decoded-array hashes.",
+    "Replay all four returned output sets and require exact measurement and details equality.",
+    "For both primary arms and all 20 images, reconstruct native stage rows from decoded arrays and the stored pool. Require exact FP32 rows, selected anchor indices and mapped records equality.",
+    "Verify common image/input hashes and the same 19320-anchor topology, with valid one-class top300 score ordering. Preserve native tied-score order through the stored donor pool."
+  ],
+  "descriptive_analyses": [
+    "For all 666 references in each primary arm, record eligible dense geometry, scores, top300 membership, postclip survival and final matching. Retain no-geometry cases and every remaining miss, detection gain and loss.",
+    "Retain every unmatched output, formal duplicate owner and available suppression link. Do not infer physical ownership from matching categories.",
+    "Compare endpoint errors on the exact common-available reference/slot set, and retain availability gains/losses."
+  ],
+  "counterfactuals": [
+    {
+      "name": "candidate_geometry_reference_scores",
+      "geometry_and_keypoints": "candidate",
+      "scores_and_native_pool": "reference"
+    },
+    {
+      "name": "reference_geometry_candidate_scores",
+      "geometry_and_keypoints": "reference",
+      "scores_and_native_pool": "candidate"
+    }
+  ],
+  "hypothesis": "At identical dense-anchor locations, changes in score selection and changes in predicted geometry/keypoints can have different output-level effects on the two detection gains, one new loss and residual extras. The two swaps test their compatibility and retain all adverse outcomes.",
+  "interpretation_limits": [
+    "A hybrid is a synthetic output intervention, not a trained or deployable model.",
+    "Same dense-anchor identity does not establish the same physical object identity across models.",
+    "Score/geometry effects may interact and are not an additive attribution of training causality.",
+    "The two-file training treatment does not isolate either label correction.",
+    "The reused development cohort and one training seed do not establish scene or seed generalization.",
+    "No score or overlap threshold sweep, new loss, architecture change or automatic promotion follows."
+  ],
+  "budgets": {
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "new_optimizer_updates": 0,
+    "counterfactual_conditions": 2,
+    "counterfactual_image_evaluations": 40
+  }
+}
