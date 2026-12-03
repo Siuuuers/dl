@@ -1,5 +1,9 @@
 # R53: is target size enough to explain the misses?
 
+**R116 update, 3 December 2026:** the [actual-TRAIN assignment screen](thesis/research-annotation-assignment-r116.md#5-the-consequential-coverage-blind-spot) exposes a coverage gap in its selected examples. Its nineteen one-known targets have transformed shorter sides at least 25.86 pixels, while the actual 465 one-known source TRAIN fronts include ten with shorter sides at most 12 pixels, across nine photographs. None of those ten was model-forwarded; eight survive the already traced augmentation and two are dropped. This is post-outcome descriptive coverage, not a causal size experiment or a new trained result. A separately frozen thin-source comparison is needed before generalizing the screen's weak reassignment effect to the missed ten-pixel-high image-53 wedge. The R116 reference retains that wedge as existing R022, all 666 fronts and all original corner tokens.
+
+## Historical R53 analysis
+
 27 November 2026. Descriptive CPU analysis of verified PR146 saved predictions; no new model run.
 
 The R50 reference contains 654 fronts on the same 20 development photographs. The two arms have 15 and 11 misses after the existing postclip step. Every per-image assignment and aggregate score was recomputed and checked against the return.

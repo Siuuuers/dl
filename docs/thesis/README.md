@@ -2,7 +2,13 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current work: completed suppression and assignment diagnostics
+## Current work: marked boxes and an actual-TRAIN assignment check
+
+Start with the [R116 synthesis](research-annotation-assignment-r116.md) and [two-page review](evidence/annotation-assignment-r116/marked-review/marked-front-amendments-r116.pdf). Three existing boxes are amended; the small marked regions already have identities R022 and R051. Every corner token and all 666 instances remain fixed. The unchanged-output replay and eight one-edge sensitivity variants preserve all matching, extra-category and corner outcomes. Candidate counts remain **10/0/15**.
+
+The [actual-TRAIN experiment](evidence/training-assignment-r116/README.md) uses four CPU forwards and no training updates. Only one of nineteen one-known positives changes per checkpoint; all nineteen already meet IoU 0.50, while average quality targets fall. None of those nineteen covers the thin-front regime of the missed image-53 wedge. Ten source TRAIN one-known fronts have shorter sides at most 12 pixels, across nine photographs. A separately frozen comparison on that cohort is the next useful diagnostic. It is prospective, not a completed training improvement or ready GPU notebook. Keep current architecture, QFL, inference settings and the separately validated R100 Word edition.
+
+## R115: completed suppression and assignment diagnostics
 
 Start with the [R115 synthesis](research-model-diagnostics-r115.md), [evidence index](evidence/model-diagnostics-r115/README.md) and [brief cropped PDF](evidence/model-diagnostics-r115/cropped-review/missed-extras-cropped-review-r115.pdf). The five-page PDF includes all ten current candidate misses and fifteen other extras. Original pixels, reference labels, returned predictions and non-returned diagnostic proposals remain distinct.
 

@@ -2,6 +2,12 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R116 marked-reference corrections and actual-TRAIN assignment test
+
+The [R116 study](thesis/research-annotation-assignment-r116.md) corrects three existing boxes across images 53 and 88. The green image-53 wedge is already R022, and the purple image-88 lower front is already R051; neither requires a new instance. The [two-page review](thesis/evidence/annotation-assignment-r116/marked-review/marked-front-amendments-r116.pdf) shows all neighboring reference IDs and unchanged predictions. The new reference retains **666 fronts and every corner token**. All four saved-output measurements and all eight fixed one-edge sensitivity variants retain their complete detection and corner outcomes. Candidate recognition remains **10 misses / 0 duplicate extras / 15 other extras**.
+
+The actual corrected-TRAIN diagnostic executes four CPU forwards on eight images and 201 augmented targets, with no weight updates. CIoU-only assignment for one-known-corner targets changes only **1/19 positives per checkpoint**, with no new IoU-eligible positive; candidate mean q falls **0.931931 to 0.869974**. A coverage check finds that none of the nineteen selected targets is thin, while the source TRAIN set contains ten one-known fronts with shorter side at most 12 pixels. The next useful comparison should cover those cases before choosing a training treatment. Keep current architecture, QFL and inference settings. No GPU notebook is needed for this completed work; the R100 Word edition remains source-bound. See the [reference evidence](thesis/evidence/annotation-assignment-r116/README.md) and [TRAIN evidence](thesis/evidence/training-assignment-r116/README.md).
+
 ## R115 completed model diagnostics and brief cropped review
 
 The [R115 study](thesis/research-model-diagnostics-r115.md) completes two fixed suppression tests and a native assignment comparison without new detector forwards or training. Candidate Gaussian Soft-NMS changes **10 misses / 0 duplicates / 15 other extras** to **12/0/10**, while DIoU-NMS gives **10/2/16**. Neither recovers a front. Keep the existing suppression rule. The [five-page PDF](thesis/evidence/model-diagnostics-r115/cropped-review/missed-extras-cropped-review-r115.pdf) shows all ten current misses and fifteen extras with matched original-image reference/prediction crops. All five pages were rendered and inspected.
