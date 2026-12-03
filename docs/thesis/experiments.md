@@ -2,6 +2,14 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## Completed R116 reference replay and actual-TRAIN assignment screen
+
+**Completed locally; no GPU notebook is required.** The [R116 synthesis](research-annotation-assignment-r116.md) separates three development box amendments from an actual-TRAIN assignment experiment. [Reference replay](evidence/annotation-assignment-r116/reference/replay/README.md) preserves every prediction and checks all four sets against the new 666-front reference. Nominal and eight fixed edge-perturbation results retain all detection and corner outcomes, including candidate **10/0/15**. No TRAIN label changes follow from those development-only edits.
+
+The [TRAIN diagnostic](evidence/training-assignment-r116/README.md) uses two prediction-independent native augmentation batches and both final R113 checkpoints. Exactly four forwards, eight E2ELoss calls and sixteen native branch/assignment calls compare native quality with CIoU-only one2one quality for one-known targets. All 201 targets per role retain a positive. Only one of nineteen one-known assignments changes per role; none gains IoU eligibility. Lower quality targets and changed normalized loss components remain explicit. Parameters and all temporary state are restored; no optimizer or new recognition result is involved.
+
+The sampled one-known fronts have transformed minimum sides at least 25.86 pixels. A post-outcome coverage inventory finds ten source one-known TRAIN fronts with shorter sides at most 12 pixels across nine images, absent from the forwarded batches; eight survive the traced augmentation and two are dropped. The next diagnostic should freeze this thin-source cohort and appropriate controls before predictions. That prospective comparison, a subsequent update/learning test and a second paired label seed are distinct questions. No new long run or model promotion is selected here.
+
 ## Completed R115 suppression and native assignment comparisons
 
 **Completed with saved predictions and CPU arithmetic. No GPU notebook is required for this study.** The [R115 synthesis](research-model-diagnostics-r115.md) and [evidence index](evidence/model-diagnostics-r115/README.md) contain two separately frozen experiments and the requested five-page cropped-error review.
