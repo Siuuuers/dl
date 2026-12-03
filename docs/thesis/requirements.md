@@ -2,6 +2,18 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R114 completed training-return addendum, 3 December 2026
+
+The returned [R113 paired training experiment](research-training-label-return-r114.md) is complete and independently verified. Use its fresh control, **11 misses / 3 duplicates / 18 other extras**, against the candidate **10/0/15** on the fixed R111 666-front reference. The older 11/1/22 result is historical context. Preserve the two zero-known-corner detection gains, one one-known-corner loss and unchanged detection of all 583 complete fronts. This supports a measured detection improvement for the bundled annotation treatment under one seed and the reused development cohort. It does not isolate either correction or establish new-scene reliability.
+
+Retain the corner tradeoff: complete-pair success within 5 pixels rises from 567 to 570, comprising eight gains and five losses, while common-endpoint median error rises from 1.596637 to 1.805324 pixels. The 1211 common endpoints have 503 lower and 708 higher errors. Availability changes remain separately reported. Do not describe localization as uniformly improved or turn correlated endpoints into independent statistical trials.
+
+The full traces prove all 200 exposures of each edited image. Image 114 has 122 presentations with one fewer candidate row, 67 equal-row-count box-only differences and 11 identical transformed supervision descriptions. Do not equate 189 differences with 189 deletions or say the remaining eleven were skipped. Exact per-row augmentation causes are not recoverable from hashes and shapes alone. The actual GPU is L4, with approximately 3 hours 38 minutes 55 seconds for the measured full pair. Native664 training monitoring and offline666 scoring use the same development photographs and remain distinct references.
+
+The separately frozen saved-output experiment permits exactly two score/geometry swaps, retaining every result and requiring native-stage baseline equality first. Report that these synthetic hybrids follow their score donors' detection sets, while both are worse than the actual candidate on the 5-pixel pair count. Geometry includes keypoint confidence, and scores determine the native pool, threshold gate and ordering. Do not infer training causality, physical object correspondence from anchor identity, or a deployable hybrid.
+
+Keep all ten remaining candidate misses, all fifteen other extras and the three same-anchor duplicate fates. Current failure stages are eight score cutoffs, one postclip suppression and one lack of eligible geometry, with no observed top300 or matching-competition misses. Zero formal duplicates is not proof of complete physical deduplication. Keep the corrected TRAIN release and current architecture/loss/inference for further comparison. No new GPU notebook or model promotion is required by this analysis. Preserve the source-bound R100 manuscript until a separately reviewed coherent edition is prepared.
+
 ## R113 actual-TRAIN ownership addendum, 3 December 2026
 
 The user resolves the two preceding actual-TRAIN ownership questions. Retain image 41 R009 as a separate front and tighten its right visible extent. Image 114's old R007 is the retained R008 cassette's cap. The [R113 export](../../data/reviews/training-fronts-2026-12-03-r113/manifest.json) sets nominal xmax 720 for the former and xmin 595 for the latter while removing the redundant cap-as-instance row. Preserve the other bounds, all retained corner tokens, all unamended row bytes and the explicit original-identity to new-row mapping. The blurred transition ranges are descriptive and are not statistical confidence intervals. Do not take the old cap rectangle's numerical union into the rack or infer hidden corners.

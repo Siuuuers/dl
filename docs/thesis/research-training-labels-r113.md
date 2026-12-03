@@ -2,6 +2,8 @@
 
 3 December 2026, Asia/Hong_Kong.
 
+**Completed follow-up:** the [R114 return analysis](research-training-label-return-r114.md) verifies both full trained arms from PR191. The fresh-control error vector 11/3/18 becomes candidate 10/0/15, with two gains, one loss and a corner-distance tradeoff. The preparation and hypotheses below retain their original pre-return scope. See the new analysis for current measured outcomes and remaining errors.
+
 ## Decision
 
 Apply the two user-resolved training-ownership corrections in a separately versioned release, then compare the original and amended TRAIN labels under the established training recipe. Keep the architecture, loss formula, ordinary normalization, sampling and output rules fixed. The [annotation manifest](../../data/reviews/training-fronts-2026-12-03-r113/manifest.json) and [evidence index](evidence/training-labels-r113/README.md) distinguish the completed label review from the proposed trained comparison.

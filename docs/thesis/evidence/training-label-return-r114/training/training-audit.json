@@ -1,0 +1,369 @@
+{
+  "audit_counters": {
+    "model_backwards": 0,
+    "model_constructions": 0,
+    "model_forwards": 0,
+    "native_loader_or_augmentation_calls": 0,
+    "optimizer_updates": 0,
+    "torch_imports": 0
+  },
+  "audit_script_sha256": "37c2b969380d36213ab6ae6f82274090a32b838575d4786f6fb843a60804a620",
+  "changed_training_label_files": [
+    "new_000041",
+    "new_000114"
+  ],
+  "checked_source_snapshot_files": 111,
+  "checkpoint_inspection": {
+    "candidate": {
+      "all_floating_tensors_finite": true,
+      "batchnorm_modules": 126,
+      "bytes": 21740718,
+      "head_class": "ultralytics.nn.modules.head.Pose26",
+      "inspection_imported_torch": false,
+      "inspection_model_constructions": 0,
+      "inspection_model_forwards": 0,
+      "metadata_date": "2026-12-03T01:34:34.234416+00:00",
+      "model_class": "ultralytics.nn.tasks.PoseModel",
+      "num_batches_tracked_distribution": {
+        "0": 126
+      },
+      "serialized_epoch": -1,
+      "sha256": "8f80e4ed6746f1dd2e7d23b524954f04c548c98cd8a999e6015861ab3b23222f",
+      "state_sha256_after_fp32_conversion": "cda3e0a0175e6488e84fd7aa6e142845deae21d59c841c9b07eddac4e6735d22",
+      "storage_dtype_counts": {
+        "torch.HalfStorage": 753,
+        "torch.LongStorage": 126
+      },
+      "stripped_fields_none": {
+        "best_fitness": true,
+        "ema": true,
+        "optimizer": true,
+        "scaler": true,
+        "stopper": true,
+        "updates": true
+      },
+      "tensor_counts": {
+        "buffer": 381,
+        "parameter": 498
+      },
+      "ultralytics_version": "8.4.182"
+    },
+    "reference": {
+      "all_floating_tensors_finite": true,
+      "batchnorm_modules": 126,
+      "bytes": 21740718,
+      "head_class": "ultralytics.nn.modules.head.Pose26",
+      "inspection_imported_torch": false,
+      "inspection_model_constructions": 0,
+      "inspection_model_forwards": 0,
+      "metadata_date": "2026-12-02T23:44:39.678427+00:00",
+      "model_class": "ultralytics.nn.tasks.PoseModel",
+      "num_batches_tracked_distribution": {
+        "0": 126
+      },
+      "serialized_epoch": -1,
+      "sha256": "43bbe3e276a91aa55e0ad7ceb88b268df324fa05971e605006b3519c5a77d8ff",
+      "state_sha256_after_fp32_conversion": "f85db59acd95e6a012487b911f7d3afe2f1d33e7eb18d2e1bf327d0a4a1178e3",
+      "storage_dtype_counts": {
+        "torch.HalfStorage": 753,
+        "torch.LongStorage": 126
+      },
+      "stripped_fields_none": {
+        "best_fitness": true,
+        "ema": true,
+        "optimizer": true,
+        "scaler": true,
+        "stopper": true,
+        "updates": true
+      },
+      "tensor_counts": {
+        "buffer": 381,
+        "parameter": 498
+      },
+      "ultralytics_version": "8.4.182"
+    }
+  },
+  "checkpoint_inspector_sha256": "18760f2a3bdc5e7717489ba8a57a55d487df9a850e3f999f5dde4e10f5e2653c",
+  "discarded_prefix_elapsed_seconds_pair": 55.261450362000005,
+  "discarded_prefix_image_presentations_pair": 40,
+  "discarded_prefix_optimizer_updates_pair": 12,
+  "discarded_prefix_training_batches_pair": 12,
+  "driver_sha256": "c1f48363cd61258f4cdd616a29b2a9f17ce627522ddeff2fa6aab2fb1bd24402",
+  "gates_and_saved_receipt_hashes_verified": {
+    "cpu-prefix": {
+      "candidate": "1797b891c01dbae0b80b97b83cf2a4c311ee663301921330347866cb6e659355",
+      "reference": "4c96570d04c1b5494371e2abd8b7955e0efe16da333d3c5f5644a4f34cd75470"
+    },
+    "train": {
+      "candidate": "fc596411747ab1ed9c78e1e4c4b8f8e7f5ad2f86367a7e730c55728a133153ec",
+      "reference": "0be9513f09081619f5eaf12f8a3c635f4b8734c993a4235f177afa78afa187ed"
+    },
+    "trial": {
+      "candidate": "6d10df50a859bcf0448d651fbb5fdcbcec063fd67981062e98134c519d6c5002",
+      "reference": "f539fc8c56a740f5785d14ed94962237396ed8a67e0fa6944ee3ed84a2803366"
+    }
+  },
+  "image114_equal_supervision_epochs": [
+    1,
+    17,
+    24,
+    26,
+    29,
+    48,
+    56,
+    124,
+    153,
+    164,
+    196
+  ],
+  "image114_equal_supervision_row_counts": {
+    "20": 3,
+    "21": 6,
+    "22": 2
+  },
+  "initialization_tensor_inventory_entries": 879,
+  "limitations": [
+    "Consumed tensor bytes are represented by cryptographic hashes, shapes and dtypes; actual training pixel tensors are not in the return.",
+    "Model files are native EMA-derived final last.pt files. Native finalization resets serialized epoch to -1 and clears EMA/update/optimizer keys; epoch-200 provenance is supplied by the complete matching embedded CSV, run receipts and pinned native save/finalization source.",
+    "The 126 EMA integer num_batches_tracked buffers stay at zero; native EMA updates floating state only. These counters cannot measure training exposure.",
+    "The image114 trace does not retain per-object transformed coordinates, affine parameters or source-row identities. The exact clipping/filtering mechanism for 11 equal-label presentations is not proven.",
+    "This audit checks the completed paired run and does not turn a single-seed, repeatedly inspected development comparison into an independent generalization test."
+  ],
+  "native_training_source_hashes": {
+    "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+    "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+    "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+    "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+  },
+  "native_validation_reference": {
+    "counts": [
+      20,
+      664,
+      1227,
+      101,
+      3
+    ],
+    "unchanged_between_arms": true
+  },
+  "offline_reference": {
+    "complete_pairs": 583,
+    "counts": [
+      20,
+      666,
+      1226,
+      106,
+      3
+    ],
+    "r111_manifest_sha256": "1a1d4860d74a32317a5ad0dc3c849ea3a0bacac807059cd3640ce49960a236c9"
+  },
+  "paired_training_trace": {
+    "amended_fields_different_presentations": {
+      "new_000041": {
+        "bboxes": 200
+      },
+      "new_000114": {
+        "bboxes": 189,
+        "cls": 122,
+        "keypoints": 122
+      }
+    },
+    "amended_image_different_presentations": {
+      "new_000041": 200,
+      "new_000114": 189
+    },
+    "amended_image_exposures": {
+      "new_000041": 200,
+      "new_000114": 200
+    },
+    "batches": 7200,
+    "exposures_per_image_distribution": {
+      "200": 142
+    },
+    "image_presentations_per_arm": 28400,
+    "image_tensor_shape_distribution": {
+      "[2, 3, 736, 1280]": 200,
+      "[4, 3, 736, 1280]": 7000
+    },
+    "same_image_order_and_augmented_pixels": true,
+    "unchanged_image_label_presentations_equal": 28000,
+    "unique_images": 142
+  },
+  "protocol_sha256": "f9ce84092e6bc07d88ee72a9cad21c9fbde84f742a8db7665f6724a02fd465a3",
+  "recipe": {
+    "amp": false,
+    "batch": 4,
+    "box": 7.5,
+    "cache": false,
+    "close_mosaic": 0,
+    "cls": 0.5,
+    "compile": false,
+    "copy_paste": 0.0,
+    "cos_lr": false,
+    "cutmix": 0.0,
+    "degrees": 5.0,
+    "deterministic": true,
+    "dfl": 1.5,
+    "epochs": 200,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "fraction": 1.0,
+    "freeze": 0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.2,
+    "hsv_v": 0.2,
+    "imgsz": 1280,
+    "kobj": 1.0,
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "mixup": 0.0,
+    "momentum": 0.937,
+    "mosaic": 0.0,
+    "multi_scale": 0.0,
+    "nbs": 64,
+    "optimizer": "AdamW",
+    "patience": 0,
+    "perspective": 0.0,
+    "pose": 12.0,
+    "pretrained": true,
+    "rect": true,
+    "resume": false,
+    "save": true,
+    "save_period": -1,
+    "scale": 0.15,
+    "seed": 46,
+    "shear": 0.0,
+    "single_cls": false,
+    "split": "val",
+    "translate": 0.05,
+    "val": true,
+    "warmup_bias_lr": 0.001,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "weight_decay": 0.0005
+  },
+  "returned_offline_evaluation_image_forwards": 40,
+  "runs": {
+    "cpu-prefix": {
+      "candidate": {
+        "batches": 2,
+        "consumed_batches_sha256": "4812b237fe07496a815fcf24b5cf279ad1c02a6b14ced2ee4dece1cbacf50a00",
+        "elapsed_seconds": 10.926561966000122,
+        "images": 4,
+        "peak_cuda_memory_allocated_bytes": null,
+        "steps": 2
+      },
+      "reference": {
+        "batches": 2,
+        "consumed_batches_sha256": "4812b237fe07496a815fcf24b5cf279ad1c02a6b14ced2ee4dece1cbacf50a00",
+        "elapsed_seconds": 13.56204207999997,
+        "images": 4,
+        "peak_cuda_memory_allocated_bytes": null,
+        "steps": 2
+      }
+    },
+    "train": {
+      "candidate": {
+        "batches": 7200,
+        "consumed_batches_sha256": "847e78322d2d8e9e4f902333840e6ce740585f2fe6021e444240f1d012d8c399",
+        "elapsed_seconds": 6572.771011683,
+        "images": 28400,
+        "peak_cuda_memory_allocated_bytes": 7354432512,
+        "steps": 463
+      },
+      "reference": {
+        "batches": 7200,
+        "consumed_batches_sha256": "1b6ae8b5b430d2aa39289a4017846cde59800b5ba5f907aed2480638149739aa",
+        "elapsed_seconds": 6561.952645793,
+        "images": 28400,
+        "peak_cuda_memory_allocated_bytes": 7354432512,
+        "steps": 463
+      }
+    },
+    "trial": {
+      "candidate": {
+        "batches": 4,
+        "consumed_batches_sha256": "75ca102c62746fd0d7d61fdfa3b0f84f89b66f5ca2143430592551ff89525b28",
+        "elapsed_seconds": 14.237896546000002,
+        "images": 16,
+        "peak_cuda_memory_allocated_bytes": 7311200768,
+        "steps": 4
+      },
+      "reference": {
+        "batches": 4,
+        "consumed_batches_sha256": "75ca102c62746fd0d7d61fdfa3b0f84f89b66f5ca2143430592551ff89525b28",
+        "elapsed_seconds": 16.534949769999912,
+        "images": 16,
+        "peak_cuda_memory_allocated_bytes": 7311200768,
+        "steps": 4
+      }
+    }
+  },
+  "runtime": {
+    "cuda": "13.0",
+    "cudnn": 92801,
+    "device": "0",
+    "gpu": "NVIDIA L4",
+    "native": {
+      "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+      "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+      "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+      "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "opencv_distribution": "opencv-python",
+    "opencv_module_version": "5.0.0",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "psutil": "5.9.5",
+      "torchvision": "0.29.1+cu130",
+      "ultralytics": "8.4.182"
+    },
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130"
+  },
+  "same_initialization_inventory_across_all_roles_and_modes": true,
+  "schema": "r114-independent-training-audit-v1",
+  "shared_initial_state_sha256": "5268194c14264aed09912980a0f9678c4705836c8cf864c5db9d28953fc00011",
+  "source_commit": "c9390e0f4f03ec1fce69006091f5bdade5ac085f",
+  "staged_counts": {
+    "candidate": {
+      "train": [
+        142,
+        3998,
+        7259,
+        737,
+        13
+      ],
+      "val": [
+        20,
+        664,
+        1227,
+        101,
+        3
+      ]
+    },
+    "reference": {
+      "train": [
+        142,
+        3999,
+        7259,
+        739,
+        13
+      ],
+      "val": [
+        20,
+        664,
+        1227,
+        101,
+        3
+      ]
+    }
+  },
+  "staging_sha256": "4d1fb4b206838047eb4d8e15a43676a1d8035d477d563140b928ba14770c438a",
+  "status": "passed",
+  "training_batches_pair": 14400,
+  "training_image_presentations_pair": 56800,
+  "training_optimizer_updates_pair": 926,
+  "training_seconds_pair": 13134.723657475999
+}

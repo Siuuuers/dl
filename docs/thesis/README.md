@@ -2,7 +2,15 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current work: reviewed TRAIN labels and one paired comparison
+## Current work: verified paired return and remaining errors
+
+Start with the [R114 analysis](research-training-label-return-r114.md) and [evidence index](evidence/training-label-return-r114/README.md). The completed pair improves the primary error vector from **11/3/18 to 10/0/15**, measured as misses/duplicate extras/other extras on the same 666-front reference. Both final models, actual training labels, consumed batch traces and all returned scoring are independently verified. The two partial-front gains and one loss remain explicit. Complete-pair success within 5 pixels improves from 567 to 570 out of 583, while typical endpoint error worsens even on the common available set.
+
+The current ten misses divide into eight low-score cases, one suppression case and one without eligible geometry. The [original-pixel transition panel](evidence/training-label-return-r114/visual/detection-transitions-original-pixels.png), [suppression example](evidence/training-label-return-r114/visual/suppression-linked-miss-extra-original-pixels.png) and full residual panels show what the counts mean. A predeclared saved-output score/geometry exchange tests both combinations without new model execution. Its outcomes support studying score ordering and geometry separately while preserving their interaction. No new loss, threshold change or automatic model promotion follows. No new notebook is needed to finish this analysis.
+
+## R113 preparation: reviewed TRAIN labels and one paired comparison
+
+The following records the preparation before the completed return above.
 
 Start with the [R113 study](research-training-labels-r113.md), [native-pixel review](evidence/training-labels-r113/training-ownership-review.png) and [evidence index](evidence/training-labels-r113/README.md). The user resolves the two actual-TRAIN ownership holds. Image 41 R009 remains a separate front with a tighter right edge. Image 114's old R007 labels the retained R008 cassette's cap and is merged into that instance. The two-file release has 3998 fronts on the same 142 photographs. All 7259 known corner tokens and all unamended row bytes are preserved. The nominal blurred-edge extrema are annotation decisions, not model-selected physical measurements.
 

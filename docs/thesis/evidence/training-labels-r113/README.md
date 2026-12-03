@@ -2,6 +2,8 @@
 
 3 December 2026, Asia/Hong_Kong.
 
+**Completed return:** [R114](../training-label-return-r114/README.md) independently verifies the full training, both final checkpoints, all returned outputs and the remaining failure mechanisms. This directory preserves the earlier preparation evidence. Its statements about work not yet executed describe that preparation stage.
+
 The completed annotation review resolves the two actual-TRAIN ownership questions. Its separate paired training experiment compares the original consumed labels with a two-file overlay. This package does not contain completed 200-epoch training or a new recognition result.
 
 ## Annotation evidence

@@ -2,7 +2,17 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R114 verified training return and remaining failure mechanisms
+
+The [completed R114 analysis](thesis/research-training-label-return-r114.md) verifies both models and the full paired training traces returned in [PR191](https://github.com/Siuuuers/dl/pull/191). The fresh control gives **11 misses / 3 duplicates / 18 other extras** and the corrected-label model gives **10 / 0 / 15** on the same 666-front development reference. Two partial fronts are gained and one is lost. All 583 complete fronts remain detected. Complete-pair success within 5 pixels improves from 567 to 570, while common-endpoint median error increases from 1.596637 to 1.805324 pixels. This is a measured detection improvement with a corner tradeoff in one paired seed, not uniform localization or independent-scene improvement.
+
+The [evidence package](thesis/evidence/training-label-return-r114/README.md) preserves all ten remaining misses, all fifteen extras, both favorable and adverse transitions, original-pixel figures and exact independent scoring review. Saved dense outputs identify eight score-gated misses, one suppression miss and one case without eligible geometry. A frozen two-condition score/geometry swap shows that all detection changes follow the score donor in these specific hybrids, while candidate geometry yields zero formal duplicates under either score set. Both hybrids worsen 5-pixel complete-pair success compared with the actual candidate. This diagnostic adds no model forwards or training.
+
+Keep the corrected TRAIN release and current architecture, loss and output rules for further research. The actual L4 pair took approximately 3 hours 38 minutes 55 seconds. No new GPU notebook is required for this completed analysis. A separate second paired seed is a possible confirmation, not an executed result. Application defaults and the source-bound R100 Word edition remain unchanged.
+
 ## R113 training ownership corrections and paired experiment
+
+This section records preparation before the completed R114 return above.
 
 The [R113 study](thesis/research-training-labels-r113.md) resolves the two actual-TRAIN questions. Retain image 41 R009 as a separate front with nominal xmax 720 pixels at the inner gripper aperture. Merge image 114's old R007 cap into R008 and include its visible left edge with nominal xmin 595 pixels. All retained corner tokens and unamended rows remain unchanged. The [versioned overlay](../data/reviews/training-fronts-2026-12-03-r113/manifest.json) changes two of 142 files, reducing 3999 fronts to 3998 while retaining 7259 known corners, 3397 complete fronts and all 13 empty photographs. Independent byte and native-loader review passes.
 
