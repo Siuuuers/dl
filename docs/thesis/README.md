@@ -2,7 +2,15 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
-## Current work: verified paired return and remaining errors
+## Current work: completed suppression and assignment diagnostics
+
+Start with the [R115 synthesis](research-model-diagnostics-r115.md), [evidence index](evidence/model-diagnostics-r115/README.md) and [brief cropped PDF](evidence/model-diagnostics-r115/cropped-review/missed-extras-cropped-review-r115.pdf). The five-page PDF includes all ten current candidate misses and fifteen other extras. Original pixels, reference labels, returned predictions and non-returned diagnostic proposals remain distinct.
+
+Two fixed saved-output tests give candidate **12/0/10** with Gaussian Soft-NMS and **10/2/16** with DIoU-NMS, against **10/0/15** under the existing rule. Neither recovers a front, so no inference change is adopted. The independently checked assignment study adds 80 native calls and no detector forwards. The image-8 suppression pair consists of two unassigned proposals, while another low-scoring proposal receives the positive target. A one-corner CIoU-only assignment gives better-fitting selected boxes in thirteen cases but also changes eleven already detected fronts and lowers target scale. This is a concrete TRAIN-transfer hypothesis, not a newly trained model or a measured recognition gain.
+
+Keep the corrected TRAIN release and current architecture/loss. The next assignment question concerns actual training supervision. A second paired label seed is a separate confirmation question. Neither is an already prepared or required GPU run. The R100 Word manuscript remains separately validated and source-bound.
+
+## R114: verified paired return and remaining errors
 
 Start with the [R114 analysis](research-training-label-return-r114.md) and [evidence index](evidence/training-label-return-r114/README.md). The completed pair improves the primary error vector from **11/3/18 to 10/0/15**, measured as misses/duplicate extras/other extras on the same 666-front reference. Both final models, actual training labels, consumed batch traces and all returned scoring are independently verified. The two partial-front gains and one loss remain explicit. Complete-pair success within 5 pixels improves from 567 to 570 out of 583, while typical endpoint error worsens even on the common available set.
 

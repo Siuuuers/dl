@@ -2,6 +2,16 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## Completed R115 suppression and native assignment comparisons
+
+**Completed with saved predictions and CPU arithmetic. No GPU notebook is required for this study.** The [R115 synthesis](research-model-diagnostics-r115.md) and [evidence index](evidence/model-diagnostics-r115/README.md) contain two separately frozen experiments and the requested five-page cropped-error review.
+
+The suppression replay holds the original native pools, score gate, images, labels and matcher fixed. Gaussian sigma 0.5 gives candidate **12/0/10**, while DIoU epsilon 0.50 gives **10/2/16**, against current **10/0/15**. Both also fail to recover a front in the fresh control. Complete-pair 5/10-pixel counts remain unchanged, but Soft-NMS changes endpoint availability. The root and independent executions each score 40 baseline and 80 alternative image sets, with no detector call or training update. Retain all adverse outcomes and keep current NMS.
+
+The native assignment study uses both checkpoints, all 20 photographs and all 666 references. Exactly 80 native and 80 NumPy assignment calls compare the existing quality definition with CIoU-only for exactly one known corner. Full native/NumPy masks and owners agree, with original numerical gates preserved. Every reference retains one positive. Thirteen candidate assignments change toward better box IoU, including one eligibility gain and eleven already detected references. Scores themselves do not change. The lower current-score count among newly selected positives is not a recognition-loss count.
+
+All fifteen current extras are unassigned in both conditions, but so are 25 correctly matched final outputs under the native rule. Image 8 R001's native positive is a third proposal, distinct from both suppression competitors. Preserve this distinction before designing a score or loss treatment. A subsequent TRAIN-transfer diagnostic would inspect the same quality hypothesis on actual corrected training supervision. A second paired seed of the label treatment instead tests seed sensitivity. Neither is a completed or ready new GPU notebook.
+
 ## Completed R114 review of the R113 training return
 
 **Completed. No new GPU notebook is required for this analysis.** [PR191](https://github.com/Siuuuers/dl/pull/191) returns both full 200-epoch arms. The [R114 study](research-training-label-return-r114.md) confirms exact image pairing, treatment-only label differences, 463 optimizer updates per arm, final model identity and all four returned measurements. Actual L4 full-training time was 109.37 and 109.55 minutes, approximately 3 hours 38 minutes 55 seconds together. This includes trainer setup and native finalization, and excludes notebook installation, staging, final offline evaluation and packaging.

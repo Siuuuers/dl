@@ -1,0 +1,105 @@
+{
+  "schema": "r115-focused-primary-literature-v1",
+  "checked_date": "2026-12-03",
+  "timezone": "Asia/Hong_Kong",
+  "scope": "Four primary papers; no treatment outcomes inferred from their published benchmark gains",
+  "sources": [
+    {
+      "id": "soft_nms",
+      "title": "Soft-NMS -- Improving Object Detection With One Line of Code",
+      "author_short": "Bodla et al.",
+      "venue": "ICCV",
+      "year": 2017,
+      "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Bodla_Soft-NMS_--_Improving_ICCV_2017_paper.pdf",
+      "official_landing": "https://openaccess.thecvf.com/content_iccv_2017/html/Bodla_Soft-NMS_--_Improving_ICCV_2017_paper.html",
+      "verified_locations": [
+        "Section 4, Equation 4",
+        "Section 6.1"
+      ],
+      "verified_ref_ids": [
+        "turn439970337view0",
+        "turn120969310view2"
+      ],
+      "used_for": "Gaussian decay at every greedy iteration and main-experiment sigma 0.5; fixed operating cutoff remains a project adaptation",
+      "does_not_establish": "A cassette benefit, a calibrated post-decay probability, or recovery of candidates already below the unchanged gate"
+    },
+    {
+      "id": "diou",
+      "title": "Distance-IoU Loss: Faster and Better Learning for Bounding Box Regression",
+      "author_short": "Zheng et al.",
+      "venue": "AAAI",
+      "year": 2020,
+      "url": "https://cdn.aaai.org/ojs/6999/6999-13-10228-1-10-20200525.pdf",
+      "verified_locations": [
+        "Equation 13",
+        "Discussion on DIoU-NMS"
+      ],
+      "verified_ref_ids": [
+        "turn439970337view1",
+        "turn120969310view3"
+      ],
+      "used_for": "NMS criterion IoU minus normalized squared center distance; suppress at D>=epsilon; preserve the detector baseline threshold",
+      "does_not_establish": "A universal YOLO epsilon 0.5: the paper uses 0.45 for YOLOv3/SSD and 0.50 for Faster R-CNN, or a need to change the current regression loss"
+    },
+    {
+      "id": "tood",
+      "title": "TOOD: Task-Aligned One-Stage Object Detection",
+      "author_short": "Feng et al.",
+      "venue": "ICCV",
+      "year": 2021,
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Feng_TOOD_Task-Aligned_One-Stage_Object_Detection_ICCV_2021_paper.pdf",
+      "verified_locations": [
+        "Section 3.2.1, Equation 9",
+        "Section 3.2.2, Equations 10-11"
+      ],
+      "verified_ref_ids": [
+        "turn120969310view1",
+        "turn439970337view2"
+      ],
+      "used_for": "Distinguishing candidate alignment, positive selection and instance-normalized quality targets before interpreting predicted scores",
+      "does_not_establish": "That the present pose detector lacks task alignment or should inherit TOOD architecture and hyperparameters"
+    },
+    {
+      "id": "varifocal",
+      "title": "VarifocalNet: An IoU-Aware Dense Object Detector",
+      "author_short": "Zhang et al.",
+      "venue": "CVPR",
+      "year": 2021,
+      "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Zhang_VarifocalNet_An_IoU-Aware_Dense_Object_Detector_CVPR_2021_paper.pdf",
+      "official_landing": "https://openaccess.thecvf.com/content/CVPR2021/html/Zhang_VarifocalNet_An_IoU-Aware_Dense_Object_Detector_CVPR_2021_paper.html",
+      "verified_locations": [
+        "Section 4.2, Equation 2",
+        "Section 5.1.1"
+      ],
+      "verified_ref_ids": [
+        "turn889568202search4",
+        "turn889568202search3",
+        "turn889568202search0"
+      ],
+      "used_for": "Positive quality-weighted BCE and focal negative term; usual alpha 0.75, gamma 2; algebraic comparison with existing QFL at identical inputs",
+      "does_not_establish": "An improvement from switching only the classification loss in this pose task or a repair to incorrect quality targets"
+    },
+    {
+      "id": "gfl",
+      "title": "Generalized Focal Loss: Learning Qualified and Distributed Bounding Boxes for Dense Object Detection",
+      "authors": [
+        "Xiang Li",
+        "Wenhai Wang",
+        "Lijun Wu",
+        "Shuo Chen",
+        "Xiaolin Hu",
+        "Jun Li",
+        "Jinhui Tang",
+        "Jian Yang"
+      ],
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "year": 2020,
+      "url": "https://proceedings.neurips.cc/paper/2020/hash/f0bda020d2470f2e74990a07a607ebd9-Abstract.html",
+      "preprint": "https://arxiv.org/abs/2006.04388",
+      "used_for": "Continuous class/quality targets and distinction between a pointwise QFL request and the actual shared model update.",
+      "does_not_establish": "A cassette-specific loss improvement, calibrated correctness probability or historical learning cause."
+    }
+  ],
+  "additional_project_context": "GFL, TIDE, crop/augmentation, normalization and optimizer studies were reviewed through existing pinned thesis companions rather than expanded into another method search.",
+  "no_new_model_execution": true
+}

@@ -2,6 +2,14 @@
 
 Updated 3 December 2026, Asia/Hong_Kong.
 
+## R115 completed model diagnostics and brief cropped review
+
+The [R115 study](thesis/research-model-diagnostics-r115.md) completes two fixed suppression tests and a native assignment comparison without new detector forwards or training. Candidate Gaussian Soft-NMS changes **10 misses / 0 duplicates / 15 other extras** to **12/0/10**, while DIoU-NMS gives **10/2/16**. Neither recovers a front. Keep the existing suppression rule. The [five-page PDF](thesis/evidence/model-diagnostics-r115/cropped-review/missed-extras-cropped-review-r115.pdf) shows all ten current misses and fifteen extras with matched original-image reference/prediction crops. All five pages were rendered and inspected.
+
+The current assigner gives every missed front a positive, but that proposal can differ from the highest-scoring eligible box. In image 8 R001, both the suppressed eligible A239 and retained extra A14759 are unassigned. The native positive is a third, better-fitting A238 whose score remains below 0.25. All fifteen final extras have zero native targets, as do 25 correctly matched final outputs. Assignment background is not physical background.
+
+A fixed CIoU-only definition for exactly-one-known-corner references changes thirteen candidate assignments, all toward greater box IoU. It changes image 53 R022 from an ineligible to an eligible positive, while selecting lower-scored proposals and lowering mean target quality across the group. Existing detections do not change in this diagnostic. This supports checking the mechanism on actual corrected TRAIN supervision before choosing a new training treatment. The [evidence index](thesis/evidence/model-diagnostics-r115/README.md) preserves protocols, full results, independent review and prior literature. No new GPU notebook is needed for the completed study. The current architecture/loss and source-bound R100 Word edition remain in place.
+
 ## R114 verified training return and remaining failure mechanisms
 
 The [completed R114 analysis](thesis/research-training-label-return-r114.md) verifies both models and the full paired training traces returned in [PR191](https://github.com/Siuuuers/dl/pull/191). The fresh control gives **11 misses / 3 duplicates / 18 other extras** and the corrected-label model gives **10 / 0 / 15** on the same 666-front development reference. Two partial fronts are gained and one is lost. All 583 complete fronts remain detected. Complete-pair success within 5 pixels improves from 567 to 570, while common-endpoint median error increases from 1.596637 to 1.805324 pixels. This is a measured detection improvement with a corner tradeoff in one paired seed, not uniform localization or independent-scene improvement.
