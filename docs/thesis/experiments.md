@@ -2,6 +2,14 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
+## R120 completed: actual thin-source TRAIN assignment
+
+**Completed on CPU; no GPU notebook is needed.** The [research companion](research-thin-training-r120.md) and [evidence index](evidence/thin-training-r120/README.md) document the execution of the frozen R117 protocol. All 142 source pairs, 36 native batches and complete augmentation records were reproduced before loading either checkpoint. Seven full batches provide 907 targets per role, including eight retained thin-source fronts; the two fully clipped sources remain excluded and documented.
+
+Only one2one rows with exactly one post-augmentation known corner change pair quality to nonnegative CIoU. One2many remains byte-identical. Candidate/reference change 1/0 thin assignments and 10/7 assignments across all 907 targets, all toward greater plain box IoU. Every target already has a native assigned box above IoU 0.50, so there is no assignment-eligibility recovery. Lower selected existing scores, lower q targets and shared normalization changes remain visible in the results.
+
+Exactly two model loads and fourteen TRAIN forwards complete in the recorded bounded run, with no gradients, optimizer updates, inference-policy evaluation or threshold search. The independent reviewer reconstructs assignment and loss arithmetic from all retained arrays. A scalar metadata convention required a separately recorded reader amendment; no numerical tolerance or model result changed. See the [reproduction and review commands](evidence/thin-training-r120/review/README.md) and [next research decision](evidence/thin-training-r120/next-diagnostic.md). Keep current defaults and the existing **10/0/15** development result. The older preparation and studies below retain their dated status.
+
 ## R119 completed: past-only local support for weak current proposals
 
 **Completed on CPU with no detector call or optimizer update.** The [R119 companion](research-local-support-r119.md) records the user's visible-only output contract and gripper-mounted-camera clarification. The [evidence index](evidence/local-support-r119/README.md) supplies the frozen rule, label-free inputs, all retained local-tracking arrays, independent reconstruction and original-pixel diagnostics. Only the immediately preceding available numeric frame may support an existing weak current proposal. The rule never copies previous boxes or corners into the current output and never reranks the high-confidence proposals.

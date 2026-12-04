@@ -2,6 +2,18 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
+**Current-status precedence:** R120 completes the thin-source TRAIN diagnostic. R119 confirms identifiable currently visible-front output with unknown corners left unknown. Earlier dated statements that these decisions or experiments remain pending are historical and do not reopen them. Keep the current 666-front development measurements separate from the source-bound R100 manuscript's older reference and comparisons. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) records the latest conclusions. Updating these guides and research companions does not silently revise the validated report source or Word artifact.
+
+## R120 completed TRAIN diagnostic and interpretation, 4 December 2026
+
+The [R120 study](research-thin-training-r120.md) completes the original R117 thin-source mechanism comparison with two final stripped EMA checkpoints, unfused FP32 TRAIN mode and ordinary TRAIN BatchNorm. Each of seven complete batches begins at the identical original checkpoint state; all parameters, buffers, modes, gradient flags, RNG and head caches are restored. Preserve the exact 14-forward, 28-E2E, 56-branch and 56-assignment budget, with zero optimizer updates or recognition evaluations.
+
+Report all ten source dispositions: eight retained one-known fronts and two completely clipped-out sources. Source thinness is defined before augmentation; four retained transformed boxes have shorter sides above 12 pixels. The full batch population is 907 targets per checkpoint, including 112 post-augmentation one-known targets. Seven of those originally have two known corners. Determine treatment eligibility from post-augmentation visibility, and do not equate corner availability with measured physical occlusion.
+
+Retain the candidate's one thin geometric selection improvement, the reference's eight unchanged selections, all collateral results and the lower-current-score selection. Every native thin assignment already exceeds IoU 0.50. Neither a higher assigned IoU nor a lower loss establishes a recognition or learning improvement. Pair quality, normalized soft target, batch denominator and learned score are distinct quantities. Unchanged zero/two-known ownership does not imply unchanged normalized loss contributions.
+
+The independent retained-array review passes after an explicit post-outcome scalar-shape parser amendment. Preserve its initial failure log, original source/plan, exact adapter diff, unchanged numerical/rank tolerances and full array checks. The amendment changes no model execution or scientific condition. The current model/loss/inference, visible-only output contract and **10/0/15** development result remain in place. No new GPU training notebook follows automatically. Keep recording overlap, initialization exposure and the R100 manuscript's separate provenance.
+
 ## R119 confirmed output contract and local-support result, 4 December 2026
 
 The user accepts **currently visible detections only**. Earlier images may support an existing weak current proposal, but must not create a returned box for a currently hidden cassette or fill unknown corners. The camera is mounted on the gripper and cassettes can move relative to the rack. These facts do not identify a particular fragment as the held cassette or establish rigid grasp and mount throughout every pair. Zero-flow and global-affine initializations remain motion hypotheses, not verified semantic motion classes. Numeric adjacency does not resolve recording boundaries or time intervals.

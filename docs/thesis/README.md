@@ -2,7 +2,17 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
-## Current work: local support does not improve recognition
+**Current status:** R120 completes the thin-source TRAIN study and R119 confirms currently visible-front output. Earlier dated references to pending experiments, unavailable artifacts or an unresolved visible-versus-hidden contract describe their historical state. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) explains the retained 10/0/15 development result and why no new GPU notebook is selected. The R100 report source and Word manuscript remain a separate historical edition.
+
+## Current work: thin-source assignment comparison completed
+
+Start with the [R120 synthesis](research-thin-training-r120.md), [complete evidence](evidence/thin-training-r120/README.md) and [case figures](evidence/thin-training-r120/diagnostics/README.md). The prescribed seven full TRAIN batches contain eight retained thin-source fronts and 899 surrounding targets. Two additional source fronts are fully clipped out by the frozen transform and remain in the disposition record.
+
+The CIoU-only one-known treatment changes one candidate thin assignment toward higher box IoU and no reference thin assignment. All eight already have qualifying native positives in both checkpoints. The changed candidate selects a lower-scored existing box, while the treatment reduces quality targets and changes batch loss normalization. This supplies a limited geometric preference result, without demonstrating recovered detections or better learning.
+
+Independent reconstruction passes after a documented scalar-shape reader amendment; the original failure and pre-execution numerical tolerances are retained. The experiment uses exactly 14 CPU TRAIN forwards with no optimizer update. Preserve current detector settings and the existing **10/0/15** development result. The [next-step note](evidence/thin-training-r120/next-diagnostic.md) separates unresolved ranking questions from completed or unsupported repeat experiments. No new GPU notebook is required, and the R100 Word manuscript remains source-bound.
+
+## R119: local support does not improve recognition
 
 Start with the [R119 synthesis](research-local-support-r119.md) and [evidence index](evidence/local-support-r119/README.md). The user confirms currently visible-front output and a gripper-mounted camera with cassettes that can move relative to the rack. A frozen past-only rule tests local patch correspondence under zero-motion and global-affine initializations. Both are computational hypotheses, without verified held-object or rack identities.
 

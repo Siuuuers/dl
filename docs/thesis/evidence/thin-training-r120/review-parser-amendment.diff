@@ -1,0 +1,74 @@
+--- frozen/review_thin_training_r120.py
++++ post-outcome/review_thin_training_r120_scalar_adapter.py
+@@ -1,5 +1,9 @@
+ #!/usr/bin/env python3
+-"""Independent retained-array review of the frozen R117/R120 TRAIN diagnostic.
++"""Explicit post-outcome scalar-descriptor adapter for the frozen R120 review.
++
++The numerical review body and tolerances are unchanged. The one functional
++parser correction uses the producer's np.ascontiguousarray scalar-shape
++convention. The original reviewer, plan and failed first attempt remain intact.
+ 
+ Imports no detector, torch, native assigner, criterion, or producer. Rebuilds GT
+ packing, center eligibility, sparse CIoU/OKS quality, ranking/conflict/top1 masks,
+@@ -36,6 +40,7 @@
+ LOSS_ATOL, LOSS_RTOL = 2e-6, 2e-5
+ RANK_ATOL, RANK_RTOL = 1e-44, 2e-5
+ MAX_ERRORS = {}
++ORIGINAL_REVIEW_SHA = '15320bf244836eee66d9d263bf3b9e5769d514f65adada6258eb484ba5142f97'
+ 
+ 
+ def need(ok, message):
+@@ -499,7 +504,7 @@
+         manifest = entry['conditions'][condition]
+         need(set(manifest) == set(capture), 'Reconstructed condition key set differs')
+         for key, value in capture.items():
+-            need({'dtype': str(value.dtype), 'shape': list(value.shape), 'sha256': array_sha(value)} == manifest[key], 'Reconstructed array identity differs: ' + key)
++            need({'dtype': str(value.dtype), 'shape': list(np.ascontiguousarray(value).shape), 'sha256': array_sha(value)} == manifest[key], 'Reconstructed array identity differs: ' + key)
+             references += 1
+             unique.add(content_sha(value))
+     need(all(content_sha(base[key]) == content_sha(other[key]) for key in unchanged), 'Deduplicated unchanged array bytes differ')
+@@ -555,7 +560,14 @@
+     parser.add_argument('--output', type=Path)
+     parser.add_argument('--freeze', action='store_true', help='Freeze source, tolerances and input audit before any R120 model load.')
+     args = parser.parse_args()
++    need(not args.freeze, 'This post-outcome parser adapter cannot replace the original pre-execution freeze')
+     evidence = args.evidence
++    amendment_path = evidence / 'review-parser-amendment.json'
++    amendment = read(amendment_path)
++    need(amendment['amended_reviewer_sha256'] == sha(__file__), 'Amended parser source differs')
++    need(amendment['original_reviewer_sha256'] == ORIGINAL_REVIEW_SHA, 'Original reviewer identity differs')
++    need(amendment['producer_receipt_sha256'] == sha(evidence / 'receipt.json'), 'Amendment producer receipt differs')
++    need(amendment['prepared_after_results_and_failed_initial_review'] is True, 'Parser amendment chronology missing')
+     plan_path = args.plan_file or evidence / 'review-plan.json'
+     need(sha(args.r117_protocol) == PROTOCOL_SHA, 'R117 scientific protocol differs')
+     design = read(args.r117_protocol)
+@@ -565,7 +577,7 @@
+     need(protocol['r117_protocol_sha256'] == PROTOCOL_SHA and protocol['r117_design'] == design, 'R120 protocol changed R117 design')
+     need(sha(evidence / 'protocol.json') == producer_freeze['protocol_sha256'], 'Producer protocol freeze differs')
+     need(protocol['runner_sha256'] == producer_freeze['runner_sha256'] == sha(evidence / 'source/probe_thin_training_r120.py'), 'Producer source freeze differs')
+-    fixed = {'schema': 'r120-independent-review-plan-v1', 'script_sha256': sha(__file__),
++    fixed = {'schema': 'r120-independent-review-plan-v1', 'script_sha256': ORIGINAL_REVIEW_SHA,
+         'r117_protocol_sha256': PROTOCOL_SHA, 'r120_protocol_sha256': sha(evidence / 'protocol.json'),
+         'producer_runner_sha256': protocol['runner_sha256'], 'producer_freeze_sha256': sha(evidence / 'freeze.json'),
+         'r116_input_validation_sha256': R116_INPUT_SHA,
+@@ -588,8 +600,9 @@
+         print(json.dumps({'review_frozen': True, 'source_sha256': sha(__file__), 'plan_sha256': sha(plan_path), 'input_review': input_review}, indent=2))
+         return
+     plan = read(plan_path)
++    need(amendment['original_review_plan_sha256'] == sha(plan_path), 'Original review plan binding differs')
+     need(plan == {**fixed, 'prepared_before_r120_model_execution': True}, 'Frozen independent review source, tolerances or inputs changed')
+-    need(sha(evidence / 'source/review_thin_training_r120.py') == sha(__file__), 'Frozen review source copy differs')
++    need(sha(evidence / 'source/review_thin_training_r120.py') == ORIGINAL_REVIEW_SHA, 'Original frozen review source copy differs')
+     output = args.output or evidence / 'review'
+     need(not output.exists(), 'Existing independent review output preserved')
+     execution, result, published = (read(evidence / name) for name in ('execution.json', 'results.json', 'summary.json'))
+@@ -678,6 +691,8 @@
+     imports = sorted(key for key in sys.modules if key.split('.')[0] in {'torch', 'torchvision', 'ultralytics'})
+     need(not imports, 'Prohibited model runtime imported')
+     receipt = {'schema': 'r120-independent-array-review-v1', 'passed': True, 'script_sha256': sha(__file__), 'plan_sha256': sha(plan_path),
++        'parser_amendment_sha256': sha(amendment_path), 'original_reviewer_sha256': ORIGINAL_REVIEW_SHA,
++        'parser_adapter_prepared_after_producer_results': True, 'numerical_and_rank_tolerances_unchanged': True,
+         'review_runtime': {'python': sys.version.split()[0], 'numpy': np.__version__}, 'input_review': input_review,
+         'array_archive_hashes': archive_hashes, 'tensor_references_verified': tensor_references, 'unique_tensor_identities_verified': len(unique_tensors),
+         'native_plus_delta_lossless_reconstruction_checked': True, 'one2many_exact_array_and_loss_parity': True,

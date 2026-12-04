@@ -1,0 +1,1431 @@
+{
+  "augmentation_context": "Prescribed new seed46 pass of all142 corrected TRAIN photos at final-epoch settings; mosaic0 and close_mosaic0 throughout, so no epoch-dependent transform switch. Select by label availability only. Not a replay of historical epoch199 pixels or optimizer state.",
+  "budget": {
+    "EMA_updates": 0,
+    "autograd_calls": 0,
+    "backwards": 0,
+    "images_per_role": 8,
+    "model_forwards": 4,
+    "model_loads": 2,
+    "native_E2E_calls": 8,
+    "native_PoseLoss26_calls": 16,
+    "native_assignment_calls": 16,
+    "optimizer_updates": 0,
+    "parameter_sweeps": 0,
+    "recognition_evaluations": 0
+  },
+  "candidate_primary": true,
+  "conditions": [
+    "native_pose",
+    "single_corner_ciou"
+  ],
+  "criterion": "Actual native E2ELoss.__call__ invokes both PoseLoss26 branches with passive loss capture and existing beta2 QFL on both heads. Native final schedule updates199, one2one0.9/one2many0.1, including native FP32 weighted aggregation. One2one is primary; one2many remains native and its full loss/assignment is required identical between conditions.",
+  "intervention": "Only one2one GT rows with exactly one post-augmentation visibility>0 corner use nonnegative CIoU instead of native mean(nonnegative CIoU,known-corner OKS). Recompute full competition, top7/conflicts/top1/quality normalization. Zero/two-known pair formulas and all one2many formulas remain native. No GT deletion, corner invention, threshold or architecture change.",
+  "limits": [
+    "Training-data reuse and small prescribed batch selection prevent generalization claims.",
+    "Final stripped EMA in TRAIN mode is a diagnostic state, not the historical online model.",
+    "No gradient/optimizer direction or updated detection accuracy is measured.",
+    "One2many stays native; this does not test applying the alternative to both training branches.",
+    "Zero/two-known ownership may change indirectly through competition and all normalized magnitudes may change."
+  ],
+  "model_mode": "Unfused FP32 model.train() including ordinary TRAIN BatchNorm. Each selected batch starts from the identical original checkpoint state; restore all parameters, persistent/nonpersistent buffers, module modes, requires_grad flags, RNG and head caches after its forward and criterion calls. No accumulated BN adaptation.",
+  "outputs": "Full preassignment native inputs, all-anchor q/foreground/owners, all-target eligibility/top7/final masks and sparse pair geometry/quality, per-GT changes across all0/1/2-known groups, QFL/box/pose/RLE scalar effects and one2many parity. Finite arrays and exact state restoration.",
+  "promotion": false,
+  "question": "Does exactly-one-known-corner CIoU-only one2one assignment transfer to actual corrected TRAIN inputs with native augmentation and current TRAIN BatchNorm?",
+  "recipe": {
+    "amp": false,
+    "batch": 4,
+    "box": 7.5,
+    "cache": false,
+    "close_mosaic": 0,
+    "cls": 0.5,
+    "compile": false,
+    "copy_paste": 0.0,
+    "cos_lr": false,
+    "cutmix": 0.0,
+    "degrees": 5.0,
+    "deterministic": true,
+    "dfl": 1.5,
+    "epochs": 200,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "fraction": 1.0,
+    "freeze": 0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.2,
+    "hsv_v": 0.2,
+    "imgsz": 1280,
+    "kobj": 1.0,
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "mixup": 0.0,
+    "momentum": 0.937,
+    "mosaic": 0.0,
+    "multi_scale": 0.0,
+    "nbs": 64,
+    "optimizer": "AdamW",
+    "patience": 0,
+    "perspective": 0.0,
+    "pose": 12.0,
+    "pretrained": true,
+    "rect": true,
+    "resume": false,
+    "save": true,
+    "save_period": -1,
+    "scale": 0.15,
+    "seed": 46,
+    "shear": 0.0,
+    "single_cls": false,
+    "split": "val",
+    "translate": 0.05,
+    "val": true,
+    "warmup_bias_lr": 0.001,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "weight_decay": 0.0005
+  },
+  "resource_budget": {
+    "anticipated_loop_seconds": 90,
+    "anticipated_peak_RSS_bytes": 3221225472,
+    "estimates_are_unmeasured": true,
+    "interop_threads": 1,
+    "maximum_loop_seconds": 300,
+    "maximum_peak_RSS_bytes": 8589934592,
+    "minimum_available_memory_bytes": 4294967296,
+    "stop_policy": "Guard before/after each forward/loss; in-flight native kernels are not interrupted. No automatic retry, seed change, reduced resolution, extra batch or relaxed gate.",
+    "threads": 2
+  },
+  "roles": [
+    "candidate",
+    "reference"
+  ],
+  "schema": "r116-corrected-train-assignment-protocol-v1",
+  "scope": "Two selected batches \u00d7 two R113 final EMA checkpoints; both use the same corrected3998-label dataset and identical saved tensors. This is a current-state small-batch mechanism screen, not trained improvement or a population estimate.",
+  "selected": {
+    "mixed": {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "d6f3f1b965c15cb4fb13afd02d9777b70a32ab40b259e6b573c9800a05498b39",
+          "shape": [
+            96
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "bba87681ce10baf2080b80d37c0af3693e3e90bf54acc32ace96a9cdae48a9a8",
+          "shape": [
+            96,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+          "shape": [
+            96,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "5223ba9bd7faae509ff8c5bc60b3f40e4dfe5da301ce737178aafc2239c29456",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "269eff278c4f8598a70e7aff8ba63df566338deecddd4883b0e46b5905de29e4",
+          "shape": [
+            96,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 1,
+      "file": "/workspace/scratch/bcf185354db3/analysis-r116/train-assignment/batch-mixed.npz",
+      "file_sha256": "ae8f3d77e04f7f95fb0ab94a4b35b12fb8bd90024176512af2f8fca656c6f4f8",
+      "image_ids": [
+        "new_000018",
+        "old_000065",
+        "new_000101",
+        "new_000144"
+      ],
+      "known_corner_counts": [
+        5,
+        13,
+        78
+      ],
+      "target_counts": [
+        35,
+        8,
+        53,
+        0
+      ]
+    },
+    "nonempty": {
+      "arrays": {
+        "batch_idx": {
+          "dtype": "float32",
+          "sha256": "883a34c6c16093ec5fdb6196834be32b6e09523c791033cd884cdaa88b103e10",
+          "shape": [
+            105
+          ]
+        },
+        "bboxes": {
+          "dtype": "float32",
+          "sha256": "ab69bb70df3995151e998d407735843ef8f24bb17ddd2310cace37200b36aec1",
+          "shape": [
+            105,
+            4
+          ]
+        },
+        "cls": {
+          "dtype": "float32",
+          "sha256": "de1da8f3791deb5ea5a11c9a67179b1e240aa14979524a3cc28add0e3612c0fe",
+          "shape": [
+            105,
+            1
+          ]
+        },
+        "img": {
+          "dtype": "float32",
+          "sha256": "f0f8403945dcb7521af3d8a0e3bcf121198e5e551b2e9aa486cc926ba6970533",
+          "shape": [
+            4,
+            3,
+            736,
+            1280
+          ]
+        },
+        "keypoints": {
+          "dtype": "float32",
+          "sha256": "a632ebdf343a5a89943edc33ac45206ee7521ecc1d0e18d9ae2c043a1e846be7",
+          "shape": [
+            105,
+            2,
+            3
+          ]
+        }
+      },
+      "batch_index": 0,
+      "file": "/workspace/scratch/bcf185354db3/analysis-r116/train-assignment/batch-nonempty.npz",
+      "file_sha256": "5976762e963c144cf5151d90d439a6146dedceb5f6f20c271778ed30cc3097a8",
+      "image_ids": [
+        "new_000030",
+        "old_000010",
+        "new_000069",
+        "new_000129"
+      ],
+      "known_corner_counts": [
+        6,
+        6,
+        93
+      ],
+      "target_counts": [
+        30,
+        9,
+        16,
+        50
+      ]
+    }
+  },
+  "selection": "First batch of four in one seed46 native shuffled TRAIN loader pass containing an empty image and at least one target in each post-augmentation known-corner group0/1/2; plus the first batch of four with four nonempty images and all three groups. No predictions are available or used. If either is absent, stop without substitution. Retain every target in the two selected batches.",
+  "sources": {
+    "checkpoint/candidate": {
+      "bytes": 21740718,
+      "path": "/workspace/scratch/bcf185354db3/analysis-r114/return/models/candidate-last.pt",
+      "sha256": "8f80e4ed6746f1dd2e7d23b524954f04c548c98cd8a999e6015861ab3b23222f"
+    },
+    "checkpoint/reference": {
+      "bytes": 21740718,
+      "path": "/workspace/scratch/bcf185354db3/analysis-r114/return/models/reference-last.pt",
+      "sha256": "43bbe3e276a91aa55e0ad7ceb88b268df324fa05971e605006b3519c5a77d8ff"
+    },
+    "native/__init__.py": {
+      "bytes": 1855,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/__init__.py",
+      "sha256": "39d6b4df11253169f4dcd6817e716195951c15225e01b3becdce5532d90b1cf5"
+    },
+    "native/cfg/__init__.py": {
+      "bytes": 50908,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/cfg/__init__.py",
+      "sha256": "b63437bc81379a15023692264efb22d80c97cc50da1dc7ff8cf820defe0752dc"
+    },
+    "native/cfg/default.yaml": {
+      "bytes": 10368,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/cfg/default.yaml",
+      "sha256": "b91e4622e293270595e6e58d5bc3f3cdcb4a1d4f8b28c9035ec883bb2835081f"
+    },
+    "native/data/__init__.py": {
+      "bytes": 702,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/__init__.py",
+      "sha256": "2ac57fffcc1644dce377e8947885f9ecfbed99eb76f0c4b18c7a86d6ec7e6283"
+    },
+    "native/data/annotator.py": {
+      "bytes": 3152,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/annotator.py",
+      "sha256": "29e4b719c23f8039a3621624772d988903b1e16a9ad07ed71208a0dc153d989e"
+    },
+    "native/data/augment.py": {
+      "bytes": 148519,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/augment.py",
+      "sha256": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3"
+    },
+    "native/data/base.py": {
+      "bytes": 24830,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/base.py",
+      "sha256": "4c8827598a093257a1e3218db2028f591dcd1d5ce68c63f8cdbf5741096b5f96"
+    },
+    "native/data/build.py": {
+      "bytes": 22073,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/build.py",
+      "sha256": "16f13c60db87c051aec086eae82263dc7227207a8c2326c0365f013471c2609f"
+    },
+    "native/data/converter.py": {
+      "bytes": 51471,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/converter.py",
+      "sha256": "42baf495d7a7e8ac8bca6831ec0faba57cab6cd1c6bc7ab0ad359a5a340fa809"
+    },
+    "native/data/dataset.py": {
+      "bytes": 62549,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/dataset.py",
+      "sha256": "a962f2535b9e322e211ac3df75907f77e649999df4375a834458a4548584ce5f"
+    },
+    "native/data/loaders.py": {
+      "bytes": 36841,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/loaders.py",
+      "sha256": "b76f7fe5e5f8b90fd4b33839702ce0027b99461a8410e95e138ab8110f593c47"
+    },
+    "native/data/split.py": {
+      "bytes": 5737,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/split.py",
+      "sha256": "d55bd63b7fe860e0a1084e4f794fd82d2624f876bc0176e62c937b81e20220c3"
+    },
+    "native/data/split_dota.py": {
+      "bytes": 13670,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/split_dota.py",
+      "sha256": "faf8771ed11f1208e4ebb6dbe2cbbb611755648212413417c821ce612aea6386"
+    },
+    "native/data/utils.py": {
+      "bytes": 48630,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/data/utils.py",
+      "sha256": "9109755bc14f8629038351303346e20c35a98fb35d18114fa043c7e7a4a0e237"
+    },
+    "native/engine/__init__.py": {
+      "bytes": 70,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/__init__.py",
+      "sha256": "966e8c72415808f4dba88a17ef0d2cfdd6b176335e05e296e835e9a6fd7e4143"
+    },
+    "native/engine/exporter.py": {
+      "bytes": 99167,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/exporter.py",
+      "sha256": "12d3de06e215e91a920a33486627b53896a8cd10442faea7ce79a04c1120f9a3"
+    },
+    "native/engine/model.py": {
+      "bytes": 62840,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/model.py",
+      "sha256": "baff966d3f3340917e4dc5e434a8211f8532bec50d4e878b65679e8c733eb5b0"
+    },
+    "native/engine/predictor.py": {
+      "bytes": 29466,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/predictor.py",
+      "sha256": "9b29a5322293167a705a6d6054ef653a62d27f6e4bff589b242946df89b5b62f"
+    },
+    "native/engine/results.py": {
+      "bytes": 75026,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/results.py",
+      "sha256": "72456e4911b4ec25e80d1ff33c42a51843f332891a8d33fa9aa0cf203ac78293"
+    },
+    "native/engine/trainer.py": {
+      "bytes": 72571,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/trainer.py",
+      "sha256": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655"
+    },
+    "native/engine/tuner.py": {
+      "bytes": 29674,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/tuner.py",
+      "sha256": "f1b9ab009c41093c0da0b8df890d0ba6705078e4f7c26269fdcf1182b621a678"
+    },
+    "native/engine/validator.py": {
+      "bytes": 20720,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/engine/validator.py",
+      "sha256": "ada0e46603dedda0d9438e2bf25013f5ab9352bb8ec2cae49f700586fdd6b5b1"
+    },
+    "native/models/__init__.py": {
+      "bytes": 670,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/__init__.py",
+      "sha256": "4d50a88f3589908e0df534077d214547ab32cd94d9ac9d48be6cec5216e95f02"
+    },
+    "native/models/fastsam/__init__.py": {
+      "bytes": 231,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/fastsam/__init__.py",
+      "sha256": "2aef3d172fd7f2893760f1146a38d46798b83b4f23749323247b7edd9f7d16b9"
+    },
+    "native/models/fastsam/model.py": {
+      "bytes": 3701,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/fastsam/model.py",
+      "sha256": "8f5e4870d74bb00ea3fabbb30ef071faadc7cfd4b6dc26cc16c60059a3b7d44b"
+    },
+    "native/models/fastsam/predict.py": {
+      "bytes": 9370,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/fastsam/predict.py",
+      "sha256": "0324f74bd4826adaf36b66439fa179c3dd0f467789f42a2f21a484e091c0f192"
+    },
+    "native/models/fastsam/utils.py": {
+      "bytes": 879,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/fastsam/utils.py",
+      "sha256": "75ef627a1e29054b93361e474e235d46959985701a49f368dd1d4534cb7618e1"
+    },
+    "native/models/fastsam/val.py": {
+      "bytes": 2091,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/fastsam/val.py",
+      "sha256": "30950ac7f3691447aea92abdca75f514948ae85e51854241f8faa1429d90d183"
+    },
+    "native/models/llm.py": {
+      "bytes": 8969,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/llm.py",
+      "sha256": "81b1d1f7a99186d07266fb7f503f0af176fea506d8c877dcecefe5ebf2a376fb"
+    },
+    "native/models/nas/__init__.py": {
+      "bytes": 207,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/nas/__init__.py",
+      "sha256": "4386506a4f31356b55e584b0fe916ed1a9db0b20f1c4402e30c0df333bbafb4b"
+    },
+    "native/models/nas/model.py": {
+      "bytes": 4244,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/nas/model.py",
+      "sha256": "d2810e011d16cb08e5b5caf63487f9f7c663547b69595ed396ed4563c7a2c8fe"
+    },
+    "native/models/nas/predict.py": {
+      "bytes": 1370,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/nas/predict.py",
+      "sha256": "e9885972130a05b0610a360c8dfa4dace281e4c548765388da79096b53d7a5a5"
+    },
+    "native/models/nas/val.py": {
+      "bytes": 1015,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/nas/val.py",
+      "sha256": "e0c65f2b291461236b27e949f98e13e0522c772e7ccb8c5c37a4a21ec04a7dd7"
+    },
+    "native/models/rtdetr/__init__.py": {
+      "bytes": 225,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/rtdetr/__init__.py",
+      "sha256": "17834442ab5c54a1718fdec387bae49f656edc91b811afe7c6aac107ef4fd6f7"
+    },
+    "native/models/rtdetr/model.py": {
+      "bytes": 2401,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/rtdetr/model.py",
+      "sha256": "2026d5714d0830fde965337eb7eb54250e026019a0a8b98b68fcd51159dd3837"
+    },
+    "native/models/rtdetr/predict.py": {
+      "bytes": 3384,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/rtdetr/predict.py",
+      "sha256": "69906f953359dcc637d8e50cdea658eb329568b537aee0410c5a391617d1c457"
+    },
+    "native/models/rtdetr/train.py": {
+      "bytes": 4075,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/rtdetr/train.py",
+      "sha256": "bfb3bb04c0600c0199373a8c2ba87d7ba33f9b0f357903155eb5f4bef9a6860f"
+    },
+    "native/models/rtdetr/val.py": {
+      "bytes": 5934,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/rtdetr/val.py",
+      "sha256": "448438e19562e0dd185a69731791f432b345b5677fb730cc13d44508a89675cd"
+    },
+    "native/models/sam/__init__.py": {
+      "bytes": 592,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/__init__.py",
+      "sha256": "8687f3f5c186871116a595d7f322e9e64fcb4149962ff4a177d91fccae14eb3d"
+    },
+    "native/models/sam/amg.py": {
+      "bytes": 11775,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/amg.py",
+      "sha256": "369fa88d129c506a4e55bccd8d322d1266b250a47bbb2668d5879928ecab7f2c"
+    },
+    "native/models/sam/build.py": {
+      "bytes": 12942,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/build.py",
+      "sha256": "f63308487f0ce1237a81cf5e5a0d4803f4e8b4039c9082650d32ab29a930022f"
+    },
+    "native/models/sam/build_sam3.py": {
+      "bytes": 13097,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/build_sam3.py",
+      "sha256": "e158c8113874774ae38490e14d5da34fb4808eec6d7e1b2397377859c2c51fd8"
+    },
+    "native/models/sam/model.py": {
+      "bytes": 7582,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/model.py",
+      "sha256": "2c631e8f53036f5e159da5598206fc82ae36c5b4b719f4c69a0f84c4553875c9"
+    },
+    "native/models/sam/modules/__init__.py": {
+      "bytes": 70,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/__init__.py",
+      "sha256": "966e8c72415808f4dba88a17ef0d2cfdd6b176335e05e296e835e9a6fd7e4143"
+    },
+    "native/models/sam/modules/blocks.py": {
+      "bytes": 43984,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/blocks.py",
+      "sha256": "20cb7e1eb0acc8754f3014d11abcc9d444412a00ec7eca2d6b98cfd3ff7e8d58"
+    },
+    "native/models/sam/modules/decoders.py": {
+      "bytes": 25168,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/decoders.py",
+      "sha256": "ac216db851c4c583dc97908a8552789875339aabf4f2089500edb38eb09767cd"
+    },
+    "native/models/sam/modules/encoders.py": {
+      "bytes": 36766,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/encoders.py",
+      "sha256": "4a018fdc98b6bc557d67c69fbce1ac04453647d19551c6272cc09cef890ff658"
+    },
+    "native/models/sam/modules/memory_attention.py": {
+      "bytes": 13849,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/memory_attention.py",
+      "sha256": "4832614744f9f80516897e2347d0950f6018203b9cd79b9f486a1257c81257ba"
+    },
+    "native/models/sam/modules/sam.py": {
+      "bytes": 63259,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/sam.py",
+      "sha256": "f7916a797ca07dc0e1783fe620eed1442c3f21b6c1c5fd3b67243c2a0c8b6ec5"
+    },
+    "native/models/sam/modules/tiny_encoder.py": {
+      "bytes": 42444,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/tiny_encoder.py",
+      "sha256": "3ebe373867dccbd8c57c1b1f82ccd94b6a108f9082543a067810c72eb35c815d"
+    },
+    "native/models/sam/modules/transformer.py": {
+      "bytes": 14930,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/transformer.py",
+      "sha256": "19bbc124cbc14f7504284fe2cebdfd5daf9d9557f6d55d1c9ed343a0d2f2d009"
+    },
+    "native/models/sam/modules/utils.py": {
+      "bytes": 21347,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/modules/utils.py",
+      "sha256": "b8f810cf127c67f735c6cf5f3b75901212a104cd520bf3f14a6680f48c5633d0"
+    },
+    "native/models/sam/predict.py": {
+      "bytes": 208094,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/predict.py",
+      "sha256": "c710c219c01ff1180e91753b57b3822ad1dbc2a19da411345558631c902e652f"
+    },
+    "native/models/sam/sam3/__init__.py": {
+      "bytes": 144,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/__init__.py",
+      "sha256": "68ce3e2a29a76202057be7b972d2d3f1eea4f4f6a0beebca15a1da6a00d933b1"
+    },
+    "native/models/sam/sam3/decoder.py": {
+      "bytes": 22747,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/decoder.py",
+      "sha256": "6f7aad9d37bf0a387cc9cbfe3a6f522d19aa6836fc068a2ff921e92e86f31c61"
+    },
+    "native/models/sam/sam3/encoder.py": {
+      "bytes": 23729,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/encoder.py",
+      "sha256": "db57f93f87ecafe3d0b27c4ba266162c8de557d4031f3c0c9eb4a556286d67f9"
+    },
+    "native/models/sam/sam3/geometry_encoders.py": {
+      "bytes": 15146,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/geometry_encoders.py",
+      "sha256": "379ada9b31903f6a63173766ae789e62b9bce007bc63ebe8aab7e28cbcdcd0bc"
+    },
+    "native/models/sam/sam3/maskformer_segmentation.py": {
+      "bytes": 10773,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/maskformer_segmentation.py",
+      "sha256": "221699215e906dc4b80ad54b753544b60fe2fde47f7e1e4ad502bf6d9fe99ae1"
+    },
+    "native/models/sam/sam3/model_misc.py": {
+      "bytes": 7953,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/model_misc.py",
+      "sha256": "b4a52a27443b5b9a4c9ffc0d9250f4ec134a41875fafe3acaf1fc5f2682bf90d"
+    },
+    "native/models/sam/sam3/necks.py": {
+      "bytes": 5310,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/necks.py",
+      "sha256": "e323747c4bb2a7bc025ec30961cd1796078eda7e99c1bb0fb538abcbe2ce7cb3"
+    },
+    "native/models/sam/sam3/sam3_image.py": {
+      "bytes": 15323,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/sam3_image.py",
+      "sha256": "0a82e3088aa554bf4435e28c71d2f597064f8a8b716fa311847916b39a962427"
+    },
+    "native/models/sam/sam3/text_encoder_ve.py": {
+      "bytes": 12891,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/text_encoder_ve.py",
+      "sha256": "0caa8a4ea3acbb6a6b74953aa5a2aff7eb2eadc5b579762b290e9cedc4169345"
+    },
+    "native/models/sam/sam3/vitdet.py": {
+      "bytes": 22373,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/vitdet.py",
+      "sha256": "0f7aa64433a7f713804ca6c47e023288e71f6464e04422ef9ba43db692e136a3"
+    },
+    "native/models/sam/sam3/vl_combiner.py": {
+      "bytes": 7248,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/sam/sam3/vl_combiner.py",
+      "sha256": "ac528f20deb81d2ce72d07d2bf5cdc5b3f37ecfc1e46ca4b8497af0bdd5a4ead"
+    },
+    "native/models/utils/__init__.py": {
+      "bytes": 70,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/utils/__init__.py",
+      "sha256": "966e8c72415808f4dba88a17ef0d2cfdd6b176335e05e296e835e9a6fd7e4143"
+    },
+    "native/models/utils/loss.py": {
+      "bytes": 16385,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/utils/loss.py",
+      "sha256": "e5f4337203ebb68761426076395a9fe9f7358f0c3bb490d6bb1523474bfc4f39"
+    },
+    "native/models/utils/ops.py": {
+      "bytes": 13571,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/utils/ops.py",
+      "sha256": "40434ab6a9503e295aeb19bd0b028bfe469bcb89c84fe4855fcde61ed36610e5"
+    },
+    "native/models/yolo/__init__.py": {
+      "bytes": 398,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/__init__.py",
+      "sha256": "f05edf18cb4d5abe9d6b4594a416b12c7231b99e67cb16623f7468e81b85860a"
+    },
+    "native/models/yolo/classify/__init__.py": {
+      "bytes": 383,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/classify/__init__.py",
+      "sha256": "f7ef8755a34e7c8d4aeeb9ffad1a9c94bf055009e97de06b46a11021a430db13"
+    },
+    "native/models/yolo/classify/predict.py": {
+      "bytes": 5102,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/classify/predict.py",
+      "sha256": "3f0f0c2373c25e6bfe6284a38bf195ea558023cc94e46ca5f33a21dcb7c8334a"
+    },
+    "native/models/yolo/classify/train.py": {
+      "bytes": 8846,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/classify/train.py",
+      "sha256": "07040d6a401b511f64ffab5f281ea60abcbe972d35f99d82cef9f01697884185"
+    },
+    "native/models/yolo/classify/val.py": {
+      "bytes": 10857,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/classify/val.py",
+      "sha256": "2f52795893d9ddb793fdc117f272c0a8c848c7376f1f5de9373706fce7281dde"
+    },
+    "native/models/yolo/depth/__init__.py": {
+      "bytes": 233,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/depth/__init__.py",
+      "sha256": "1b9334b82ef390baa49048e2597c7daa74c2f156888cf02531360f41e9ad1733"
+    },
+    "native/models/yolo/depth/calibrate.py": {
+      "bytes": 17073,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/depth/calibrate.py",
+      "sha256": "ada985291ecc18f53dd10c33b732cadc1a80c54c40a63974b06e8ca810ed015e"
+    },
+    "native/models/yolo/depth/predict.py": {
+      "bytes": 2294,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/depth/predict.py",
+      "sha256": "297ac2775951e897cbf961b38f5488f646bb36a239a72b6ce2bd11fdf665675c"
+    },
+    "native/models/yolo/depth/train.py": {
+      "bytes": 7600,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/depth/train.py",
+      "sha256": "56b52613bba9d07ec973e573a068ac8f40c74d4ecca0f8d1adff93e85d9507a1"
+    },
+    "native/models/yolo/depth/val.py": {
+      "bytes": 5572,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/depth/val.py",
+      "sha256": "c0a65357d908ab287a3390b63645144b5cfb4b054de0ac65de52bba615da8e88"
+    },
+    "native/models/yolo/detect/__init__.py": {
+      "bytes": 257,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/detect/__init__.py",
+      "sha256": "18846c2d847e913e09271ee5878659005181663d1a79ba24b94d00ec96e30d50"
+    },
+    "native/models/yolo/detect/predict.py": {
+      "bytes": 6051,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/detect/predict.py",
+      "sha256": "1711eaacf6f577d5277e0933a5437881e2c3ba833d13358d3dc4244424b5edc2"
+    },
+    "native/models/yolo/detect/train.py": {
+      "bytes": 12356,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/detect/train.py",
+      "sha256": "584e9c89f73f4c4ff68e2870c9e0778d254d808c421746c7ad66163b143b36d6"
+    },
+    "native/models/yolo/detect/val.py": {
+      "bytes": 29242,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/detect/val.py",
+      "sha256": "811a23927aab993fcc70e57ac189fdff5b373b27ddf3dd4301990e75f7b52f6d"
+    },
+    "native/models/yolo/model.py": {
+      "bytes": 27225,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/model.py",
+      "sha256": "11a629261329cb58ce8b1831badb572d0ad062247270a9f15972c6cad8a86c7d"
+    },
+    "native/models/yolo/obb/__init__.py": {
+      "bytes": 221,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/obb/__init__.py",
+      "sha256": "b509a91bcc151ec6a35a465d983e9c8c6a21278922eb88925d04fc258fddc9da"
+    },
+    "native/models/yolo/obb/predict.py": {
+      "bytes": 2634,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/obb/predict.py",
+      "sha256": "540e72468df62156a467fe6763be4a02b7da5e765b00dcd39313151839be728e"
+    },
+    "native/models/yolo/obb/train.py": {
+      "bytes": 3399,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/obb/train.py",
+      "sha256": "456cca6e32742e3ce95ab69bbe658917a80e96002c9c09140d07f14a816b7da3"
+    },
+    "native/models/yolo/obb/val.py": {
+      "bytes": 15186,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/obb/val.py",
+      "sha256": "3c1129e68e4b67f29e60bcc648bb46c7e04f444a48b1a33b313518b269a9c27a"
+    },
+    "native/models/yolo/pose/__init__.py": {
+      "bytes": 227,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/pose/__init__.py",
+      "sha256": "ffd3852e3d7d5f0bc91c147142d556e4257baef27fde10cf13dee68a2b74b0f7"
+    },
+    "native/models/yolo/pose/predict.py": {
+      "bytes": 3118,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/pose/predict.py",
+      "sha256": "8f0ce1afb26df2d30c38c5e7a550377cfa23c334cb0effba6927672779335c3e"
+    },
+    "native/models/yolo/pose/train.py": {
+      "bytes": 4817,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/pose/train.py",
+      "sha256": "5a5a0fe8f913209266e60ce9620e31c1faa39734493dad593cf4ed6b8af655d2"
+    },
+    "native/models/yolo/pose/val.py": {
+      "bytes": 12563,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/pose/val.py",
+      "sha256": "a23ede43337bdcf9d2478609f043d3822cbbde7b4b2a951e658067d5dfc32713"
+    },
+    "native/models/yolo/segment/__init__.py": {
+      "bytes": 275,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/segment/__init__.py",
+      "sha256": "dc84e1859d7096463d16f9969bd704fb9f99c84e85d4583302d43a8ce385cf3c"
+    },
+    "native/models/yolo/segment/predict.py": {
+      "bytes": 5552,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/segment/predict.py",
+      "sha256": "66371a017252aa2e8606ba13dbc6c76307088d69159a5f46970138a9412846c5"
+    },
+    "native/models/yolo/segment/train.py": {
+      "bytes": 3003,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/segment/train.py",
+      "sha256": "9429cc1f5ccb6bb60b217937a942fe6750688570349d5b147e4f1662c663708d"
+    },
+    "native/models/yolo/segment/val.py": {
+      "bytes": 13736,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/segment/val.py",
+      "sha256": "b629e7f96ac42a52d3beb313f0aa5c3a0c87759f488b6db2a2d4663c1b24e98d"
+    },
+    "native/models/yolo/semantic/__init__.py": {
+      "bytes": 323,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/semantic/__init__.py",
+      "sha256": "cb32fc435029d9eb457af73960fb0fbf9ef30c55e57513345f6bd18c0ac53fb1"
+    },
+    "native/models/yolo/semantic/predict.py": {
+      "bytes": 4361,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/semantic/predict.py",
+      "sha256": "361d32c6102072f604025eb11fcdce4a9a0d53eb2eda94e3d60c1e7755937efd"
+    },
+    "native/models/yolo/semantic/train.py": {
+      "bytes": 6442,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/semantic/train.py",
+      "sha256": "9e4b2ae89253f4648914976db489210d910d4570d1c90ecda11693e595af9d80"
+    },
+    "native/models/yolo/semantic/val.py": {
+      "bytes": 8185,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/semantic/val.py",
+      "sha256": "26dbd02dd2701e00f11d7e4b41491fca6f6a79f5e49d94f1b37703fde1c1a484"
+    },
+    "native/models/yolo/world/__init__.py": {
+      "bytes": 181,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/world/__init__.py",
+      "sha256": "32314a9d1107812638a59211cd0215b349d76d29173da027f451cf1c6c608166"
+    },
+    "native/models/yolo/world/train.py": {
+      "bytes": 8446,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/world/train.py",
+      "sha256": "55e047b38777a374f1990140900a6ca616288150794e22b7a9ec9ea674b2911e"
+    },
+    "native/models/yolo/world/train_world.py": {
+      "bytes": 9272,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/world/train_world.py",
+      "sha256": "f05212939f47939988b9ac8b6c27fa811a63c7f7b1a4754e721d0e7b74d2dc8d"
+    },
+    "native/models/yolo/world/val.py": {
+      "bytes": 2328,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/world/val.py",
+      "sha256": "86c87633ee1138e8b83da5511021fcb8abb41afea9838ccb899aaed073870eba"
+    },
+    "native/models/yolo/yoloe/__init__.py": {
+      "bytes": 760,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/yoloe/__init__.py",
+      "sha256": "cda668d7fa2699ac4dbfb983ef1a5d4a898d178b3c9a939c0954d7b298349dc6"
+    },
+    "native/models/yolo/yoloe/predict.py": {
+      "bytes": 5839,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/yoloe/predict.py",
+      "sha256": "6ed53a001e1bcadb40567f8f7665358ebbba32967d509c2660ac0f2196ac6119"
+    },
+    "native/models/yolo/yoloe/train.py": {
+      "bytes": 13317,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/yoloe/train.py",
+      "sha256": "59ad2cd31ba82919f8fc8af7dfd95050b24177df96c5d88db6f4be22239e39b1"
+    },
+    "native/models/yolo/yoloe/train_seg.py": {
+      "bytes": 905,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/yoloe/train_seg.py",
+      "sha256": "d701cf9ead8e79bf9e7d67f8854b75e0133c4a1cb8a09362d88b73c9fc607df1"
+    },
+    "native/models/yolo/yoloe/val.py": {
+      "bytes": 9156,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/models/yolo/yoloe/val.py",
+      "sha256": "98f3e0f8bf9e2a4604d715a442513ba882f6ea69292de78af235c222749d74dd"
+    },
+    "native/nn/__init__.py": {
+      "bytes": 545,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/__init__.py",
+      "sha256": "e77f0b64f50a2af737242320890e152c6a913766406952c57106de34d1c59040"
+    },
+    "native/nn/autobackend.py": {
+      "bytes": 20043,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/autobackend.py",
+      "sha256": "62e7d83beea56911691d58dacca3c9f20319920fbb2e2b07309c963946b707d6"
+    },
+    "native/nn/backends/__init__.py": {
+      "bytes": 1606,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/__init__.py",
+      "sha256": "013dc860cdf7733a1344a49f89f7868630fe3b21dc82db696eac6fd200206c27"
+    },
+    "native/nn/backends/ascend.py": {
+      "bytes": 2315,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/ascend.py",
+      "sha256": "19e371f132833ea7a8e3e100808d7ffc2d9b7dd051a35427db58e4ae685e26f5"
+    },
+    "native/nn/backends/axelera.py": {
+      "bytes": 2641,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/axelera.py",
+      "sha256": "063e2b8775889a56cbf0da5a3345425d3e0f146864cbda6def135815268d639f"
+    },
+    "native/nn/backends/base.py": {
+      "bytes": 10143,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/base.py",
+      "sha256": "22be609375b08d623903d4abefc394660154b1131b5970fc0e8da43b76a544fb"
+    },
+    "native/nn/backends/coreai.py": {
+      "bytes": 2392,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/coreai.py",
+      "sha256": "9600981335b15e35a66814bac0811962861c225212412be23a20e7e55bd58ca3"
+    },
+    "native/nn/backends/coreml.py": {
+      "bytes": 4155,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/coreml.py",
+      "sha256": "2fbf8a3cd213984555b1ab9770bda878724d1f9dffed94fdb8222271a852060d"
+    },
+    "native/nn/backends/deepx.py": {
+      "bytes": 2629,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/deepx.py",
+      "sha256": "30118ac6ea8f40940b3407159c5f5145ee75f665a412546e92166742e4f66198"
+    },
+    "native/nn/backends/executorch.py": {
+      "bytes": 1569,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/executorch.py",
+      "sha256": "29a09f284f47e2781fbfbde4b58dc9acbbcb56a8d17b5678e650a0e0d6710c76"
+    },
+    "native/nn/backends/hailo.py": {
+      "bytes": 12289,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/hailo.py",
+      "sha256": "35459971daa27a3795062dc168a0aaeee5fa8b94c926c8e69d79f40d2a548c5a"
+    },
+    "native/nn/backends/litert.py": {
+      "bytes": 5689,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/litert.py",
+      "sha256": "e4a1be5e8aaa237b87514f740b4bd71496639ad137e8b56263629bbfdc957f53"
+    },
+    "native/nn/backends/mnn.py": {
+      "bytes": 2225,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/mnn.py",
+      "sha256": "bef7c46d84f4e9c47142264fa2378a4780dda0ac2944a86d20eecbe21e7b0d05"
+    },
+    "native/nn/backends/ncnn.py": {
+      "bytes": 2390,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/ncnn.py",
+      "sha256": "cb5f345bad786019bec7139b491dd6718f794073a266543ca0529b35374a4d6b"
+    },
+    "native/nn/backends/onnx.py": {
+      "bytes": 18811,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/onnx.py",
+      "sha256": "063c9e9e76d4d8ff4765ae46d2453f1dfe036bca3abf2976ce6fccf7284b939e"
+    },
+    "native/nn/backends/openvino.py": {
+      "bytes": 5769,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/openvino.py",
+      "sha256": "46d973f8b407f17c872f0bff02fa61298773c63f76aa56413e006995caf85ea2"
+    },
+    "native/nn/backends/paddle.py": {
+      "bytes": 2844,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/paddle.py",
+      "sha256": "26abe704e643abd94596667a59d50ca6e3dcbaf08de97db8ccacede70dbb7fb6"
+    },
+    "native/nn/backends/pytorch.py": {
+      "bytes": 5787,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/pytorch.py",
+      "sha256": "aabae215c5474913be5887ce64c1d832f5f60b0e3c49c89a058fd3dfc91e03b3"
+    },
+    "native/nn/backends/qnn.py": {
+      "bytes": 3311,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/qnn.py",
+      "sha256": "0db835d61f4fae4c4c19bbad84b352aa7870ee42853f594617e1dafc6ecc9216"
+    },
+    "native/nn/backends/rknn.py": {
+      "bytes": 2974,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/rknn.py",
+      "sha256": "2d57efa7abade25d04ad4a386e0a558f59d9ecc361bebd1bc719a63454e12c2d"
+    },
+    "native/nn/backends/tensorflow.py": {
+      "bytes": 7365,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/tensorflow.py",
+      "sha256": "c8aa814364e3f2b870a7e33ceaedcd6301a8f8b9347508e95fb25d2712a29768"
+    },
+    "native/nn/backends/tensorrt.py": {
+      "bytes": 7723,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/tensorrt.py",
+      "sha256": "780be899b56481f005a8e2bf984688ce40300e6906f0ffdef3d05137a02738df"
+    },
+    "native/nn/backends/triton.py": {
+      "bytes": 1466,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/backends/triton.py",
+      "sha256": "d70dd24c5cc67d2f57060b802ee31ee1c400b4ce4d008ed2d46b6c00ae1fdff2"
+    },
+    "native/nn/distill_model.py": {
+      "bytes": 16034,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/distill_model.py",
+      "sha256": "190311d996f9964a9f4302a41f43bd25f3b482516270e148df16f491b9d4fc9b"
+    },
+    "native/nn/modules/__init__.py": {
+      "bytes": 3389,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/__init__.py",
+      "sha256": "e38e952fc15cd2777610efd7af51eb21b41a2b2e0d2e482a7ff5ac669053eada"
+    },
+    "native/nn/modules/activation.py": {
+      "bytes": 2218,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/activation.py",
+      "sha256": "50b665116c5e77e12ec3ef3d5e31016d34df156945b406bbf00887dd879585d9"
+    },
+    "native/nn/modules/block.py": {
+      "bytes": 77635,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/block.py",
+      "sha256": "3be57fed557f10f76701f66cf91788bc6ec9ce1683f1a34b407aba65847c744f"
+    },
+    "native/nn/modules/conv.py": {
+      "bytes": 21569,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/conv.py",
+      "sha256": "927d511e0b494307e5e8104893f28addf27425999eab0ec83452bbf1f3b4df17"
+    },
+    "native/nn/modules/head.py": {
+      "bytes": 88835,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/head.py",
+      "sha256": "b471bb8a39cc1e38672c20feaa8c28bdf43739adb8eafd14226807b34b31f3ee"
+    },
+    "native/nn/modules/transformer.py": {
+      "bytes": 33475,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/transformer.py",
+      "sha256": "38403a9cd03e420d1967017c0467c86cc46a772871725d938ef1f7eab83907a8"
+    },
+    "native/nn/modules/utils.py": {
+      "bytes": 5051,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/modules/utils.py",
+      "sha256": "418ee1f438d083d53b2afd4fca60af7ad3bb79f02b4f635f30efd7f69fb9ab72"
+    },
+    "native/nn/tasks.py": {
+      "bytes": 103670,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/tasks.py",
+      "sha256": "1048ab8db7504e7c57a77d05bfbd855e9de0ef477e15a5aae8cdb7e8a958246a"
+    },
+    "native/nn/text_model.py": {
+      "bytes": 15702,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/nn/text_model.py",
+      "sha256": "a649d89ad7f7b978256ebdb0a06ca52e673993ddf24bf68c75baf3406d529374"
+    },
+    "native/optim/__init__.py": {
+      "bytes": 165,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/optim/__init__.py",
+      "sha256": "17667d49af5dc614d045797fc2bf0df9899a79daedf513a396b11bf01000f42a"
+    },
+    "native/optim/muon.py": {
+      "bytes": 12332,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/optim/muon.py",
+      "sha256": "b2781aaf53a5e1796ae0ec628c5c15b39b1658cc3deba67d4a8a5aae5ed05a4d"
+    },
+    "native/solutions/__init__.py": {
+      "bytes": 1209,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/__init__.py",
+      "sha256": "263ece7118988c71fe7b5d381f8c538238d1e56e9a3c1e260519dd6da48f9a05"
+    },
+    "native/solutions/ai_gym.py": {
+      "bytes": 6095,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/ai_gym.py",
+      "sha256": "3c08d9a730e6c888f121f6cea284eb166367640b6126420c345f9c98e1f4477b"
+    },
+    "native/solutions/analytics.py": {
+      "bytes": 13090,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/analytics.py",
+      "sha256": "ae2e5b6ab0d0227face474196206ec93ccb308683c4fde2394834682e2014f44"
+    },
+    "native/solutions/config.py": {
+      "bytes": 6393,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/config.py",
+      "sha256": "446647893ac99764ba705ab76118ebebe6b9f3997e44eb38f852094167921bb8"
+    },
+    "native/solutions/distance_calculation.py": {
+      "bytes": 6288,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/distance_calculation.py",
+      "sha256": "63cce4e3d2eb56d2161803353dce568edfc7f9922058b1eb83a8fa3b1029c0e7"
+    },
+    "native/solutions/heatmap.py": {
+      "bytes": 5838,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/heatmap.py",
+      "sha256": "9b031ee77beca2f760ad9b9ab1aa48580f7d25cd29821055a83a4fe5dddb31e7"
+    },
+    "native/solutions/instance_segmentation.py": {
+      "bytes": 3786,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/instance_segmentation.py",
+      "sha256": "b8ff35d169440884406f0817e255ea57997cbef2e9ef3bdfd051b44656988d41"
+    },
+    "native/solutions/object_blurrer.py": {
+      "bytes": 4093,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/object_blurrer.py",
+      "sha256": "4f454f44e89fee6ca0e84caa40b2e7a38371706d0057eb073305fb888be0143b"
+    },
+    "native/solutions/object_counter.py": {
+      "bytes": 10117,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/object_counter.py",
+      "sha256": "437c427923a508d54f8b14b8d45a4ee1c93641deed40624f7cb04a2e67239d5d"
+    },
+    "native/solutions/object_cropper.py": {
+      "bytes": 3277,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/object_cropper.py",
+      "sha256": "eac8dcf3fd731cb950cf9ef7dbdfa154c4d5eaac92b30276c00b7641301e75bf"
+    },
+    "native/solutions/parking_management.py": {
+      "bytes": 13893,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/parking_management.py",
+      "sha256": "041668950e1836835424b3886ce26a7f6ca727811bc8b7d92433939c95171673"
+    },
+    "native/solutions/queue_management.py": {
+      "bytes": 4404,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/queue_management.py",
+      "sha256": "4b1155f1922bebd772c9104a3d3fd79edf9fe49f07cf835b1c737aca1d6ec1ea"
+    },
+    "native/solutions/region_counter.py": {
+      "bytes": 6727,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/region_counter.py",
+      "sha256": "2c45dfaa19f5e6b27f9ffca22c5492a1c5135876381f2fe9ebf22dbc09816bb2"
+    },
+    "native/solutions/security_alarm.py": {
+      "bytes": 6308,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/security_alarm.py",
+      "sha256": "9e21cf286f2d3f47018f3c7a1c333483d99c607fc43c3ffbedb5fb3aaddaf259"
+    },
+    "native/solutions/similarity_search.py": {
+      "bytes": 10513,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/similarity_search.py",
+      "sha256": "a6a6f31f74d63747fdb2ae67b3359183840729d4cd624b2efad8ad263c54124a"
+    },
+    "native/solutions/solutions.py": {
+      "bytes": 39362,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/solutions.py",
+      "sha256": "bbdb832d553cecd60b10ce36e14e5e835f14a8077ad9133461e3ec4d092f6f68"
+    },
+    "native/solutions/speed_estimation.py": {
+      "bytes": 6532,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/speed_estimation.py",
+      "sha256": "3c6fdeadfaea3f2a9f56ebaeebb3cde3d6e4d1fa31a93026f5c747279df100ca"
+    },
+    "native/solutions/streamlit_inference.py": {
+      "bytes": 13612,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/streamlit_inference.py",
+      "sha256": "426cbad9b855a6918b1fb70255542292de8e247d81f9e2817579ec9f77e6a999"
+    },
+    "native/solutions/trackzone.py": {
+      "bytes": 3910,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/trackzone.py",
+      "sha256": "027f6d3444f1ff90d8eb1cb6648f2672b34c5d1cc47b38e6dc746c7a83bb4760"
+    },
+    "native/solutions/vision_eye.py": {
+      "bytes": 3006,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/solutions/vision_eye.py",
+      "sha256": "f1a49c51f92e506ceb1ecc41d64ea70b9c3c5dafd1a96ed6ec570081376013b4"
+    },
+    "native/trackers/__init__.py": {
+      "bytes": 482,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/__init__.py",
+      "sha256": "fb5b5f617071a5bfb2dab601ec7e680f64746f16f011f297211773f1dcd6e492"
+    },
+    "native/trackers/basetrack.py": {
+      "bytes": 3752,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/basetrack.py",
+      "sha256": "9ef094b9a54ff2f52c9118b5bd1a2f84ba331aa557277f54186de11728c2f7e8"
+    },
+    "native/trackers/bot_sort.py": {
+      "bytes": 10640,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/bot_sort.py",
+      "sha256": "b157cbc33f75f1132df530f04361824bc39a30d4051ce6df1cd5c388e49b3117"
+    },
+    "native/trackers/byte_tracker.py": {
+      "bytes": 25502,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/byte_tracker.py",
+      "sha256": "7d4a16b926e43c2c9c5a65e250839c6c3eb0c2c81c82f7febb3cbc995dc7d32d"
+    },
+    "native/trackers/deep_oc_sort.py": {
+      "bytes": 11928,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/deep_oc_sort.py",
+      "sha256": "c2ebdf0f8141e4958681bd3dd06552b2f7e9fb0d5cd6de5b9ff05e12d65d559c"
+    },
+    "native/trackers/fast_tracker.py": {
+      "bytes": 17664,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/fast_tracker.py",
+      "sha256": "fd2de011d56136af54234c36a3505be414a15b6735f84d74162ff08ecd61a02a"
+    },
+    "native/trackers/oc_sort.py": {
+      "bytes": 15788,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/oc_sort.py",
+      "sha256": "f0753118dda372e41462d09c79f0ff52015915b336b0297a8dc2d1d1c9593ee8"
+    },
+    "native/trackers/track.py": {
+      "bytes": 7236,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/track.py",
+      "sha256": "be18af845beee8640e17908ab070cce73bb663375387038e0c4a76ca2e2d10df"
+    },
+    "native/trackers/track_tracker.py": {
+      "bytes": 30104,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/track_tracker.py",
+      "sha256": "1c16e32e193ec8fcd29aa96fa785c1717d37a4a83f44454d5f99ab0d085fee2b"
+    },
+    "native/trackers/utils/__init__.py": {
+      "bytes": 70,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/utils/__init__.py",
+      "sha256": "966e8c72415808f4dba88a17ef0d2cfdd6b176335e05e296e835e9a6fd7e4143"
+    },
+    "native/trackers/utils/gmc.py": {
+      "bytes": 15078,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/utils/gmc.py",
+      "sha256": "d797f701a22347001d780b0dc4d0f2f5cabdfefb895c36bbab084ceb2dfc4000"
+    },
+    "native/trackers/utils/kalman_filter.py": {
+      "bytes": 21867,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/utils/kalman_filter.py",
+      "sha256": "162c612980d35c34de2acbcc44983f9a253c8da9496577f21c283e6778d00409"
+    },
+    "native/trackers/utils/matching.py": {
+      "bytes": 7881,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/utils/matching.py",
+      "sha256": "318bf81030558863a4ec6effea3c9d063a297f299367e379a58b89c24e3f421f"
+    },
+    "native/trackers/utils/reid.py": {
+      "bytes": 8858,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/utils/reid.py",
+      "sha256": "91c9cf904d6922061f007bb2ca96a21acfc9019e5462e37dbbd600838eb4b351"
+    },
+    "native/trackers/utils/stracks.py": {
+      "bytes": 8375,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/trackers/utils/stracks.py",
+      "sha256": "f34024d09c3d35f985545aa6287e8a8bf1d54062c4b54aacaba0f8dad05cfbbd"
+    },
+    "native/utils/__init__.py": {
+      "bytes": 61743,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/__init__.py",
+      "sha256": "8c001ea8bf2ad0426357d19b0561d0726e5e0d9bf75576596b32e74f2c18ac62"
+    },
+    "native/utils/autobatch.py": {
+      "bytes": 6274,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/autobatch.py",
+      "sha256": "dafb8fe45901c408bf63dd7e90182a7c2bdc3cba223fe3d5d504caa0778fc9ec"
+    },
+    "native/utils/autodevice.py": {
+      "bytes": 9319,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/autodevice.py",
+      "sha256": "c2a611e4a64f9bbf3a1435a2b28bf9b9d5bff7ad09d5ba26b7a9b4fb115182ed"
+    },
+    "native/utils/benchmarks.py": {
+      "bytes": 31462,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/benchmarks.py",
+      "sha256": "99d85f0c878eb00e25dfa971ebfa18f8f5896ea75aaa915a97c6326edf938d8a"
+    },
+    "native/utils/callbacks/__init__.py": {
+      "bytes": 242,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/__init__.py",
+      "sha256": "8732fadd171ee9591984fe0b7229bd2ca8da762c5a406f3a9caa8f864ec8912d"
+    },
+    "native/utils/callbacks/base.py": {
+      "bytes": 7291,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/base.py",
+      "sha256": "1edff1a0edf0e5605bfe0ad74eca6c0ec191a5987151e1f811e6a3122cd3d283"
+    },
+    "native/utils/callbacks/clearml.py": {
+      "bytes": 5913,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/clearml.py",
+      "sha256": "1a83e2dda832ff2da9d628e891ebebe1bf0a21dca38def2f07cdb5969b194f03"
+    },
+    "native/utils/callbacks/comet.py": {
+      "bytes": 25127,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/comet.py",
+      "sha256": "e79513b4402774d57ffd604aa07d2b674056a9ecd0f891d3764a8c35055a665f"
+    },
+    "native/utils/callbacks/dvc.py": {
+      "bytes": 7338,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/dvc.py",
+      "sha256": "b25460f2543e4b4bc0c3fb0c1ed293699c52eced4918d6bc19b370481da6ce43"
+    },
+    "native/utils/callbacks/mlflow.py": {
+      "bytes": 6197,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/mlflow.py",
+      "sha256": "0dbd4fb3deef49ea504d4a3bfe02e11d5f466f1097dde59511ed69b180ae6e3b"
+    },
+    "native/utils/callbacks/platform.py": {
+      "bytes": 20286,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/platform.py",
+      "sha256": "bbeaf055aea84b150b9096b399eb6aa328f690f4222efb1de9c08156d386cf0d"
+    },
+    "native/utils/callbacks/raytune.py": {
+      "bytes": 1184,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/raytune.py",
+      "sha256": "8e224dfc848435b929dc9dc780d6cea5b8d89b2b4907d5edf7ada23cb74dfc7a"
+    },
+    "native/utils/callbacks/tensorboard.py": {
+      "bytes": 5255,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/tensorboard.py",
+      "sha256": "3d37deee3e93a294c8895fbdd9b28f09849b2b2bb8be5b6c9e50e0b38831dfe6"
+    },
+    "native/utils/callbacks/wb.py": {
+      "bytes": 7725,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/callbacks/wb.py",
+      "sha256": "0c4feede07b5012344d8876c0dcf95b2c9674cbc009e260be4510ca13576ff95"
+    },
+    "native/utils/checks.py": {
+      "bytes": 49999,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/checks.py",
+      "sha256": "1c06706f3b145d66ac6a8aee1425ac9e668deb942b02d19160c0f9676ef128e1"
+    },
+    "native/utils/cpu.py": {
+      "bytes": 4426,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/cpu.py",
+      "sha256": "d017e1dc4682191b07ea5b98af00440bdf992f204ad54f9bd88568a8e427b078"
+    },
+    "native/utils/dist.py": {
+      "bytes": 6328,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/dist.py",
+      "sha256": "6d07354fe7da107d7a8a82252e9f6bd0080baa421c33b0494f572cc82475f918"
+    },
+    "native/utils/downloads.py": {
+      "bytes": 33425,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/downloads.py",
+      "sha256": "1ea4e36ec124928722267137e906d39be3c06c9dcdefb2967f14ab42ff72c18b"
+    },
+    "native/utils/events.py": {
+      "bytes": 12190,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/events.py",
+      "sha256": "4f0c3f3f55c4828df29921050e87e8d3461ce675f2cd77aa902ac81d126ee132"
+    },
+    "native/utils/export/__init__.py": {
+      "bytes": 1126,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/__init__.py",
+      "sha256": "f9ca594ca448db2fc823cd2e5e5b07c73d0d4274936cb5447af3487e406e8973"
+    },
+    "native/utils/export/ascend.py": {
+      "bytes": 2840,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/ascend.py",
+      "sha256": "3e81570bcbc9f25cae5b4243756eb3b00fceda23c0445b38eac77c6e5f29e53a"
+    },
+    "native/utils/export/axelera.py": {
+      "bytes": 5875,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/axelera.py",
+      "sha256": "2f32d9ac53367b422807c4e67f8768bf82f833e196dbc55e4acfbfafbcb3eaae"
+    },
+    "native/utils/export/coreai.py": {
+      "bytes": 2918,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/coreai.py",
+      "sha256": "fdd239bdb379ebcf66862f465e694b6f5f742789c32efb4a800a1bcfae0d0ff0"
+    },
+    "native/utils/export/coreml.py": {
+      "bytes": 12093,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/coreml.py",
+      "sha256": "0701340f1748ea51f192304e940e97efbd3c12b0be6bf1a146fa61056e3a6868"
+    },
+    "native/utils/export/deepx.py": {
+      "bytes": 3075,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/deepx.py",
+      "sha256": "791e74f9860e2224f27ff2b9a8d4c72c6cded4e211fa41cff91ceb5be724d68f"
+    },
+    "native/utils/export/engine.py": {
+      "bytes": 23008,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/engine.py",
+      "sha256": "ec6de433c8b879e0103415f5d5f89cfcba5ed0619ad91c7ffb9f74d74d139934"
+    },
+    "native/utils/export/executorch.py": {
+      "bytes": 2829,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/executorch.py",
+      "sha256": "01c20087490b58b3b610dd832b68f0e6591137234181b2baf1730c0e0d44f9fe"
+    },
+    "native/utils/export/imx.py": {
+      "bytes": 15650,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/imx.py",
+      "sha256": "d8f3a3b06c3bea80db89f0aaf21807e7bbee256fcfb839e6098967e7f0f4e494"
+    },
+    "native/utils/export/litert.py": {
+      "bytes": 7445,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/litert.py",
+      "sha256": "dad14c5c229bed662cd9760245c9c499d3b424cedfde3fa6385bddaa81aee8aa"
+    },
+    "native/utils/export/mnn.py": {
+      "bytes": 1892,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/mnn.py",
+      "sha256": "6dcf8ea0fde61413f52f8a03e5bd6f3fd1524f490b91744c77614c9d68137c1b"
+    },
+    "native/utils/export/ncnn.py": {
+      "bytes": 2587,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/ncnn.py",
+      "sha256": "f7dd1c6a74154b24fc7b1206fb5d21f03771d63c34a3f5a60b7f22ec0756aa1b"
+    },
+    "native/utils/export/onnx.py": {
+      "bytes": 2800,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/onnx.py",
+      "sha256": "acae875ebcb1b217afd16779997a7ab684e2182fd3261677dc5a6436c2646bc7"
+    },
+    "native/utils/export/openvino.py": {
+      "bytes": 3654,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/openvino.py",
+      "sha256": "1693d5fd0d7bcfe021f2d9447a0a6e4307e962478882c3e51d4f87064098928f"
+    },
+    "native/utils/export/paddle.py": {
+      "bytes": 2567,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/paddle.py",
+      "sha256": "62566b663e8f4fee91c13d5565d285cfa911533e3a85d4207c18da736c6773fa"
+    },
+    "native/utils/export/qnn.py": {
+      "bytes": 7986,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/qnn.py",
+      "sha256": "6a74b17821a348a1bae72ce2a0154ff6fdc7f5d010440a15e3214b81d9f32e68"
+    },
+    "native/utils/export/rknn.py": {
+      "bytes": 3897,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/rknn.py",
+      "sha256": "52a6cdaa176125ca73719fe6faac37bb6375e989cd0f54e0a933125de7420643"
+    },
+    "native/utils/export/tensorflow.py": {
+      "bytes": 13785,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/tensorflow.py",
+      "sha256": "3a5ec1e8939f58e1ccda5c6a79f579fc34207d8db806e3d8ea365d92c42b931f"
+    },
+    "native/utils/export/torchscript.py": {
+      "bytes": 1228,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/torchscript.py",
+      "sha256": "6d73e4e6cdb29591afbaaf270ff3d5ba4f15b321d2cd542ea2680195d40b7c36"
+    },
+    "native/utils/export/xilinx.py": {
+      "bytes": 4276,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/export/xilinx.py",
+      "sha256": "d0102d304ebba403e4ee36927b62b02c38fced3ec9049ce03cf107058a41ade0"
+    },
+    "native/utils/files.py": {
+      "bytes": 8605,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/files.py",
+      "sha256": "473e7bed90666ae51b1accbf15b7562d2119eb2cde7c88f16fd7521a1cc01dc2"
+    },
+    "native/utils/git.py": {
+      "bytes": 6968,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/git.py",
+      "sha256": "8c372ac51f8d42fb1f6d70f9d5de7e1f892860d31bc6431d4fe6cee0799df563"
+    },
+    "native/utils/instance.py": {
+      "bytes": 22422,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/instance.py",
+      "sha256": "ebc8b6337f4636c1457473c079d007693b3d8766c4891e2b5dd521c22c2e5527"
+    },
+    "native/utils/logger.py": {
+      "bytes": 27416,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/logger.py",
+      "sha256": "0163f3d4abfdff489b79385f37a99c884fa709e28de875b8da7572e93a4d5b4b"
+    },
+    "native/utils/loss.py": {
+      "bytes": 71210,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/loss.py",
+      "sha256": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2"
+    },
+    "native/utils/metrics.py": {
+      "bytes": 92581,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/metrics.py",
+      "sha256": "e2f216964bb0d89ac26efecb4e0a76750b554d2e670a27e6ed4a8f42d998b2a0"
+    },
+    "native/utils/nms.py": {
+      "bytes": 13454,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/nms.py",
+      "sha256": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62"
+    },
+    "native/utils/ops.py": {
+      "bytes": 37657,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/ops.py",
+      "sha256": "499672757c9463187ce2b354585a9ada28325e57178f4bc3307d9548bd552089"
+    },
+    "native/utils/patches.py": {
+      "bytes": 12258,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/patches.py",
+      "sha256": "6d869712296c61832f2987d16115347242a7a2a3c440a346a60b196a54c587c8"
+    },
+    "native/utils/plotting.py": {
+      "bytes": 70703,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/plotting.py",
+      "sha256": "2b8f0d6bf69ff75928b72e5ac04e6e0f1b575e3edf796e5ceccd30f15e264e5c"
+    },
+    "native/utils/tal.py": {
+      "bytes": 29815,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/tal.py",
+      "sha256": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+    },
+    "native/utils/torch_utils.py": {
+      "bytes": 57025,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/torch_utils.py",
+      "sha256": "274357cc6841205d1eb5a6016ff81bfd2ec961c53d1f689380bd0222ec3b1c33"
+    },
+    "native/utils/tqdm.py": {
+      "bytes": 18355,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/tqdm.py",
+      "sha256": "915738ac7ab03915296c0666d79e86c1eb5847dd32033134e9b20b178c7fd123"
+    },
+    "native/utils/triton.py": {
+      "bytes": 5356,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/triton.py",
+      "sha256": "a50a128aa0a777fbfa5dc5bbdf57546e9fcd9ef53e9ffc9058c0720b8f3c699c"
+    },
+    "native/utils/tuner.py": {
+      "bytes": 21712,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/tuner.py",
+      "sha256": "c549a73ee20462dd5c71be98b2d54e8c999ea82e1ddf20df24744c08f519468a"
+    },
+    "native/utils/uploads.py": {
+      "bytes": 3932,
+      "path": "/workspace/scratch/f0caf40aa0bb/pr101/env/lib/python3.12/site-packages/ultralytics/utils/uploads.py",
+      "sha256": "ef6d07d7649031673e86b526e74b8a7586038c213cf9cdfe2d1c617c0fbd4189"
+    },
+    "qfl_wrapper": {
+      "bytes": 22653,
+      "path": "/workspace/scratch/bcf185354db3/dl-r114/scripts/quality_focal_r61.py",
+      "sha256": "18105030962dead359ccab0aca74af050a184cd0544f1f510f0e0464343bca34"
+    },
+    "r113_driver": {
+      "bytes": 69298,
+      "path": "/workspace/scratch/bcf185354db3/dl-r114/scripts/run_training_labels_r113.py",
+      "sha256": "c1f48363cd61258f4cdd616a29b2a9f17ce627522ddeff2fa6aab2fb1bd24402"
+    },
+    "staging": {
+      "bytes": 219058,
+      "path": "/workspace/scratch/bcf185354db3/analysis-r114/return/extracted/staging.json",
+      "sha256": "4d1fb4b206838047eb4d8e15a43676a1d8035d477d563140b928ba14770c438a"
+    },
+    "state_helper": {
+      "bytes": 40819,
+      "path": "/workspace/scratch/bcf185354db3/dl-r114/scripts/probe_classifier_balance_r108.py",
+      "sha256": "b83795e3511b5a949bd39b71fb07b8374f2bdb8f44a816226f864d055f63294b"
+    }
+  }
+}
