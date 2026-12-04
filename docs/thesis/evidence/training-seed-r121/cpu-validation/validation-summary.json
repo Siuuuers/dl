@@ -1,0 +1,346 @@
+{
+  "consumed_image_ids": {
+    "candidate": [
+      [
+        "new_000051",
+        "new_000124"
+      ],
+      [
+        "frame_0371",
+        "old_000097"
+      ]
+    ],
+    "reference": [
+      [
+        "new_000051",
+        "new_000124"
+      ],
+      [
+        "frame_0371",
+        "old_000097"
+      ]
+    ]
+  },
+  "counts": {
+    "candidate": {
+      "train": [
+        142,
+        3998,
+        7259,
+        737,
+        13
+      ],
+      "val": [
+        20,
+        664,
+        1227,
+        101,
+        3
+      ]
+    },
+    "reference": {
+      "train": [
+        142,
+        3999,
+        7259,
+        739,
+        13
+      ],
+      "val": [
+        20,
+        664,
+        1227,
+        101,
+        3
+      ]
+    }
+  },
+  "driver_sha256": "93c21fe0da79cc5430cd969ff5612928f584fcd59baedb0b818f5d94bee49d24",
+  "full_training_executed": false,
+  "gpu_prefix_executed": false,
+  "initial_source_gate": {
+    "checks_relaxed": false,
+    "error": "missing data/reviews/training-fronts-2026-12-03-r113/manifest.json",
+    "first_attempt": "failed_before_prepare_or_model_work_due_to_unmaterialized_tracked_source",
+    "resolution": "materialized prescribed sparse source at unchanged commit; reran unchanged gate"
+  },
+  "limits": [
+    "Disposable CPU prefixes use imgsz320/batch2; measured arms require imgsz1280/batch4 GPU execution.",
+    "No full epoch or new recognition result is produced. Native loader validation checks all142TRAIN and20validation images perarm.",
+    "The CPU runtime uses Pillow11.3.0; notebook setup pins Pillow13.0.0 and repeats CPU/GPU prefixes in the actual user runtime.",
+    "Neither amended TRAIN image occurs in this two-minibatch prefix; full-run consumed-trace gates still require both corrections to enter training."
+  ],
+  "new_recognition_evaluation_executed": false,
+  "pair_image_presentations": 8,
+  "pair_optimizer_updates": 4,
+  "pair_training_batches": 4,
+  "paired_initial_state_equal": true,
+  "paired_runtime_equal": true,
+  "paired_trace": {
+    "amended_image_exposures": {
+      "new_000041": 0,
+      "new_000114": 0
+    },
+    "amended_image_label_different_batches": {},
+    "batches": 2,
+    "same_augmented_image_tensors": true,
+    "unamended_image_labels_equal": true
+  },
+  "prefix_receipt_sha256": {
+    "candidate": "846cba55bed3ffa0100674cfabf18b4a9f646fbef9d74be637ed4645fafe2873",
+    "reference": "9911d27ee914778ca82047dc159e431856bfae923556766ffd34c24ef318c70b"
+  },
+  "profile": "r121-seed47",
+  "runs": {
+    "candidate": {
+      "actual_loader": {
+        "train": {
+          "cached_coordinates_atol": 1e-07,
+          "counts": [
+            142,
+            3998,
+            7259,
+            737,
+            13
+          ],
+          "entries_sha256": "8a431a01c5e48b64339aec14feb084c57978ff319725b922390a459a09a36d21",
+          "exact_image_and_label_bytes": true
+        },
+        "val": {
+          "cached_coordinates_atol": 1e-07,
+          "counts": [
+            20,
+            664,
+            1227,
+            101,
+            3
+          ],
+          "entries_sha256": "0f7a19a38d51132521399f8b0a1686c995a27577e0ed90d0383fe79fb5f66fa4",
+          "exact_image_and_label_bytes": true
+        }
+      },
+      "batches": 2,
+      "construction_state_sha256": "5268194c14264aed09912980a0f9678c4705836c8cf864c5db9d28953fc00011",
+      "consumed_batches_sha256": "45cabda0c01d5d9002ed2e32a7a727e7a51c5886bb4741cf93e02fbe7f6e03b8",
+      "elapsed_seconds": 12.050782242999048,
+      "epochs": [],
+      "experiment": "training-seed-r121",
+      "images": 4,
+      "initial_state_sha256": "5268194c14264aed09912980a0f9678c4705836c8cf864c5db9d28953fc00011",
+      "mode": "cpu-prefix",
+      "optimizer_batch_indices": [
+        0,
+        1
+      ],
+      "profile": "r121-seed47",
+      "recipe": {
+        "amp": false,
+        "batch": 2,
+        "box": 7.5,
+        "cache": false,
+        "close_mosaic": 0,
+        "cls": 0.5,
+        "compile": false,
+        "copy_paste": 0.0,
+        "cos_lr": false,
+        "cutmix": 0.0,
+        "degrees": 5.0,
+        "deterministic": true,
+        "dfl": 1.5,
+        "epochs": 200,
+        "fliplr": 0.5,
+        "flipud": 0.0,
+        "fraction": 1.0,
+        "freeze": 0,
+        "hsv_h": 0.01,
+        "hsv_s": 0.2,
+        "hsv_v": 0.2,
+        "imgsz": 320,
+        "kobj": 1.0,
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "mixup": 0.0,
+        "momentum": 0.937,
+        "mosaic": 0.0,
+        "multi_scale": 0.0,
+        "nbs": 64,
+        "optimizer": "AdamW",
+        "patience": 0,
+        "perspective": 0.0,
+        "pose": 12.0,
+        "pretrained": true,
+        "rect": true,
+        "resume": false,
+        "save": true,
+        "save_period": -1,
+        "scale": 0.15,
+        "seed": 47,
+        "shear": 0.0,
+        "single_cls": false,
+        "split": "val",
+        "translate": 0.05,
+        "val": true,
+        "warmup_bias_lr": 0.001,
+        "warmup_epochs": 3.0,
+        "warmup_momentum": 0.8,
+        "weight_decay": 0.0005
+      },
+      "role": "candidate",
+      "runtime": {
+        "cuda": null,
+        "cudnn": null,
+        "device": "cpu",
+        "gpu": null,
+        "native": {
+          "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+          "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+          "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+          "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+        },
+        "opencv_distribution": "opencv-python",
+        "opencv_module_version": "5.0.0",
+        "packages": {
+          "Pillow": "11.3.0",
+          "numpy": "2.4.6",
+          "opencv-python": "5.0.0.93",
+          "psutil": "7.2.2",
+          "torchvision": "0.29.1+cpu",
+          "ultralytics": "8.4.182"
+        },
+        "python": "3.12.16",
+        "torch": "2.14.1+cpu"
+      },
+      "source": "f53abf01aa9e5576f658cd9d859f674e9fa54455",
+      "status": "prefix-complete",
+      "steps": 2,
+      "updated": true
+    },
+    "reference": {
+      "actual_loader": {
+        "train": {
+          "cached_coordinates_atol": 1e-07,
+          "counts": [
+            142,
+            3999,
+            7259,
+            739,
+            13
+          ],
+          "entries_sha256": "eb23d2b855cbcc7dba27d2a2f5dccfb5d773711e6117c68b3f51e148c99a9532",
+          "exact_image_and_label_bytes": true
+        },
+        "val": {
+          "cached_coordinates_atol": 1e-07,
+          "counts": [
+            20,
+            664,
+            1227,
+            101,
+            3
+          ],
+          "entries_sha256": "0f7a19a38d51132521399f8b0a1686c995a27577e0ed90d0383fe79fb5f66fa4",
+          "exact_image_and_label_bytes": true
+        }
+      },
+      "batches": 2,
+      "construction_state_sha256": "5268194c14264aed09912980a0f9678c4705836c8cf864c5db9d28953fc00011",
+      "consumed_batches_sha256": "45cabda0c01d5d9002ed2e32a7a727e7a51c5886bb4741cf93e02fbe7f6e03b8",
+      "elapsed_seconds": 9.642652010001257,
+      "epochs": [],
+      "experiment": "training-seed-r121",
+      "images": 4,
+      "initial_state_sha256": "5268194c14264aed09912980a0f9678c4705836c8cf864c5db9d28953fc00011",
+      "mode": "cpu-prefix",
+      "optimizer_batch_indices": [
+        0,
+        1
+      ],
+      "profile": "r121-seed47",
+      "recipe": {
+        "amp": false,
+        "batch": 2,
+        "box": 7.5,
+        "cache": false,
+        "close_mosaic": 0,
+        "cls": 0.5,
+        "compile": false,
+        "copy_paste": 0.0,
+        "cos_lr": false,
+        "cutmix": 0.0,
+        "degrees": 5.0,
+        "deterministic": true,
+        "dfl": 1.5,
+        "epochs": 200,
+        "fliplr": 0.5,
+        "flipud": 0.0,
+        "fraction": 1.0,
+        "freeze": 0,
+        "hsv_h": 0.01,
+        "hsv_s": 0.2,
+        "hsv_v": 0.2,
+        "imgsz": 320,
+        "kobj": 1.0,
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "mixup": 0.0,
+        "momentum": 0.937,
+        "mosaic": 0.0,
+        "multi_scale": 0.0,
+        "nbs": 64,
+        "optimizer": "AdamW",
+        "patience": 0,
+        "perspective": 0.0,
+        "pose": 12.0,
+        "pretrained": true,
+        "rect": true,
+        "resume": false,
+        "save": true,
+        "save_period": -1,
+        "scale": 0.15,
+        "seed": 47,
+        "shear": 0.0,
+        "single_cls": false,
+        "split": "val",
+        "translate": 0.05,
+        "val": true,
+        "warmup_bias_lr": 0.001,
+        "warmup_epochs": 3.0,
+        "warmup_momentum": 0.8,
+        "weight_decay": 0.0005
+      },
+      "role": "reference",
+      "runtime": {
+        "cuda": null,
+        "cudnn": null,
+        "device": "cpu",
+        "gpu": null,
+        "native": {
+          "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+          "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+          "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+          "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+        },
+        "opencv_distribution": "opencv-python",
+        "opencv_module_version": "5.0.0",
+        "packages": {
+          "Pillow": "11.3.0",
+          "numpy": "2.4.6",
+          "opencv-python": "5.0.0.93",
+          "psutil": "7.2.2",
+          "torchvision": "0.29.1+cpu",
+          "ultralytics": "8.4.182"
+        },
+        "python": "3.12.16",
+        "torch": "2.14.1+cpu"
+      },
+      "source": "f53abf01aa9e5576f658cd9d859f674e9fa54455",
+      "status": "prefix-complete",
+      "steps": 2,
+      "updated": true
+    }
+  },
+  "schema": "training-seed-r121-cpu-prefix-review-v1",
+  "source_commit": "f53abf01aa9e5576f658cd9d859f674e9fa54455",
+  "staging_sha256": "adfd29ce84dec30ee48c4bfe6aa15684f6091e9bd71b1741e1480b38dc9dadea",
+  "status": "passed"
+}

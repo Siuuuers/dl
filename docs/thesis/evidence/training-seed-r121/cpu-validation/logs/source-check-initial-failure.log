@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2f546f6364db/dl/scripts/run_training_labels_r113.py", line 1217, in <module>
+    main()
+  File "/workspace/scratch/2f546f6364db/dl/scripts/run_training_labels_r113.py", line 1178, in main
+    contract = source_check(root, args.source_revision, args.script_sha256)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f546f6364db/dl/scripts/run_training_labels_r113.py", line 304, in source_check
+    checked(root / OVERLAY, OVERLAY_SHA)
+  File "/workspace/scratch/2f546f6364db/dl/scripts/rebuild_additional_front_pilot_r45.py", line 45, in checked
+    p=Path(p); need(p.is_file() and sha(p)==h,"Input hash differs: "+str(p)); return p
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f546f6364db/dl/scripts/rebuild_additional_front_pilot_r45.py", line 39, in need
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Input hash differs: /workspace/scratch/2f546f6364db/dl/data/reviews/training-fronts-2026-12-03-r113/manifest.json

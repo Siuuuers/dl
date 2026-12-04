@@ -75,6 +75,8 @@ Actual consumed image order and augmented pixel tensors must match within the pa
 
 The [four-cell notebook](../../notebooks/baomai_training_seed_r121.ipynb) separates source, work, cache and persistent completed-arm backups. The runnable release pins an immutable source commit and Python dependency hashes. It preserves interrupted work and verifies compatible completed arms before reusing them. The full pair starts from the supplied initializer, independently of disposable execution-check models.
 
+[Preparation validation](evidence/training-seed-r121/validation.md) passes at source commit `f53abf01aa9e5576f658cd9d859f674e9fa54455`. The actual CPU prefixes each complete two batches, four image presentations and two optimizer updates at 320 input size and batch 2. Initial states and paired consumed inputs agree. Neither corrected image occurs in these four consumed images, so this prefix does not establish the treatment's training effect. Full staged-label censuses pass; the complete run must still verify all amended-image exposures. The notebook repeats its execution checks in the user's runtime and checks full-resolution GPU execution before the measured pair.
+
 The prior L4 pair took 6561.95 and 6572.77 seconds for its two arms, approximately **3 hours 39 minutes of training**, plus setup, checking, evaluation and packaging. This is an estimate for comparable hardware, not a runtime guarantee. No seed 48 is conditionally scheduled based on whether seed 47 looks favorable.
 
 ## 5. How to interpret the return

@@ -2,11 +2,13 @@
 
 4 December 2026, Asia/Hong_Kong.
 
-**Status: full seed-47 training has not run and no new recognition result is available.** The [protocol](protocol.json) fixes one additional pair for the accepted TRAIN-label correction. The source-pinned runnable notebook and preparation validation accompany the final handoff. Existing seed-46 results remain the baseline.
+**Ready to run: source, input preparation, paired CPU execution and saved-output scoring checks passed. Full seed-47 training has not run and no new recognition result is available.** The [protocol](protocol.json) fixes one additional pair for the accepted TRAIN-label correction. The runnable notebook pins source commit `f53abf01aa9e5576f658cd9d859f674e9fa54455`. See the [validation record](validation.md), [profile/scorer review](profile-review.json) and [CPU execution receipts](cpu-validation/README.md). Existing seed-46 results remain the baseline.
 
 ## Run and return
 
 Open [baomai_training_seed_r121.ipynb](../../../../notebooks/baomai_training_seed_r121.ipynb), select one GPU runtime, and execute its four code cells in order. The notebook verifies immutable source, prepares the exact inputs, checks disposable CPU/GPU prefixes, trains both arms, evaluates the two final EMA checkpoints and creates `baomai-training-seed-r121-upload.zip`.
+
+[Open the branch notebook in Colab](https://colab.research.google.com/github/Siuuuers/dl/blob/codex/recording-seed-r121-20261204/notebooks/baomai_training_seed_r121.ipynb). The notebook itself verifies the immutable execution source regardless of the branch link used to open it.
 
 The prior L4 training pair took approximately 3 hours 39 minutes, before setup, execution checks, evaluation and packaging. Keep a suitable runtime available for the complete pair. Google Drive retains verified completed-arm backups; it does not prevent runtime termination. An interrupted partial arm is preserved rather than silently resumed. A separate execution requires fresh base and backup names.
 
