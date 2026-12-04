@@ -2,6 +2,14 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
+## R119 completed: past-only local support for weak current proposals
+
+**Completed on CPU with no detector call or optimizer update.** The [R119 companion](research-local-support-r119.md) records the user's visible-only output contract and gripper-mounted-camera clarification. The [evidence index](evidence/local-support-r119/README.md) supplies the frozen rule, label-free inputs, all retained local-tracking arrays, independent reconstruction and original-pixel diagnostics. Only the immediately preceding available numeric frame may support an existing weak current proposal. The rule never copies previous boxes or corners into the current output and never reranks the high-confidence proposals.
+
+The baseline, positive-area 0.10 control and local gate produce **10/0/15**, **4/7/125** and **10/2/21**, respectively. Of 46 supported weak proposals admitted before suppression, eight survive as additional extras and none recovers a front. The baseline matches, extra identities and complete-corner results are preserved. Reject this fixed rule. Do not interpret the result as a test of all optical flow, verified cassette tracking or a new deployment setting.
+
+No GPU notebook is needed for this completed result. The next bounded model-mechanism study should cover the previously prepared thin-source TRAIN cohort with unchanged images, labels and checkpoint states. It must distinguish assignment, quality target and score ordering from measured recognition gains. The interrupted unpublished thin-TRAIN artifacts remain unavailable, so earlier conversation-only outcomes do not close that study. Recording-held-out confirmation remains a separate data-provenance question.
+
 ## R118 completed: cutoff reconstruction and neighbor audit
 
 **Completed without model execution.** The [R118 companion](research-temporal-support-r118.md) and [evidence index](evidence/temporal-support-r118/README.md) preserve two fixed cutoff conditions, an independent scalar implementation and all ten neighboring-image panels. The unchanged pipeline changes from **10/0/15 to 4/7/131**, including six invalid outputs in the latter condition. Removing those invalid outputs is a separate 4/7/125 accounting variant. All 583 complete-front case records remain identical between cutoff conditions.

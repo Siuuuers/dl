@@ -1,0 +1,228 @@
+{
+  "automatic_adoption": false,
+  "changes_from_baseline": {
+    "added_extra_anchors": [
+      [
+        "new_000088",
+        9208
+      ],
+      [
+        "new_000089",
+        9194
+      ],
+      [
+        "new_000089",
+        9528
+      ],
+      [
+        "new_000089",
+        9542
+      ],
+      [
+        "new_000089",
+        9848
+      ],
+      [
+        "new_000090",
+        9688
+      ],
+      [
+        "new_000090",
+        10168
+      ],
+      [
+        "new_000090",
+        17237
+      ]
+    ],
+    "existing_extra_subtype_changes": [],
+    "gained": [],
+    "lost": [],
+    "removed_extra_anchors": []
+  },
+  "conditions": {
+    "baseline_025": {
+      "detection": {
+        "conditional_median_error_px": 1.8057636200250347,
+        "conditional_p95_error_px": 3.8535497575722086,
+        "duplicate_fp": 0,
+        "endpoint_coverage": 0.9893964110929854,
+        "fn": 10,
+        "fp": 15,
+        "gold_count": 666,
+        "image_count": 20,
+        "missing_endpoints": 13,
+        "other_fp": 15,
+        "prediction_count": 671,
+        "returned_endpoints": 1213,
+        "tp": 656,
+        "visible_endpoints": 1226
+      },
+      "empty_image_outputs": 0,
+      "invalid_outputs": 0,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 23,
+          "matched": 21
+        },
+        "1": {
+          "fronts": 60,
+          "matched": 52
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583
+        }
+      },
+      "pairs": {
+        "eligible": 583,
+        "matched_pair_unavailable": 0,
+        "missed_box": 0,
+        "over5": 13,
+        "returned_pairs": 583,
+        "within10": 583,
+        "within5": 570
+      }
+    },
+    "local_gate": {
+      "detection": {
+        "conditional_median_error_px": 1.8057636200250347,
+        "conditional_p95_error_px": 3.8535497575722086,
+        "duplicate_fp": 2,
+        "endpoint_coverage": 0.9893964110929854,
+        "fn": 10,
+        "fp": 23,
+        "gold_count": 666,
+        "image_count": 20,
+        "missing_endpoints": 13,
+        "other_fp": 21,
+        "prediction_count": 679,
+        "returned_endpoints": 1213,
+        "tp": 656,
+        "visible_endpoints": 1226
+      },
+      "empty_image_outputs": 0,
+      "invalid_outputs": 0,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 23,
+          "matched": 21
+        },
+        "1": {
+          "fronts": 60,
+          "matched": 52
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583
+        }
+      },
+      "pairs": {
+        "eligible": 583,
+        "matched_pair_unavailable": 0,
+        "missed_box": 0,
+        "over5": 13,
+        "returned_pairs": 583,
+        "within10": 583,
+        "within5": 570
+      }
+    },
+    "positive_area_010": {
+      "detection": {
+        "conditional_median_error_px": 1.8055436484413252,
+        "conditional_p95_error_px": 3.885738850701662,
+        "duplicate_fp": 7,
+        "endpoint_coverage": 0.9934747145187602,
+        "fn": 4,
+        "fp": 132,
+        "gold_count": 666,
+        "image_count": 20,
+        "missing_endpoints": 8,
+        "other_fp": 125,
+        "prediction_count": 794,
+        "returned_endpoints": 1218,
+        "tp": 662,
+        "visible_endpoints": 1226
+      },
+      "empty_image_outputs": 2,
+      "invalid_outputs": 0,
+      "known_corner_groups": {
+        "0": {
+          "fronts": 23,
+          "matched": 22
+        },
+        "1": {
+          "fronts": 60,
+          "matched": 57
+        },
+        "2": {
+          "fronts": 583,
+          "matched": 583
+        }
+      },
+      "pairs": {
+        "eligible": 583,
+        "matched_pair_unavailable": 0,
+        "missed_box": 0,
+        "over5": 13,
+        "returned_pairs": 583,
+        "within10": 583,
+        "within5": 570
+      }
+    }
+  },
+  "identity_claim": "algorithmic support only; no physical identity independently verified",
+  "limits": [
+    "Development-only exploratory replay after R118 outcomes were known; no independent-scene validation.",
+    "Numeric adjacency does not verify frame interval or capture-session identity; gaps reset the analysis.",
+    "The global-affine and zero initializations are motion hypotheses, not verified rack and held-object labels.",
+    "A supported proposal has algorithmic local evidence, not verified physical cassette identity.",
+    "Image texture features are not annotated pose corners; current model keypoints are never replaced.",
+    "A guarded patch inside a rectangular proposal can still contain an occluder, reflection, or another surface.",
+    "Thin fragments, poor texture, changed visibility, and inaccurate initial flow can cause abstention; abstention is not proof of absence.",
+    "Two individually accepted correspondences do not establish a rigid transform; repeated texture can yield consistent wrong correspondences.",
+    "The fine-resolution solver is deliberately bounded; it is not a broad test of every optical-flow method.",
+    "Higher-confidence current proposals and their ranking are unchanged, so a weak proposal suppressed by a retained higher-scoring box can remain lost.",
+    "No model loads, model forwards, optimizer updates, future-frame support, recursive history, or parameter sweeps."
+  ],
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "new_training_runs": 0,
+  "schema": "local-support-r119-summary-v1",
+  "support": {
+    "all_native_records": 1253,
+    "feature_status_all": {
+      "degenerate_current_box": 6,
+      "guarded_interior_empty": 39,
+      "no_trackable_features": 8,
+      "selected": 1200
+    },
+    "feature_status_weak": {
+      "degenerate_current_box": 6,
+      "guarded_interior_empty": 34,
+      "no_trackable_features": 8,
+      "selected": 434
+    },
+    "status_counts_all": {
+      "degenerate_current_box": 6,
+      "guarded_interior_empty": 35,
+      "multiple_qualifying_previous_owners": 62,
+      "no_qualifying_previous_owner": 653,
+      "no_trackable_features": 7,
+      "previous_unavailable": 225,
+      "supported": 265
+    },
+    "status_counts_weak": {
+      "degenerate_current_box": 6,
+      "guarded_interior_empty": 31,
+      "multiple_qualifying_previous_owners": 12,
+      "no_qualifying_previous_owner": 312,
+      "no_trackable_features": 7,
+      "previous_unavailable": 68,
+      "supported": 46
+    },
+    "weak_admitted_before_NMS": 46,
+    "weak_native_records": 482,
+    "weak_supported": 46
+  }
+}

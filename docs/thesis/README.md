@@ -2,7 +2,13 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
-## Current work: remaining misses and neighboring-image evidence
+## Current work: local support does not improve recognition
+
+Start with the [R119 synthesis](research-local-support-r119.md) and [evidence index](evidence/local-support-r119/README.md). The user confirms currently visible-front output and a gripper-mounted camera with cassettes that can move relative to the rack. A frozen past-only rule tests local patch correspondence under zero-motion and global-affine initializations. Both are computational hypotheses, without verified held-object or rack identities.
+
+The rule admits 46 weak current proposals before unchanged suppression. Eight survive as additional extras and none recovers a front. The primary result is **10/2/21**, against the retained **10/0/15** baseline and the separate positive-area 0.10 control **4/7/125**. All existing matches and complete-corner results remain unchanged. Keep current detector settings. The next bounded question concerns current-frame score ordering and actual thin-front TRAIN supervision. This completed CPU study needs no GPU notebook and does not establish performance on unseen recordings.
+
+## R118: remaining misses and neighboring-image evidence
 
 Start with the [R118 synthesis](research-temporal-support-r118.md), [evidence index](evidence/temporal-support-r118/README.md) and [ten neighboring-image panels](evidence/temporal-support-r118/neighbor/README.md). Two independent saved-output implementations give **10/0/15 at 0.25** and **4/7/131 at 0.10**. Six zero-area outputs explain the numerical difference from the earlier reported 125 other extras, without establishing how the unavailable earlier source treated them. Image 58 R020 passes the lower gate and then loses to a higher-scoring, reference-ineligible suppressor.
 
@@ -194,4 +200,4 @@ The [targeted cached suppression probe](research-suppression-probe-r99.md) also 
 | [Annotation definition](../annotation-definition.md) | Visible fronts, actual lower corners and unavailable points |
 | [Earlier entry guide](https://github.com/Siuuuers/dl/blob/98d1dd582890ef741261c9302f1fe2317e18ea44/docs/thesis/README.md) | Complete historical experiment index |
 
-The camera moves with the robotic arm and ordered consecutive frames can be supplied. The current 20 photographs are not a verified sequence. Recognition quality and simple full-image inference remain the scope. Capture timing and arm control are outside this study.
+The user confirms that the camera is mounted on the gripper, that cassettes can move relative to the rack, and that the available `new_*` images come from consecutive frame-to-frame capture. Exact recording boundaries and time intervals remain unverified. The output contract is currently visible fronts, with no propagated hidden-object detections. Recognition quality and simple full-image inference remain the scope. Capture timing and arm control are outside this study.

@@ -2,6 +2,16 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
+## R119 confirmed output contract and local-support result, 4 December 2026
+
+The user accepts **currently visible detections only**. Earlier images may support an existing weak current proposal, but must not create a returned box for a currently hidden cassette or fill unknown corners. The camera is mounted on the gripper and cassettes can move relative to the rack. These facts do not identify a particular fragment as the held cassette or establish rigid grasp and mount throughout every pair. Zero-flow and global-affine initializations remain motion hypotheses, not verified semantic motion classes. Numeric adjacency does not resolve recording boundaries or time intervals.
+
+The [R119 local-support experiment](research-local-support-r119.md) is completed exploratory development evidence. Its one frozen past-only rule gives **10 misses / 2 duplicate extras / 21 other extras**, against **10/0/15** at 0.25 and **4/7/125** for the positive-area 0.10 control. All eight newly returned outputs are extras, with no gained or lost reference. Keep this adverse result and reject the rule. Do not retune its thresholds on the observed outcomes or change live inference defaults.
+
+Retain all 1,253 staged native proposals, including six degenerate rows, all 33,589 per-proposal point records, failed solver statuses, both initialization hypotheses and owner ambiguity. The independent review must reconstruct decisions and every full scoring condition from retained arrays. Small guarded patches reduce some contamination but a rectangular prediction is not a surface mask. Two individually acceptable correspondences do not establish shared rigid motion or physical identity. Abstention does not establish that a front lacks usable evidence under every method.
+
+Support must be sealed before parsing evaluation labels. Reference labels may be used afterward for complete scoring and explicitly post-outcome diagnostics, never for admission. This rule preserves high-score candidates and their ordering, so it cannot remove baseline extras or fix the image-8 high-score suppression pair. Keep current-frame ordering and the uncompleted thin-source TRAIN assignment study as distinct next questions. No new model execution, optimizer update or GPU notebook is required for R119. Preserve recording overlap, initializer exposure and the separately source-bound R100 manuscript.
+
 ## R118 cutoff and neighboring-image evidence, 4 December 2026
 
 The [R118 continuation](research-temporal-support-r118.md) is a retrospective reconstruction of published arrays and a separately frozen exploratory registration audit. Distinguish recovered R113 inputs from the unavailable interrupted thin-TRAIN/history-policy package. Do not convert remembered conversational results into verified execution or describe the previously reported cutoff as an unseen hypothesis. Keep both the original stopped-before-scoring preparation and its explicitly documented floating-point parity amendment.

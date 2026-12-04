@@ -1,6 +1,10 @@
 # Thesis evidence and reproduction
 
-## Current continuation: remaining misses and neighbor evidence
+## Current continuation: local support for weak current proposals
+
+The [R119 package](local-support-r119/README.md) records one frozen past-only local-patch admission rule after the user confirmed currently visible-front output and a camera mounted on a cassette-moving gripper. Full scoring gives **10/2/21**, against baseline **10/0/15**. All eight added final predictions are extras and no front is recovered. Keep the current detector settings. The package retains label-free candidates, all 33,589 point records, failed and ambiguous paths, independent numerical review and original-pixel diagnostics. It does not claim physical tracking identities, unseen-recording performance or a trained improvement. The [companion](../research-local-support-r119.md) explains the rejected rule and next mechanism question.
+
+## R118: remaining misses and neighbor evidence
 
 The [R118 package](temporal-support-r118/README.md) contains a fixed cutoff reconstruction, independent full-record review, and a separately frozen neighboring-image audit with all ten original-pixel case panels. The unchanged pipeline is **10/0/15 at 0.25** and **4/7/131 at 0.10**, the latter including six zero-area outputs. A separately stated validity exclusion gives 4/7/125. No temporal gain, model forward or training update occurs. The [companion](../research-temporal-support-r118.md) explains local alignment, visible extent, proposal ordering and the unresolved next decisions. Published input recovery is distinct from the unavailable interrupted thin-TRAIN/history-policy package.
 
