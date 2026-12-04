@@ -1,6 +1,12 @@
 # Experiment guide and completed runs
 
-Updated 3 December 2026, Asia/Hong_Kong.
+Updated 4 December 2026, Asia/Hong_Kong.
+
+## R118 completed: cutoff reconstruction and neighbor audit
+
+**Completed without model execution.** The [R118 companion](research-temporal-support-r118.md) and [evidence index](evidence/temporal-support-r118/README.md) preserve two fixed cutoff conditions, an independent scalar implementation and all ten neighboring-image panels. The unchanged pipeline changes from **10/0/15 to 4/7/131**, including six invalid outputs in the latter condition. Removing those invalid outputs is a separate 4/7/125 accounting variant. All 583 complete-front case records remain identical between cutoff conditions.
+
+The separately frozen ORB/affine audit uses all twenty available DEV images, 32 directed fits and twenty miss-directions, seventeen available. It provides geometric review candidates, not physical tracking identities or a temporal recognition result. Global support is weak locally, and visible extent changes invalidate treating fixed box IoU as a necessary identity test. Keep current settings. Next review local correspondence and the output contract before defining a whole-collection causal replay. No GPU notebook is needed for these completed calculations. The interrupted later thin-TRAIN/history-policy artifacts remain unavailable, so their conversation-only results are not marked complete.
 
 ## R117 preparation: recording membership and thin TRAIN fronts
 

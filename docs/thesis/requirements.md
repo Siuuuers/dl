@@ -1,6 +1,16 @@
 # Final Year Project I report requirements
 
-Updated 3 December 2026, Asia/Hong_Kong.
+Updated 4 December 2026, Asia/Hong_Kong.
+
+## R118 cutoff and neighboring-image evidence, 4 December 2026
+
+The [R118 continuation](research-temporal-support-r118.md) is a retrospective reconstruction of published arrays and a separately frozen exploratory registration audit. Distinguish recovered R113 inputs from the unavailable interrupted thin-TRAIN/history-policy package. Do not convert remembered conversational results into verified execution or describe the previously reported cutoff as an unseen hypothesis. Keep both the original stopped-before-scoring preparation and its explicitly documented floating-point parity amendment.
+
+Report the unchanged 0.10 pipeline as **4 misses / 7 duplicate extras / 131 other extras**, including six zero-area outputs after clipping. Report **4/7/125** only as the separately identified exclusion of those invalid outputs. Preserve all twenty images, all 666 references, extra ownership, complete corner records and independent comparison receipts. The current diagnostic baseline remains **10/0/15** at 0.25. Low reference IoU does not establish a suppressor's physical identity, and an eligible dense proposal is not necessarily the native training positive.
+
+For neighboring images, retain every miss and both temporal directions, including unavailable neighbors and out-of-image areas. Numeric adjacency is an availability rule, not a recording or timing certificate. Call unmasked ORB/affine fitting image registration, not proven background motion. Report local inliers and roundtrip error alongside overlap. Visible extents can change under occlusion, so low cross-frame box IoU is not proof of different identity or absent temporal evidence. Equal row IDs are not tracking IDs. No temporal detection policy or gain is measured here, and future-frame diagnosis must remain separate from causal inference.
+
+Preserve currently visible-front labels and unknown corners. Resolve whether the intended output includes separately marked hidden-object estimates before designing persistence. Keep recording-overlap and initialization-exposure limits, current inference defaults and the separately validated R100 Word manuscript. The complete new evidence needs no GPU notebook or unchanged long training rerun.
 
 ## R117 recording-provenance clarification, 3 December 2026
 

@@ -1,6 +1,12 @@
 # Embedding cassette recognition thesis
 
-Updated 3 December 2026, Asia/Hong_Kong.
+Updated 4 December 2026, Asia/Hong_Kong.
+
+## R118 remaining misses and neighboring-image evidence
+
+The [R118 continuation](thesis/research-temporal-support-r118.md) reconstructs two fixed cutoff conditions from the verified published training return. At score > 0.10, the unchanged pipeline gives **4 misses / 7 duplicate extras / 131 other extras**, including six zero-area outputs. Excluding those six invalid outputs is a separate **4/7/125** variant. The six recovered fronts cost 123 additional extras under the unchanged pipeline. Keep the existing **10/0/15** diagnostic baseline at score > 0.25. Image 58 R020 exposes a second suppression failure after passing the lower score gate.
+
+The separately frozen neighboring-image audit retains all ten misses and twenty previous/future directions. Seventeen directions are available, but none has inlier features inside the target. Global affine overlap does not establish physical identity, and changing visible extent can produce low box overlap even for a real correspondence. The [evidence package](thesis/evidence/temporal-support-r118/README.md) includes all ten original-pixel panels, full registration arrays and independent reviews. It does not recover the interrupted thin-TRAIN/history-policy package or claim a temporal gain. The next decision concerns local correspondence and current-visible output semantics. No new model execution or GPU notebook is needed for this completed work. The R100 Word edition remains separately source-bound.
 
 ## R117 confirmed recording overlap and next-study preparation
 
