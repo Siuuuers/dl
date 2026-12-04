@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R118 update, 4 December 2026:** the [neighboring-image audit](thesis/research-temporal-support-r118.md) fits one fixed unmasked ORB/affine method to available adjacent DEV photographs. This fit does not establish local motion near a missed fragment: none of seventeen available case-directions has an inlier inside its target. Changing visible extent also prevents using box overlap as a necessary physical-identity test. Current-visible detections and separately marked hidden-object estimates are different output contracts. Resolve that contract, local correspondence, sequence boundaries and time gaps before choosing persistence. No live camera behavior, detector default or robot-action assumption changes here. The original dated camera-source audit follows.
+
 27 November 2026. Source audit of commit
 `9983d996e087aa6fd348a1861b61a1c99ec88a0d` (PR147).
 

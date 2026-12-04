@@ -1,5 +1,9 @@
 # Thesis evidence and reproduction
 
+## Current continuation: remaining misses and neighbor evidence
+
+The [R118 package](temporal-support-r118/README.md) contains a fixed cutoff reconstruction, independent full-record review, and a separately frozen neighboring-image audit with all ten original-pixel case panels. The unchanged pipeline is **10/0/15 at 0.25** and **4/7/131 at 0.10**, the latter including six zero-area outputs. A separately stated validity exclusion gives 4/7/125. No temporal gain, model forward or training update occurs. The [companion](../research-temporal-support-r118.md) explains local alignment, visible extent, proposal ordering and the unresolved next decisions. Published input recovery is distinct from the unavailable interrupted thin-TRAIN/history-policy package.
+
 ## R53 and cached fusion
 
 [cached-fusion-results.md](cached-fusion-results.md) and [cached-fusion-results.json](cached-fusion-results.json) preserve the fixed two-view replay, exact PR149/150 archive/member hashes, baseline checks, all four references and gained/lost target identities. The [portable script](../../../scripts/analyze_r53_cached_fusion.py) accepts the two published return ZIPs and the repository source. Full fused arrays and per-image details can be regenerated with its documented flags. No network inference is required for the replay.

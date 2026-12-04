@@ -1,8 +1,14 @@
 # Cassette vision Final Year Project I
 
-Updated 3 December 2026, Asia/Hong_Kong.
+Updated 4 December 2026, Asia/Hong_Kong.
 
-## Current work: recording provenance and a focused next comparison
+## Current work: remaining misses and neighboring-image evidence
+
+Start with the [R118 synthesis](research-temporal-support-r118.md), [evidence index](evidence/temporal-support-r118/README.md) and [ten neighboring-image panels](evidence/temporal-support-r118/neighbor/README.md). Two independent saved-output implementations give **10/0/15 at 0.25** and **4/7/131 at 0.10**. Six zero-area outputs explain the numerical difference from the earlier reported 125 other extras, without establishing how the unavailable earlier source treated them. Image 58 R020 passes the lower gate and then loses to a higher-scoring, reference-ineligible suppressor.
+
+The image-registration audit supplies no validated temporal recovery. None of its seventeen available miss-directions has inlier features inside the target, and visible-front extent can change with occlusion. Physical correspondence and sequence timing remain unresolved. Keep current inference settings and review local evidence before adding tracking. The published R113 archive was recovered, but the interrupted later thin-TRAIN and history-policy package was not. No new detector or training run occurs, and the R100 Word manuscript stays source-bound.
+
+## R117: recording provenance and next-comparison preparation
 
 The [R117 note](research-recording-validation-r117.md) records the user's confirmation that some source video recordings are shared between the 142 TRAIN and 20 development photographs. Keep the current **10/0/15** result as a development measurement under recording overlap. Distinct file identities do not make the split recording-disjoint, and the shared-recording proportion is unknown. The supplied epoch-173 initializer was also selected using the same development photographs.
 
