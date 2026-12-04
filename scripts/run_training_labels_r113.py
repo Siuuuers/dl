@@ -33,10 +33,16 @@ import audit_additional_front_pilot_r47_results as prior
 from pose_checkpoint import get_recipe, PINNED_TRAINER_DEFAULTS, check_loaded_pose_model
 
 ROOT = Path(__file__).resolve().parents[1]
+PROFILES = ('r113', 'r121-seed47')
+PROFILE = 'r113'
 PREFIX = 'baomai-training-labels-r113'
 PROTOCOL_PATH = 'docs/thesis/evidence/training-labels-r113/protocol.json'
+EXPERIMENT = 'training-labels-r113'
+RECIPE_ID = 'paired-training-labels-r113-v1'
 REFERENCE = 'data/reviews/fronts-2026-12-03-r111'
 REFERENCE_SHA = '1a1d4860d74a32317a5ad0dc3c849ea3a0bacac807059cd3640ce49960a236c9'
+CURRENT_REFERENCE = 'data/reviews/fronts-2026-12-03-r116'
+CURRENT_REFERENCE_SHA = 'db723424819dbf91f7cd19bc3d3eaefbc391e05f2defe1e1734b63328515126d'
 OVERLAY = 'data/reviews/training-fronts-2026-12-03-r113/manifest.json'
 OVERLAY_SHA = 'ddfce8ed6c9d0cae43648739cbc5f19a25ff2280bbc0a58fed7bc513f16dfa97'
 CHANGED_IMAGES = ('new_000041', 'new_000114')
@@ -47,9 +53,36 @@ need, digest, sha, checked = util.need, util.digest, util.sha, util.checked
 encoded, put, save, read, rev = util.encoded, util.put, util.save, util.read, util.rev
 
 
+def configure_profile(profile):
+    """Select one published experiment; arbitrary seed/recipe overrides are absent."""
+    global PROFILE, PREFIX, PROTOCOL_PATH, EXPERIMENT, RECIPE_ID
+    need(profile in PROFILES, 'Unknown fixed training profile')
+    PROFILE = profile
+    if profile == 'r113':
+        PREFIX = 'baomai-training-labels-r113'
+        PROTOCOL_PATH = 'docs/thesis/evidence/training-labels-r113/protocol.json'
+        EXPERIMENT = 'training-labels-r113'
+        RECIPE_ID = 'paired-training-labels-r113-v1'
+    else:
+        PREFIX = 'baomai-training-seed-r121'
+        PROTOCOL_PATH = 'docs/thesis/evidence/training-seed-r121/protocol.json'
+        EXPERIMENT = 'training-seed-r121'
+        RECIPE_ID = 'paired-training-labels-seed47-r121-v1'
+
+
+def reference_specs():
+    legacy = ('r111', REFERENCE, REFERENCE_SHA)
+    if PROFILE == 'r113':
+        return (legacy,)
+    return (('r116', CURRENT_REFERENCE, CURRENT_REFERENCE_SHA), legacy)
+
+
 def recipe():
-    return {**get_recipe(cohort.RECIPE), 'epochs': 200, 'lr0': .001,
-            'warmup_bias_lr': .001, 'save_period': -1}
+    settings = {**get_recipe(cohort.RECIPE), 'epochs': 200, 'lr0': .001,
+                'warmup_bias_lr': .001, 'save_period': -1}
+    if PROFILE == 'r121-seed47':
+        settings['seed'] = 47
+    return settings
 
 
 def expected_budget(photographs=142, settings=None):
@@ -73,7 +106,7 @@ def protocol():
     from quality_focal_r61 import CRITERION_CONTRACT, SPEC
     budget = expected_budget()
     need((budget['batches'], budget['steps'], budget['images']) == (7200, 463, 28400), 'Budget arithmetic changed')
-    return {'schema': 'training-labels-r113-protocol-v1',
+    result = {'schema': 'training-labels-r113-protocol-v1',
         'question': 'Effect of the two frozen R113 TRAIN corrections under the established R104 recipe',
         'arms': {'reference': 'actual R104 TRAIN labels', 'candidate': 'R113 two-file TRAIN overlay'},
         'training_overlay': {'manifest': OVERLAY, 'sha256': OVERLAY_SHA, 'changed_images': list(CHANGED_IMAGES)},
@@ -101,6 +134,35 @@ def protocol():
         'convergence_or_random_initialization_claim': False, 'label_changes': True,
         'schedule_rationale': 'Preserve the completed R104 200-epoch recipe. Fresh optimization from the same supplied checkpoint in both arms, not random initialization or historical optimizer continuation.',
         'anticipated_t4_training_minutes_per_arm': [105, 120], 'anticipated_t4_pair_hours': [3.5, 4.0]}
+    if PROFILE == 'r121-seed47':
+        result.update(
+            schema='training-seed-r121-protocol-v1', profile=PROFILE, experiment=EXPERIMENT,
+            question='Repeatability of the two frozen TRAIN annotation corrections under fixed seed 47, conditional on the same supplied initializer and training recipe',
+            seed_comparison={'previous': 46, 'new': 47, 'new_pairs': 1,
+                'fixed_before_execution': True, 'same_seed_within_pair': True,
+                'independent_initialization_claim': False, 'independent_scene_claim': False,
+                'no_automatic_best_seed_selection': True},
+            references={name: {'manifest': path + '/manifest.json', 'sha256': checksum,
+                'purpose': ('current accepted reference and operating-choice report' if name == 'r116'
+                            else 'frozen reference for replication of the seed-46 comparison')}
+                for name, path, checksum in reference_specs()},
+            outcome_policy={'primary': ['misses', 'total_extras'],
+                'retain': ['duplicate_extras', 'other_extras', 'gained_and_lost_reference_ids',
+                           'all_corner_outcomes', 'empty_image_outputs', 'invalid_outputs'],
+                'tradeoffs_reported': True, 'numerical_exchange_rate': None,
+                'reference_selection_after_results': False,
+                'paired_seed_effects_reported_separately': True},
+            recording_scope={'new_images': 'one user-confirmed source video with trimmed intervals and unknown-duration jumps; chronological exported order preserved',
+                'training_new_images': 106, 'development_new_images': 20,
+                'other_training_images_recording_unknown': 36,
+                'timestamps_or_continuous_motion_inferred': False,
+                'split_changes': False},
+            extra_trajectory_forwards=0,
+            recorded_previous_l4_training_seconds_per_arm=[6561.952645793, 6572.771011683])
+        result['evaluation'].update(primary_reference='r116', replication_reference='r111',
+            scored_references=['r116', 'r111'], shared_predictions_across_references=True,
+            detector_forwards_for_both_roles=40)
+    return result
 
 
 def local_source_files(root):
@@ -130,20 +192,23 @@ def references_and_sources(root, entries=None):
     if entries is not None:
         need({r['id']: r['image_sha256'] for r in entries if r['split'] == 'val'} == images,
              'Development photograph membership changed')
-    manifest = read(checked(root / REFERENCE / 'manifest.json', REFERENCE_SHA))
-    need(set(manifest['files']) == set(images), 'R111 membership changed')
-    gold, source = {}, {'manifest_path': REFERENCE + '/manifest.json', 'manifest_sha256': REFERENCE_SHA,
-                       'objects': 666, 'labels': {}}
-    for identity, row in sorted(manifest['files'].items()):
-        need(row['image_sha256'] == images[identity], 'R111 image identity differs')
-        path = REFERENCE + '/' + row['path']
-        data = checked(root / path, row['sha256']).read_text()
-        gold[identity] = parse_pose_labels(data, 1280, 720, identity)
-        source['labels'][identity] = {'path': path, 'sha256': row['sha256']}
-    need(sum(map(len, gold.values())) == 666 and
-         sum(sum(p[2] == 2 for p in g['keypoints']) == 2 for rows in gold.values() for g in rows) == 583,
-         'R111 target or complete-pair count differs')
-    return {'r111': gold}, {'r111': source}
+    references, sources = {}, {}
+    for name, directory, manifest_sha in reference_specs():
+        manifest = read(checked(root / directory / 'manifest.json', manifest_sha))
+        need(set(manifest['files']) == set(images), name + ' membership changed')
+        gold, source = {}, {'manifest_path': directory + '/manifest.json', 'manifest_sha256': manifest_sha,
+                           'objects': 666, 'labels': {}}
+        for identity, row in sorted(manifest['files'].items()):
+            need(row['image_sha256'] == images[identity], name + ' image identity differs')
+            path = directory + '/' + row['path']
+            data = checked(root / path, row['sha256']).read_text()
+            gold[identity] = parse_pose_labels(data, 1280, 720, identity)
+            source['labels'][identity] = {'path': path, 'sha256': row['sha256']}
+        need(sum(map(len, gold.values())) == 666 and
+             sum(sum(p[2] == 2 for p in g['keypoints']) == 2 for rows in gold.values() for g in rows) == 583,
+             name + ' target or complete-pair count differs')
+        references[name], sources[name] = gold, source
+    return references, sources
 
 
 def read_refs(root, entries=None):
@@ -206,9 +271,9 @@ def label_plan(root, archive):
          plan['counts']['reference']['val'] == plan['counts']['candidate']['val'], 'Frozen TRAIN treatment counts differ')
     verify_role_inputs(plan)
     plan.pop('initializer', None)
-    plan.update(schema='baomai-training-labels-r113-v1', experiment='training-labels-r113',
+    plan.update(schema='baomai-training-labels-r113-v1', experiment=EXPERIMENT,
         source_files_sha256=local_source_files(root), initializers=INITIALIZERS,
-        recipe={'id': 'paired-training-labels-r113-v1', 'settings': recipe()},
+        recipe={'id': RECIPE_ID, 'settings': recipe()},
         references=sources, protocol=protocol(), protocol_sha256=sha(root / PROTOCOL_PATH),
         provenance_sha256={name: digest(data) for name, data in provenance.items()},
         evaluation_protocol=protocol()['evaluation'], budgets={role: expected_budget() for role in ROLES},
@@ -218,6 +283,8 @@ def label_plan(root, archive):
             'same_consumed_augmented_image_tensors_required': True, 'unchanged_image_label_tensors_equal_required': True,
             'equal_image_exposure': True, 'equal_optimizer_updates': True,
             'train_label_changes_only': True, 'automatic_promotion': False})
+    if PROFILE != 'r113':
+        plan.update(schema='baomai-training-seed-r121-v1', profile=PROFILE)
     return json.loads(encoded(plan)), staged, provenance
 
 
@@ -238,7 +305,7 @@ def source_check(root, revision, script_sha):
     references_and_sources(root)
     from initialization_r104 import TARGET_YAML, TARGET_YAML_SHA
     checked(root / TARGET_YAML, TARGET_YAML_SHA)
-    print('R113 source and fixed protocol verified:', revision, flush=True)
+    print(PROFILE, 'source and fixed protocol verified:', revision, flush=True)
     return {'source': revision, 'script_sha256': script_sha, 'source_files_sha256': closure}
 
 
@@ -266,7 +333,7 @@ def prepare(root, work, archive, inputs, source_contract=None):
         put(work / 'inputs' / name, data)
     put(work / 'staging.json', encoded(plan))
     verify_stage(root, work, archive)
-    print('R113 staged: identical142 TRAIN images;3999 control fronts versus3998 corrected fronts;20 fixed development images', flush=True)
+    print(PROFILE, 'staged: identical142 TRAIN images;3999 control fronts versus3998 corrected fronts;20 fixed development images', flush=True)
     return plan
 
 
@@ -378,6 +445,9 @@ def trace_rows(folder):
 def verify_run(root, work, plan, role, mode='train', current=None):
     folder = work / run_name(role, mode)
     result = read(folder / 'receipt.json')
+    if PROFILE != 'r113':
+        need(result.get('experiment') == EXPERIMENT and result.get('profile') == PROFILE,
+             'Training profile differs')
     need(result['status'] == ('complete' if mode == 'train' else 'prefix-complete') and
          result['role'] == role and result['mode'] == mode and result['source'] == plan['source'] and
          result['staging_sha256'] == sha(work / 'staging.json') and result['focal_beta'] == 2 and result['updated'],
@@ -453,6 +523,8 @@ def train(root, work, archive, role, mode='train'):
         'recipe': settings, 'initializer_source': INITIALIZERS[role], 'focal_beta': 2,
         'gates': gate_hashes, 'status': 'starting', 'epochs': [], 'batches': 0, 'images': 0,
         'steps': 0, 'optimizer_batch_indices': [], 'updated': False, 'artifacts': {}}
+    if PROFILE != 'r113':
+        progress.update(experiment=EXPERIMENT, profile=PROFILE)
     start_time = time.monotonic()
     def record():
         save(out / 'progress.json', progress)
@@ -641,7 +713,8 @@ def run_pair(root, work, archive, backup=None):
         name = run_name(role, mode)
         restore_completed_backup(root, work, backup, plan, role, mode)
         command = [sys.executable, '-B', str(script), mode, '--root', str(root), '--work', str(work),
-            '--archive', str(archive), '--role', role, '--source-revision', plan['source'], '--script-sha256', sha(script)]
+            '--archive', str(archive), '--role', role, '--source-revision', plan['source'], '--script-sha256', sha(script),
+            '--profile', PROFILE]
         with (work / (name + '.log')).open('a') as log:
             with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
                 for line in process.stdout:
@@ -831,6 +904,8 @@ def evaluate(root, work, archive):
         'actual_forward_calls': 40, 'native_evaluation_sources': {**NATIVE_FILES, **EXTRA_NATIVE},
         'evidence_sha256': {name: sha(folder / name) for name in ('native-stage-arrays.npz', 'native-predictions.json.gz', 'traces.json', 'details.json.gz')},
         'measurement': measurement, 'automatic_promotion': False, 'development_only': True}
+    if PROFILE != 'r113':
+        summary.update(experiment=EXPERIMENT, profile=PROFILE)
     put(folder / 'summary.json', encoded(summary))
     verify_evaluation(root, work, archive)
 
@@ -843,6 +918,9 @@ def verify_evaluation(root, work, archive):
     receipts = verify_pair(root, work, plan)
     folder = work / 'evaluation'
     summary, traces = read(folder / 'summary.json'), read(folder / 'traces.json')
+    if PROFILE != 'r113':
+        need(summary.get('experiment') == EXPERIMENT and summary.get('profile') == PROFILE,
+             'Evaluation profile differs')
     need(summary['source'] == plan['source'] and summary['staging_sha256'] == sha(work / 'staging.json')
          and summary['protocol'] == protocol() and summary['runtime'] == receipts['reference']['runtime']
          and summary['model_sha256'] == {role: receipts[role]['artifacts']['fit/weights/last.pt'] for role in ROLES}
@@ -906,6 +984,8 @@ def package_return(work, files, checkpoints, upload_limit_bytes=20 * 1024 * 1024
         'models': old['models'], 'evidence': {'file': evidence.name, 'bytes': evidence.stat().st_size,
             'sha256': sha(evidence), 'parts': []},
         'instructions': 'Upload every extracted member of the outer ZIP together. Use manifest part order. No manual splitting is needed.'}
+    if PROFILE != 'r113':
+        manifest.update(experiment=EXPERIMENT, profile=PROFILE, seed=recipe()['seed'])
     capacity = min(16 * 1024 * 1024, upload_limit_bytes - len(wrapping.wrapped(evidence.name + '.part000001', b'')))
     need(capacity > 0, 'Upload limit too small')
     with evidence.open('rb') as stream:
@@ -944,6 +1024,9 @@ def verify_package(work):
     import io
     from zipfile import ZipFile
     manifest = read(work / 'return-manifest.json')
+    if PROFILE != 'r113':
+        need(manifest.get('experiment') == EXPERIMENT and manifest.get('profile') == PROFILE
+             and manifest.get('seed') == recipe()['seed'], 'Return profile differs')
     need(manifest['schema'] == 'training-labels-r113-return-v1' and manifest['status'] == 'completed' and
          set(manifest['models']) == set(ROLES), 'Return identity differs')
     names = {'return-manifest.json'}
@@ -1063,6 +1146,15 @@ def package(root, work, archive):
         'Fixed200epochs,463updates,28400image presentations perarm. Identical initial states and consumed image pixels.\n'
         'R111666-front development evaluation. One-to-one primary, one-to-many secondary. No automatic model promotion.\n'
         'CPU/GPU prefixes are separate execution checks. Final metrics do not prove independent-scene generalization or convergence.\n').encode()
+    if PROFILE == 'r121-seed47':
+        files['README.txt'] = ('Fixed seed47 confirmation of the original versus two-file corrected TRAIN labels.\n'
+            'Same142images, identical supplied epoch173 initial tensors, beta2QFL and existing output settings.\n'
+            'Fixed200epochs,463updates,28400image presentations perarm; final epoch native EMA only.\n'
+            'R116666-front current reference is primary; frozen R111666-front reference measures replication.\n'
+            'Both references use the same40detector forwards; no added learning-trajectory forwards.\n'
+            'Report misses,total extras,duplicate/other extras,and all corner outcomes. No automatic promotion or best-seed selection.\n'
+            'All20development and106TRAIN new_* photographs share one trimmed video; other36TRAIN origins remain unknown.\n'
+            'This is conditional training repeatability on reused development images, not independent-video validation.\n').encode()
     return package_return(work, files, {r: work / r / 'fit/weights/last.pt' for r in ROLES})
 
 
@@ -1079,7 +1171,9 @@ def main():
     parser.add_argument('--download-inputs', action='store_true')
     parser.add_argument('--role', choices=ROLES, default='candidate')
     parser.add_argument('--backup-dir', type=Path)
+    parser.add_argument('--profile', choices=PROFILES, default='r113')
     args = parser.parse_args()
+    configure_profile(args.profile)
     root, work = args.root.resolve(), args.work.resolve()
     contract = source_check(root, args.source_revision, args.script_sha256)
     if args.command == 'source-check':
