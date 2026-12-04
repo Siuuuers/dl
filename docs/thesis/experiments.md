@@ -2,6 +2,14 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
+## R121 next run: repeat the accepted TRAIN-label pair with seed 47
+
+**One new GPU notebook is prepared; full training results are pending.** Open [baomai_training_seed_r121.ipynb](../../notebooks/baomai_training_seed_r121.ipynb), select one GPU runtime, and run its four code cells. The control and candidate use the original and accepted two-file-corrected TRAIN labels respectively, with identical supplied initialization, 142 photos, seed 47 and the established 200-epoch recipe. Each arm has 7200 batches, 28,400 image presentations and 463 optimizer updates. The previous L4 pair took about 3 hours 39 minutes of training, plus setup and evaluation.
+
+The notebook verifies actual paired augmented images and unaffected label tensors, evaluates fixed final EMA checkpoints, and scores both current R116 and frozen R111 references from the same 40 final forwards. R116 is primary; R111 preserves replication. It adds no inference feature, loss, sampler or threshold sweep. Google Drive backs up verified completed arms. Return every enclosed manifest and wrapped part ZIP from `baomai-training-seed-r121-upload.zip`; see the [handoff](evidence/training-seed-r121/README.md), [protocol](evidence/training-seed-r121/protocol.json) and [research rationale](research-recording-seed-r121.md).
+
+The [completed provenance audit](evidence/recording-sequence-r121/README.md) now confirms all 20 development and 106 TRAIN photographs share the same source video. Export order survives unknown time jumps; the other 36 TRAIN origins remain unknown. Keep the split fixed for this conditional repeatability experiment. The existing **10/0/15** candidate remains the baseline and no model is automatically promoted. Earlier studies below retain their dated status.
+
 ## R120 completed: actual thin-source TRAIN assignment
 
 **Completed on CPU; no GPU notebook is needed.** The [research companion](research-thin-training-r120.md) and [evidence index](evidence/thin-training-r120/README.md) document the execution of the frozen R117 protocol. All 142 source pairs, 36 native batches and complete augmentation records were reproduced before loading either checkpoint. Seven full batches provide 907 targets per role, including eight retained thin-source fronts; the two fully clipped sources remain excluded and documented.
