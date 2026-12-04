@@ -1,0 +1,34 @@
+{
+  "amended_reviewer_sha256": "976b3261e9648a89deb43589e13f2399ac9295d98e093c7b712abb5695219086",
+  "amendment_diff_sha256": "a7c8c2fd7d62292e55a2f09c8c74c97ef7a46ea6efce9f08936a5cfb437f1a8a",
+  "bookkeeping_changes": "Explicit amended-source and amendment-plan bindings; retain original source/plan validation; prohibit claiming a new pre-outcome freeze; add amendment identities to output receipt.",
+  "initial_failure_log_sha256": "e644be07520a680e60910d7b436e4b6d0281f43100ec4dcd993aeb3b483a5c6a",
+  "loss_tolerances": {
+    "absolute": 2e-06,
+    "relative": 2e-05
+  },
+  "new_assignment_calls": 0,
+  "new_model_calls": 0,
+  "new_native_criterion_calls": 0,
+  "new_optimizer_updates": 0,
+  "numerical_and_rank_tolerances_unchanged": true,
+  "only_functional_parser_correction": {
+    "after": "need({'dtype': str(value.dtype), 'shape': list(np.ascontiguousarray(value).shape), 'sha256': array_sha(value)} == manifest[key], 'Reconstructed array identity differs: ' + key)",
+    "before": "need({'dtype': str(value.dtype), 'shape': list(value.shape), 'sha256': array_sha(value)} == manifest[key], 'Reconstructed array identity differs: ' + key)"
+  },
+  "original_review_plan_sha256": "fb9bdf11f9fa1fc55f5608a0fdcbda9c251e39babdba8b20f931c2148e1848ba",
+  "original_reviewer_sha256": "15320bf244836eee66d9d263bf3b9e5769d514f65adada6258eb484ba5142f97",
+  "pair_tolerances": {
+    "absolute": 2e-06,
+    "relative": 2e-05
+  },
+  "prepared_after_results_and_failed_initial_review": true,
+  "producer_receipt_sha256": "9a6447c2a763ee692112d13c3de623c740639ef5158341bfc3a64e2e756de4fc",
+  "rank_tolerances": {
+    "absolute": 1e-44,
+    "relative": 2e-05
+  },
+  "reason": "Producer arrdesc canonicalizes every array with np.ascontiguousarray, which promotes a zero-dimensional scalar to shape [1]. NPZ preserves raw scalar shape []. The original reviewer compared raw scalar shape with this canonical descriptor. Bytes and dtypes are unchanged.",
+  "schema": "r120-post-outcome-parser-amendment-v1",
+  "scientific_experiment_unchanged": true
+}
