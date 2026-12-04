@@ -2,6 +2,12 @@
 
 Updated 4 December 2026, Asia/Hong_Kong.
 
+## R119 visible-only output and a completed local-support experiment
+
+The user confirms that output should represent **currently visible fronts**, that the camera is mounted on the gripper, and that cassettes can move relative to the rack. The [R119 study](thesis/research-local-support-r119.md) tests one frozen past-only support rule for existing weak current proposals. It preserves every high-confidence proposal, original scores, geometry and suppression. The result changes from **10 misses / 0 duplicate extras / 15 other extras** to **10/2/21**. No front is recovered and eight extras are added. Reject this rule and retain current inference settings.
+
+The [evidence package](thesis/evidence/local-support-r119/README.md) retains all candidate and point records, failed and ambiguous correspondences, three full output comparisons, independent numerical review and original-pixel diagnostics. The positive-area 0.10 control remains **4/7/125**. Local texture agreement is algorithmic evidence, not independently verified physical identity. Thin proposals may not contain a valid guarded patch. Return the next mechanism question to current-frame ranking and the uncompleted thin-TRAIN supervision study. No new model forward, optimizer update or GPU notebook was needed. These are reused development photographs under recording overlap, and the R100 Word edition remains separately source-bound.
+
 ## R118 remaining misses and neighboring-image evidence
 
 The [R118 continuation](thesis/research-temporal-support-r118.md) reconstructs two fixed cutoff conditions from the verified published training return. At score > 0.10, the unchanged pipeline gives **4 misses / 7 duplicate extras / 131 other extras**, including six zero-area outputs. Excluding those six invalid outputs is a separate **4/7/125** variant. The six recovered fronts cost 123 additional extras under the unchanged pipeline. Keep the existing **10/0/15** diagnostic baseline at score > 0.25. Image 58 R020 exposes a second suppression failure after passing the lower score gate.

@@ -1,0 +1,25 @@
+{
+  "confirmed": {
+    "camera_mounted_on_gripper": true,
+    "cassette_motion_relative_to_rack_possible": true,
+    "current_visible_detections_only": true,
+    "hidden_object_output_propagation": false,
+    "past_may_support_current_proposals": true
+  },
+  "date": "2026-12-04",
+  "implementation_scope": "Offline hypothesis test. Existing detector outputs and application defaults remain unchanged.",
+  "not_established": [
+    "A particular visible fragment is the held cassette.",
+    "A rigid grasp throughout every image pair.",
+    "A verified rack-specific affine transform.",
+    "Exact recording membership, frame intervals or sequence boundaries.",
+    "Same-object identity from matching reference-row numbers."
+  ],
+  "question_1": "When a cassette is fully hidden in the current image, should outputs be limited to current visible detections with prior frames helping weak current proposals, or include separately marked hidden-object estimates?",
+  "question_2": "Can cassettes move relative to the rack during a sequence?",
+  "recommended_option_accepted": "Current visible detections only. Earlier frames may support existing weak current proposals.",
+  "schema": "r119-user-contract-confirmation-v1",
+  "source": "Current conversation, user response after draft PR196",
+  "timezone": "Asia/Hong_Kong",
+  "user_answer": "1. yes I love what you recommend! For 2. Yes, because the camera is on the gripper that catch and move the cassette."
+}
