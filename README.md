@@ -1,6 +1,12 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：CPU 續訓修復已回報通過，先評估已完成模型
+## 目前入口：seed 47 描述性評估已完成，釐清訓練旋轉的意義
+
+**R126，2026-12-06，香港時間。** [PR203 新評估](docs/thesis/evidence/training-recovery-r124/r121-seed47-descriptive-evaluation.md)回報兩個已完成模型的 40 次 CPU forward。主要 one-to-one 結果由 **11 漏檢／1 重複／18 其他額外輸出** 變成 **15／1／19**，全部額外輸出由 19 增至 20，並失去兩個雙角點已知正面。原訓練影像配對失敗仍保留，不能把差異只歸因於標籤修正，也不能用這次結果宣稱旋轉設定的效果。保留 seed 46 的 **10／0／15** 作為目前研究基線。
+
+[R126 研究與公開核對](docs/thesis/research-descriptive-seed47-rotation-r126.md)說明：`degrees=5` 對 `degrees=0` 是新增訓練影像旋轉量的比較，不是讓系統自動把即時照片轉正。新的完整 R116 角度清點中，583 個雙角點已知正面有 500 個落在水平 ±5° 內，中位絕對斜率約 3.05°，p95 約 8.04°，其餘 83 個正面的角度保持未知。這是投影邊緣斜率，不是相機 roll 或辨識改善證據。[下一步](docs/thesis/evidence/descriptive-seed47-r126/next-run.md)只列出可選的既有陣列分析與獨立訓練設計，沒有要求再做已完成的 40 次評估。
+
+## R125：CPU 續訓回傳與描述性評估準備
 
 **R125，2026-12-06，香港時間。** [PR203 新回傳](docs/thesis/evidence/training-recovery-r124/R124-epoch2-receipt.md)回報實際包埋盒 CPU 續訓的 72 筆輸入相同，其中 36 筆是共用第 1 輪，36 筆是獨立執行第 2 輪。11 個觀測階段的模型、梯度、optimizer、scheduler、EMA 與 RNG 狀態均相同，修復後首次呼叫未重新設 seed。[R125 公開核對](docs/thesis/evidence/training-recovery-return-r125/public-audit/README.md)驗證回傳位元組、diff 與記錄一致性，未重跑私人模型測試。這是 CPU 結果，不是 T4 或辨識改善結果。
 

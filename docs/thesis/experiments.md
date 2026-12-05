@@ -2,7 +2,15 @@
 
 Updated 6 December 2026, Asia/Hong_Kong.
 
-## R125 current work: evaluate completed checkpoints before another long pair
+## R126 current status: descriptive evaluation and orientation census completed
+
+**Reported completed in PR203:** 40 frozen CPU forwards over both original seed-47 final checkpoints, both heads, R116/R111. One-to-one changes 11/1/18 to 15/1/19, with complete-front coverage 583 to 581. One-to-many changes 9/1/38 to 9/2/40 and has two gains/two losses. The [public summary audit](evidence/descriptive-seed47-r126/public-audit.md) independently checks public identities and arithmetic, not private model execution or replay. Original training pairing remains failed and no model is promoted.
+
+**Completed here:** the [all-reference projected-edge angle census](evidence/descriptive-seed47-r126/orientation/README.md), with 583 measured angles, 83 unknown values and all twenty images. At most five degrees includes 500/583 measured edges, median absolute slope is 3.052722 degrees and nearest-rank p95 is 8.035031 degrees. No image warp, model call or optimizer update occurs. Camera roll and causal detection effects are not measured.
+
+**Optional next work:** inspect two newly lost complete fronts and common endpoints from the existing private output arrays using the [zero-forward handoff](evidence/descriptive-seed47-r126/next-run.md). Do not repeat the completed forty-forward evaluation. The separate [rotation design](evidence/training-recovery-return-r125/rotation-ablation-design.json) remains degrees 5 versus 0 during training, with no automatic inference rotation and no validated new notebook yet. [Research interpretation](research-descriptive-seed47-rotation-r126.md).
+
+## R125 historical preparation: evaluate completed checkpoints before another long pair
 
 **Reported completed in PR203:** the actual CPU same-label continuation test. Its 36 independent epoch-2 input comparisons and 11 observed state phases match, with no first-call reseeding. The [public audit](evidence/training-recovery-return-r125/public-audit/README.md) checks the four-member ZIP, repair diff and aggregate consistency. It does not rerun private model execution or establish CUDA continuity. The comparison used 108 training batches and a separate initial attempt used 36 more.
 
