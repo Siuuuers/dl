@@ -1,0 +1,137 @@
+{
+  "artifact_identity": "descriptive-unpaired-seed47-r125",
+  "automatic_promotion": false,
+  "budget": {
+    "backwards": 0,
+    "extra_setup_work_recorded_separately": true,
+    "head_trace_records": 80,
+    "image_forwards": 40,
+    "images_per_model": 20,
+    "models": 2,
+    "optimizer_updates": 0,
+    "warmup_forwards": 0
+  },
+  "checkpoint_selection": {
+    "authenticate_before_model_load": true,
+    "missing_or_mismatched": "stop_and_report_no_retraining_or_epoch_substitution",
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "rule": "exact_original_seed47_final_epoch200_native_EMA",
+    "sha256_source": "each recovered final training receipt"
+  },
+  "claim": "descriptive_only_not_label_only_causal_replication",
+  "date": "2026-12-06",
+  "development_only": true,
+  "evaluation": {
+    "both_heads_postclip_nms_iou_strictly_greater_than": 0.5,
+    "complete_pair_denominator_includes_misses_and_unusable_pairs": true,
+    "complete_pairs": 583,
+    "confidence_strictly_greater_than": 0.25,
+    "detector_forwards_for_both_roles": 40,
+    "endpoint_confidence_at_least": 0.5,
+    "fronts": 666,
+    "heads": [
+      "one2many",
+      "one2one"
+    ],
+    "matching_iou_at_least": 0.5,
+    "maximum_native_outputs": 300,
+    "native_one2many_nms_iou": 0.7,
+    "native_one2many_score_floor": 0.001,
+    "native_one2one": "top300_no_ordinary_NMS",
+    "one2many_postclip_prepass_iou": 0.7,
+    "preprocessing": "unfused FP32 native LetterBox1280 auto stride32 scaleupFalse RGB/255 736x1280",
+    "primary_head": "one2one",
+    "primary_reference": "r116",
+    "replication_reference": "r111",
+    "scored_references": [
+      "r116",
+      "r111"
+    ],
+    "shared_predictions_across_references": true,
+    "views": [
+      "original"
+    ]
+  },
+  "historical_run_repaired_retroactively": false,
+  "implementation": {
+    "entry_point": "separate_from_run_training_labels_r113.evaluate_and_verify_evaluation",
+    "executing_source_hashes_recorded": true,
+    "old_verify_pair_gates_unchanged": true,
+    "reuse_authenticated_preprocessing_and_scorer": true
+  },
+  "outcomes": {
+    "old_seed46_comparison": "descriptive_context_not_new_matched_control",
+    "primary": [
+      "misses",
+      "total_extras"
+    ],
+    "separate": [
+      "duplicate_extras",
+      "other_extras",
+      "all_reference_gains_losses_rematches",
+      "complete_pairs_within_5_and_10_pixels_out_of_583",
+      "known_endpoint_availability_and_common_endpoint_distances",
+      "empty_image_outputs",
+      "invalid_outputs"
+    ],
+    "threshold_or_reference_selection_after_results": false
+  },
+  "question": "Recognition outcomes of the two already completed original seed47 final checkpoints",
+  "raw_training_recovery_public_upload_required": false,
+  "recording_scope": {
+    "development_new_images": 20,
+    "new_images": "one user-confirmed source video with trimmed intervals and unknown-duration jumps; chronological exported order preserved",
+    "other_training_images_recording_unknown": 36,
+    "split_changes": false,
+    "timestamps_or_continuous_motion_inferred": false,
+    "training_new_images": 106
+  },
+  "references": {
+    "r111": {
+      "manifest": "data/reviews/fronts-2026-12-03-r111/manifest.json",
+      "purpose": "frozen reference for replication of the seed-46 comparison",
+      "sha256": "1a1d4860d74a32317a5ad0dc3c849ea3a0bacac807059cd3640ce49960a236c9"
+    },
+    "r116": {
+      "manifest": "data/reviews/fronts-2026-12-03-r116/manifest.json",
+      "purpose": "current accepted reference and operating-choice report",
+      "sha256": "db723424819dbf91f7cd19bc3d3eaefbc391e05f2defe1e1734b63328515126d"
+    }
+  },
+  "return": [
+    "checkpoint_and_source_hashes",
+    "runtime_receipt",
+    "image_and_input_tensor_hashes",
+    "dense_native_arrays_and_anchor_ids",
+    "mapped_predictions",
+    "R116_and_R111_full_scoring_records",
+    "training_pairing_failed_statement"
+  ],
+  "runtime": {
+    "cross_cpu_gpu_exactness_claim": false,
+    "evaluation_mode": true,
+    "gradients_disabled": true,
+    "parameters_and_buffers_hash_before_equals_after": true,
+    "record_full_versions_and_device": true,
+    "same_runtime_for_both_checkpoints": true,
+    "unfused_fp32": true
+  },
+  "schema": "descriptive-unpaired-seed47-r125-v1",
+  "source_protocol": {
+    "commit": "385d5565cf814e620127f9784a79b63a89368971",
+    "path": "docs/thesis/evidence/training-seed-r121/protocol.json",
+    "sha256": "74281923e8f8f8ef2e64fa62c2c15594e7dcbdaf94fd9e30015d181833cd08eb"
+  },
+  "status": "prepared_not_executed",
+  "timezone": "Asia/Hong_Kong",
+  "training_pairing": {
+    "compared_batches": 7200,
+    "status": "failed",
+    "unchanged_original_receipts": true,
+    "unequal_image_batches": 1050,
+    "unequal_without_edited_images": 1001
+  }
+}

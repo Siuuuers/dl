@@ -1,8 +1,24 @@
 # Experiment guide and completed runs
 
-Updated 5 December 2026, Asia/Hong_Kong.
+Updated 6 December 2026, Asia/Hong_Kong.
 
-## R124 current work: validate the seed-marker repair on actual inputs
+## R126 current status: descriptive evaluation and orientation census completed
+
+**Reported completed in PR203:** 40 frozen CPU forwards over both original seed-47 final checkpoints, both heads, R116/R111. One-to-one changes 11/1/18 to 15/1/19, with complete-front coverage 583 to 581. One-to-many changes 9/1/38 to 9/2/40 and has two gains/two losses. The [public summary audit](evidence/descriptive-seed47-r126/public-audit.md) independently checks public identities and arithmetic, not private model execution or replay. Original training pairing remains failed and no model is promoted.
+
+**Completed here:** the [all-reference projected-edge angle census](evidence/descriptive-seed47-r126/orientation/README.md), with 583 measured angles, 83 unknown values and all twenty images. At most five degrees includes 500/583 measured edges, median absolute slope is 3.052722 degrees and nearest-rank p95 is 8.035031 degrees. No image warp, model call or optimizer update occurs. Camera roll and causal detection effects are not measured.
+
+**Optional next work:** inspect two newly lost complete fronts and common endpoints from the existing private output arrays using the [zero-forward handoff](evidence/descriptive-seed47-r126/next-run.md). Do not repeat the completed forty-forward evaluation. The separate [rotation design](evidence/training-recovery-return-r125/rotation-ablation-design.json) remains degrees 5 versus 0 during training, with no automatic inference rotation and no validated new notebook yet. [Research interpretation](research-descriptive-seed47-rotation-r126.md).
+
+## R125 historical preparation: evaluate completed checkpoints before another long pair
+
+**Reported completed in PR203:** the actual CPU same-label continuation test. Its 36 independent epoch-2 input comparisons and 11 observed state phases match, with no first-call reseeding. The [public audit](evidence/training-recovery-return-r125/public-audit/README.md) checks the four-member ZIP, repair diff and aggregate consistency. It does not rerun private model execution or establish CUDA continuity. The comparison used 108 training batches and a separate initial attempt used 36 more.
+
+**Prepared, not executed:** [descriptive evaluation of the original seed-47 final checkpoints](evidence/training-recovery-return-r125/descriptive-evaluation-protocol.json), totaling 40 image forwards and zero training updates. Preserve failed original pairing and all original validation gates. The [handoff](evidence/training-recovery-return-r125/next-run.md) requests exact final files and replayable R116/R111 outputs, with no automatic retraining when files are missing.
+
+**Prospective only:** [degrees 5 versus 0](evidence/training-recovery-return-r125/rotation-ablation-design.json), with corrected labels in both arms and otherwise fixed recipe. The [research synthesis](research-recovery-return-next-methods-r125.md) motivates this single setting from the recorded nearly level view, authenticated historical thin examples and primary literature. There is no new validated training notebook or result. A clean second label pair remains a separate confirmation question. Current recognition stays 10/0/15. Earlier pending statements below preserve their historical scope.
+
+## R124 historical preparation: validate the seed-marker repair on actual inputs
 
 The [new recovered-run note](evidence/training-continuation-r123/recovered-run-audit.md) reports completion of the private source/trace audit. The full optimizer index ledger matches; the focused mechanism is first-call reseeding after RNG restoration omitted the Compose marker. The [public R124 study](research-training-recovery-r124.md) adds a small integration adapter and regression of the exact native guard; neither executes the cassette model or private serializer.
 

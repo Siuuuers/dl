@@ -1,5 +1,7 @@
 # R124: recovered-run report and a seed-marker repair
 
+**Completed follow-up, 6 December 2026:** the [R125 return review](research-recovery-return-next-methods-r125.md) records PR203's actual CPU continuation pass and independently audits its public aggregate receipt. The earlier preparation below is preserved. GPU continuity and recognition remain separate questions. The recommended next recognition work is descriptive scoring of existing final checkpoints, not another automatic long pair.
+
 5 December 2026, Asia/Hong_Kong.
 
 **Decision:** test the specific seed-marker restoration order on the actual cassette pipeline. The new PR202 report substantially narrows the hypothesis. A public integration adapter and guard-aware regression make the mechanism reviewable without publishing the private recovery export. The actual model continuation test and seed-47 recognition evaluation remain unexecuted here; the working development baseline remains **10 misses / 0 duplicates / 15 other extras**.

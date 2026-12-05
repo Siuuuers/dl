@@ -1,5 +1,9 @@
 # R53: camera, image processing and prediction filtering
 
+**R126 update, 6 December 2026:** the [rotation clarification](thesis/research-descriptive-seed47-rotation-r126.md) changes no camera-image handling. Degrees 5 versus 0 refers to added random rotation during training, not an automatic decision to straighten incoming images. The new census finds 500/583 annotated lower edges within five degrees of horizontal, with 83 other angles unknown. Those projected slopes combine scene/camera geometry and are not camera-roll estimates or future operating limits. Preserve original-coordinate output and visible-only fronts.
+
+**R125 update, 6 December 2026:** the [new study](thesis/research-recovery-return-next-methods-r125.md) records a CPU training-restoration pass and proposes no live-camera filter or inference change. The earlier [near-level rack clarification](thesis/research-next-step-r86.md#what-to-keep-simple), not arm mounting alone, motivates a possible degrees 5 versus 0 training comparison. Numeric roll coverage is unknown. Preserve visible-only fronts, unknown corners and unknown video gaps.
+
 **R124 update, 5 December 2026:** the [seed-marker repair](thesis/research-training-recovery-r124.md) concerns training restoration. The reported post-epoch-110 stream realignment describes training epochs, not camera motion or video continuity. Camera/inference behavior and visible-only output remain unchanged.
 
 **R123 update, 5 December 2026:** the [same-arm continuation diagnostic](thesis/research-training-continuation-r123.md) concerns training checkpoint restoration. The corrected same-T4 chronology identifies no camera-motion cause. The proposed short test retains camera/inference defaults and the currently-visible output contract.
