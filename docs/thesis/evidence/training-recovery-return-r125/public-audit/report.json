@@ -1,0 +1,319 @@
+{
+  "audit_execution_scope": {
+    "auditor_sha256": "2fb21057d9dd286d3490d75e19cbd1866b5e1d10164227aadb3004c8bb621bdc",
+    "model_forwards": 0,
+    "model_loads": 0,
+    "network_calls": 0,
+    "original_handoff_modified": false,
+    "training_updates": 0
+  },
+  "checked_public_bindings": {
+    "adapter_sha256": "71a03c1936c30ffea6bed59ce2cfb3312156da3b650de005c08da283becc064d",
+    "frozen_r121_protocol_sha256": "74281923e8f8f8ef2e64fa62c2c15594e7dcbdaf94fd9e30015d181833cd08eb",
+    "repair_diff_sha256": "159a5b83489947cba3e63b8e90b506abf686464c535acc2b6ed9478985db6d75",
+    "reported_recipe_and_initializer_match_frozen_protocol": true
+  },
+  "evidence_boundary": {
+    "full_harness_driver_helper_or_checkpoint_included": false,
+    "independent_input_trace_replay": false,
+    "independent_training_state_replay": false,
+    "limits": [
+      "The ZIP contains four summary/diff files. Its byte integrity and internal consistency are independently checked.",
+      "The reported trace hashes cannot be recomputed without the original trace payloads.",
+      "The 11-phase state matrix contains booleans, not the per-phase numerical digest records or original tensors.",
+      "Private source, checkpoint, staging and label hashes remain identity claims until their bytes are supplied.",
+      "The CPU receipt supplies no CUDA, GPU-kernel or historical T4 continuation result.",
+      "No complete seed-47 training pair, recognition result or model promotion is established.",
+      "The adapter's full_checkpoint_continuity_certified=false describes adapter scope; the separate CPU state comparisons are producer-reported results."
+    ],
+    "per_phase_numerical_state_digest_records_included": false,
+    "producer_hash_claims": {
+      "adapter_PR203": "71a03c1936c30ffea6bed59ce2cfb3312156da3b650de005c08da283becc064d",
+      "harness": "2ae5a8c0a1812796e98fde04b5aa2d70eb1305e22940012bbbf3a34aabf362f5",
+      "historical_manifest_repair": "27a2377bc7084d8dce0691791ba1cb3dfef37248757d217dbc7c3857e6335e35",
+      "instrumented_driver": "fe41285bb89a7e1fb12c28b9ddc54bfcef03f9e65eb6a47a6fa8be47bfa72c9e",
+      "native_wrapper_control": "0a867a21ed5960361aea91f07d23b592a446a8b583ffcfd1fe5320c1d942bfaf",
+      "original_recovery_helper": "540daca9caa6e76dc90a7accc8024eb19a09b92c0ffca0309e3bec28678078cf",
+      "original_training_driver": "e45a79fc61717bd5ca7dcd3998f3b78d702b782fbd52ff44fde6925a450a914c",
+      "repair_diff": "159a5b83489947cba3e63b8e90b506abf686464c535acc2b6ed9478985db6d75",
+      "repaired_helper": "35bfbad05b080c0880d84a6394b0bee95e72e2192444a5bb84a94685e617493e"
+    },
+    "publicly_recomputed_producer_hashes": [
+      "adapter_PR203",
+      "repair_diff"
+    ],
+    "raw_input_trace_files_included": false
+  },
+  "public_repair_inspection": {
+    "adapter_initializes_seed_before_state_callback": true,
+    "added_diff_tail_parses": true,
+    "generators_reacquired_inside_restore_callback": true,
+    "patch_applied_to_private_helper": false,
+    "private_helper_hash_recomputed": false,
+    "scope": "Public diff and adapter syntax/content only; the private base helper is absent.",
+    "seed_read_from_saved_cpu_generator_state": true
+  },
+  "reported_execution_scope": {
+    "capture_phase": "on_fit_epoch_end after validation and native save at epoch one",
+    "comparison_training_batches": 108,
+    "components_not_exercised": {
+      "rng_cuda": "CPU placeholders compare equal; not a CUDA RNG test.",
+      "scaler": "AMP disabled; no AMP continuation claim."
+    },
+    "epoch2_update_indices_each_path": [
+      41,
+      49,
+      58,
+      68
+    ],
+    "first_native_call": {
+      "after_equal": true,
+      "before_equal": true,
+      "continuous": {
+        "after": {
+          "compose_seed": 47,
+          "process_initial_seed": 47,
+          "rng_aliases": "0945eb441dcb8e0f44bb60e1d4e09d938e6f825bb287b1c4fb60c06162b0b316",
+          "rng_augmentation": "261166660cd9ca4c04fb3bf1876b507477ce99e1cf14054b0d80cfeaec95506b"
+        },
+        "before": {
+          "compose_seed": 47,
+          "process_initial_seed": 47,
+          "rng_aliases": "0945eb441dcb8e0f44bb60e1d4e09d938e6f825bb287b1c4fb60c06162b0b316",
+          "rng_augmentation": "5ac246e525ddcf57eb412004214d256cb37c61b85a48f293b5a91f1f2cae1a46"
+        },
+        "reseed_calls": []
+      },
+      "repaired": {
+        "after": {
+          "compose_seed": 47,
+          "process_initial_seed": 47,
+          "rng_aliases": "0945eb441dcb8e0f44bb60e1d4e09d938e6f825bb287b1c4fb60c06162b0b316",
+          "rng_augmentation": "261166660cd9ca4c04fb3bf1876b507477ce99e1cf14054b0d80cfeaec95506b"
+        },
+        "before": {
+          "compose_seed": 47,
+          "process_initial_seed": 47,
+          "rng_aliases": "0945eb441dcb8e0f44bb60e1d4e09d938e6f825bb287b1c4fb60c06162b0b316",
+          "rng_augmentation": "5ac246e525ddcf57eb412004214d256cb37c61b85a48f293b5a91f1f2cae1a46"
+        },
+        "reseed_calls": []
+      }
+    },
+    "independent_post_boundary_input_pairs": 36,
+    "input_records_compared": 72,
+    "inputs": {
+      "field_mismatches": {
+        "batch_index": 0,
+        "consumed_tensor_sha256": 0,
+        "epoch": 0,
+        "image_ids": 0,
+        "image_tensor": 0,
+        "labels_by_image": 0
+      },
+      "first_mismatch": null,
+      "independent_post_boundary_records": 36,
+      "records_compared": 72,
+      "sha256": {
+        "continuous": "ad80c30646b71c4dd68efef0543b17ce411659a58656cf2e28637d1538d0ad0a",
+        "repaired": "ad80c30646b71c4dd68efef0543b17ce411659a58656cf2e28637d1538d0ad0a"
+      },
+      "whole_record_mismatches": 0
+    },
+    "known_total_training_batches_including_initial_attempt": 144,
+    "pending_non_none_gradient_tensors_at_epoch1_boundary_per_path": 498,
+    "recipe": {
+      "amp": false,
+      "batch": 4,
+      "box": 7.5,
+      "cache": false,
+      "close_mosaic": 0,
+      "cls": 0.5,
+      "compile": false,
+      "copy_paste": 0.0,
+      "cos_lr": false,
+      "cutmix": 0.0,
+      "degrees": 5.0,
+      "deterministic": true,
+      "dfl": 1.5,
+      "epochs": 200,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "fraction": 1.0,
+      "freeze": 0,
+      "hsv_h": 0.01,
+      "hsv_s": 0.2,
+      "hsv_v": 0.2,
+      "imgsz": 1280,
+      "kobj": 1.0,
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "mixup": 0.0,
+      "momentum": 0.937,
+      "mosaic": 0.0,
+      "multi_scale": 0.0,
+      "nbs": 64,
+      "optimizer": "AdamW",
+      "patience": 0,
+      "perspective": 0.0,
+      "pose": 12.0,
+      "pretrained": true,
+      "rect": true,
+      "resume": false,
+      "save": true,
+      "save_period": -1,
+      "scale": 0.15,
+      "seed": 47,
+      "shear": 0.0,
+      "single_cls": false,
+      "split": "val",
+      "translate": 0.05,
+      "val": true,
+      "warmup_bias_lr": 0.001,
+      "warmup_epochs": 3.0,
+      "warmup_momentum": 0.8,
+      "weight_decay": 0.0005
+    },
+    "reference_labels_only": true,
+    "reported_components_per_phase": 21,
+    "reported_state_comparisons_all_true": true,
+    "restored_in_fresh_process": "Reported in Markdown.",
+    "runtime": {
+      "albucore": "0.0.24",
+      "albumentations": "2.0.8",
+      "cuda": null,
+      "cudnn": null,
+      "device": "cpu",
+      "gpu": null,
+      "manifest_validator_sha256": "36ed394e84f543000d5f56f5d62e70e29d3b324b4305985eb3332a031dc789f6",
+      "native": {
+        "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+        "engine/trainer.py": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+        "utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+        "utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd"
+      },
+      "opencv_distribution": "opencv-python",
+      "opencv_module_version": "5.0.0",
+      "packages": {
+        "Pillow": "13.0.0",
+        "numpy": "2.4.6",
+        "opencv-python": "5.0.0.93",
+        "psutil": "7.2.2",
+        "torchvision": "0.25.0+cpu",
+        "ultralytics": "8.4.182"
+      },
+      "pydantic": "2.14.4",
+      "python": "3.12.16",
+      "scipy": "1.18.1",
+      "simsimd": "6.5.16",
+      "stringzilla": "5.3.2",
+      "torch": "2.10.0+cpu"
+    },
+    "scope_of_state_claim": "Producer reports equality at 11 observed phases, not every instruction or an independent rerun here.",
+    "separate_initial_attempt_training_batches": 36,
+    "setup_and_validation_excluded_from_training_batch_counts": true,
+    "shared_prefix_records": 36,
+    "state_comparison_phase_count": 11,
+    "state_comparison_phases": [
+      "epoch1-boundary",
+      "first-resumed-batch-pre-forward",
+      "pre-update-41",
+      "post-update-41",
+      "pre-update-49",
+      "post-update-49",
+      "pre-update-58",
+      "post-update-58",
+      "pre-update-68",
+      "post-update-68",
+      "epoch2-boundary"
+    ]
+  },
+  "schema": "training-recovery-return-r125-public-audit-v1",
+  "software_validation": {
+    "cases": [
+      "incorrect independent-record count",
+      "incorrect total comparison work",
+      "boolean used as a batch count",
+      "missing state-comparison phase",
+      "false reported parameter equality",
+      "non-boolean equality cell",
+      "altered optimizer cadence",
+      "GPU claim in CPU receipt",
+      "contradictory trace hash",
+      "incorrect same-pixel negative-control interpretation",
+      "duplicate ZIP member",
+      "duplicate JSON key"
+    ],
+    "cases_rejected": 12,
+    "failed": 0,
+    "scope": "Malformed software inputs only; no model experiment."
+  },
+  "source_handoff": {
+    "archive_contains_separate_manifest": false,
+    "bytes": 7472,
+    "crc_check_passed": true,
+    "external_markdown_exactly_matches_archive": true,
+    "head_commit": "385d5565cf814e620127f9784a79b63a89368971",
+    "members": {
+      "R124-epoch2-receipt.json": {
+        "bytes": 14579,
+        "sha256": "a06f7ba342a542568d5d23838c89ef23299832445b2df98f29837c1054c206a6"
+      },
+      "R124-epoch2-receipt.md": {
+        "bytes": 5142,
+        "sha256": "0a17e0790351a712af737a77b9dabbf3caba559a767ec1a4b7b7bfe12eb6032f"
+      },
+      "native-wrapper-compat.json": {
+        "bytes": 1062,
+        "sha256": "66135d338cab8a5bc24ea09a196bb5091926579558c06956bc32ea5a8f742178"
+      },
+      "seed-marker-repair.diff": {
+        "bytes": 2310,
+        "sha256": "159a5b83489947cba3e63b8e90b506abf686464c535acc2b6ed9478985db6d75"
+      }
+    },
+    "pull_request": 203,
+    "sha256": "708e0cbe14a9f9286c7abdf69075a12056b2c4d130fa2058877ec6c54867057d",
+    "zip_path": "docs/thesis/evidence/training-recovery-r124/R124-epoch2-receipt.zip"
+  },
+  "status": "public_receipt_consistency_passed_execution_not_independently_replayed",
+  "supplemental_native_wrapper_control": {
+    "all_three_first_call_pixel_hashes_equal": true,
+    "interpretation": "A private-state failure control, not an observed first-call pixel failure or legacy training branch.",
+    "legacy_first_call_reseeds": 1,
+    "legacy_private_rng_differs": true,
+    "repaired_first_call_reseeds": 0,
+    "repaired_private_rng_matches_continuous": true,
+    "scope": "Separate one-image native-wrapper control; no model training.",
+    "source_records": {
+      "description": "Additional native wrapper only, one cassette image, no model, no training; state captured after 51 calls.",
+      "role": {
+        "continuous": {
+          "after_marker": 530102781,
+          "before_marker": 530102781,
+          "pixels_sha256": "e24eb22912b313629b095e58f418f75878f0b72b30f44908e78cc51160ea36c6",
+          "private_rng_sha256": "91820e732b3befe50ad2d9b2a6eb64bba8f6bb83094b5b697f7cbbc9d08cec0b",
+          "reseeds": []
+        },
+        "legacy": {
+          "after_marker": 530102781,
+          "before_marker": null,
+          "pixels_sha256": "e24eb22912b313629b095e58f418f75878f0b72b30f44908e78cc51160ea36c6",
+          "private_rng_sha256": "01fb1b709dc449fe76826e8d00de9bc0bdc73ac0e4f7d0c399730a2412feaca1",
+          "reseeds": [
+            530102781
+          ]
+        },
+        "repaired": {
+          "after_marker": 530102781,
+          "before_marker": 530102781,
+          "pixels_sha256": "e24eb22912b313629b095e58f418f75878f0b72b30f44908e78cc51160ea36c6",
+          "private_rng_sha256": "91820e732b3befe50ad2d9b2a6eb64bba8f6bb83094b5b697f7cbbc9d08cec0b",
+          "reseeds": []
+        }
+      }
+    },
+    "supplemental_process_seed": 530102781,
+    "training_process_seed": 47
+  }
+}

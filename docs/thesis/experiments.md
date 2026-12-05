@@ -1,8 +1,16 @@
 # Experiment guide and completed runs
 
-Updated 5 December 2026, Asia/Hong_Kong.
+Updated 6 December 2026, Asia/Hong_Kong.
 
-## R124 current work: validate the seed-marker repair on actual inputs
+## R125 current work: evaluate completed checkpoints before another long pair
+
+**Reported completed in PR203:** the actual CPU same-label continuation test. Its 36 independent epoch-2 input comparisons and 11 observed state phases match, with no first-call reseeding. The [public audit](evidence/training-recovery-return-r125/public-audit/README.md) checks the four-member ZIP, repair diff and aggregate consistency. It does not rerun private model execution or establish CUDA continuity. The comparison used 108 training batches and a separate initial attempt used 36 more.
+
+**Prepared, not executed:** [descriptive evaluation of the original seed-47 final checkpoints](evidence/training-recovery-return-r125/descriptive-evaluation-protocol.json), totaling 40 image forwards and zero training updates. Preserve failed original pairing and all original validation gates. The [handoff](evidence/training-recovery-return-r125/next-run.md) requests exact final files and replayable R116/R111 outputs, with no automatic retraining when files are missing.
+
+**Prospective only:** [degrees 5 versus 0](evidence/training-recovery-return-r125/rotation-ablation-design.json), with corrected labels in both arms and otherwise fixed recipe. The [research synthesis](research-recovery-return-next-methods-r125.md) motivates this single setting from the recorded nearly level view, authenticated historical thin examples and primary literature. There is no new validated training notebook or result. A clean second label pair remains a separate confirmation question. Current recognition stays 10/0/15. Earlier pending statements below preserve their historical scope.
+
+## R124 historical preparation: validate the seed-marker repair on actual inputs
 
 The [new recovered-run note](evidence/training-continuation-r123/recovered-run-audit.md) reports completion of the private source/trace audit. The full optimizer index ledger matches; the focused mechanism is first-call reseeding after RNG restoration omitted the Compose marker. The [public R124 study](research-training-recovery-r124.md) adds a small integration adapter and regression of the exact native guard; neither executes the cassette model or private serializer.
 

@@ -1,5 +1,7 @@
 # R53 inference comparisons
 
+**R125 update, 6 December 2026:** the [PR203 CPU continuation return](thesis/research-recovery-return-next-methods-r125.md) measures restored execution, not recognition. The next proposed inference work uses 40 forwards on the two already completed seed-47 checkpoints, scores R116 and R111 from the same predictions, and explicitly retains their failed training-pairing status. Existing verify_pair gates remain intact. The optional rotation comparison changes training only and has no executed result or selected inference default. Current recognition remains 10/0/15.
+
 **R124 update, 5 December 2026:** the [recovery report and adapter](thesis/research-training-recovery-r124.md) add no inference result. A matching short continuation would validate the repaired execution under its recorded environment; it would not retroactively validate the historical label-treatment pair or change the 10/0/15 baseline.
 
 **R123 update, 5 December 2026:** the [continuation investigation](thesis/research-training-continuation-r123.md) adds no inference ablation or recognition result. The completed CPU mechanism checks do not change the current 10/0/15 baseline. Same-arm input equality and complete training continuity must be tested separately before another paired treatment run.

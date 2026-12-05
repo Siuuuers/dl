@@ -1,5 +1,7 @@
 # R53: is target size enough to explain the misses?
 
+**R125 update, 6 December 2026:** the [rotation source review](thesis/evidence/training-recovery-return-r125/rotation-source-review.json) verifies that two historical thin-source examples retain current image/label identities, while the extreme image114 cap belongs to an amended label file. R80's 137-photo aggregate is not the current 142-photo TRAIN distribution. Enclosing-box growth is geometry, not measured material fraction, data insufficiency or a learned accuracy loss. The proposed degrees 5 versus 0 experiment is unexecuted, and the CPU continuation receipt adds no size-stratified recognition result.
+
 **R124 update, 5 December 2026:** the [source-guard regression](thesis/research-training-recovery-r124.md) operates on synthetic RNG state, not cassette pixels. The reported input reset mechanism adds no small-front, visibility or corner-accuracy measurements.
 
 **R123 update, 5 December 2026:** the [restoration investigation](thesis/research-training-continuation-r123.md) does not measure small-front accuracy or establish insufficient training diversity. The corrected chronology motivates a continuation test; its generator fixture operates on RNG draws, not cassette pixels or visibility.

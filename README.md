@@ -1,6 +1,12 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：修復還原後首次呼叫的 seed marker，再做短續訓核對
+## 目前入口：CPU 續訓修復已回報通過，先評估已完成模型
+
+**R125，2026-12-06，香港時間。** [PR203 新回傳](docs/thesis/evidence/training-recovery-r124/R124-epoch2-receipt.md)回報實際包埋盒 CPU 續訓的 72 筆輸入相同，其中 36 筆是共用第 1 輪，36 筆是獨立執行第 2 輪。11 個觀測階段的模型、梯度、optimizer、scheduler、EMA 與 RNG 狀態均相同，修復後首次呼叫未重新設 seed。[R125 公開核對](docs/thesis/evidence/training-recovery-return-r125/public-audit/README.md)驗證回傳位元組、diff 與記錄一致性，未重跑私人模型測試。這是 CPU 結果，不是 T4 或辨識改善結果。
+
+[研究與決策](docs/thesis/research-recovery-return-next-methods-r125.md)建議先對原 seed 47 已完成的兩個最終模型做獨立描述性評估，共 40 次影像 forward、零訓練更新。原有輸入配對失敗狀態保持不變，不直接重跑兩組 200 輪。若要新的改善實驗，優先考慮近水平視角下的 `degrees=5` 對 `degrees=0` 單項訓練比較，兩組均使用修正標籤。這仍是設計，沒有已驗證 notebook 或新 GPU 結果。[下一步交接](docs/thesis/evidence/training-recovery-return-r125/next-run.md)。目前 **10 個漏檢／0 個重複／15 個其他額外輸出** 不變，以下保留各輪當時狀態。
+
+## R124：seed marker 修復與短續訓準備
 
 **R124，2026-12-05，香港時間。** [PR202 新增核對記錄](docs/thesis/evidence/training-continuation-r123/recovered-run-audit.md)回報已在私人環境取回實際來源與原始 traces，全部 463 個更新索引符合原協定，reset 模擬亦符合全部 7,200 個批次的差異旗標。這些私人核對尚未在此工作區重做，但公開原始碼支持一個明確機制：還原 generator 位置卻未還原 Compose seed marker，首次呼叫便再次設 seed，覆蓋已還原的狀態。
 

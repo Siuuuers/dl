@@ -1,0 +1,127 @@
+{
+  "cohort_identity": {
+    "added_training_images": [
+      "frame_0146",
+      "frame_0160",
+      "frame_0178",
+      "frame_0371",
+      "frame_0383"
+    ],
+    "changed_label_images": [
+      "new_000041",
+      "new_000114"
+    ],
+    "current_r120_train_images": 142,
+    "r80_images": 137,
+    "r80_images_absent_from_current": [],
+    "shared_image_hashes_equal": 137,
+    "shared_images": 137,
+    "shared_label_hashes_equal": 135
+  },
+  "execution": {
+    "image_operations": 0,
+    "model_calls": 0,
+    "native_augmentation_calls": 0,
+    "new_recognition_evaluations": 0,
+    "optimizer_updates": 0
+  },
+  "historical_examples": [
+    {
+      "current_image_sha256": "176e88b325c9d7bf87776b1220d0bc31dd50f4c1485b4efc23046cc2f4348818",
+      "current_label_sha256": "6ca21d52993f561091aec0c487f81c489298aaab3f0e7895b3c06808fb9ca892",
+      "geometry_scope": "Previously recorded R80 transformation; not a new augmentation or current training exposure measurement.",
+      "historical_enclosure_area_ratio": 3.215557763928475,
+      "historical_image_sha256": "176e88b325c9d7bf87776b1220d0bc31dd50f4c1485b4efc23046cc2f4348818",
+      "historical_known_corners": 2,
+      "historical_label_sha256": "6ca21d52993f561091aec0c487f81c489298aaab3f0e7895b3c06808fb9ca892",
+      "historical_rotation_degrees": -4.716393709758828,
+      "historical_sample_id": "new_000001/pass02",
+      "historical_source_row_1based": 4,
+      "historical_source_width_height_px": [
+        162.0,
+        5.999997265636921
+      ],
+      "image_bytes_match": true,
+      "image_id": "new_000001",
+      "label_bytes_match": true
+    },
+    {
+      "current_image_sha256": "2ba9189c0c4df270dd33afb61e6efe3a4d5551244ca97ac6152c1e394dc0a8f8",
+      "current_label_sha256": "bf5feb0e2213aa75066a1b03f571fd32eb86e6668f212616d1a7baea359704e5",
+      "geometry_scope": "Previously recorded R80 transformation; not a new augmentation or current training exposure measurement.",
+      "historical_enclosure_area_ratio": 3.0704681113203516,
+      "historical_image_sha256": "2ba9189c0c4df270dd33afb61e6efe3a4d5551244ca97ac6152c1e394dc0a8f8",
+      "historical_known_corners": 1,
+      "historical_label_sha256": "bf5feb0e2213aa75066a1b03f571fd32eb86e6668f212616d1a7baea359704e5",
+      "historical_rotation_degrees": 4.404988211315853,
+      "historical_sample_id": "new_000027/pass02",
+      "historical_source_row_1based": 14,
+      "historical_source_width_height_px": [
+        216.0,
+        7.999999508261681
+      ],
+      "image_bytes_match": true,
+      "image_id": "new_000027",
+      "label_bytes_match": true
+    },
+    {
+      "current_image_sha256": "42ef4edb56e6cc801466aa4350b009d27ecd2524cf240778efbb3d865c3c2667",
+      "current_label_sha256": "a2169202bac8a6fb925b3dc0edcc9572ef5a23a187d8793926faa895ca11d41c",
+      "geometry_scope": "Previously recorded R80 transformation; not a new augmentation or current training exposure measurement.",
+      "historical_enclosure_area_ratio": 3.80737638167919,
+      "historical_image_sha256": "42ef4edb56e6cc801466aa4350b009d27ecd2524cf240778efbb3d865c3c2667",
+      "historical_known_corners": 0,
+      "historical_label_sha256": "e8b4ea4b3aeb40bd7088695880f34d7663fa3b25b2ec3a88994725620a7b471a",
+      "historical_rotation_degrees": 4.019287993420729,
+      "historical_sample_id": "new_000114/pass01",
+      "historical_source_row_1based": 7,
+      "historical_source_width_height_px": [
+        177.760009765625,
+        4.430001258850098
+      ],
+      "image_bytes_match": true,
+      "image_id": "new_000114",
+      "label_bytes_match": false
+    }
+  ],
+  "illustrative_rectangle_math": {
+    "angle_degrees": 5.0,
+    "formula": "rho = 1 + (w/h + h/w) * abs(sin(theta) * cos(theta))",
+    "height": 1.0,
+    "scope": "Illustrative rectangle geometry only; scale cancels. Not measured physical-material occupancy, label error or a learned detector effect.",
+    "second_formula_agrees": true,
+    "unclipped_axis_aligned_enclosure_area_ratio": 1.876923297217998,
+    "width": 10.0
+  },
+  "input_sha256": {
+    "docs/thesis/evidence/current-augmentation-r80/summary.json": "470b11e2e606a988fb37635a73342811d366ba1bfef7e2a7a1913e26f8dc5e63",
+    "docs/thesis/evidence/thin-training-r120/input/input-validation.json": "cfabdaaf95250d5cb637e39ebaa1ff0dc061cc04ad6aaa1fc6db4689b11f4f36",
+    "docs/thesis/evidence/training-seed-r121/protocol.json": "74281923e8f8f8ef2e64fa62c2c15594e7dcbdaf94fd9e30015d181833cd08eb"
+  },
+  "limits": [
+    "The unchanged examples retain their source-label identities; R80 transformation draws are not replayed as current training history.",
+    "The old new_000114 cap example's label file changed. Do not treat it or R80 whole-cohort aggregates as measurements of the current corrected cohort.",
+    "Retaining one angle RNG call does not prove equal non-angle transformations or full training continuity.",
+    "This review does not select zero rotation, establish required camera-roll coverage, or demonstrate improved misses/extras."
+  ],
+  "native_angle_call": {
+    "assignment": "a = random.uniform(-self.degrees, self.degrees)",
+    "assignment_ast_sha256": "a96ce6a360f1c43107e9ba61052d83930194252728caf0cdf1ef5e493398a453",
+    "assignment_is_direct_unconditional_method_statement": true,
+    "bounds_if_degrees_is_zero": [
+      0.0,
+      0.0
+    ],
+    "interpretation": "Whenever this pinned affine method is invoked, zero degrees still calls random.uniform(0, 0). The angle call is not removed. This source inspection does not execute the method or prove pairing of a complete augmentation pipeline.",
+    "line_1based": 1155,
+    "method": "RandomPerspective._compute_affine_matrix",
+    "path": "ultralytics/data/augment.py",
+    "sha256": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+    "source_url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/data/augment.py",
+    "uniform_call_skipped_when_degrees_is_zero": false
+  },
+  "prepared_rotation_degrees": 5.0,
+  "schema": "rotation-source-review-r125-v1",
+  "script_sha256": "a9d80abf52090e16ba0669a7fb1ef0e6b0f06b797881cb2a3031e0f28c5aed91",
+  "status": "metadata_source_and_scalar_math_verified"
+}
