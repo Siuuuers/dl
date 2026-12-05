@@ -1,6 +1,12 @@
 # Experiment guide and completed runs
 
-Updated 4 December 2026, Asia/Hong_Kong.
+Updated 5 December 2026, Asia/Hong_Kong.
+
+## R122 current work: diagnose the seed-47 input-pairing failure
+
+**PR200 reports completed 200-epoch training in both arms, but the image-pairing gate failed and recognition evaluation did not run.** The [completed public audit](evidence/training-pair-return-r122/README.md) reproduces the diagnostic ZIP's arithmetic: 1050 of 7200 batch image hashes differ, including 1001 without either edited TRAIN image. Epochs 111–160 match in all 1800 batches, between differing intervals. The original traces, receipts, continuation source and weights are absent from the handoff, so the full execution claims remain to be independently reproduced.
+
+Use the [original-trace auditor and commands](evidence/training-pair-return-r122/README.md#audit-the-original-traces-when-recovered) after recovering those records. The [research note](research-training-pair-return-r122.md) specifies a short data/transform replay beyond reported batch 52 and a later incremental candidate-input check. No new long GPU run is selected. The earlier four-cell notebook remains the source-bound preparation for the returned experiment; its historical ready-to-run status below is superseded. The current model stays at **10/0/15**, with no seed-47 recognition counts available.
 
 ## R121 next run: repeat the accepted TRAIN-label pair with seed 47
 

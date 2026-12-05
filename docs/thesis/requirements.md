@@ -1,8 +1,20 @@
 # Final Year Project I report requirements
 
-Updated 4 December 2026, Asia/Hong_Kong.
+Updated 5 December 2026, Asia/Hong_Kong.
 
-**Current-status precedence:** R121 confirms one source video for all `new_*` photographs and prepares one additional paired seed for the accepted TRAIN-label treatment. R120 completes the thin-source TRAIN diagnostic. R119 confirms identifiable currently visible-front output with unknown corners left unknown. Earlier dated statements that these decisions or experiments remain pending are historical and do not reopen them. Keep the current 666-front development measurements separate from the source-bound R100 manuscript's older reference and comparisons. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) records the latest conclusions. Updating these guides and research companions does not silently revise the validated report source or Word artifact.
+**Current-status precedence:** R122 records the seed-47 return as reported completed training with failed augmented-input pairing and no recognition result. Original execution source and traces remain unavailable. R121 confirms one source video for all `new_*` photographs; R120 completes the thin-source TRAIN diagnostic; R119 confirms currently visible-front output with unknown corners left unknown. Earlier dated preparation statements are historical. Keep current 666-front development measurements separate from the source-bound R100 manuscript. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) records the latest conclusions. Guide updates do not silently revise the validated report source or Word artifact.
+
+## R122 returned-run evidence and diagnostic boundary, 5 December 2026
+
+Preserve [PR200](https://github.com/Siuuuers/dl/pull/200) as an unchanged diagnostic return. It reports both arms reaching 200 epochs and 463 updates, followed by failed exact input pairing before R111/R116 recognition evaluation. Do not call it failed optimization, a second verified label-only pair, or a measured detection improvement. The current **10/0/15** result remains the seed-46 baseline.
+
+The [R122 public audit](evidence/training-pair-return-r122/public-audit/README.md) verifies exact archive bytes, all 200 CSV rows and their 7200/1050/1001 totals. Distinguish this from reproduction of the omitted original traces, backup manifests, receipts and executed code. The epoch111–160 block of 1800 matching batches and the 765/0/285 partition are post-hoc descriptive findings, not a verified restart boundary or causal experiment. Hash inequality measures neither pixel-change magnitude nor accuracy damage. Preserve the reported before-first-resume chronology as a claim needing the original records.
+
+The reported execution revision `5b321bace510f3602e038eaf0d0717edac125ded` differs from the planned `f53abf01aa9e5576f658cd9d859f674e9fa54455` and was not retrievable from the public repository during review. Do not infer a changed algorithm solely from different revisions, or assume that the public runner is the actual executed code. Recover the source and continuation helpers. The optional Albumentations/albucore versions are missing from the prepared runtime record. The exact native wrapper already seeds supported private RNGs; an unseeded-wrapper or dropout diagnosis is not established.
+
+Retain the original equality gate. The next replay should cross the first epoch boundary and reported batch52, compare per-image stages and actual transform states, and stop at the first divergent operation. A loader-only replay cannot exclude a training-interleaved state disturbance. A future corrected candidate should check records incrementally before updates and test any intended continuation. Do not launch a new long pair, disable a transform, relax hash equality or select a new loss merely to force this return through its failed gate.
+
+If final weights and provenance are recovered, a separately identified descriptive evaluation on frozen R116/R111 may report their recognition outcomes under imperfectly matched augmentation. It cannot retroactively pass pairing or isolate the correction's causal effect from this one comparison. Keep source-video overlap and initializer exposure explicit. The new trace auditor compares logged descriptors only; its synthetic/prefix validation is not an audit of the missing full-run traces.
 
 ## R121 confirmed video membership and paired-seed protocol, 4 December 2026
 

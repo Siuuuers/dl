@@ -1,0 +1,249 @@
+{
+  "evidence_boundary": {
+    "backup_hash_checks_reproduced": false,
+    "backup_manifests_present": false,
+    "interpretation": [
+      "The ZIP and aggregate arithmetic are reproducible; the reported underlying trace checks are not.",
+      "A tensor hash inequality does not quantify pixel difference magnitude.",
+      "The public diagnostic cannot establish an effect of the label amendment on recognition.",
+      "No R111 or R116 recognition counts are supplied."
+    ],
+    "original_consumed_traces_present": false,
+    "raw_trace_checks_reproduced": false,
+    "training_completion_reproduced": false,
+    "unavailable": [
+      "Original consumed traces for both arms and their backup manifests",
+      "Per-arm training, initialization and runtime receipts",
+      "Execution and recovery source plus resume boundaries",
+      "First differing records and augmented tensor values",
+      "Checkpoints and saved recognition predictions"
+    ]
+  },
+  "execution_scope": {
+    "auditor_sha256": "9f70b920df564224ce38fb505be5b90f1fd1688c5a0dbed55428182ebef07769",
+    "detector_forwards": 0,
+    "model_loads": 0,
+    "network_calls": 0,
+    "optimizer_updates": 0,
+    "original_handoff_modified": false
+  },
+  "post_hoc_epoch_blocks": {
+    "blocks": [
+      {
+        "batches_compared": 3960,
+        "epochs": 110,
+        "first_epoch": 1,
+        "hash_mismatches_without_edited_images": 729,
+        "image_tensor_hash_mismatches": 765,
+        "last_epoch": 110
+      },
+      {
+        "batches_compared": 1800,
+        "epochs": 50,
+        "first_epoch": 111,
+        "hash_mismatches_without_edited_images": 0,
+        "image_tensor_hash_mismatches": 0,
+        "last_epoch": 160
+      },
+      {
+        "batches_compared": 1440,
+        "epochs": 40,
+        "first_epoch": 161,
+        "hash_mismatches_without_edited_images": 272,
+        "image_tensor_hash_mismatches": 285,
+        "last_epoch": 200
+      }
+    ],
+    "causal_interpretation": "None. This pattern does not establish a transform, restart, runtime or label mechanism.",
+    "selection": "Descriptive blocks chosen after observing the zero run at epochs 111\u2013160; not prespecified."
+  },
+  "public_handoff": {
+    "archive_path": "docs/thesis/evidence/training-seed-r121/colab-diagnostic/r121-seed47-colab-diagnostic.zip",
+    "bytes": 2282,
+    "crc_check_passed": true,
+    "git_blob_sha1": "19788afa41814c634c9d1669d3838c4882a8c1ea",
+    "head_commit": "44be320fb855734309e99e8f8c324b98366b62cd",
+    "members": [
+      {
+        "bytes": 1376,
+        "path": "README.md",
+        "sha256": "03be86ee23204b54f9604942d5cdbc5d2b5b6ebb1e47c632b62d43de67c84721"
+      },
+      {
+        "bytes": 1106,
+        "path": "audit.json",
+        "sha256": "e55c0da9e95a13fd99ca5de493af70bc274cd00e33a010aa3e7f7ca737cf73cd"
+      },
+      {
+        "bytes": 2226,
+        "path": "epoch-mismatches.csv",
+        "sha256": "35e24f03e6b9a737da864ef1cdf1315a8609305fc45463a6daeb001ff57ccbe0"
+      }
+    ],
+    "pull_request": 200,
+    "sha256": "598cf72a739e3cdd3fbe46638b82f0cb67d9d47ea4699a2cdb84b625f92e62eb"
+  },
+  "reported_claims_not_independently_verified": {
+    "batch_image_order_mismatches": 0,
+    "changed_label_tensor_counts_for_edited_train_images": {
+      "new_000041": 200,
+      "new_000114": 185
+    },
+    "exposures_of_edited_train_images": {
+      "new_000041": 200,
+      "new_000114": 200
+    },
+    "model_promoted": false,
+    "recognition_evaluation_status": "not_run",
+    "source_trace_sha256_verified_against_backup_manifest": {
+      "candidate": "95317e9c0ccb83b9b0d5f38a0243993d898f493aa5d418ec49a3f289a2792f1b",
+      "reference": "5022921b5434f18e158eece6dd9832c86ba9ae05b81dad48f0d782c66d3dc68b"
+    },
+    "supervision_differences_confined_to_edited_images": "Reported in README",
+    "tensor_shape_or_dtype_mismatches": 0,
+    "training": {
+      "epochs_per_arm": 200,
+      "image_presentations_per_arm": 28400,
+      "optimizer_updates_per_arm": 463
+    }
+  },
+  "reported_first_mismatch": {
+    "before_first_resume": "Reported in README; no resume chronology supplied to verify it.",
+    "derived_epoch_local_batch_index_zero_based": 16,
+    "epoch_agrees_with_first_positive_csv_row": true,
+    "epoch_one_based": 2,
+    "exact_batch_independently_verified": false,
+    "global_batch_index_zero_based": 52
+  },
+  "schema": "training-pair-return-r122-public-audit-v1",
+  "source_provenance": {
+    "execution_source_authenticated_by_this_audit": false,
+    "external_lookup_observations": {
+      "sha256": "28f1681972165e3f098a63dfe120d366f78e00f4cefb4b393f25999a1b5d6df0",
+      "supplied_observations": {
+        "date": "2026-12-05",
+        "executed_source_authenticated": false,
+        "interpretation": "The executed revision was not retrievable from the public repository at review. The planned revision was retrievable. Different revision identifiers do not establish a changed training algorithm; actual executed files and continuation helpers remain necessary.",
+        "observations": [
+          {
+            "endpoint": "https://api.github.com/repos/Siuuuers/dl/commits/5b321bace510f3602e038eaf0d0717edac125ded",
+            "message": "No commit found for SHA: 5b321bace510f3602e038eaf0d0717edac125ded",
+            "reported_http_status": 422
+          },
+          {
+            "endpoint": "https://api.github.com/repos/Siuuuers/dl/git/commits/5b321bace510f3602e038eaf0d0717edac125ded",
+            "message": "Not Found",
+            "reported_http_status": 404
+          },
+          {
+            "endpoint": "https://api.github.com/repos/Siuuuers/dl/git/commits/f53abf01aa9e5576f658cd9d859f674e9fa54455",
+            "returned_sha": "f53abf01aa9e5576f658cd9d859f674e9fa54455",
+            "returned_tree": "1a3db348a1433f41a562a69976553979759612fc",
+            "tool_is_error": false
+          }
+        ],
+        "observer": "Root assistant using the connected GitHub read API",
+        "planned_execution_source": "f53abf01aa9e5576f658cd9d859f674e9fa54455",
+        "reported_execution_source": "5b321bace510f3602e038eaf0d0717edac125ded",
+        "repository": "Siuuuers/dl",
+        "schema": "training-pair-source-lookup-r122-v1",
+        "timezone": "Asia/Hong_Kong"
+      },
+      "verified_by_this_offline_script": false
+    },
+    "github_queried_by_this_script": false,
+    "interpretation": "Reported and planned sources differ. Obtain the exact execution and recovery source before asserting recipe equivalence; the discrepancy alone does not explain pixel divergence.",
+    "planned_notebook_execution_source": "f53abf01aa9e5576f658cd9d859f674e9fa54455",
+    "planned_pin_reference": "bd36c0e05a9bb18aaa721519bb9a1db88583da52:notebooks/baomai_training_seed_r121.ipynb",
+    "reported_execution_source": "5b321bace510f3602e038eaf0d0717edac125ded",
+    "reported_source_matches_planned_pin": false
+  },
+  "status": "public_archive_consistency_passed_raw_verification_pending",
+  "verified_public_arithmetic": {
+    "batches": 7200,
+    "batches_per_epoch": 36,
+    "epochs": 200,
+    "epochs_with_mismatches": 147,
+    "fraction_of_mismatches_without_edited_images": 0.9533333333333334,
+    "hash_mismatches_with_at_least_one_edited_image": 49,
+    "hash_mismatches_without_edited_images": 1001,
+    "image_tensor_hash_mismatches": 1050,
+    "mismatch_fraction": 0.14583333333333334,
+    "positive_runs": [
+      {
+        "batches_compared": 612,
+        "epochs": 17,
+        "first_epoch": 2,
+        "hash_mismatches_without_edited_images": 93,
+        "image_tensor_hash_mismatches": 98,
+        "kind": "positive",
+        "last_epoch": 18
+      },
+      {
+        "batches_compared": 1260,
+        "epochs": 35,
+        "first_epoch": 20,
+        "hash_mismatches_without_edited_images": 266,
+        "image_tensor_hash_mismatches": 280,
+        "kind": "positive",
+        "last_epoch": 54
+      },
+      {
+        "batches_compared": 1980,
+        "epochs": 55,
+        "first_epoch": 56,
+        "hash_mismatches_without_edited_images": 370,
+        "image_tensor_hash_mismatches": 387,
+        "kind": "positive",
+        "last_epoch": 110
+      },
+      {
+        "batches_compared": 1440,
+        "epochs": 40,
+        "first_epoch": 161,
+        "hash_mismatches_without_edited_images": 272,
+        "image_tensor_hash_mismatches": 285,
+        "kind": "positive",
+        "last_epoch": 200
+      }
+    ],
+    "zero_runs": [
+      {
+        "batches_compared": 36,
+        "epochs": 1,
+        "first_epoch": 1,
+        "hash_mismatches_without_edited_images": 0,
+        "image_tensor_hash_mismatches": 0,
+        "kind": "zero",
+        "last_epoch": 1
+      },
+      {
+        "batches_compared": 36,
+        "epochs": 1,
+        "first_epoch": 19,
+        "hash_mismatches_without_edited_images": 0,
+        "image_tensor_hash_mismatches": 0,
+        "kind": "zero",
+        "last_epoch": 19
+      },
+      {
+        "batches_compared": 36,
+        "epochs": 1,
+        "first_epoch": 55,
+        "hash_mismatches_without_edited_images": 0,
+        "image_tensor_hash_mismatches": 0,
+        "kind": "zero",
+        "last_epoch": 55
+      },
+      {
+        "batches_compared": 1800,
+        "epochs": 50,
+        "first_epoch": 111,
+        "hash_mismatches_without_edited_images": 0,
+        "image_tensor_hash_mismatches": 0,
+        "kind": "zero",
+        "last_epoch": 160
+      }
+    ]
+  }
+}

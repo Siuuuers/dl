@@ -1,0 +1,98 @@
+{
+  "schema": "training-trace-auditor-validation-r122-v1",
+  "date": "2026-12-05",
+  "timezone": "Asia/Hong_Kong",
+  "auditor_sha256": "d99ab3c16e6c2954023cec31362ff5fb4930609acfebbfb4acee129a70e9f5af",
+  "synthetic_checks": {
+    "status": "passed",
+    "cases": 7,
+    "synthetic_only": true
+  },
+  "existing_cpu_prefix_compatibility": {
+    "schema": "training-trace-pair-r122-v1",
+    "pairing_status": "passed_for_supplied_records",
+    "batches_per_arm": 2,
+    "counts": {
+      "batch_image_order_mismatches": 0,
+      "tensor_shape_or_dtype_mismatches": 0,
+      "augmented_image_tensor_hash_mismatches": 0,
+      "augmented_image_tensor_hash_mismatches_without_edited_images": 0,
+      "batches_with_unamended_label_differences": 0,
+      "untreated_combined_tensor_mismatches": 0
+    },
+    "image_presentations_per_arm": {
+      "reference": 4,
+      "candidate": 4
+    },
+    "per_image_exposures": {
+      "reference": {
+        "frame_0371": 1,
+        "new_000051": 1,
+        "new_000124": 1,
+        "old_000097": 1
+      },
+      "candidate": {
+        "frame_0371": 1,
+        "new_000051": 1,
+        "new_000124": 1,
+        "old_000097": 1
+      }
+    },
+    "changed_label_tensor_counts": {},
+    "first_unauthorized_difference": null,
+    "per_epoch": [
+      {
+        "epoch": 1,
+        "batches_compared": 2,
+        "image_tensor_hash_mismatches": 0,
+        "hash_mismatches_without_edited_images": 0
+      }
+    ],
+    "all_unauthorized_differences": [],
+    "limits": [
+      "Compares producer-recorded descriptors, not newly observed pixel arrays.",
+      "Batch hashes do not identify which image/pixel or transform differs.",
+      "No model loading, optimizer update, source authentication or recognition evaluation."
+    ],
+    "declared_audit_budget": {
+      "epochs": 1,
+      "batches_per_epoch": 2,
+      "scope": "existing producer records only; does not certify completed training or a source protocol"
+    },
+    "inputs": {
+      "reference": {
+        "carrier_name": "consumed-batches.jsonl",
+        "carrier_bytes": 2215,
+        "carrier_sha256": "45cabda0c01d5d9002ed2e32a7a727e7a51c5886bb4741cf93e02fbe7f6e03b8",
+        "trace_payload_bytes": 2215,
+        "trace_payload_sha256": "45cabda0c01d5d9002ed2e32a7a727e7a51c5886bb4741cf93e02fbe7f6e03b8",
+        "rows": 2
+      },
+      "candidate": {
+        "carrier_name": "consumed-batches.jsonl",
+        "carrier_bytes": 2215,
+        "carrier_sha256": "45cabda0c01d5d9002ed2e32a7a727e7a51c5886bb4741cf93e02fbe7f6e03b8",
+        "trace_payload_bytes": 2215,
+        "trace_payload_sha256": "45cabda0c01d5d9002ed2e32a7a727e7a51c5886bb4741cf93e02fbe7f6e03b8",
+        "rows": 2
+      }
+    },
+    "auditor_sha256": "d99ab3c16e6c2954023cec31362ff5fb4930609acfebbfb4acee129a70e9f5af"
+  },
+  "independent_review": {
+    "result": "no material issue found",
+    "checks": [
+      "seven synthetic cases",
+      "published two-row-per-arm prefix replay",
+      "gzip carrier versus payload hash",
+      "unequal trace length rejected",
+      "edited labels do not excuse pixel differences",
+      "no model/source authentication claimed"
+    ]
+  },
+  "pr200_original_traces_available": false,
+  "pr200_full_trace_audit_executed": false,
+  "model_loads": 0,
+  "optimizer_updates": 0,
+  "recognition_evaluations": 0
+}
