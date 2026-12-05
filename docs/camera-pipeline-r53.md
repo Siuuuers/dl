@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R124 update, 5 December 2026:** the [seed-marker repair](thesis/research-training-recovery-r124.md) concerns training restoration. The reported post-epoch-110 stream realignment describes training epochs, not camera motion or video continuity. Camera/inference behavior and visible-only output remain unchanged.
+
 **R123 update, 5 December 2026:** the [same-arm continuation diagnostic](thesis/research-training-continuation-r123.md) concerns training checkpoint restoration. The corrected same-T4 chronology identifies no camera-motion cause. The proposed short test retains camera/inference defaults and the currently-visible output contract.
 
 **R122 update, 5 December 2026:** the [seed-47 diagnostic return](thesis/research-training-pair-return-r122.md) concerns TRAIN augmented tensor pairing, not motion or camera-filter performance. The 111–160 matching block is a training-epoch interval, not a video-frame interval. Preserve the one-video/unknown-gap provenance and visible-only output contract. No live-camera or temporal detector setting is changed from this input-validation failure.
