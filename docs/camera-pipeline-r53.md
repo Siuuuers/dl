@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R127 update, 6 December 2026:** The [R127 notebook](thesis/research-training-rotation-r127.md) changes added training rotation only. Camera handling and original-coordinate inference remain unchanged, with no automatic deskew. Both arms retain natural source-image slants. Local source/fixture checks precede the pending native CPU/GPU prefixes and full pair.
+
 **R126 update, 6 December 2026:** the [rotation clarification](thesis/research-descriptive-seed47-rotation-r126.md) changes no camera-image handling. Degrees 5 versus 0 refers to added random rotation during training, not an automatic decision to straighten incoming images. The new census finds 500/583 annotated lower edges within five degrees of horizontal, with 83 other angles unknown. Those projected slopes combine scene/camera geometry and are not camera-roll estimates or future operating limits. Preserve original-coordinate output and visible-only fronts.
 
 **R125 update, 6 December 2026:** the [new study](thesis/research-recovery-return-next-methods-r125.md) records a CPU training-restoration pass and proposes no live-camera filter or inference change. The earlier [near-level rack clarification](thesis/research-next-step-r86.md#what-to-keep-simple), not arm mounting alone, motivates a possible degrees 5 versus 0 training comparison. Numeric roll coverage is unknown. Preserve visible-only fronts, unknown corners and unknown video gaps.

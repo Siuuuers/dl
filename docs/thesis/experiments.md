@@ -2,7 +2,13 @@
 
 Updated 6 December 2026, Asia/Hong_Kong.
 
-## R126 current status: descriptive evaluation and orientation census completed
+## R127 current work: executable fixed rotation comparison
+
+**Completed preparation:** a separate runner, observational augmentation helper, source-pinned four-cell notebook, actual corrected-label plan check against the original public capsule, and bounded software regressions. Both roles have the same 142 TRAIN images and 3998 fronts; only added rotation differs. The old driver and equal-pixel label-comparison gate remain unchanged. [Research and executable protocol](research-training-rotation-r127.md).
+
+**Pending actual execution:** two reduced-size CPU minibatches and four full-resolution GPU minibatches per arm, then 200 epochs per arm and 40 shared evaluation forwards. No native-image, loader, model, GPU or R127 recognition result is claimed by the local fixtures. The notebook uses fresh arms, verified completed backups and no partial-state resume. It reports common-endpoint errors alongside availability and all 583 pair opportunities. Keep the accepted 10/0/15 baseline until actual results support a decision.
+
+## R126 completed descriptive evaluation and orientation census
 
 **Reported completed in PR203:** 40 frozen CPU forwards over both original seed-47 final checkpoints, both heads, R116/R111. One-to-one changes 11/1/18 to 15/1/19, with complete-front coverage 583 to 581. One-to-many changes 9/1/38 to 9/2/40 and has two gains/two losses. The [public summary audit](evidence/descriptive-seed47-r126/public-audit.md) independently checks public identities and arithmetic, not private model execution or replay. Original training pairing remains failed and no model is promoted.
 
