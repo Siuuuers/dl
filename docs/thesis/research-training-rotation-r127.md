@@ -74,6 +74,8 @@ Delivery is byte preserving. Existing identical files are reused without rewriti
 
 The source and notebook are prepared for execution; no R127 GPU prefix, complete training pair or new recognition measurement has run in this workspace. Local checks concern source behavior, protocol/staging identities and software fixtures. A fixture of exact native methods does not replace the actual image pipeline or a GPU training check. Detailed validation is retained in the evidence directory.
 
+The [release record](evidence/training-rotation-r127/release.json) binds the notebook to published source commit `9f5b535444fd304b5c6b356abf3edd4c76848e0f`. The source check passed on that clean published checkout. The notebook installs and uses this fixed version even when the surrounding PR later changes.
+
 All twenty development photographs and 106 TRAIN photographs are from one user-confirmed video with trimmed intervals and unknown-duration gaps. The remaining 36 TRAIN origins are unresolved, and the initializer was selected using development material. This experiment can test a controlled setting on reused development data; it cannot establish unseen-recording performance or future camera-roll tolerance. No new photographs are required for this bounded comparison.
 
 The R100 Word manuscript remains its separately source-bound edition. The current Markdown thesis and entry guides record this executable preparation without rewriting historical results.

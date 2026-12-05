@@ -8,6 +8,7 @@ This preparation turns the frozen R125 degrees 5 versus 0 design into one execut
 - [Fixed execution protocol](protocol.json).
 - [Actual source-label check](source-label-check.json), [runner checks](runner-check.json), [observer fixture](augmentation-observer-check.json), [result-delivery fixture](delivery-check.json) and [validation scope](validation.json).
 - [Source-pinned notebook](../../../../notebooks/baomai_training_rotation_r127.ipynb).
+- [Release identities and execution limits](release.json), [published-source check](published-source-check.log), [notebook check](notebook-check.json) and [evidence manifest](manifest.json).
 
 The notebook requires one GPU runtime for its full-resolution checks and complete pair. Local software validation is distinct from GPU execution. No R127 recognition result is available yet; the accepted seed-46 baseline remains in place. Completed compatible arms are backed up and may be reused, while incomplete arms are preserved and must restart from the shared initializer. Partial training is not resumed.
 
