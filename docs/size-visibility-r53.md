@@ -1,5 +1,7 @@
 # R53: is target size enough to explain the misses?
 
+**R123 update, 5 December 2026:** the [restoration investigation](thesis/research-training-continuation-r123.md) does not measure small-front accuracy or establish insufficient training diversity. The corrected chronology motivates a continuation test; its generator fixture operates on RNG draws, not cassette pixels or visibility.
+
 **R122 update, 5 December 2026:** the [returned seed-47 diagnostic](thesis/research-training-pair-return-r122.md) supplies no recognition or size-stratified outcomes. Unequal training-image hashes do not measure the amount of visual alteration, occlusion or damage to small-front detection. The reported preservation of unaffected-image supervision motivates inspecting image-only processing first, subject to verification of the original traces and actual code. Existing size/visibility findings remain separate.
 
 **R121 update, 4 December 2026:** the [source and label census](thesis/evidence/recording-sequence-r121/README.md) finds that the single confirmed `new_*` video contains 593 of 601 TRAIN fronts with fewer than two known corners, including all 136 zero-known fronts. Hypothetical exclusion leaves 484 fronts in 36 images, with only eight one-known and no zero-known fronts; their recording origins are unresolved. This is a coverage consequence, not proof that data shortage causes the remaining misses. Corner availability remains an annotation property. The next fixed-seed pair retains the complete existing TRAIN set.

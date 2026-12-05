@@ -1,0 +1,229 @@
+{
+  "albumentations_package_imported": false,
+  "cases": {
+    "fresh_same_seed_global_states_retained": {
+      "actual_sha256": "38e9e020b474077cf1967189e911765624f179eb2d34775b372917e8e188bc6d",
+      "different_records": 32,
+      "equal": false,
+      "expected_sha256": "69b6ca1e2b0bdff26ca04656783513e4f83e6d3dc05b15d564e2a6fe25ee856f",
+      "first_difference": {
+        "actual": {
+          "call": 11,
+          "node": "root",
+          "numpy": [
+            209090443,
+            1593007653,
+            1167631742
+          ],
+          "python": [
+            "0x1.684a628800d32p-2",
+            "0x1.b882be46ddad8p-2",
+            "0x1.d08f18490faa6p-2"
+          ]
+        },
+        "expected": {
+          "call": 11,
+          "node": "root",
+          "numpy": [
+            1611610406,
+            1807038285,
+            1702907760
+          ],
+          "python": [
+            "0x1.107fe63e68880p-5",
+            "0x1.7f25b1dbbde18p-2",
+            "0x1.600d48d69ef78p-1"
+          ]
+        },
+        "record_index": 0
+      },
+      "records": 32
+    },
+    "recursive_restore_independent_generators": {
+      "actual_sha256": "69b6ca1e2b0bdff26ca04656783513e4f83e6d3dc05b15d564e2a6fe25ee856f",
+      "alias_pattern_equal": true,
+      "different_records": 0,
+      "equal": true,
+      "expected_sha256": "69b6ca1e2b0bdff26ca04656783513e4f83e6d3dc05b15d564e2a6fe25ee856f",
+      "first_difference": null,
+      "records": 32,
+      "snapshot_equal_after_restore": true
+    },
+    "recursive_restore_preserves_existing_aliases": {
+      "actual_sha256": "efaa489d5ee0fa31c11255806d402d32b3450b26435877ace607b5b762756c2d",
+      "alias_pattern_equal": true,
+      "different_records": 0,
+      "equal": true,
+      "expected_sha256": "efaa489d5ee0fa31c11255806d402d32b3450b26435877ace607b5b762756c2d",
+      "first_difference": null,
+      "original_alias_groups": [
+        [
+          "root.py_random"
+        ],
+        [
+          "root.random_generator"
+        ],
+        [
+          "root/0.py_random"
+        ],
+        [
+          "root/0.random_generator"
+        ],
+        [
+          "root/0/0.py_random",
+          "root/1.py_random"
+        ],
+        [
+          "root/0/0.random_generator",
+          "root/1.random_generator"
+        ]
+      ],
+      "records": 32,
+      "snapshot_equal_after_restore": true
+    },
+    "restore_top_level_via_compose_setter": {
+      "actual_sha256": "3c0781c848d5dd2b3a4f9fed4a51c9b95971e5d6ccd738f05236c0a7caf50b4a",
+      "different_records": 31,
+      "equal": false,
+      "expected_sha256": "69b6ca1e2b0bdff26ca04656783513e4f83e6d3dc05b15d564e2a6fe25ee856f",
+      "first_difference": {
+        "actual": {
+          "call": 11,
+          "node": "root/0",
+          "numpy": [
+            2030627848
+          ],
+          "python": [
+            "0x1.33b31315e1ea4p-1"
+          ]
+        },
+        "expected": {
+          "call": 11,
+          "node": "root/0",
+          "numpy": [
+            1702907760
+          ],
+          "python": [
+            "0x1.600d48d69ef78p-1"
+          ]
+        },
+        "record_index": 1
+      },
+      "original_alias_groups": [
+        [
+          "root.py_random"
+        ],
+        [
+          "root.random_generator"
+        ],
+        [
+          "root/0.py_random"
+        ],
+        [
+          "root/0.random_generator"
+        ],
+        [
+          "root/0/0.py_random"
+        ],
+        [
+          "root/0/0.random_generator"
+        ],
+        [
+          "root/1.py_random"
+        ],
+        [
+          "root/1.random_generator"
+        ]
+      ],
+      "records": 32,
+      "restored_alias_groups": [
+        [
+          "root.py_random",
+          "root/0.py_random",
+          "root/0/0.py_random",
+          "root/1.py_random"
+        ],
+        [
+          "root.random_generator",
+          "root/0.random_generator",
+          "root/0/0.random_generator",
+          "root/1.random_generator"
+        ]
+      ]
+    }
+  },
+  "changed_graph_check": {
+    "no_mutation": true,
+    "reason": "Fixture transform graph/seed schema differs",
+    "rejected": true
+  },
+  "continuation_calls": 8,
+  "fixture_schema_scope": "Named RNG fields of this fixed class/seed tree, with PCG64; no arbitrary transform configuration serializer.",
+  "fixture_seed": 47,
+  "full_checkpoint_restoration_tested": false,
+  "historical_runtime_version_known": false,
+  "limitations": [
+    "This does not establish the installed Albumentations version or restoration code used by PR200.",
+    "The invocation schedule is synthetic; it is not the probability or call path of any image transformation.",
+    "Matching RNG continuations do not certify image bytes, loader state, model state, optimizer state, or a full training continuation.",
+    "No claim is made about compatibility across NumPy/Python versions or changed transform graphs."
+  ],
+  "model_forwards": 0,
+  "native_image_transform_calls": 0,
+  "nodes": 4,
+  "prefix_calls": 11,
+  "runtime": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "schema": "r123-exact-method-rng-probe-v1",
+  "scope": "Four exact RNG methods extracted from official Albumentations 2.0.8; synthetic fixed tree and draw schedule only.",
+  "script_sha256": "988ba484e737f32a2ee5409a306ad710e305c053870bf1c1929712e3f82f0e7b",
+  "sources": {
+    "composition.py": {
+      "bytes": 59634,
+      "class": "BaseCompose",
+      "git_blob_sha1": "5155f74f260fcb5dc21be32bf22d09487236aa6c",
+      "methods": {
+        "set_random_seed": {
+          "ast_sha256": "941f3e419099fff5c3bee4b5e58df0ddab401dcb4a36b316eb5baef646532785",
+          "first_line": 163,
+          "last_line": 176
+        },
+        "set_random_state": {
+          "ast_sha256": "66b1a8c34cb1cd6759765ae82f0fee3b5bec5ab2e8f1742e975320df5ae247a5",
+          "first_line": 143,
+          "last_line": 161
+        }
+      },
+      "path": "albumentations/core/composition.py",
+      "raw_url": "https://raw.githubusercontent.com/albumentations-team/albumentations/2.0.8/albumentations/core/composition.py",
+      "sha256": "6c0265a1c8930de8bf68cc4a05857fa8781d3d0fca573e6a2b2b36ed24790592",
+      "url": "https://github.com/albumentations-team/albumentations/blob/2.0.8/albumentations/core/composition.py"
+    },
+    "transforms_interface.py": {
+      "bytes": 37138,
+      "class": "BasicTransform",
+      "git_blob_sha1": "f0227bb8e0543d08eba4d2cf92db39f2d304a333",
+      "methods": {
+        "set_random_seed": {
+          "ast_sha256": "9056e9baac2609eef097dd801e488352b7320ee7c5e082b73df73d8dc1fce53c",
+          "first_line": 155,
+          "last_line": 164
+        },
+        "set_random_state": {
+          "ast_sha256": "12e3937fdb4ed85738518cc5b6ab96e525bed9ee326166c4acfcf18cdb47a7b0",
+          "first_line": 140,
+          "last_line": 153
+        }
+      },
+      "path": "albumentations/core/transforms_interface.py",
+      "raw_url": "https://raw.githubusercontent.com/albumentations-team/albumentations/2.0.8/albumentations/core/transforms_interface.py",
+      "sha256": "8027dab6aa3f7d2364188e7d90aeb004c6606476477fa669f36b8f9188e20167",
+      "url": "https://github.com/albumentations-team/albumentations/blob/2.0.8/albumentations/core/transforms_interface.py"
+    }
+  },
+  "status": "passed",
+  "training_updates": 0
+}

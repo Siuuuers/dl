@@ -2,7 +2,13 @@
 
 Updated 5 December 2026, Asia/Hong_Kong.
 
-## R122 current work: diagnose the seed-47 input-pairing failure
+## R123 current work: test continuation at the epoch-1 boundary
+
+**Completed locally:** the [source-derived update schedule audit, RNG-only probe, explicit-file collector and strict same-arm input checker](evidence/training-continuation-r123/README.md). These do not train or evaluate a cassette model. The corrected chronology places the first input mismatch after a same-T4 epoch-1 restore. Two completed mechanism checks show why seed and update-count equality are insufficient to certify continuation.
+
+**Prepared, not executed:** the [same-arm interruption protocol](evidence/training-continuation-r123/protocol.json). Recover the actual executed helper and validator patch before adapting its runner. Use original labels, the identical epoch-1 checkpoint, and the original configured 200-epoch schedule; stop at epoch 2. Compare save-and-continue with restore-and-continue, including all input labels and relevant training state. A shared first epoch plus two second-epoch branches requires 108 processed training batches, excluding setup and validation. A repair branch is conditional on an observed, explained failure. No long rerun or new recognition result follows from this preparation.
+
+## R122 initial return audit: seed-47 input-pairing failure
 
 **PR200 reports completed 200-epoch training in both arms, but the image-pairing gate failed and recognition evaluation did not run.** The [completed public audit](evidence/training-pair-return-r122/README.md) reproduces the diagnostic ZIP's arithmetic: 1050 of 7200 batch image hashes differ, including 1001 without either edited TRAIN image. Epochs 111–160 match in all 1800 batches, between differing intervals. The original traces, receipts, continuation source and weights are absent from the handoff, so the full execution claims remain to be independently reproduced.
 

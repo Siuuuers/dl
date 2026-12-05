@@ -1,0 +1,64 @@
+{
+  "schema": "same-arm-continuation-diagnostic-r123-v1",
+  "date": "2026-12-05",
+  "timezone": "Asia/Hong_Kong",
+  "status": "prepared_pending_actual_execution_source_and_records",
+  "question": "Does the actual epoch-1 save/restore operation preserve the next inputs and training trajectory for one unchanged label arm?",
+  "primary_arm": "reference_original_labels",
+  "source_required": "Actual 5b321bace510f3602e038eaf0d0717edac125ded files plus any later manifest and continuation edits",
+  "unchanged_recipe": {
+    "seed": 47,
+    "training_photographs": 142,
+    "configured_epochs": 200,
+    "batch": 4,
+    "workers": 0,
+    "amp": false,
+    "full_batches_per_epoch": 36,
+    "measured_prefix_epochs": 2,
+    "measured_batches_per_trajectory": 72,
+    "image_presentations_per_trajectory": 284,
+    "stop_rule": "Stop after the complete second epoch; do not set configured epochs to 2 because this changes the original schedule."
+  },
+  "branches": [
+    {
+      "id": "A",
+      "operation": "Save at the documented epoch-1 boundary and continue without restoration.",
+      "purpose": "Uninterrupted control; save operations and boundary location match B."
+    },
+    {
+      "id": "B",
+      "operation": "Use the identical epoch-1 checkpoint, reconstruct and restore through the actual historical helper, then continue on the same GPU/runtime configuration.",
+      "purpose": "Test the existing restoration operation with the same labels and pre-boundary state."
+    },
+    {
+      "id": "C",
+      "condition": "Only if B diverges and a specific repair is justified by recovered code and first-divergence records.",
+      "operation": "Repeat the same boundary with one documented repair; retain the failing B result.",
+      "purpose": "Test the proposed mechanism without changing model, labels or augmentation policy."
+    }
+  ],
+  "boundary": {
+    "after_completed_epoch": 1,
+    "next_global_batch_zero_based": 36,
+    "location": "Record the exact historical callback position. Match all boundary callbacks and validation; compare state before consuming the next batch.",
+    "control_check": "Both prefixes through batch35 must agree; every arm uses the same labels."
+  },
+  "required_comparisons": [
+    "Original source/helper bytes, runtime versions, effective transform graph and label release",
+    "Live model parameters and buffers in their original dtype; model mode and active criterion including its updates/o2m/o2o schedule",
+    "Optimizer state and parameter groups; scheduler and current learning rates",
+    "Pending parameter gradients with None distinguished from zero",
+    "Global batch counter, last optimizer-step batch index, accumulation and warmup position",
+    "EMA tensors and update counter; AMP-disabled state for this recipe",
+    "Python, NumPy, Torch CPU/CUDA, sampler/loader and every transform-local generator state with alias relationships",
+    "All next image IDs, image descriptors and supervision; no edited-label exception",
+    "Per-stage image hashes and first differing arrays/parameters when a mismatch is found",
+    "Optimizer update indices and post-update live-model/EMA state, not merely total counts"
+  ],
+  "scope_limits": [
+    "This is a prepared protocol, not an executed cassette-model experiment.",
+    "The R123 input checker verifies logged descriptors only, not the complete state comparisons above.",
+    "After same-arm restoration passes, check the original-versus-corrected two-epoch pair separately before selecting another full training experiment.",
+    "No recognition improvement, checkpoint promotion or generalization estimate is claimed."
+  ]
+}

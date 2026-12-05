@@ -2,6 +2,8 @@
 
 5 December 2026, Asia/Hong_Kong.
 
+**Chronology correction in [R123](research-training-continuation-r123.md):** the user and PR200's later README place the first mismatch after a same-T4 epoch-1 restore, before a later replacement-runtime restore. The original ZIP and its audit remain unchanged. The earlier conditional exclusion of restoration as an initiating cause is withdrawn; actual causation still needs the source and records.
+
 **Decision:** preserve PR200 as a diagnostic return. Its handoff reports that both arms completed 200 epochs and 463 updates, but their consumed augmented images failed the declared pairing check. Recognition evaluation did not run. The next useful work is recovery of the actual execution source and original traces, followed by a short first-divergence replay. Another full training pair is not selected from the present evidence.
 
 The accepted seed-46 candidate remains **10 misses / 0 duplicate extras / 15 other extras** on the fixed development reference. PR200 supplies no new miss, extra or corner measurements, and it is not a second verified label-only pair. The user's preference remains reducing both misses and total extras, while retaining tradeoffs.
@@ -44,7 +46,7 @@ The unequal hash count is **1050/7200 = 14.5833% of compared batches**. Of those
 
 There are 147 epochs containing a mismatch. All contiguous matching intervals are epochs 1, 19, 55 and 111–160; all positive intervals are retained in [epoch-runs.csv](evidence/training-pair-return-r122/public-audit/epoch-runs.csv). The fifty-epoch matching interval makes runtime, transform-object and continuation boundaries worth joining to the detailed records. The aggregate alone does not establish that a restart, package change or intervention occurred at either boundary.
 
-The first unequal hash is reported at epoch 2, global batch index 52, equivalent to the seventeenth batch of that epoch under 36 batches per epoch. The CSV confirms epoch 2 is the first affected epoch, but it cannot verify the exact batch. The README says that batch precedes the first resume. If that chronology is reproduced, resume handling cannot be the sole initiating cause. It could still affect later behavior.
+The first unequal hash is reported at epoch 2, global batch index 52, equivalent to the seventeenth batch of that epoch under 36 batches per epoch. The CSV confirms epoch 2 is the first affected epoch, but it cannot verify the exact batch. The original ZIP said this preceded the first resume; PR200's later README clarifies that this meant the first replacement-runtime resume. A same-T4 epoch-1 restore came first. R123 supersedes the earlier chronology-based exclusion of restoration as an initiating cause. Original event logs are still required to independently reproduce that sequence.
 
 ## 3. The execution source is not yet authenticated
 
