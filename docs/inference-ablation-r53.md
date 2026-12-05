@@ -1,5 +1,7 @@
 # R53 inference comparisons
 
+**R123 update, 5 December 2026:** the [continuation investigation](thesis/research-training-continuation-r123.md) adds no inference ablation or recognition result. The completed CPU mechanism checks do not change the current 10/0/15 baseline. Same-arm input equality and complete training continuity must be tested separately before another paired treatment run.
+
 **R122 update, 5 December 2026:** [PR200](https://github.com/Siuuuers/dl/pull/200) reports completed training but stopped at input pairing before recognition scoring. There are no new misses, extras or corner results. Keep current **10/0/15** and the frozen output policy. A later evaluation of recovered weights would be explicitly descriptive under imperfectly matched augmentation; it cannot retrospectively validate the labels-only training contrast. See the [return analysis](thesis/research-training-pair-return-r122.md).
 
 **R121 update, 4 December 2026:** the user prefers fewer misses and fewer **total extras**, while retaining tradeoffs. Keep current **10/0/15** and all output thresholds. The [seed-47 protocol](thesis/evidence/training-seed-r121/README.md) changes the paired training realization only; R116 primary and R111 replication references share the same final predictions. No threshold sweep, favorable-reference selection or automatic best-seed promotion is allowed. Full new recognition results remain pending. Confirmed one-video overlap limits both references to reused development evidence.

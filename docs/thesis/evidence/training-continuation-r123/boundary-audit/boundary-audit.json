@@ -1,0 +1,312 @@
+{
+  "additional_state_facts": {
+    "criterion_schedule": {
+      "after_completed_epoch_one": {
+        "one2many_gain": 0.7964824120603016,
+        "one2one_gain": 0.20351758793969843,
+        "updates": 1
+      },
+      "class": "utils/loss.py:E2ELoss",
+      "class_line_1based": 1277,
+      "fresh": {
+        "one2many_gain": 0.8,
+        "one2one_gain": 0.19999999999999996,
+        "updates": 0
+      },
+      "interpretation": "The native epoch-end path advances the criterion once. Native resume_training reconstructs this position. A fresh QFL criterion installed afterward must preserve that position; otherwise it restarts the branch schedule.",
+      "is_observation_of_actual_5b321ba_criterion": false,
+      "qfl_wrapper": "scripts/quality_focal_r61.py:make_criterion",
+      "qfl_wrapper_line_1based": 153
+    },
+    "native_checkpoint": {
+      "ema_serialized_dtype": "FP16",
+      "is_inspection_of_actual_5b321ba_checkpoint": false,
+      "online_model_field": null,
+      "optimizer_conversion_function": "utils/torch_utils.py:convert_optimizer_state_dict_to_fp16",
+      "optimizer_conversion_function_line_1based": 963,
+      "optimizer_keys_excluded_from_fp32_to_fp16_conversion": [
+        "exp_avg",
+        "exp_avg_sq",
+        "square_avg",
+        "step"
+      ],
+      "qualification": "The helper preserves ordinary AdamW step/exp_avg/exp_avg_sq tensors in FP32. Its name does not show that these moments are half-rounded; other FP32 state tensors can be converted."
+    }
+  },
+  "cadence_csv": {
+    "file": "optimizer-cadence.csv",
+    "rows": 463,
+    "sha256": "902088ec583322a8a199623f3124c3966fd862442fb62a9154ab3098d37c6515"
+  },
+  "epoch_one_boundary": {
+    "accumulation_threshold_at_last_batch": 6,
+    "backward_batches_after_last_update": [
+      35
+    ],
+    "completed_batches": 36,
+    "completed_images": 142,
+    "images_in_those_batches": 2,
+    "interpretation": "Batch 35 backpropagates after the last update at 34. With no epoch-end flush/clear on the ordinary path, its contribution remains pending across the epoch boundary.",
+    "last_optimizer_batch_index": 34,
+    "next_batch_index": 36,
+    "numerical_gradient_values_or_nonzero_gradients_measured": false,
+    "optimizer_batch_indices": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      12,
+      15,
+      19,
+      23,
+      28,
+      34
+    ],
+    "optimizer_updates": 13
+  },
+  "hypothetical_restart": {
+    "assumption": "One restart after batch 35; preserve recipe, absolute epoch/batch indices and all other cadence rules, but reset native local last_opt_step to -1.",
+    "conclusion": "Equal totals of 463 updates do not establish equal optimizer cadence. Preserving cadence alone also cannot establish preserved pending numerical gradients.",
+    "different_update_ordinals": 450,
+    "equal_update_ordinals": 13,
+    "first_different_update_ordinal": 14,
+    "is_observation_of_pr200_or_5b321ba": false,
+    "native_startup_also_clears_pending_gradients": true,
+    "reset_epoch_two_update_indices": [
+      36,
+      43,
+      51,
+      60,
+      71
+    ],
+    "reset_last_update_index": 7187,
+    "reset_total_updates": 463,
+    "uninterrupted_epoch_two_update_indices": [
+      41,
+      49,
+      58,
+      68
+    ],
+    "uninterrupted_last_update_index": 7198,
+    "uninterrupted_total_updates": 463
+  },
+  "index_contract": "Batch indices are zero-based global indices; epochs and update ordinals are one-based.",
+  "limits": [
+    "Unavailable execution source 5b321ba and its repair, checkpoint payloads and restore code are not audited.",
+    "This arithmetic does not prove that the returned run reset its update clock, lost gradients or used ordinary native checkpoint restoration.",
+    "No image tensors, model/optimizer tensors, losses or RNG states are executed or compared.",
+    "AMP is disabled in the prepared recipe; this does not authenticate the missing runtime implementation.",
+    "A faithful interruption test must retain epochs=200; shortening that setting changes warmup and learning-rate schedules."
+  ],
+  "native_source_facts": {
+    "amp_switch": {
+      "line_1based": 412,
+      "method": "_setup_train",
+      "source": "self.amp = self.args.amp not in {False, \"fp32\"}"
+    },
+    "backward_before_update_test": {
+      "line_1based": 564,
+      "method": "_do_train",
+      "source": "self.scaler.scale(self.loss).backward()"
+    },
+    "epoch_end_criterion_update": {
+      "line_1based": 641,
+      "method": "_do_train",
+      "source": "unwrap_model(self.model).criterion.update()"
+    },
+    "global_batch_index": {
+      "line_1based": 520,
+      "method": "_do_train",
+      "source": "ni = i + nb * epoch"
+    },
+    "initial_accumulation": {
+      "line_1based": 321,
+      "method": "_build_train_pipeline",
+      "source": "self.accumulate = max(round(self.args.nbs / self.batch_size), 1)  # accumulate loss before optimizing"
+    },
+    "initial_last_optimizer_index": {
+      "line_1based": 476,
+      "method": "_do_train",
+      "source": "last_opt_step = -1"
+    },
+    "last_optimizer_index_update": {
+      "line_1based": 602,
+      "method": "_do_train",
+      "source": "last_opt_step = ni"
+    },
+    "native_resume_criterion_count": {
+      "line_1based": 1141,
+      "method": "resume_training",
+      "source": "model.criterion.updates = start_epoch - 1"
+    },
+    "native_resume_criterion_update": {
+      "line_1based": 1142,
+      "method": "resume_training",
+      "source": "model.criterion.update()"
+    },
+    "optimizer_update_test": {
+      "line_1based": 600,
+      "method": "_do_train",
+      "source": "if ni - last_opt_step >= self.accumulate:"
+    },
+    "post_update_gradient_clear": {
+      "line_1based": 916,
+      "method": "optimizer_step",
+      "source": "self.optimizer.zero_grad()"
+    },
+    "saved_ema_precision": {
+      "line_1based": 787,
+      "method": "save_model",
+      "source": "ema = deepcopy(ema).half().to(memory_format=torch.contiguous_format)"
+    },
+    "saved_online_model": {
+      "line_1based": 803,
+      "method": "save_model",
+      "source": "\"model\": None,  # resume and final checkpoints derive from EMA"
+    },
+    "saved_optimizer_conversion": {
+      "line_1based": 807,
+      "method": "save_model",
+      "source": "\"optimizer\": convert_optimizer_state_dict_to_fp16(deepcopy(self.optimizer.state_dict())),"
+    },
+    "scaler_switch": {
+      "line_1based": 430,
+      "method": "_setup_train",
+      "source": "enabled=self.amp and self.args.amp != \"bf16\","
+    },
+    "startup_gradient_clear": {
+      "line_1based": 493,
+      "method": "_do_train",
+      "source": "self.optimizer.zero_grad()  # zero any resumed gradients to ensure stability on train start"
+    },
+    "warmup_accumulation": {
+      "line_1based": 523,
+      "method": "_do_train",
+      "source": "self.accumulate = max(1, int(np.interp(ni, xi, [1, self.args.nbs / self.batch_size]).round()))"
+    },
+    "warmup_length": {
+      "line_1based": 279,
+      "method": "_get_warmup_iterations",
+      "source": "return round(warmup_epochs * num_batches) if warmup_epochs > 0 else 0"
+    }
+  },
+  "precision": {
+    "actual_returned_runtime_precision_verified_by_this_audit": false,
+    "native_autocast_enabled_under_recipe": false,
+    "native_grad_scaler_enabled_under_recipe": false,
+    "prepared_amp_setting": false
+  },
+  "prepared_recipe": {
+    "amp": false,
+    "batch": 4,
+    "box": 7.5,
+    "cache": false,
+    "close_mosaic": 0,
+    "cls": 0.5,
+    "compile": false,
+    "copy_paste": 0.0,
+    "cos_lr": false,
+    "cutmix": 0.0,
+    "degrees": 5.0,
+    "deterministic": true,
+    "dfl": 1.5,
+    "epochs": 200,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "fraction": 1.0,
+    "freeze": 0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.2,
+    "hsv_v": 0.2,
+    "imgsz": 1280,
+    "kobj": 1.0,
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "mixup": 0.0,
+    "momentum": 0.937,
+    "mosaic": 0.0,
+    "multi_scale": 0.0,
+    "nbs": 64,
+    "optimizer": "AdamW",
+    "patience": 0,
+    "perspective": 0.0,
+    "pose": 12.0,
+    "pretrained": true,
+    "rect": true,
+    "resume": false,
+    "save": true,
+    "save_period": -1,
+    "scale": 0.15,
+    "seed": 47,
+    "shear": 0.0,
+    "single_cls": false,
+    "split": "val",
+    "translate": 0.05,
+    "val": true,
+    "warmup_bias_lr": 0.001,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "weight_decay": 0.0005
+  },
+  "provenance": {
+    "additional_native_sources": {
+      "utils/loss.py": {
+        "sha256": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+        "source_url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/utils/loss.py",
+        "was_in_prepared_runner_four_file_runtime_pin_set": true
+      },
+      "utils/torch_utils.py": {
+        "sha256": "274357cc6841205d1eb5a6016ff81bfd2ec961c53d1f689380bd0222ec3b1c33",
+        "source_url": "https://github.com/ultralytics/ultralytics/blob/v8.4.182/ultralytics/utils/torch_utils.py",
+        "was_in_prepared_runner_four_file_runtime_pin_set": false
+      }
+    },
+    "auditor_sha256": "cf1c47fe2bbb8496db9a59c2f9011247db63e099f8a0e18548a9551e319b5c74",
+    "input_sha256": {
+      "docs/thesis/evidence/training-seed-r121/protocol.json": "74281923e8f8f8ef2e64fa62c2c15594e7dcbdaf94fd9e30015d181833cd08eb",
+      "scripts/pose_checkpoint.py": "c1311307fd49b37e60f2939c9b084bc36690c1d13b6b31b9e4c51ea9353562d4",
+      "scripts/quality_focal_r61.py": "18105030962dead359ccab0aca74af050a184cd0544f1f510f0e0464343bca34",
+      "scripts/rebuild_additional_front_pilot_r45.py": "e6a61f4bd6aa792c0bb74ee6a6e4c07259c72494211f40cb90402354a2ab2507",
+      "scripts/run_additional_front_pilot_r47.py": "8475e28cb113a59893f44c8420fdefeac722275f4a71f7b63a0dfbd93fe0879e",
+      "scripts/run_partial_classification_r51.py": "382b51e48013ec82b30eb1a44175546ae30ce716bd75882646338ae8b48b0852",
+      "scripts/run_training_labels_r113.py": "93c21fe0da79cc5430cd969ff5612928f584fcd59baedb0b818f5d94bee49d24"
+    },
+    "native_source_url": "https://github.com/ultralytics/ultralytics/blob/ee00414e1d86e111ab17fe2aa12a29452eb4b55d/ultralytics/engine/trainer.py",
+    "native_trainer_sha256": "7016131a47b61a8b9b9ea51ef5a9e59b0fb896a328eed4901c89ac7a83169655",
+    "native_version": "8.4.182",
+    "prepared_repository_anchor": "f66b5c3ebc161faaee30ab376bde05a056cfd95f",
+    "profile": "r121-seed47"
+  },
+  "schema": "training-boundary-r123-v1",
+  "scope": "Prepared R121 recipe and pinned native control flow; hypothetical single epoch-one restart.",
+  "status": "source_derived_arithmetic_checks_passed",
+  "uninterrupted_budget": {
+    "batch": 4,
+    "batches": 7200,
+    "batches_per_epoch": 36,
+    "epochs": 200,
+    "images": 28400,
+    "ordinary_once_per_image_per_epoch": true,
+    "steps": 463,
+    "warmup_batches": 108
+  },
+  "verification": {
+    "actual_input_tensor_comparisons": 0,
+    "actual_interruption_equivalence_tested": false,
+    "actual_model_backwards": 0,
+    "actual_model_forwards": 0,
+    "actual_model_loads": 0,
+    "actual_optimizer_updates": 0,
+    "all7200_batches_checked_by_independent_rational_pending_counter": true,
+    "complete463_update_sequence_matches_frozen_protocol": true,
+    "prepared_recipe_matches_frozen_protocol": true,
+    "warmup_halfway_ties_checked": {
+      "18": 4,
+      "54": 8,
+      "90": 14
+    }
+  }
+}

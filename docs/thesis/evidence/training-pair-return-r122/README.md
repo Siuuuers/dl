@@ -2,6 +2,8 @@
 
 5 December 2026, Asia/Hong_Kong.
 
+**Later chronology correction:** [R123](../../research-training-continuation-r123.md) records the same-T4 epoch-1 restore before the first mismatch. The later replacement-runtime restore occurred afterward. The original ZIP and generated public-audit files retain the original supplied wording as historical evidence; their chronology fields are superseded by this correction.
+
 **Public archive and aggregate arithmetic verified; original traces and executed source still needed.** PR200 reports completed training in both arms, but its image-pairing check failed and recognition evaluation did not run. This package does not claim a second verified label-only comparison or new detection results.
 
 ## Completed work
