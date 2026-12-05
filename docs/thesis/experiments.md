@@ -2,7 +2,13 @@
 
 Updated 5 December 2026, Asia/Hong_Kong.
 
-## R123 current work: test continuation at the epoch-1 boundary
+## R124 current work: validate the seed-marker repair on actual inputs
+
+The [new recovered-run note](evidence/training-continuation-r123/recovered-run-audit.md) reports completion of the private source/trace audit. The full optimizer index ledger matches; the focused mechanism is first-call reseeding after RNG restoration omitted the Compose marker. The [public R124 study](research-training-recovery-r124.md) adds a small integration adapter and regression of the exact native guard; neither executes the cassette model or private serializer.
+
+Use the [targeted execution handoff](evidence/training-recovery-r124/next-run.md) in the environment already holding the recovered helper and assets. Integrate marker initialization before the existing complete transform-state restoration, retain the original helper, and compare uninterrupted versus repaired epoch-2 continuation under the configured 200-epoch recipe. Record full state and input results separately, with a compact public receipt and repair diff if desired. The actual test remains unrun here; another general recovery request or long training pair is not the next step.
+
+## R123 initial continuation investigation
 
 **Completed locally:** the [source-derived update schedule audit, RNG-only probe, explicit-file collector and strict same-arm input checker](evidence/training-continuation-r123/README.md). These do not train or evaluate a cassette model. The corrected chronology places the first input mismatch after a same-T4 epoch-1 restore. Two completed mechanism checks show why seed and update-count equality are insufficient to certify continuation.
 

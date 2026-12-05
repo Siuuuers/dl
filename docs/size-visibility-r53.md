@@ -1,5 +1,7 @@
 # R53: is target size enough to explain the misses?
 
+**R124 update, 5 December 2026:** the [source-guard regression](thesis/research-training-recovery-r124.md) operates on synthetic RNG state, not cassette pixels. The reported input reset mechanism adds no small-front, visibility or corner-accuracy measurements.
+
 **R123 update, 5 December 2026:** the [restoration investigation](thesis/research-training-continuation-r123.md) does not measure small-front accuracy or establish insufficient training diversity. The corrected chronology motivates a continuation test; its generator fixture operates on RNG draws, not cassette pixels or visibility.
 
 **R122 update, 5 December 2026:** the [returned seed-47 diagnostic](thesis/research-training-pair-return-r122.md) supplies no recognition or size-stratified outcomes. Unequal training-image hashes do not measure the amount of visual alteration, occlusion or damage to small-front detection. The reported preservation of unaffected-image supervision motivates inspecting image-only processing first, subject to verification of the original traces and actual code. Existing size/visibility findings remain separate.

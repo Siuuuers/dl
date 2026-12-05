@@ -1,6 +1,12 @@
 # D405 包埋盒兩點即時偵測與錄影
 
-## 目前入口：先驗證第 1 輪還原是否保留完整訓練狀態
+## 目前入口：修復還原後首次呼叫的 seed marker，再做短續訓核對
+
+**R124，2026-12-05，香港時間。** [PR202 新增核對記錄](docs/thesis/evidence/training-continuation-r123/recovered-run-audit.md)回報已在私人環境取回實際來源與原始 traces，全部 463 個更新索引符合原協定，reset 模擬亦符合全部 7,200 個批次的差異旗標。這些私人核對尚未在此工作區重做，但公開原始碼支持一個明確機制：還原 generator 位置卻未還原 Compose seed marker，首次呼叫便再次設 seed，覆蓋已還原的狀態。
+
+[R124 研究、修復 adapter 與公開測試](docs/thesis/research-training-recovery-r124.md)先初始化 marker，再還原完整 generator 狀態，並檢查儲存與目前 process seed 一致。下一步由保有實際 helper 的執行環境接上這項修復，保留 200 輪設定，在第 2 輪停止，核對影像輸入及完整訓練狀態。這次未執行包埋盒模型續訓或辨識評估；現有 **10 個漏檢／0 個重複／15 個其他額外輸出** 不變。
+
+## R123：第 1 輪還原與狀態診斷準備
 
 **R123，2026-12-05，香港時間。** 使用者與 [PR200 修正](https://github.com/Siuuuers/dl/commit/32fb37f8281ef50cdb99a69416664ddc28a60f2e)確認：第一次影像差異是在參考組於同一張 T4 還原第 1 輪 checkpoint 之後；「第一次 resume 之前」原指較後的更換 runtime 還原。舊 ZIP 保留原樣，先前排除還原作為起因的條件式推論撤回，真正原因仍未確定。
 

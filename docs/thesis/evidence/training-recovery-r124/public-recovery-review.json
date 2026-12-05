@@ -1,0 +1,66 @@
+{
+  "schema": "training-recovery-r124-public-review-v1",
+  "date": "2026-12-05",
+  "timezone": "Asia/Hong_Kong",
+  "public_note": {
+    "commit": "ea46be0b8032034d705fa94b5edf0e8883d1a968",
+    "path": "docs/thesis/evidence/training-continuation-r123/recovered-run-audit.md",
+    "sha256": "16147a4bc4385662f4ee65edf36714b11ed0cf5d27709dbf5187ae42311764f2",
+    "bytes": 3415,
+    "new_public_files": 1
+  },
+  "reported_private_audit": {
+    "original_manifest_bytes": 222535,
+    "old_manifest_limit_exclusive": 131072,
+    "new_manifest_limit_inclusive": 8388608,
+    "listed_archive_files_hash_checked": 5,
+    "optimizer_update_indices_matching_frozen_protocol": 463,
+    "binary_batch_flags_matched_by_reset_simulation": 7200,
+    "unequal_input_batches": 1050,
+    "first_unequal_batch_zero_based": 52,
+    "reference_reset_after_epochs": [
+      1,
+      60,
+      110,
+      160,
+      190
+    ],
+    "candidate_reset_after_epochs": [
+      50,
+      80,
+      110
+    ],
+    "mechanism": "Saved generator positions restored without Compose seed marker; native first-call guard reseeds",
+    "repair": "Initialize marker before restoring saved generator states"
+  },
+  "independently_derived": {
+    "manifest_size_exceeds_old_limit": true,
+    "manifest_size_within_new_limit": true,
+    "reset_interval_csv": "reset-intervals.csv",
+    "presentation_age_formula": "142 * (first_epoch - 1 - most_recent_reported_reset_after_epoch)",
+    "equal_reset_age_intervals": [
+      [
+        1,
+        1
+      ],
+      [
+        111,
+        160
+      ]
+    ],
+    "zero_mismatch_epochs_despite_unequal_age": [
+      19,
+      55
+    ],
+    "sum_public_mismatches": 1050
+  },
+  "limits": [
+    "Raw recovery files, helper and simulator are private; their reported checks were not independently rerun here.",
+    "Reset boundaries are attributed to the note; independent event-log provenance or post-hoc selection is not disclosed.",
+    "Presentation ages are not serialized generator positions. Equal streams also need matching implementation, policy and invocation behavior.",
+    "Binary mismatch flags do not replay original pixels or establish full training continuity.",
+    "Historical Albumentations/albucore versions and complete temporary-edit history remain unknown."
+  ],
+  "actual_cassette_model_test_executed_here": false,
+  "new_recognition_results": false
+}

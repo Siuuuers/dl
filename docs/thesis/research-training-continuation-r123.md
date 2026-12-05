@@ -2,6 +2,8 @@
 
 5 December 2026, Asia/Hong_Kong.
 
+**R124 follow-up:** [PR202 now reports private recovery](evidence/training-continuation-r123/recovered-run-audit.md), exact optimizer-index agreement and a first-call seed-marker reset mechanism. The [new study](research-training-recovery-r124.md) updates that status and prepares the specific repair integration. The earlier source-derived counterexample remains valid generally but is excluded in the newly reported historical ledger; the original R123 fixtures retain their bounded scopes.
+
 **Decision:** recover the executed checkpoint/restore code and test one unchanged label arm across the epoch-1 boundary. Keep the configured 200-epoch schedule, but stop the diagnostic after two complete epochs. Separate equality of training inputs from continuity of live model and optimizer state. The current development result remains **10 misses / 0 duplicate extras / 15 other extras**; this investigation adds no recognition measurements.
 
 ## 1. The chronology correction changes the diagnosis

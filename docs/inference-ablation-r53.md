@@ -1,5 +1,7 @@
 # R53 inference comparisons
 
+**R124 update, 5 December 2026:** the [recovery report and adapter](thesis/research-training-recovery-r124.md) add no inference result. A matching short continuation would validate the repaired execution under its recorded environment; it would not retroactively validate the historical label-treatment pair or change the 10/0/15 baseline.
+
 **R123 update, 5 December 2026:** the [continuation investigation](thesis/research-training-continuation-r123.md) adds no inference ablation or recognition result. The completed CPU mechanism checks do not change the current 10/0/15 baseline. Same-arm input equality and complete training continuity must be tested separately before another paired treatment run.
 
 **R122 update, 5 December 2026:** [PR200](https://github.com/Siuuuers/dl/pull/200) reports completed training but stopped at input pairing before recognition scoring. There are no new misses, extras or corner results. Keep current **10/0/15** and the frozen output policy. A later evaluation of recovered weights would be explicitly descriptive under imperfectly matched augmentation; it cannot retrospectively validate the labels-only training contrast. See the [return analysis](thesis/research-training-pair-return-r122.md).
