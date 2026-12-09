@@ -1,10 +1,10 @@
 # Cassette vision Final Year Project I
 
-Updated 4 December 2026, Asia/Hong_Kong.
+Updated 9 December 2026, Asia/Hong_Kong.
 
-**Current status:** R120 completes the thin-source TRAIN study and R119 confirms currently visible-front output. Earlier dated references to pending experiments, unavailable artifacts or an unresolved visible-versus-hidden contract describe their historical state. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) explains the retained 10/0/15 development result and why no new GPU notebook is selected. The R100 report source and Word manuscript remain a separate historical edition.
+**Current status:** [R128](research-rotation-return-r128.md) completes analysis of PR206's rotation pair and the all-case failure PDF. Primary misses/total extras improve 9/26 → 7/19 against the matched control; comparison with the older seed-46 10/15 baseline is a tradeoff. All seven remaining misses are first score-limited. Realistic TRAIN-only occlusion and local size context are next hypotheses, not completed methods. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) preserves corner costs, recording overlap and the bounded continuation-source gap. Earlier dated pending statements remain historical. The R100 manuscript remains its separately validated edition.
 
-## Current work: thin-source assignment comparison completed
+## R120 historical completed work: thin-source assignment comparison
 
 Start with the [R120 synthesis](research-thin-training-r120.md), [complete evidence](evidence/thin-training-r120/README.md) and [case figures](evidence/thin-training-r120/diagnostics/README.md). The prescribed seven full TRAIN batches contain eight retained thin-source fronts and 899 surrounding targets. Two additional source fronts are fully clipped out by the frozen transform and remain in the disposition record.
 

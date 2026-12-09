@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R128 update, 9 December 2026:** The [completed rotation return](thesis/research-rotation-return-r128.md) improves primary misses/extras within its matched seed, without changing original-view inference. Zero added training rotation still does not mean automatic camera-image straightening. Existing HSV already changes brightness; realistic TRAIN-only gripper occlusion and a separate local-shadow hypothesis are proposals, not deployed filters. Keep visible-front output and unavailable corners; do not expand boxes into hidden material using a whole-frame average size.
+
 **R127 update, 6 December 2026:** The [R127 notebook](thesis/research-training-rotation-r127.md) changes added training rotation only. Camera handling and original-coordinate inference remain unchanged, with no automatic deskew. Both arms retain natural source-image slants. Local source/fixture checks precede the pending native CPU/GPU prefixes and full pair.
 
 **R126 update, 6 December 2026:** the [rotation clarification](thesis/research-descriptive-seed47-rotation-r126.md) changes no camera-image handling. Degrees 5 versus 0 refers to added random rotation during training, not an automatic decision to straighten incoming images. The new census finds 500/583 annotated lower edges within five degrees of horizontal, with 83 other angles unknown. Those projected slopes combine scene/camera geometry and are not camera-roll estimates or future operating limits. Preserve original-coordinate output and visible-only fronts.

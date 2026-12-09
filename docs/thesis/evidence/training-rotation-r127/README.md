@@ -1,5 +1,7 @@
 # R127: fixed rotation comparison
 
+**Completion update, 9 December 2026:** The [R128 return audit](../rotation-return-r128/README.md) and [research analysis](../../research-rotation-return-r128.md) supersede the pending-execution status in this historical preparation. PR206 supplies the completed pair; its actual continuation evidence and remaining source gaps are explicit. The original protocol and preparation records below remain unchanged.
+
 6 December 2026, Asia/Hong_Kong.
 
 This preparation turns the frozen R125 degrees 5 versus 0 design into one executable training comparison. Both arms use corrected labels, seed 47 and the unchanged 200-epoch recipe. Source-image slants remain, and inference gains no deskew stage.

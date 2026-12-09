@@ -2,6 +2,8 @@
 
 6 December 2026, Asia/Hong_Kong.
 
+**Completion update, 9 December 2026:** [R128](research-rotation-return-r128.md) audits the PR206 return: primary one-to-one 9/1/25 → 7/1/18, with corner and diagnostic-head tradeoffs. Saved predictions and recorded non-rotation controls replay exactly. The actual return binds continuation helpers beyond this prepared fresh-only path; its checked witness digests and remaining source/chronology gaps are explicit in R128. The preparation below remains historical.
+
 ## Decision and question
 
 Prepare one controlled comparison of added training rotation: degrees 5 versus degrees 0. Both arms use the accepted corrected TRAIN labels, the same supplied epoch-173 initializer and seed 47. This implements the [R125 design](evidence/training-recovery-return-r125/rotation-ablation-design.json), rather than selecting a new treatment from the R126 angle census.
