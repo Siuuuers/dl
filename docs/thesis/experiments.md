@@ -1,8 +1,14 @@
 # Experiment guide and completed runs
 
-Updated 6 December 2026, Asia/Hong_Kong.
+Updated 9 December 2026, Asia/Hong_Kong.
 
-## R127 current work: executable fixed rotation comparison
+## R128 current work: completed rotation return and failure review
+
+[PR206 analysis](research-rotation-return-r128.md) and [audit evidence](evidence/rotation-return-r128/README.md) verify the full recorded pair and exactly replay all saved scores and case assignments. Primary one-to-one changes 9/1/25 → 7/1/18, with mixed corner and diagnostic-head outcomes. All seven remaining misses have IoU-eligible proposals below the fixed cutoff. No training or model inference was repeated for the new all-case PDF.
+
+The next proposed work is a reviewed TRAIN-only realistic-occlusion preview and a local-size feasibility diagnostic. No new long notebook is needed to analyze the returned result. Current frozen labels do not include the latest screenshot feedback. The actual return binds continuation helpers beyond the prepared public fresh-only path; checked witness hashes and missing source/chronology remain explicit.
+
+## R127 historical preparation: executable fixed rotation comparison
 
 **Completed preparation:** a separate runner, observational augmentation helper, source-pinned four-cell notebook, actual corrected-label plan check against the original public capsule, and bounded software regressions. Both roles have the same 142 TRAIN images and 3998 fronts; only added rotation differs. The old driver and equal-pixel label-comparison gate remain unchanged. [Research and executable protocol](research-training-rotation-r127.md).
 

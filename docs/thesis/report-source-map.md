@@ -2,6 +2,8 @@
 
 Updated 1 December 2026, Asia/Hong_Kong.
 
+**Later research addendum, 9 December 2026:** [R128](research-rotation-return-r128.md) records the completed R127 rotation pair, exact saved-output audit and new all-case PDF. Its R116 666-front counts are separate from the historical R100 manuscript mapped below. Primary matched misses/extras improve 9/26 → 7/19; cross-seed comparison with the retained 10/15 baseline remains a tradeoff. No R100 table is silently replaced.
+
 The current [report](report.md) contains two data tables, four numbered equations, one target figure and ten references. The main detection candidate is the historical QFL one-to-one head with post-clipping suppression above IoU 0.50. Primary detection and controlled-comparison counts use the corrected 658-front R73 reference. Reflected-corner averaging is a separate study on the earlier adapted detector. The [R97 editorial record](editorial-detection-r97.md) explains the detection-method choice. The [R99 editorial record](editorial-format-review-r99.md) documents formatting, subgroup recall and development-data clarifications. The [R100 editorial audit](editorial-return-review-r100.md) checks the completed optimizer return and the bounded failure-property additions.
 
 The unchanged supplied checkpoint, earlier adapted checkpoint, paired native-loss control and fresh background-loss controls are distinct models. Their roles must not be merged merely because some counts agree. All four evaluation references annotate the same twenty development photographs.

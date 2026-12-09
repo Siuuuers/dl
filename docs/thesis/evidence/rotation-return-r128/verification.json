@@ -1,0 +1,227 @@
+{
+  "schema": "training-rotation-r127-return-derived-verification-v1",
+  "source": {
+    "pull_request": 206,
+    "pull_request_head": "0bed5248d587ef966288649c1f6b62a6bd02b5c0",
+    "base_source_commit": "9f5b535444fd304b5c6b356abf3edd4c76848e0f",
+    "public_diagnostics_sha256": "7483662c8dcc9d83435d092e538fe9b79e2104fbc424017584908cff670acc41",
+    "public_diagnostics_bytes": 337174,
+    "public_summary_sha256": "f593fdeedd8f68ceb84d41378f9c2e5701746a4d94e6c169fa921b0e0ef71e80",
+    "complete_return_sha256": "c9b7a02b42a562cd2e5df04519498deaae038944a665669c28e116a93a84ee56",
+    "complete_return_bytes": 176138044,
+    "reconstructed_evidence_zip_sha256": "dca8d134d12203947f101a0f6abcc17ef1958975537f8fb93b2b95c46fc35a69",
+    "protocol_sha256": "9368e42aef0a7023f9a0aef2018e42ff8b530b83b6292102f0fcea1f6e934da3",
+    "evaluation_payload_sha256": {
+      "details.json.gz": "bf65007b3405f2b87ad2b657ec96fa3af8575c575417c41562dfc58c59f5c4bc",
+      "native-predictions.json.gz": "995e25681d9c503f873041391fe8f72ffe97f3bf793c4ca766fe1afb3c4a8145",
+      "native-stage-arrays.npz": "a5794523bb2d4b34314b2c5bd2f2b236a0f9c1702fee39c2a7e68872f322cf0d",
+      "traces.json": "ea1d519c5af3572c5ec6171eecfc11d4fefea76efc2a424f2743626f6a34c41c"
+    },
+    "final_checkpoint_sha256": {
+      "candidate": "d229d6fc8fca7e2686d7783132e46481f300628087a67230b171d5592e81ed01",
+      "reference": "be78ed85caefb40a75d3b2a401816dc36467b36263659bc6000f114e095e969d"
+    }
+  },
+  "public_archive": {
+    "members": 10,
+    "all_member_bytes_and_hashes_verified": true,
+    "six_receipts_redacted_fields_only": [
+      "settings.data",
+      "settings.model",
+      "settings.project",
+      "settings.save_dir"
+    ],
+    "original_receipt_hashes_matched_recovered_complete_return": true,
+    "three_other_payloads_byte_identical": true
+  },
+  "complete_evidence": {
+    "members": 529,
+    "all_528_payload_hashes_verified": true,
+    "source_files_matched_declared_hashes_and_immutable_Git": 113,
+    "scoring_replayed_from_saved_native_predictions": true,
+    "entire_measurement_and_details_objects_match_exactly": true,
+    "original_DEV_image_hashes_verified": 20,
+    "actual_label_census": {
+      "reference": {
+        "train": [
+          142,
+          3998,
+          7259,
+          737,
+          13
+        ],
+        "val": [
+          20,
+          664,
+          1227,
+          101,
+          3
+        ]
+      },
+      "candidate": {
+        "train": [
+          142,
+          3998,
+          7259,
+          737,
+          13
+        ],
+        "val": [
+          20,
+          664,
+          1227,
+          101,
+          3
+        ]
+      }
+    },
+    "label_census_fields": [
+      "images",
+      "fronts",
+      "known_endpoints",
+      "unknown_endpoints",
+      "empty_images"
+    ]
+  },
+  "paired_raw_trace_audit": {
+    "cpu-prefix": {
+      "batches": 2,
+      "image_presentations": 4,
+      "different_augmented_pixel_batches": 2,
+      "different_transformed_label_batches": 2,
+      "source_order_equal": true,
+      "non_rotation_comparator_passed": true,
+      "trace_sha256": {
+        "reference": "927e804ba7455882e9451b9d3b24babedf096082e2fc12d0b3fa69d0515b7570",
+        "candidate": "678a764e66442e7abc9f4c87a59ecbeb6594b45d337215c058026ab57a06268b"
+      }
+    },
+    "trial": {
+      "batches": 4,
+      "image_presentations": 16,
+      "different_augmented_pixel_batches": 4,
+      "different_transformed_label_batches": 4,
+      "source_order_equal": true,
+      "non_rotation_comparator_passed": true,
+      "trace_sha256": {
+        "reference": "02a39644c8a45e76fefb30655ecf01f49dbc16250fb4fbf05b9955524a55eb2f",
+        "candidate": "c3ced01946bb8ba38113f1964c7ccdabf2635254b176c1c67dfb741438ceffbd"
+      }
+    },
+    "train": {
+      "batches": 7200,
+      "image_presentations": 28400,
+      "different_augmented_pixel_batches": 7200,
+      "different_transformed_label_batches": 7198,
+      "source_order_equal": true,
+      "non_rotation_comparator_passed": true,
+      "trace_sha256": {
+        "reference": "4889538fdd462a529929eadd3643e3c723aa2f53034eada2c0b2df4079a19045",
+        "candidate": "807ed96a38fb9980ea94e52335692b8c0802b77fdfaed01295e5c58256611477"
+      }
+    }
+  },
+  "training_receipts": {
+    "epochs_per_arm": 200,
+    "recorded_optimizer_updates_per_arm": 463,
+    "optimizer_indices_equal_and_match_prespecified_schedule": true,
+    "native_results_csv_rows_per_arm": 200,
+    "csv_epochs_contiguous_and_values_finite": true,
+    "each_TRAIN_image_occurs_once_in_every_epoch": true,
+    "runtime": {
+      "cuda": "13.0",
+      "cudnn": 92801,
+      "gpu": "Tesla T4",
+      "opencv_distribution": "opencv-python-headless",
+      "packages": {
+        "Pillow": "13.0.0",
+        "albucore": "0.0.24",
+        "albumentations": "2.0.8",
+        "numpy": "2.4.6",
+        "opencv-python-headless": "5.0.0.93",
+        "psutil": "5.9.5",
+        "torchvision": "0.29.1+cu130",
+        "ultralytics": "8.4.182"
+      },
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130"
+    },
+    "checkpoint_selection": "fixed final native EMA checkpoint"
+  },
+  "short_GPU_resume_witness": {
+    "compared_restore_boundaries": [
+      1,
+      3
+    ],
+    "reference_arm_only": true,
+    "recorded_training_batches": 216,
+    "baseline_epochs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "independently_compared_retained_state_digest_fields": 62,
+    "all_compared_digest_fields_equal": true,
+    "boundary_comparisons": 4,
+    "fields_per_boundary": 15,
+    "first_resumed_forward_gradient_comparisons": 2,
+    "first_resumed_global_batch_indices": [
+      36,
+      108
+    ],
+    "runtime_matches_finished_pair": true,
+    "raw_GPU_state_tensors_rehashed_in_this_audit": false,
+    "GPU_test_reexecuted_in_this_audit": false,
+    "scope": "Comparison of retained witness digests, not independent execution or tensor replay."
+  },
+  "epoch199_bindings": {
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "both_ready_records_share_overlay_hashes_with_GPU_proof": true,
+    "source_staging_runtime_recipe_match_finished_pair": true,
+    "candidate_record_binds_verified_control_trace": true,
+    "large_epoch_checkpoint_archives_downloaded_or_loaded": false,
+    "checkpoint_folder_existence_proves_a_restore_occurred": false
+  },
+  "continuation_source": {
+    "overlay_sha256": {
+      "r127_checkpoints.py": "a7f89634388e49946d59d170c10f497880001154a2f9afddf379ce5747dfb5f4",
+      "r127_resume_runner.py": "da3cf9b2d53081fa732d5c870b1daf07e8a36778a789f08161c1a36d982c85f2",
+      "r127_state.py": "374992efa79a373fdc4d61c7afdd916d74ef3e0a9435c3920c11c5fec0869c5c",
+      "resume_augmentation_seed_r124.py": "71a03c1936c30ffea6bed59ce2cfb3312156da3b650de005c08da283becc064d"
+    },
+    "separately_verified_public_helper_sha256": {
+      "resume_augmentation_seed_r124.py": "71a03c1936c30ffea6bed59ce2cfb3312156da3b650de005c08da283becc064d"
+    },
+    "missing_overlay_source_files": [
+      "r127_checkpoints.py",
+      "r127_resume_runner.py",
+      "r127_state.py"
+    ],
+    "actual_final_restore_event_chronology_recovered": false,
+    "base_protocol_fresh_only_is_not_actual_execution_proof": true
+  },
+  "audit_execution": {
+    "model_loads": 0,
+    "model_inference_calls": 0,
+    "training_updates": 0
+  },
+  "replay_scope": {
+    "public_diagnostics_alone_has_prediction_boxes": false,
+    "complete_return_has_prediction_geometry_and_dense_arrays": true,
+    "saved_output_scoring_reproduced": true,
+    "original_model_forward_reproduced": false,
+    "public_outputs_include_private_raw_proof_records": false
+  },
+  "limitations": [
+    "The matched seed47 result supports the primary-head rotation comparison under this recipe, not a seed46-versus47 causal contrast.",
+    "The one2many head and complete-pair corner metrics have tradeoffs; no blanket improvement claim is supported.",
+    "One seed and repeatedly reused DEV images from the same source recording do not establish unseen-recording generalization.",
+    "The historical R113 label revision was used; later screenshot corrections were not staged or evaluated here.",
+    "Three continuation overlay sources and final-run restore chronology remain unavailable; do not describe execution as proven fresh-only.",
+    "Seven score-limited misses identify a pipeline stage, not a physical cause or permission to choose a favorable new cutoff."
+  ]
+}
