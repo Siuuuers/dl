@@ -1,0 +1,28 @@
+{
+  "schema": "gripper-material-preview-r129-v1",
+  "date": "2026-12-24",
+  "status": "review_only_not_training_data",
+  "source": {
+    "image_id": "new_000040",
+    "image_path": "data/images/train/new_000040.png",
+    "image_sha256": "7c369247f88764c20652b980a5503dc936085fa110c4c1e59e8e850ef873591c",
+    "split": "train",
+    "label_release": "historical R113 labels consumed by R127"
+  },
+  "mask": {
+    "method": "manually traced polygon of visible gripper material in the authenticated TRAIN photograph",
+    "review_status": "proposed_not_human_adjudicated",
+    "polygon_xy": [[628,435],[641,432],[683,433],[680,460],[699,478],[708,490],[711,597],[726,599],[720,500],[717,490],[726,478],[706,434],[754,431],[770,435],[782,465],[799,493],[807,550],[816,611],[834,630],[858,650],[877,682],[900,719],[541,719],[549,698],[566,665],[592,639],[624,620],[621,586],[615,534],[614,493],[619,456]]
+  },
+  "cases": [
+    {"id": "O01", "translation_xy": [0,-16]},
+    {"id": "O02", "translation_xy": [0,-32]},
+    {"id": "O03", "translation_xy": [0,-48]}
+  ],
+  "appearance": "Copy original source pixels with a hard mask. No scaling, rotation, relighting, inpainting or generated texture.",
+  "interpretation": "Additional gripper-material compositing on the same TRAIN photograph. The original gripper is retained, so this is not a physical simulation of gripper motion. Seams and mechanical plausibility require review.",
+  "review_crop_xyxy": [470,350,875,570],
+  "targets": "Do not export replacement labels. List every original box intersecting the pasted mask and each known corner centre covered by it. Mask-box intersection is only a review cue, not a cassette foreground mask or a decision about visible bounds.",
+  "training_gate": "Review mask quality, scene plausibility, all affected objects, visible extents, object identity and corner availability before defining any training treatment. Still-identifiable fragments must not be removed merely for being small. Fully hidden objects require explicit adjudication.",
+  "claim_limits": "Three variants of one existing TRAIN image are not three independent scenes, an accepted augmentation policy, or an accuracy result. No model is loaded and no training labels are changed."
+}

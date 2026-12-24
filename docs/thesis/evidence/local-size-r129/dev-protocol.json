@@ -1,0 +1,58 @@
+{
+  "schema": "r129-weak-size-development-protocol-v1",
+  "user_context_date": "2026-12-24",
+  "status": "frozen_before_new_output_computation",
+  "scope": "Exploratory saved-output diagnostic on the already inspected twenty DEV images. No fitting, training, new model inference, threshold sweep, geometry correction, or model promotion.",
+  "source": {
+    "repository_head": "66e55f36897fbbff04ae4ee278c183e42d58fbc1",
+    "prior_audit": "docs/thesis/evidence/rotation-return-r128/results.json",
+    "checkpoint_role": "candidate",
+    "checkpoint_sha256": "d229d6fc8fca7e2686d7783132e46481f300628087a67230b171d5592e81ed01",
+    "head": "one2one",
+    "primary_reference": "r116",
+    "evaluation_payload_sha256": {
+      "details.json.gz": "bf65007b3405f2b87ad2b657ec96fa3af8575c575417c41562dfc58c59f5c4bc",
+      "native-predictions.json.gz": "995e25681d9c503f873041391fe8f72ffe97f3bf793c4ca766fe1afb3c4a8145",
+      "native-stage-arrays.npz": "a5794523bb2d4b34314b2c5bd2f2b236a0f9c1702fee39c2a7e68872f322cf0d",
+      "traces.json": "ea1d519c5af3572c5ec6171eecfc11d4fefea76efc2a424f2743626f6a34c41c"
+    }
+  },
+  "fixed_output_conditions": {
+    "baseline": "Original native top-300 one2one candidates, original inverse-letterbox mapping and clipping, strict score > 0.25, original stable score-ordered fixed suppression and R116 scorer.",
+    "lower_floor": "Identical pipeline with strict score > 0.10. This floor follows the earlier R118 diagnostic; no other cutoff is tried.",
+    "invalid_boxes": "Retain finite zero/nonpositive-area records according to the existing mapping/scoring pipeline, count them explicitly, and abstain from size ratios for them.",
+    "parity_gate": "Baseline summary, prediction identities and per-image details must equal the retained R127/R128 primary evidence before interpretation. Stop on a discrepancy rather than retune tolerances."
+  },
+  "feature_cohort": "Every newly surviving lower-floor output whose original score is > 0.10 and <= 0.25, across all twenty images, including reference-empty images. No ground-truth-selected candidate subset.",
+  "donors": {
+    "source": "Unchanged baseline final model predictions in the same image, not reference labels.",
+    "minimum_object_score_inclusive": 0.75,
+    "minimum_each_predicted_endpoint_score_inclusive": 0.50,
+    "positive_box_area_required": true,
+    "finite_values_required": true,
+    "exclude_query": true,
+    "exclude_positive_area_intersection_with_query": true,
+    "ordering": "Ascending squared Euclidean box-center distance, then native anchor ID for ties.",
+    "maximum_nearest_donors": 5,
+    "minimum_donors": 3,
+    "interpretation": "Donors are model proxies. Two confident endpoints do not certify complete visibility or physical identity; proximity does not prove equal depth or cassette format."
+  },
+  "features": {
+    "dimensions": "Original-image positive width and height.",
+    "median": "Coordinate-wise median of the selected donor dimensions.",
+    "normalized_mad": "median(abs(donor_dimension - median_dimension)) / median_dimension, without a normal-consistency multiplier.",
+    "query_ratios": "query_dimension / donor_median_dimension for width and height separately.",
+    "absolute_log_errors": "abs(log(query_dimension / donor_median_dimension)) for width and height separately.",
+    "abstention": "Fewer than three eligible donors, non-finite query values, or nonpositive query width/height. No dispersion threshold or size-compatibility gate."
+  },
+  "seal_before_reference_join": "Write and hash all label-free candidate feature records before parsing R116 labels or retained reference-scoring details. Only then join recovery/matched/duplicate/other-extra outcomes.",
+  "report": [
+    "Payload and helper-source hashes, baseline replay parity and work counters.",
+    "Full miss/duplicate/other-extra/total-extra vector and invalid-box count for both fixed floors.",
+    "All gained/lost reference identities, empty-image outputs and corner availability/5px/10px outcomes.",
+    "All weak survivor rows, selected donor identities and abstentions, followed by evaluation categories.",
+    "Descriptive feature distributions by evaluation category, without selecting a classifier or cutoff.",
+    "Eligibility and fate of each of the seven already documented baseline misses under the fixed 0.10 floor."
+  ],
+  "stop_rule": "Stop after these two fixed output conditions and descriptive feature summaries. No outcome-based threshold, donor, neighbourhood or grouping adjustment. This reused DEV diagnostic cannot validate generalization or a deployable geometry rule."
+}

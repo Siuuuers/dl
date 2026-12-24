@@ -1,8 +1,8 @@
 # Cassette vision Final Year Project I
 
-Updated 9 December 2026, Asia/Hong_Kong.
+Updated 24 December 2026, Asia/Hong_Kong.
 
-**Current status:** [R128](research-rotation-return-r128.md) completes analysis of PR206's rotation pair and the all-case failure PDF. Primary misses/total extras improve 9/26 → 7/19 against the matched control; comparison with the older seed-46 10/15 baseline is a tradeoff. All seven remaining misses are first score-limited. Realistic TRAIN-only occlusion and local size context are next hypotheses, not completed methods. The [current synthesis](../thesis.md#current-conclusion-and-report-scope) preserves corner costs, recording overlap and the bounded continuation-source gap. Earlier dated pending statements remain historical. The R100 manuscript remains its separately validated edition.
+**Current status:** [R129](research-size-occlusion-r129.md) completes TRAIN local-size feasibility and a fixed saved-output score comparison, with zero new model forwards. Lowering the score floor gives **7/19 to 2/101 misses/extras**. Genuine recovered fragments are often less typical-sized than extras, so no hard size gate or box replacement is adopted. A three-case gripper-material preview is ready for target and plausibility review but is not training-ready. [R128](research-rotation-return-r128.md) remains the completed rotation result, including its corner costs, cross-seed tradeoff and continuation-source limits. The R100 manuscript remains its separately validated edition.
 
 ## R120 historical completed work: thin-source assignment comparison
 
