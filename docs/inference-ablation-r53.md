@@ -1,5 +1,7 @@
 # R53 inference comparisons
 
+**R131 update, 24 December 2026:** The [focused coverage hypothesis](thesis/research-front-coverage-r131.md) retains score/suppression/model settings. R129 already establishes the lower-cutoff tradeoff; another cached replay is not required. Next qualify one coherent real-image treatment and compare it at a fixed operating point and declared budget. Source-label counts and coarse visual opportunities do not constitute a recognition result. No new detector forward occurs.
+
 **R130 update, 24 December 2026:** [R130](thesis/research-real-data-occlusion-r130.md) changes no score, suppression or model setting. Its synthetic case is a label/coverage fixture excluded from training because of scene-level artifacts. R129's hard-size and lower-cutoff conclusions remain. Next useful work is a bounded real-image annotation queue, not another inference sweep.
 
 **R129 update, 24 December 2026:** The [fixed saved-output replay](thesis/evidence/local-size-r129/dev-note.md) exactly reproduces the R127 0-degree primary result, then changes only score >0.25 to >0.10. Misses/extras become **7/19 to 2/101**, with five recovered fronts and 82 additional extras. Features for all 87 weak survivors are sealed before reference joining. Recovered fragments are often less similar to model-donor dimensions than extras. No size gate, threshold sweep, box edit or promotion is adopted. Five- and ten-pixel complete-pair counts are unchanged in this score comparison.

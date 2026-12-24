@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R131 update, 24 December 2026:** The [six-photo source screen](thesis/evidence/real-sample-r131/README.md) uses existing pinned upstream originals. Their image hashes are disjoint from current TRAIN/DEV, but distinct filenames, viewpoints and byte hashes do not establish independent recordings. No capture, camera filter, temporal persistence or live output change is added.
+
 **R130 update, 24 December 2026:** The [R130 upstream audit](thesis/evidence/upstream-data-r130/note.md) finds no newer upload across the three original branches. It distinguishes 315 known unused real photographs from independent new recordings, re-encoded copies, basket-only labels and synthetic smoke-test videos. Current camera handling and original-view inference remain unchanged.
 
 **R129 update, 24 December 2026:** The [completed size/score checks and gripper preview](thesis/research-size-occlusion-r129.md) add no camera filter or live inference change. Local neighbour dimensions overestimate zero-known visible widths even with oracle donors. A proposed TRAIN-only gripper-material preview now shows three bounded composites, with affected targets listed and no replacement labels exported. Scene plausibility and visible bounds require review before defining a treatment. Existing global HSV remains separate from a future local-shadow hypothesis.

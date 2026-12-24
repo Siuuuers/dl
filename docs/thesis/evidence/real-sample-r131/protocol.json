@@ -1,0 +1,48 @@
+{
+  "schema": "real-source-sample-protocol-r131-v1",
+  "date": "2026-12-24",
+  "purpose": "Prepare a small fixed whole-photo source sample for visible-front review, without selecting by current DEV outcomes.",
+  "source_sha256": {
+    "docs/additional-frame-intake-2026-11-07.json": "6754ce0994dfb4f2587117bd213df9896283f87b4dacf0d7a714562d41e8a8c6",
+    "data/reviews/additional-fronts-2026-11-27-r52/manifest.json": "9c65b8247018fe539aa6d79d4bca030856c208bcb15609249a5c59b37bf957f0",
+    "docs/thesis/evidence/upstream-data-r130/audit.json": "5cd721b669bf7b2b0f1c6b959b99462b1da673a3d36893d2eecb3cebbf8fef6e",
+    "docs/thesis/evidence/training-labels-r113/training-inventory.json": "e394bc6a10f2bf707744e1f61991017beb88d3efab7d0c7a916c0baa76bdcec7",
+    "data/manifest.json": "72ae8365d5abf0b45b75d400a2e6d22119c0e31b54ee33035feb8edc1f967926"
+  },
+  "selection": {
+    "source_count": 320,
+    "exclude": "All 12 complete or held local R52 review photographs, including the five already in current TRAIN.",
+    "eligible_count": 308,
+    "ordering": "Ascending integer filename suffix, after exclusions",
+    "sample_size": 6,
+    "formula": "zero_based_rank(j) = floor((2*j+1)*308/(2*6)), j=0,...,5",
+    "zero_based_ranks": [25, 77, 128, 179, 231, 282],
+    "selected_ids": ["frame_0035", "frame_0107", "frame_0166", "frame_0223", "frame_0287", "frame_0356"],
+    "intention": "Spread a modest review across source filename order; no guaranteed occlusion yield or independent-recording claim."
+  },
+  "selection_information_boundary": {
+    "intake_object_counts_visible_during_metadata_inspection": true,
+    "object_counts_used_by_selection_rule": false,
+    "selected_pixels_or_source_TXT_read_before_selection_freeze": false,
+    "current_DEV_predictions_or_errors_used_by_selection_rule": false,
+    "source_corner_counts_used_by_selection_rule": false,
+    "statistical_random_sample": false,
+    "historical_pool_caveat": "The excluded local review set includes older disagreement-mined cases, so the remaining pool is not claimed to be an unconditioned random sample."
+  },
+  "review_contract": {
+    "unit": "Complete original photograph",
+    "source_labels": "Unreviewed under the current target contract; preserve exact upstream bytes as suggestions only.",
+    "target": "Currently identifiable visible cassette front; two actual lower-corner slots; unavailable source corners (0,0,0).",
+    "whole_photo_gate": "Do not train only accepted rows while omitting unresolved visible objects from an occupied photograph.",
+    "uniform_physical_size": "Domain information only; no hidden box or corner completion.",
+    "training_split_assigned": false,
+    "model_inference_or_training": false,
+    "accepted_label_export": false
+  },
+  "limits": [
+    "Exact image SHA256 disjointness from current TRAIN/DEV does not establish capture, video, scene or model-exposure independence.",
+    "Filename spacing is not elapsed time or a count of independent captures.",
+    "Original source rows and known-corner counts may change after whole-photo semantic review.",
+    "No claim that six photographs are sufficient, that augmentation will improve recognition, or that current misses are solely due to data scarcity."
+  ]
+}

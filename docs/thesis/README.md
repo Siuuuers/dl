@@ -2,7 +2,7 @@
 
 Updated 24 December 2026, Asia/Hong_Kong.
 
-**Current status:** [R130](research-real-data-occlusion-r130.md) completes a live upstream data audit and a concrete known-to-unknown corner fixture. No newer upstream recording was identified, but 315 known real photographs remain outside the cohort; a small seven-image review packet preserves twelve held identities. C01 retains 20 fronts and changes 38→36 known corners, but is excluded from training because its full-scene seam is implausible. Prioritize reviewed real partial-front appearances before a new training pair. The user confirms uniform physical cassette size and authorizes ongoing publication. [R129 / PR208](https://github.com/Siuuuers/dl/pull/208) retains the completed size/score findings. The R100 manuscript remains its separately validated edition.
+**Current status:** [R131](research-front-coverage-r131.md) records the qualitative user shape reference and fixes one next question: whether qualified real partial-front appearances improve the miss/extra tradeoff at the unchanged operating point. Six existing source photographs are deterministically selected, authenticated and visually screened. Four contain useful clipping/gripper-overlap review opportunities; none is newly admitted to TRAIN. All R130 holds remain. The paper review distinguishes target maintenance from an unproven universal realism requirement. [R130 / PR209](https://github.com/Siuuuers/dl/pull/209) and [R129 / PR208](https://github.com/Siuuuers/dl/pull/208) remain the preceding completed preparation and diagnostics. No new detector execution or notebook is claimed; the R100 manuscript remains its validated historical edition.
 
 ## R120 historical completed work: thin-source assignment comparison
 
