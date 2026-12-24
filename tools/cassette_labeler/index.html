@@ -38,12 +38,14 @@
 <p>Select a cassette by its box or number. Green = front_lower_left; blue = front_lower_right.
 Draw a box by dragging. Place a missing point with its tool. Dragging a box changes only the box.
 Label text shows this image's rows; Apply updates them in memory, and Save label writes the file.
-Apply or Reset text before editing the canvas or saving. Undo reverts the last edit.</p>
+Apply or Reset text before editing the canvas or saving. Undo reverts the last edit.
+The review folder holds unassigned working copies; saving a label does not admit an image to TRAIN.</p>
 <div id="status" role="status"></div>
 <canvas id="canvas" width="1280" height="720" aria-label="Cassette image: drag points or boxes"></canvas>
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const imageExtension = /\.(png|jpe?g)$/i;
 let entries = [], current = -1, rows = [], selected = -1, picture = null, dirty = false, textDirty = false, drag = null, undo = null;
 const message = text => $('status').textContent = text;
 const discard = () => !(dirty || textDirty) || confirm('Discard unsaved label changes?');
@@ -160,15 +162,19 @@ $('open').onclick = () => {
     const images = await root.getDirectoryHandle('images');
     const labels = await root.getDirectoryHandle('labels');
     for await (const [split, imageDir] of images.entries()) {
-      if (imageDir.kind !== 'directory' || !['train', 'val'].includes(split)) continue;
-      const labelDir = await labels.getDirectoryHandle(split);
+      if (imageDir.kind !== 'directory' || !['train', 'val', 'review'].includes(split)) continue;
+      const labelDir = await labels.getDirectoryHandle(split), targets = new Map();
       for await (const [name, handle] of imageDir.entries()) {
-        if (handle.kind === 'file' && /\.png$/i.test(name))
-          found.push({path: `${split}/${name}`, image: handle, labels: labelDir, name: name.replace(/\.png$/i, '.txt')});
+        if (handle.kind !== 'file' || !imageExtension.test(name)) continue;
+        const labelName = name.replace(imageExtension, '.txt'), key = labelName.toLowerCase();
+        if (targets.has(key))
+          throw Error(`Ambiguous label target in ${split}: ${targets.get(key)} and ${name} share a label stem. Keep one image per stem.`);
+        targets.set(key, name);
+        found.push({path: `${split}/${name}`, image: handle, labels: labelDir, name: labelName});
       }
     }
     found.sort((a, b) => a.path.localeCompare(b.path));
-    if (!found.length) throw Error('No PNG images found in images/train or images/val.');
+    if (!found.length) throw Error('No PNG or JPEG images found in images/train, images/val or images/review.');
     entries = found;
     $('files').replaceChildren(...entries.map((e, i) => new Option(e.path, i)));
     await load(0);
@@ -253,7 +259,7 @@ async function save() {
   const writable = await file.createWritable();
   await writable.write(text + (rows.length ? '\n' : '')); await writable.close();
   if (undo && formatRows(undo.rows) !== text) undo.dirty = true;
-  dirty = false; message(`Saved labels/${entry.path.replace(/\.png$/i, '.txt')}`);
+  dirty = false; message(`Saved labels/${entry.path.replace(imageExtension, '.txt')}`);
   return true;
 }
 $('save').onclick = () => busy(save);

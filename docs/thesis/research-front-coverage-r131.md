@@ -16,6 +16,8 @@ This is a testable data intervention. It does not assert that partial examples a
 
 ## 1. What the user's shape illustration clarifies
 
+**R132 correction, 24 December 2026:** The [completed source trace](evidence/shape-trace-r132/README.md) identifies TRAIN `new_000080`, row 8, shown in our R130 C01 proposed review. The cyan rectangles are saved annotations, not detector outputs. Row 12's upper box edge crosses row 8's enclosing rectangle; it does not split that front. The initial pending-source and possible-split interpretation below records the earlier state and is superseded. No additional explanation of the cassette shape or one-front confirmation is required.
+
 The [original attachment](evidence/front-shape-r131/user-shape-reference.jpg) is retained byte-for-byte with [provenance and interpretation](evidence/front-shape-r131/provenance.json). The orange marks appear to outline one sloping, roughly four-sided front across portions of two cyan rectangles. The one-front interpretation has been asked of the user and is pending confirmation in this record. The source photograph, crop transform and meaning of the cyan rectangles are unknown.
 
 The illustration usefully distinguishes three objects:
