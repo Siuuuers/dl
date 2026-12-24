@@ -1,5 +1,7 @@
 # R53: is target size enough to explain the misses?
 
+**R132 update, 24 December 2026:** The [R132 source trace](thesis/evidence/shape-trace-r132/README.md) resolves the cyan example as saved row-8 annotations in C01. Row 12’s upper rectangle edge crosses the face because axis-aligned envelopes overlap. No split, merge or equal-size completion follows. The actual six-photo review preserves owned gray rims and disconnected patches, corrects three hidden-corner flags and retains specific ownership holds. The earlier R131 pending-source statement is superseded.
+
 **R131 update, 24 December 2026:** The [user-supplied shape reference and focused study](thesis/research-front-coverage-r131.md) distinguish an oblique visible front, its axis-aligned box and actual physical lower corners. Its source identity and one-front interpretation remain unconfirmed; it changes no labels or R130 holds. Uniform physical dimensions do not justify hidden extent. A fixed six-photo real-data screen identifies four clipping/gripper-overlap review opportunities, not accepted partial counts or an occlusion prevalence estimate.
 
 **R130 update, 24 December 2026:** The user confirms one physical cassette format and size. [R130](thesis/research-real-data-occlusion-r130.md) keeps visible extent distinct from hidden physical dimensions. C01 demonstrates that mask-box overlap can leave a visible box unchanged, while a covered physical corner must become unknown. Another front loses only its lowest extremum. The fixture is not an accepted training image.

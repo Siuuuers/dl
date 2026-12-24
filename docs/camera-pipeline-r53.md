@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R132 update, 24 December 2026:** The [R132 review](thesis/research-reviewed-fronts-r132.md) opens exact JPEG originals in the existing editor and keeps an explicit unassigned review workspace. No camera filter or live inference change occurs. Original image bytes remain pinned; the six known source photographs do not establish new-recording independence.
+
 **R131 update, 24 December 2026:** The [six-photo source screen](thesis/evidence/real-sample-r131/README.md) uses existing pinned upstream originals. Their image hashes are disjoint from current TRAIN/DEV, but distinct filenames, viewpoints and byte hashes do not establish independent recordings. No capture, camera filter, temporal persistence or live output change is added.
 
 **R130 update, 24 December 2026:** The [R130 upstream audit](thesis/evidence/upstream-data-r130/note.md) finds no newer upload across the three original branches. It distinguishes 315 known unused real photographs from independent new recordings, re-encoded copies, basket-only labels and synthetic smoke-test videos. Current camera handling and original-view inference remain unchanged.

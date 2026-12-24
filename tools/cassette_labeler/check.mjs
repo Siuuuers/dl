@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
@@ -7,9 +9,9 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const original = '0 0.50000000 0.50000000 0.60000000 0.50000000 0.25000000 0.75000000 2 0.75000000 0.75000000 2';
 const edited = original.replace('0.50000000', '0.55000000');
 
-function fixture(splits = ['train', 'val'], initial = original) {
+function fixture(splits = ['train', 'val'], initial = original, imageNames = ['a.png', 'b.png']) {
   const saved = new Map();
-  const state = {writes: 0, picks: 0, prompts: 0, discard: false, fail: '', closeGate: null, draws: []};
+  const state = {writes: 0, picks: 0, prompts: 0, discard: false, fail: '', closeGate: null, draws: [], imageReads: []};
   const missing = () => Object.assign(new Error('Not found'), {name: 'NotFoundError'});
   const images = new Map(), labels = new Map();
   for (const split of splits) {
@@ -18,7 +20,7 @@ function fixture(splits = ['train', 'val'], initial = original) {
     images.set(split, {
       kind: 'directory',
       async *entries() {
-        for (const name of ['a.png', 'b.png']) yield [name, {kind: 'file', async getFile() { return {name}; }}];
+        for (const name of imageNames) yield [name, {kind: 'file', async getFile() { state.imageReads.push(`${split}/${name}`); return {name}; }}];
       },
     });
     labels.set(split, {
@@ -72,7 +74,7 @@ function fixture(splits = ['train', 'val'], initial = original) {
     getBoundingClientRect: () => ({left: 20, top: 10, width: 640, height: 360}),
     setPointerCapture() {},
   });
-  const showDirectoryPicker = async () => { state.picks++; return root; };
+  const showDirectoryPicker = async () => { state.picks++; return state.nextRoot || root; };
   const window = {showDirectoryPicker};
   vm.runInNewContext(script, {
     document, window, showDirectoryPicker, getComputedStyle: () => ({lineHeight: '18px'}),
@@ -88,7 +90,7 @@ function fixture(splits = ['train', 'val'], initial = original) {
     await new Promise(setImmediate);
   }
   return {
-    elements, saved, state, document,
+    elements, saved, state, document, root,
     click: id => event(id, 'onclick'),
     async select(id, value) { elements[id].value = String(value); await event(id, 'onchange'); },
     async toggle(id, checked) { elements[id].checked = checked; await event(id, 'onchange'); },
@@ -114,8 +116,8 @@ function fixture(splits = ['train', 'val'], initial = original) {
   };
 }
 
-async function open(splits, initial) {
-  const app = fixture(splits, initial);
+async function open(splits, initial, imageNames) {
+  const app = fixture(splits, initial, imageNames);
   await app.click('open');
   assert.ok(app.elements.files.children.length, app.elements.status.textContent);
   assert.equal(app.elements.controls.disabled, false);
@@ -123,6 +125,53 @@ async function open(splits, initial) {
 }
 
 const checks = [
+  ['JPEG originals load and save only their unassigned review working labels', async () => {
+    const app = await open(['review'], original, ['a.JPG', 'b.jpeg']);
+    assert.deepEqual(app.elements.files.children.map(f => f.text), ['review/a.JPG', 'review/b.jpeg']);
+    assert.equal(app.elements.label.value, original);
+    assert.deepEqual(app.state.imageReads, ['review/a.JPG']);
+    app.text(edited); await app.click('apply'); await app.click('saveNext');
+    assert.equal(app.saved.get('review/a.txt'), edited + '\n');
+    assert.equal(app.saved.has('train/a.txt'), false);
+    assert.equal(app.saved.has('val/a.txt'), false);
+    assert.equal(String(app.elements.files.value), '1');
+    assert.deepEqual(app.state.imageReads, ['review/a.JPG', 'review/b.jpeg']);
+    assert.equal(app.elements.label.value, '');
+    await app.click('save');
+    assert.equal(app.saved.get('review/b.txt'), '');
+    assert.match(app.elements.status.textContent, /Saved labels\/review\/b\.txt/);
+    assert.equal(app.state.writes, 2);
+  }],
+  ['Mixed image extensions or case cannot overwrite a shared label stem', async () => {
+    for (const names of [['a.png', 'a.jpg'], ['a.JPG', 'A.jpeg']]) {
+      const app = fixture(['review'], original, names);
+      await app.click('open');
+      assert.match(app.elements.status.textContent, /Ambiguous label target in review/);
+      assert.equal(app.elements.files.children.length, 0);
+      assert.equal(app.elements.controls.disabled, true);
+      assert.equal(app.state.writes, 0);
+      assert.deepEqual(app.state.imageReads, []);
+      assert.equal(app.saved.get('review/a.txt'), original + '\n');
+    }
+  }],
+  ['A rejected replacement folder preserves the existing working copy', async () => {
+    const app = await open(['review'], original, ['a.jpg', 'b.png']);
+    app.text(edited); await app.click('apply');
+    const invalid = fixture(['review'], original, ['a.png', 'a.jpg']);
+    app.state.nextRoot = invalid.root;
+    app.state.discard = true;
+    await app.click('open');
+    assert.match(app.elements.status.textContent, /Ambiguous label target in review/);
+    assert.equal(app.elements.controls.disabled, false);
+    assert.deepEqual(app.elements.files.children.map(f => f.text), ['review/a.jpg', 'review/b.png']);
+    assert.equal(app.elements.label.value, edited);
+    assert.equal(app.unload(), true);
+    assert.equal(invalid.state.writes, 0);
+    await app.click('save');
+    assert.equal(app.saved.get('review/a.txt'), edited + '\n');
+    assert.equal(invalid.saved.get('review/a.txt'), original + '\n');
+    assert.equal(invalid.state.writes, 0);
+  }],
   ['Edit selected row targets one of 54 rows without changing the others', async () => {
     const lines = Array.from({length: 54}, (_, i) => original.replace('0.50000000', (0.45 + i / 1000).toFixed(8)));
     const initial = lines.join('\n'), app = await open(undefined, initial);
@@ -530,10 +579,16 @@ const checks = [
     }
   }],
   ['All 157 frozen label files remain mechanically accepted without changing source files', async () => {
-    const manifest = JSON.parse(readFileSync(new URL('../../data/manifest.json', import.meta.url), 'utf8'));
+    const root = new URL('../../', import.meta.url);
+    const sourceText = relative => {
+      const path = new URL(relative, root);
+      return existsSync(path) ? readFileSync(path, 'utf8') : execFileSync('git', ['show', `HEAD:${relative}`],
+        {cwd: fileURLToPath(root), encoding: 'utf8', maxBuffer: 2 * 1024 * 1024});
+    };
+    const manifest = JSON.parse(sourceText('data/manifest.json'));
     assert.equal(manifest.records.length, 157);
     for (const record of manifest.records) {
-      const initial = readFileSync(new URL(`../../data/${record.label}`, import.meta.url), 'utf8');
+      const initial = sourceText(`data/${record.label}`);
       const app = await open(['val'], initial.trimEnd());
       assert.equal(app.elements.objects.children.length, record.instances, record.id);
       assert.equal(app.unload(), false, record.id);

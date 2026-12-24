@@ -33,6 +33,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--receipt", type=Path, default=EVIDENCE / "render.json")
     args = parser.parse_args()
     require(not args.output.resolve().is_relative_to(ROOT.resolve()), "Deliverable must be outside the Git project")
     selection_raw = (EVIDENCE / "selection.json").read_bytes()
@@ -68,12 +69,12 @@ nav{display:flex;flex-wrap:wrap;gap:10px 18px}ul{padding-left:22px}li{margin:8px
 <header><div class="eyebrow">Thesis research · 24 December 2026 · R131</div>
 <h1>Real appearances for partially visible cassette fronts</h1>
 <p>Next question: can a small, completely reviewed real-image treatment reduce missed fronts without increasing total extras, at the same model, loss and operating point?</p>
-<p class="notice"><strong>This is a visual screen.</strong> All six photographs still require complete annotation review. No training labels, accepted instance counts or recognition results are added here.</p>
+<p class="notice"><strong>Historical R131 visual screen.</strong> At this stage all six photographs required complete annotation review. The subsequent <a href="https://github.com/Siuuuers/dl/blob/codex/r132-reviewed-fronts-20261224/docs/thesis/research-reviewed-fronts-r132.md">R132 review</a> contains the later row decisions and current holds. No recognition result is reported by this screen.</p>
 <p>The fixed source sample contains two mostly exposed-front/context views and four with useful image-edge or gripper-overlap regions. Every original is shown below without a new overlay, enhancement or generated pixels.</p>
 """, f'<p><a href="{source_note}">Full thesis note, research papers and experiment interpretation</a></p><nav>']
     parts += [f'<a href="#{esc(r["image_id"])}">{esc(r["image_id"])}</a>' for r in selected]
     parts += ["</nav></header><section><h2>Your shape reference</h2>",
-        '<p>The orange marks appear to outline one sloping front across portions of two cyan rectangles. That interpretation is awaiting confirmation. The source image and cyan overlay identities are unknown, so the illustration is not transferred into annotation coordinates.</p>',
+        '<p><strong>R132 source correction:</strong> the screenshot matches our C01 proposed review of TRAIN new_000080, source row 8. Cyan boxes display saved annotations, not model predictions. The crossing line is the upper box edge of row 12; it does not split row 8 into two targets. The earlier pending-source question is resolved. The marked JPEG is not used to transfer precise coordinates.</p>',
         '<p>The visible face, its axis-aligned box and its actual lower physical corners are different geometric objects. Uniform physical size does not supply hidden boundaries.</p>',
         '<details><summary>Show the original marked illustration</summary>',
         f'<figure class="fig"><img src="{data_image(SHAPE / shape_meta["retained_file"], shape_meta["sha256"])}" alt="User-supplied orange outline over cyan rectangles"><figcaption>Original attachment, 1536 × 742. No editing or source-coordinate inference.</figcaption></figure></details></section>',
@@ -119,7 +120,8 @@ nav{display:flex;flex-wrap:wrap;gap:10px 18px}ul{padding-left:22px}li{margin:8px
         "artifact": {"filename": args.output.name, "bytes": args.output.stat().st_size,
                      "sha256": sha(args.output.read_bytes())},
         "images_embedded_verbatim": 7, "source_pixels_edited": False, "javascript": False}
-    (EVIDENCE / "render.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    args.receipt.parent.mkdir(parents=True, exist_ok=True)
+    args.receipt.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(json.dumps(receipt["artifact"]))
 
 

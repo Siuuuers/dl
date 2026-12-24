@@ -2,7 +2,7 @@
 
 Updated 24 December 2026, Asia/Hong_Kong.
 
-**Current status:** [R131](research-front-coverage-r131.md) records the qualitative user shape reference and fixes one next question: whether qualified real partial-front appearances improve the miss/extra tradeoff at the unchanged operating point. Six existing source photographs are deterministically selected, authenticated and visually screened. Four contain useful clipping/gripper-overlap review opportunities; none is newly admitted to TRAIN. All R130 holds remain. The paper review distinguishes target maintenance from an unproven universal realism requirement. [R130 / PR209](https://github.com/Siuuuers/dl/pull/209) and [R129 / PR208](https://github.com/Siuuuers/dl/pull/208) remain the preceding completed preparation and diagnostics. No new detector execution or notebook is claimed; the R100 manuscript remains its validated historical edition.
+**Current status:** [R132](research-reviewed-fronts-r132.md) traces the cyan example to our saved row-8 annotation in C01 and provides concrete six-photo review files plus JPEG/review-folder editing. The 225 source rows become 224 working rows, with three complete candidates and three whole-photo holds. Three gripper-covered corners become unknown; one duplicate proposal is removed. Existing TRAIN/DEV and recognition results remain unchanged. The completed subset contains only three incomplete-corner fronts, so it is not a broad occlusion curriculum. [R131 / PR210](https://github.com/Siuuuers/dl/pull/210) retains the fixed source selection and preceding screen. The R100 manuscript remains its validated historical edition.
 
 ## R120 historical completed work: thin-source assignment comparison
 

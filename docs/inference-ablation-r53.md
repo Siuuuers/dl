@@ -1,5 +1,7 @@
 # R53 inference comparisons
 
+**R132 update, 24 December 2026:** The [R132 review](thesis/research-reviewed-fronts-r132.md) changes proposed supervision and editor support, with zero model forwards and no score/suppression change. Three falsely visible gripper points become unknown and one duplicate proposal is removed. These unused source labels did not train the current detector and cannot explain its existing errors. No recognition gain is measured.
+
 **R131 update, 24 December 2026:** The [focused coverage hypothesis](thesis/research-front-coverage-r131.md) retains score/suppression/model settings. R129 already establishes the lower-cutoff tradeoff; another cached replay is not required. Next qualify one coherent real-image treatment and compare it at a fixed operating point and declared budget. Source-label counts and coarse visual opportunities do not constitute a recognition result. No new detector forward occurs.
 
 **R130 update, 24 December 2026:** [R130](thesis/research-real-data-occlusion-r130.md) changes no score, suppression or model setting. Its synthetic case is a label/coverage fixture excluded from training because of scene-level artifacts. R129's hard-size and lower-cutoff conclusions remain. Next useful work is a bounded real-image annotation queue, not another inference sweep.
