@@ -1,0 +1,118 @@
+{
+  "schema": "visible-front-occlusion-fixture-r130-v1",
+  "date": "2026-12-24",
+  "timezone": "Asia/Hong_Kong",
+  "status": "label_semantics_fixture_excluded_from_training",
+  "source": {
+    "image_id": "new_000080",
+    "image_sha256": "5c2cb743eaed9fd50933638a9e8e130de63e0c7743f1446a8a6aadfb1950c092",
+    "label_sha256": "72262742318962768ae2b85ad5c2ef3e1acc12406ee46c1dc8bee7c88278cdf2",
+    "split": "train",
+    "label_release": "historical R113 candidate labels consumed by R127"
+  },
+  "mask": {
+    "polygon_xy": [
+      [
+        715,
+        435
+      ],
+      [
+        760,
+        435
+      ],
+      [
+        773,
+        442
+      ],
+      [
+        781,
+        459
+      ],
+      [
+        793,
+        482
+      ],
+      [
+        807,
+        497
+      ],
+      [
+        811,
+        537
+      ],
+      [
+        817,
+        585
+      ],
+      [
+        820,
+        619
+      ],
+      [
+        731,
+        619
+      ],
+      [
+        724,
+        581
+      ],
+      [
+        723,
+        536
+      ],
+      [
+        719,
+        506
+      ],
+      [
+        720,
+        493
+      ],
+      [
+        731,
+        478
+      ]
+    ],
+    "translation_xy": [
+      -64,
+      -82
+    ],
+    "method": "Conservative manually traced photographed right-prong material; integer translation with opaque mask."
+  },
+  "reviewed_proposal": [
+    {
+      "source_row": 8,
+      "changes": {},
+      "reason": "All original visible extrema and both actual lower corners remain exposed; retain its full source line."
+    },
+    {
+      "source_row": 11,
+      "changes": {
+        "ymax": 380.0,
+        "unavailable_corner_slots": [
+          1
+        ]
+      },
+      "nominal_boundary_uncertainty_px": 1.0,
+      "reason": "The remaining lower front edge reaches approximately y380 at the left side of the occluder. The exposed upper-right rim preserves xmax. The physical right lower corner is covered."
+    },
+    {
+      "source_row": 12,
+      "changes": {
+        "unavailable_corner_slots": [
+          0
+        ]
+      },
+      "reason": "The exposed upper-left rim and the right and lower extrema preserve the original box. Its physical left lower corner is covered."
+    }
+  ],
+  "review_status": "Agent-assisted original-pixel proposal with independent second-agent visual review; no human adjudication.",
+  "training_eligibility": false,
+  "training_exclusion_reason": "The cutout forms an additional slab/prong and a visible artificial lower seam near destination y537. This is not an accepted physically plausible training scene.",
+  "purpose": "Exercise visible-target supervision and newly hidden-corner handling; do not launch recognition training with this fixture.",
+  "limits": [
+    "Visible box proposals are reviewed against cassette material, not derived by subtracting the mask from the old rectangle.",
+    "All twenty source fronts retain their identities; original unknown corners stay unknown.",
+    "This is not a native-loader/loss test, a new recording or recognition evidence."
+  ]
+}
