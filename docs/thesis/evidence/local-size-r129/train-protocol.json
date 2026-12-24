@@ -1,0 +1,69 @@
+{
+  "schema": "local-size-r129-train-protocol-v1",
+  "declared_date": "2026-12-24 Asia/Hong_Kong",
+  "question": "Does nearby reference geometry predict visible-front dimensions better than a whole-image reference median?",
+  "scope": "TRAIN-only, zero-forward oracle geometry feasibility; no deployable detector or recognition result",
+  "source": {
+    "repository_base_commit": "66e55f36897fbbff04ae4ee278c183e42d58fbc1",
+    "public_archive": "docs/thesis/evidence/training-rotation-r127/colab-results/r127-diagnostics-public.zip",
+    "public_archive_sha256": "7483662c8dcc9d83435d092e538fe9b79e2104fbc424017584908cff670acc41",
+    "staging_member": "staging.json",
+    "staging_sha256": "cf426fddc85e7f37763602f60b04f08beeda69efa39663cb4fd89ccb129547d5",
+    "execution_source_commit": "9f5b535444fd304b5c6b356abf3edd4c76848e0f",
+    "label_revision": "historical corrected R113 labels, shared by both R127 arms",
+    "label_overlay_sha256": "ddfce8ed6c9d0cae43648739cbc5f19a25ff2280bbc0a58fed7bc513f16dfa97",
+    "role": "candidate",
+    "split": "train",
+    "label_root": "datasets/candidate",
+    "each_label_authenticated_against_staging": true,
+    "image_size_wh": [1280, 720],
+    "image_size_basis": "Authenticated historical staging contract; this geometry audit does not reread image pixels",
+    "expected_counts": {
+      "images": 142,
+      "fronts": 3998,
+      "known_corners": 7259,
+      "unknown_corner_slots": 737,
+      "empty_images": 13,
+      "fronts_by_known_corners": {"0": 136, "1": 465, "2": 3397}
+    }
+  },
+  "donors": {
+    "eligibility": "Exactly two known lower corners (token 2); this is a proxy, not proof of full visibility or identical physical size",
+    "same_image_only": true,
+    "exclude_query": true,
+    "minimum_donors": 3,
+    "whole_image": "Median width and height of every eligible donor in the same image, after removing the query",
+    "local": "Median width and height of the nearest five eligible same-image donors, or all available when three or four remain",
+    "local_maximum_donors": 5,
+    "distance": "Euclidean distance between original-pixel visible-box centers",
+    "tie_break": "Ascending one-based source-label row index",
+    "insufficient_donors": "Abstain; no cross-image, query-inclusive, or alternate-visibility fallback",
+    "dispersion": "Per-dimension median absolute deviation in pixels and divided by the donor median; report without fitting a cutoff"
+  },
+  "measurements": {
+    "query_cohorts": ["all", "0", "1", "2"],
+    "cohort_meaning": "Number of known lower corners in the query label, not an occlusion-percentage measurement",
+    "dimensions": ["width", "height"],
+    "signed_log_ratio": "natural_log(estimated_dimension / reference_visible_dimension)",
+    "absolute_log_ratio": "abs(signed_log_ratio)",
+    "signed_relative_error": "estimated_dimension / reference_visible_dimension - 1",
+    "absolute_relative_error": "abs(signed_relative_error)",
+    "summaries": ["count", "mean", "median", "nearest-rank p95", "maximum"],
+    "paired_comparison": "Local minus whole-image absolute log error and absolute relative error on the same query identities",
+    "empty_and_scarce_donor_images": "Retain in per-image accounting and publish abstention denominators",
+    "per_instance_rows": true
+  },
+  "constraints": {
+    "predeclared_before_measurement": true,
+    "parameter_search": false,
+    "development_data_used": false,
+    "new_model_forwards": 0,
+    "optimizer_updates": 0,
+    "box_or_corner_edits": false,
+    "automatic_promotion": false,
+    "predicted_donor_validation": false,
+    "reference_donors_are_oracle": true,
+    "shared_recordings_limit_independence": true,
+    "interpretation": "A better dimension estimate is not evidence that extras can be rejected or missed fronts recovered. Poor partial-front estimates argue against replacing visible extents with full-front dimensions."
+  }
+}
