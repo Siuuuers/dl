@@ -1,0 +1,180 @@
+{
+  "affected_source_rows": [
+    8,
+    11,
+    12
+  ],
+  "assets": {
+    "C01-composite.png": {
+      "bytes": 953600,
+      "sha256": "e926499f0a5630a77b7d83796b8fd466394784ba719e424f10ddfde56ef34cf2"
+    },
+    "C01-donor-mask.png": {
+      "bytes": 1648,
+      "sha256": "513748e9adbb15ce9e9279e32ee45d66b9cc1b212327ac8d5a062bbc5cc1f8d9"
+    },
+    "C01-original-review.png": {
+      "bytes": 95307,
+      "sha256": "64476695ebeb2a884a48a4ab1d815fcba9d09e82c1167cc2370ba6f929ca6dbb"
+    },
+    "C01-original.png": {
+      "bytes": 957539,
+      "sha256": "668ea70ebc247b2876e37ef80fafd3e18ad57a2fae0643fc9d71c6a56a22ea98"
+    },
+    "C01-pasted-mask.png": {
+      "bytes": 1669,
+      "sha256": "4d57e74d7ae062aee6c4dbf79936dda210fdd71c832c63467daa565cf01a808a"
+    },
+    "C01-proposed-labels.txt": {
+      "bytes": 1911,
+      "sha256": "eaecbd513579661e6b1c2e195f9b7eb30c6b02d6f1f8ab0a9d72892b9d3ff391"
+    },
+    "C01-proposed-review.png": {
+      "bytes": 90317,
+      "sha256": "3d588d85db6cfbc62c1e30a75a5077f50e235527fa236f61db8ae767389d28b3"
+    }
+  },
+  "changed_label_rows": [
+    11,
+    12
+  ],
+  "decisions": [
+    {
+      "changes": {},
+      "reason": "All original visible extrema and both actual lower corners remain exposed; retain its full source line.",
+      "source_row": 8
+    },
+    {
+      "changes": {
+        "unavailable_corner_slots": [
+          1
+        ],
+        "ymax": 380.0
+      },
+      "nominal_boundary_uncertainty_px": 1.0,
+      "reason": "The remaining lower front edge reaches approximately y380 at the left side of the occluder. The exposed upper-right rim preserves xmax. The physical right lower corner is covered.",
+      "source_row": 11
+    },
+    {
+      "changes": {
+        "unavailable_corner_slots": [
+          0
+        ]
+      },
+      "reason": "The exposed upper-left rim and the right and lower extrema preserve the original box. Its physical left lower corner is covered.",
+      "source_row": 12
+    }
+  ],
+  "fronts_before_after": [
+    20,
+    20
+  ],
+  "identity_map": [
+    {
+      "proposed_row": 1,
+      "source_row": 1
+    },
+    {
+      "proposed_row": 2,
+      "source_row": 2
+    },
+    {
+      "proposed_row": 3,
+      "source_row": 3
+    },
+    {
+      "proposed_row": 4,
+      "source_row": 4
+    },
+    {
+      "proposed_row": 5,
+      "source_row": 5
+    },
+    {
+      "proposed_row": 6,
+      "source_row": 6
+    },
+    {
+      "proposed_row": 7,
+      "source_row": 7
+    },
+    {
+      "proposed_row": 8,
+      "source_row": 8
+    },
+    {
+      "proposed_row": 9,
+      "source_row": 9
+    },
+    {
+      "proposed_row": 10,
+      "source_row": 10
+    },
+    {
+      "proposed_row": 11,
+      "source_row": 11
+    },
+    {
+      "proposed_row": 12,
+      "source_row": 12
+    },
+    {
+      "proposed_row": 13,
+      "source_row": 13
+    },
+    {
+      "proposed_row": 14,
+      "source_row": 14
+    },
+    {
+      "proposed_row": 15,
+      "source_row": 15
+    },
+    {
+      "proposed_row": 16,
+      "source_row": 16
+    },
+    {
+      "proposed_row": 17,
+      "source_row": 17
+    },
+    {
+      "proposed_row": 18,
+      "source_row": 18
+    },
+    {
+      "proposed_row": 19,
+      "source_row": 19
+    },
+    {
+      "proposed_row": 20,
+      "source_row": 20
+    }
+  ],
+  "known_corners_before_after": [
+    38,
+    36
+  ],
+  "model_forwards": 0,
+  "native_pipeline_executed": false,
+  "newly_unavailable_corners": [
+    [
+      11,
+      1
+    ],
+    [
+      12,
+      0
+    ]
+  ],
+  "optimizer_updates": 0,
+  "pixel_changes_confined_to_mask": true,
+  "protocol_sha256": "937ca4b5e1b37e13ec3be475a92986dc8aade72fd3d3c85e5cd00dbff1c01c41",
+  "schema": "occlusion-label-fixture-r130-results-v1",
+  "script_sha256": "7aab392c9ffc421d6640c731abc67e05b4686e3ac56f3f92542707524837c56c",
+  "source_image_sha256": "5c2cb743eaed9fd50933638a9e8e130de63e0c7743f1446a8a6aadfb1950c092",
+  "source_label_sha256": "72262742318962768ae2b85ad5c2ef3e1acc12406ee46c1dc8bee7c88278cdf2",
+  "training_eligibility": false,
+  "training_exclusion_reason": "The cutout forms an additional slab/prong and a visible artificial lower seam near destination y537. This is not an accepted physically plausible training scene.",
+  "unchanged_source_lines": 18
+}

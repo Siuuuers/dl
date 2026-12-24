@@ -2,7 +2,7 @@
 
 Updated 24 December 2026, Asia/Hong_Kong.
 
-**Current status:** [R129](research-size-occlusion-r129.md) completes TRAIN local-size feasibility and a fixed saved-output score comparison, with zero new model forwards. Lowering the score floor gives **7/19 to 2/101 misses/extras**. Genuine recovered fragments are often less typical-sized than extras, so no hard size gate or box replacement is adopted. A three-case gripper-material preview is ready for target and plausibility review but is not training-ready. [R128](research-rotation-return-r128.md) remains the completed rotation result, including its corner costs, cross-seed tradeoff and continuation-source limits. The R100 manuscript remains its separately validated edition.
+**Current status:** [R130](research-real-data-occlusion-r130.md) completes a live upstream data audit and a concrete known-to-unknown corner fixture. No newer upstream recording was identified, but 315 known real photographs remain outside the cohort; a small seven-image review packet preserves twelve held identities. C01 retains 20 fronts and changes 38→36 known corners, but is excluded from training because its full-scene seam is implausible. Prioritize reviewed real partial-front appearances before a new training pair. The user confirms uniform physical cassette size and authorizes ongoing publication. [R129 / PR208](https://github.com/Siuuuers/dl/pull/208) retains the completed size/score findings. The R100 manuscript remains its separately validated edition.
 
 ## R120 historical completed work: thin-source assignment comparison
 

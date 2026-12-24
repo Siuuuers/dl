@@ -1,0 +1,27 @@
+{
+  "schema": "occlusion-fixture-r130-independent-review-v1",
+  "reviewer_type": "independent assistant visual review; not human adjudication",
+  "reviewed": [
+    "original full image",
+    "isolated donor",
+    "annotated target crop",
+    "unannotated enlarged target crop",
+    "full composite",
+    "source labels",
+    "proposal coordinates"
+  ],
+  "supported_rows": {
+    "8": "Retain all source bounds and both corners; mask/rectangle intersection alone does not require a label change.",
+    "11": "Keep xmin/ymin/xmax, set nominal ymax380.0, clear covered right physical corner.",
+    "12": "Keep visible bounds, clear covered left physical corner, retain right corner."
+  },
+  "source_fronts_retained": 20,
+  "known_corners_before_after": [
+    38,
+    36
+  ],
+  "donor_observation": "No obvious cassette-front, rack or background patch copied; visual judgment is not pixel-perfect segmentation proof.",
+  "training_decision": "excluded",
+  "reason": "Artificial rectangular lower termination at destination y537 appears as an additional slab/prong. The full-image view reveals the seam hidden by the tight target crop.",
+  "valid_use": "Explicit label/coverage fixture only; no recognition benefit or native training execution claim."
+}
