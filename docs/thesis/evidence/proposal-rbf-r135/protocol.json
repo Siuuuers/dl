@@ -1,0 +1,96 @@
+{
+  "classifier": {
+    "C": 1.0,
+    "cache_size": 256,
+    "class_weight": "balanced",
+    "family": "sklearn.svm.SVC",
+    "fit_calls": 1,
+    "fit_thread_limit": 1,
+    "gamma": "scale",
+    "gamma_resolution": "Compute 1 / (n_features * standardized_fit_matrix.var()), with gamma 1 if variance is zero, from the exact float64 FIT matrix; record it and pass the resolved numeric value. No kernel-width search.",
+    "interpretation": "The classifier-family intervention changes both objective and decision surface. C=1 does not equate regularization across logistic and SVC objectives; random_state has no effect when probability=False. An observed change cannot be attributed to nonlinearity alone.",
+    "kernel": "rbf",
+    "max_iter": 100000,
+    "probability": false,
+    "random_state": 133,
+    "shrinking": true,
+    "tol": 0.001,
+    "version": "1.8.0"
+  },
+  "date": "2026-12-26",
+  "execution": {
+    "controls": "Replay all six R134 saved arms exactly, retaining the parent R133 identity comparisons. Preserve the first completed DEV result.",
+    "model_and_policies_sealed_before_DEV": true,
+    "new_classifier_fits": 1,
+    "new_detector_forwards": 0,
+    "new_detector_updates": 0,
+    "runtime": "Record support count, artifact bytes, fitting time and per-frame crop plus kernel overhead. Do not claim a production latency guarantee.",
+    "success_reference": "R133 rejection (7 misses / 18 extras), equal to R134 rejection. Reuse R134 strict success criteria including every detected reference, endpoint availability/common error, five/ten-pixel pair identity, empty scenes and retained records. Report tradeoffs explicitly."
+  },
+  "fixed_inputs": {
+    "calibration_images": 30,
+    "dev_fronts": 666,
+    "dev_images": 20,
+    "feature_array_sha256_f64_le": "51f2375513e6e96b256f8fc971680d5a3c543a0bd714f2a7f1e27856fca4fd43",
+    "feature_count": 1620,
+    "feature_implementation": "Unchanged proposal_appearance_r133.extract_features; exact version/source binding.",
+    "fit_class_counts": {
+      "0": 551,
+      "1": 3454
+    },
+    "fit_images": 112,
+    "fit_rows": 4005,
+    "label_array_sha256_i8": "68d7b35e096ae6050cbfce639a69752b5bdb2da2e0617a748318f59da2b6bb23",
+    "originals_labels_and_detector_export": "Exact R134 and its authenticated R133 inputs; no added examples, proposal-floor change or new detector execution.",
+    "scaling": "Reuse the exact TRAIN-fit mean/scale arrays from the pinned R134 model. Require reconstructed 4,005 ordered feature rows and labels to match their stored hashes before any SVC fit."
+  },
+  "parent_r134": {
+    "dev/details.json.gz": "96ed5e6fdb8c7e184529fc6e54af21dce5cc3b886d2d7460db42d4247d2f2f75",
+    "dev/results.json": "3c6574c14d61c84a8d21c28494fdc3a02a4e130c625e3c1425fec9b0a696644c",
+    "fit/calibration.json.gz": "6ca449cfff85d4ddcb22556177a304e91d03a359894f34760d3b1c6d368d06f4",
+    "fit/fit-examples.json.gz": "d6996040047f2c7d24671d850c5d335f69caf3325ab72eb954a4dfd3ec1061c8",
+    "fit/fit-input-summary.json": "f23a26601c022944c824cfeb94218b6a2d040dc3c08ff065d4341dca92d5806a",
+    "fit/model.json": "6003aa178c830d5e03bb9a17f8ba15b3cce9f7518d1b674961be08ea445e400a",
+    "fit/sealed-fit.json": "cab58d7dbb869120e1a069c1370a8e78dc29269adf4bc5195f1d8c381e97bf29",
+    "fit/split.json": "043c06988264c1a2cd97b91979fba64f8cd12f02212b6d61515c970a836dbafe",
+    "protocol.json": "65996a361565273c8776b06806d5bce7039b060463d93ea32bdea0fe4c7532e7"
+  },
+  "portable": {
+    "batch_rows": 64,
+    "decision": "sum_i dual_i * exp(-gamma * sqeuclidean((HOG - mean) / scale, support_i)) + intercept; positive direction is class 1. Use scipy.spatial.distance.cdist float64, fixed row batches of 64, float64 row reduction and one thread.",
+    "failure": "Stop and retain a failure receipt for nonconvergence, a missing class, nonfinite inputs/scores, artifact mismatch or failed native parity. Do not adjust parameters.",
+    "format": "JSON metadata/scaler plus NPZ float64 support vectors and dual coefficients, with integer support indices; allow_pickle=False. Check hashes, dtypes, shapes and finite values. No private estimator serialization.",
+    "legacy_field": "If inherited threshold_logit fields are reused for policy compatibility, explicitly mark them as SVM decision margins, not logits or correctness probabilities.",
+    "native_parity": "Verify native versus portable decision_function on every fit row before calibration; synthetic tests additionally cover unseen rows. Require allclose with atol=1e-9 and rtol=1e-9; retain observed maximum error.",
+    "schema": "proposal-rbf-r135-v1",
+    "score_kind": "svm_decision_margin"
+  },
+  "primary_policies": {
+    "admission": "Maximize gained references with no previously detected reference lost and no newly unmatched image/anchor identities; higher cutoff breaks ties. Otherwise admit none.",
+    "invariance": "Original scores, coordinates, corners, suppression and invalid-ROI retention remain fixed.",
+    "recipe": "Reuse the exact R134/R133 admission/rejection calibration functions separately against the original R127 score >0.25 baseline and >0.10 lower pool, with fresh SVC margins on the same 30 calibration photographs. Do not transfer old numeric cutoffs.",
+    "rejection": "Maximize extras removed with no previously detected reference lost; lower cutoff breaks ties. Otherwise keep all."
+  },
+  "question": "Does an RBF C-SVC decision function improve fixed proposal verification when all HOG examples, labels, fitted scaler and primary calibration policies remain those of R134?",
+  "references": [
+    "https://scikit-learn.org/1.8/modules/generated/sklearn.svm.SVC.html",
+    "https://scikit-learn.org/1.8/modules/svm.html"
+  ],
+  "repository_base": "b6250592f7b49faf45755c7c0aed5df2b8a71674",
+  "schema": "proposal-rbf-r135-protocol-v1",
+  "secondary_integration": {
+    "calibration_guard": "Evaluate this single composition on calibration. Select only if no original baseline reference is lost and zero newly unmatched image/anchor identities appear. Otherwise the combined arm returns the original baseline unchanged. Record both attempted and selected calibration outcomes.",
+    "construction": "Apply selected SVC rejection to baseline survivors, then selected SVC admission to surviving baseline plus original lower-floor weak candidates whose native confidence <=0.25. Use unchanged native-score suppression. Never re-add rejected strong baseline boxes or cascade old R133/R134 models.",
+    "name": "combined",
+    "predeclared": "This is a separate integration check, not part of the primary one-family comparison. Its two thresholds are exactly the independently TRAIN-calibrated SVC thresholds; no grid, extra fit or DEV choice.",
+    "reporting": "Evaluate and report primary admission, primary rejection and the predeclared combined arm together with all frozen controls; retain adverse arms."
+  },
+  "status_at_definition": "Written before R135 feature reconstruction, fitting, calibration or DEV scoring. R133 and R134 DEV outcomes are known; R134 gave identical rejection outputs (7 misses / 18 extras) and no admission recovery. This is an adaptive development continuation.",
+  "stop_and_scope": {
+    "limits": "Repeated same-video DEV and detector-in-sample calibration remain adaptive development. No claim of independent-recording performance, calibrated probability or a future zero-loss guarantee.",
+    "scope": "Optional research artifacts only; no automatic live-default, detector checkpoint, accepted-label or R100 manuscript change. The historical seed-46 detection/corner tradeoff remains.",
+    "stop": "No feature, label, kernel, C, gamma, partition, floor or operating-rule revision after R135 DEV inspection. Retain all primary and secondary outcomes, including failures."
+  },
+  "timezone": "Asia/Hong_Kong",
+  "written_at_utc": "2026-12-26T07:00:12.049970+00:00"
+}
