@@ -4,11 +4,31 @@ Updated 26 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+Three follow-up inference-helper experiments are complete. **None improves on R133's seven misses / eighteen extras while preserving the detections and corners already available.** Each uses one classifier fit, a fixed TRAIN-only policy-selection rule, the unchanged detector exports and the same twenty development photographs. All first results, including harm, are retained.
+
+| Experiment and selected policy | Misses | Total extras | Decision relative to R133 rejection |
+| --- | ---: | ---: | --- |
+| Bare R127 comparator | 7 | 19 | Original comparator |
+| R133 appearance rejection | 7 | 18 | Keep as the simplest measured optional helper |
+| [R134 inadequate-proposal supervision](thesis/research-proposal-adequacy-r134.md), rejection | 7 | 18 | Identical output records; no incremental gain |
+| [R135 RBF classifier](thesis/research-proposal-rbf-r135.md), all three policies | 7 | 19 | Restores the extra removed by R133 |
+| [R136 inside plus expanded context](thesis/research-proposal-context-r136.md), rejection and combined | 9 | 17 | Two real detections lost; preservation gate failed |
+| R134/R136 admission alone | 7 | 19 | Abstains and keeps the original comparator |
+| Existing lower-floor control | 2 | 101 | Five recoveries with 82 additional extras versus the bare comparator |
+
+R134 adds 403 overlapping but geometrically inadequate proposal negatives to the same 3,454 positives and 148 empty confusers. R135 changes the classifier family to a fixed RBF SVM while retaining all 4,005 rows, 1,620 features and the parent scaler. R136 returns to the linear recipe and concatenates the unchanged crop descriptor with a descriptor from an expanded crop, yielding 3,240 features and a newly fitted scaler. These are separately fixed interventions; there is no DEV-selected threshold or cross-model cascade.
+
+R136 removes the additional extra `new_000088/A12384` but also loses `new_000010/R014` and `new_000055/R020`. Both available R020 corners disappear, and complete-pair success falls from 570 to 569 of 583 at five pixels and 581 to 580 at ten pixels. Its slightly lower conditional median endpoint error reflects a changed available population: all 1,216 common endpoint errors are identical. It is not a localization improvement. The combined policy equals rejection because admission abstains.
+
+The three new experiments make **three real classifier fits and zero new detector forwards or detector updates**. Their calibration and measured model identities are sealed before their respective DEV scoring. Source-bound numerical audits and original-image case reports preserve the full results. No new runtime adapter is added for a null, worse or harmful treatment. The existing R133 optional adapter remains the supported research candidate; no new GPU notebook is required for these completed studies.
+
+These tests close the three declared HOG-helper hypotheses at their fixed settings; they do not prove that all context methods or nonlinear models fail. Further arbitrary padding, threshold or classifier searches on the same DEV photographs would add adaptive selection. The next useful research transition is a qualified real-image treatment with a declared training/exposure budget, accompanied where possible by independent recording evaluation. R132's three complete review candidates still need that coherent treatment design; their small partial-front count does not constitute a broad occlusion curriculum. Insufficient data diversity remains a hypothesis, not an established sole cause.
+
 The [completed R133 appearance-verifier experiment](thesis/research-proposal-verifier-r133.md) adds a measured inference candidate: a fixed HOG/linear rejection helper changes the R127 zero-added-rotation comparator from **7 misses / 19 extras to 7 / 18**. It removes only `new_000089/A17078`, while all 659 matched fronts, 1,218 available endpoint errors and 570/583 five-pixel pair successes stay unchanged. The correctly matched partial front R042 remains detected by A9514. This is one fewer annotation-defined other extra, not missed-front recovery or independent-recording improvement.
 
 R133 actually executes 143 frozen CPU detector forwards (one numerical parity check plus all 142 TRAIN images), fits the separate verifier on 112 whole images and chooses policies on 30 held-out-from-verifier TRAIN images. The fit uses 3,454 adequate positives and 148 annotation-empty confusers. The recovery branch abstains: every calibration threshold recovering a front adds at least eight extras. The rejection branch removes two calibration extras without losing a front, and its sealed threshold removes one DEV extra. The optional runtime adapter reproduces the complete twenty-image result. No GPU notebook is needed for this completed experiment.
 
-Keep this small helper as an optional research candidate, with the full unsuccessful admission branch and recording-overlap limits. The detector has trained on the verifier-calibration images, and the same DEV images have been reused repeatedly. Current application defaults, accepted labels, retained seed-46 research baseline and R100 manuscript are unchanged. A later proposal-adequacy or real-data treatment must remain a separately fixed experiment; do not tune the new helper around the removed DEV case.
+Keep this small helper as an optional research candidate, with the full unsuccessful admission branch and recording-overlap limits. The detector has trained on the verifier-calibration images, and the same DEV images have been reused repeatedly. Current application defaults, accepted labels, retained seed-46 research baseline and R100 manuscript are unchanged. R134–R136 above complete the subsequent proposal-adequacy, classifier and context experiments. A later treatment must remain separately fixed; do not tune a helper around the removed or newly lost DEV cases.
 
 The [R132 source trace and real-front review](thesis/research-reviewed-fronts-r132.md) resolve the cyan example as our saved annotation overlay for `new_000080`, row 8, in C01. Row 12's upper box edge crosses its envelope; it does not split the face. The earlier R131 pending-source question is closed. No accepted label changes follow from the marked screenshot.
 

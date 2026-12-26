@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-26",
+  "evaluation": {
+    "controls": "Retain all nine frozen R135 arms (including R133/R134 controls) with unambiguous prefixes. Compare all three new policies to R133 rejection (7 misses / 18 extras).",
+    "first_result": "Publish every first completed arm, including adverse/null outcomes. No threshold, padding, representation, C, label, split or floor change after DEV inspection.",
+    "runtime": "Record one real classifier fit, zero detector forwards, new descriptor/logit overhead and model bytes.",
+    "success": "Reuse R134 strict success checks: no previously detected reference lost; neither misses nor total extras worsened and at least one better; no new empty-image output, lost available endpoint, worsened common endpoint error or lost five-/ten-pixel pair; retained records unchanged. Explicitly report tradeoffs."
+  },
+  "features": {
+    "context": "Second 1,620 values use the same existing extractor on one expanded bbox from the same clean original RGB photograph. Let w=xmax-xmin,h=ymax-ymin; padx=max(8.0,0.25*w),pady=max(8.0,0.25*h); expanded=[xmin-padx,ymin-pady,xmax+padx,ymax+pady]. Existing crop_bounds clips to the image, floors minima and ceils maxima.",
+    "context_fraction": 0.25,
+    "context_minimum_pixels": 8.0,
+    "count": 3240,
+    "inside": "First 1,620 values are the unchanged proposal_appearance_r133.extract_features on the original valid bbox. Their full ordered FIT matrix hash must match R134.",
+    "interpretation": "This input-representation intervention adds actual surrounding pixels and doubles feature/coefficient count; its fitted scaler changes. It does not isolate context from every capacity/regularization consequence.",
+    "invalid": "Validate original ROI first; an invalid original ROI cannot become valid solely because its expanded region intersects the image. Keep inference invalid-ROI outputs unchanged, as before.",
+    "order": "Concatenate inside then context for each proposal; float64. No mask, context search, pixel enhancement, synthetic padding or annotation change.",
+    "schema": "proposal-context-r136-v1"
+  },
+  "fit": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "classifier": "LogisticRegression",
+    "failure": "Stop on nonconvergence, absent class, nonfinite feature/score or identity mismatch; retain failure receipt, do not change recipe.",
+    "fit_calls": 1,
+    "fit_thread_limit": 1,
+    "max_iter": 2000,
+    "penalty": "l2",
+    "portable": "JSON scaler/coefficients/intercept; validate exact dimensions, source/version/spec and positive scales. Native/portable all-FIT logit parity rtol=1e-12 and atol=1e-10 before calibration.",
+    "probability": "Margins or their sigmoid are not established correctness probabilities.",
+    "random_state": 133,
+    "scaler": "New StandardScaler fit only on the 4,005 FIT rows, now 3,240 features. Labels and sample weighting recipe unchanged.",
+    "score_kind": "linear_decision_logit",
+    "solver": "lbfgs"
+  },
+  "fixed_inputs": {
+    "calibration_images": 30,
+    "detector": "Same authenticated R133 export and R127 saved native DEV arrays, with original score floors >0.25 and >0.10. No new detector forward or update.",
+    "dev_fronts": 666,
+    "dev_images": 20,
+    "fit_class_counts": {
+      "0": 551,
+      "1": 3454
+    },
+    "fit_images": 112,
+    "fit_rows": 4005,
+    "inside_feature_array_sha256_f64_le": "51f2375513e6e96b256f8fc971680d5a3c543a0bd714f2a7f1e27856fca4fd43",
+    "label_array_sha256_i8": "68d7b35e096ae6050cbfce639a69752b5bdb2da2e0617a748318f59da2b6bb23",
+    "selection": "Exact R134 ordered selected image/anchor/reference identities, labels and positive corner groups. No new examples or accepted-label changes."
+  },
+  "parent_r134": {
+    "dev/details.json.gz": "96ed5e6fdb8c7e184529fc6e54af21dce5cc3b886d2d7460db42d4247d2f2f75",
+    "dev/results.json": "3c6574c14d61c84a8d21c28494fdc3a02a4e130c625e3c1425fec9b0a696644c",
+    "fit/calibration.json.gz": "6ca449cfff85d4ddcb22556177a304e91d03a359894f34760d3b1c6d368d06f4",
+    "fit/fit-examples.json.gz": "d6996040047f2c7d24671d850c5d335f69caf3325ab72eb954a4dfd3ec1061c8",
+    "fit/model.json": "6003aa178c830d5e03bb9a17f8ba15b3cce9f7518d1b674961be08ea445e400a",
+    "fit/sealed-fit.json": "cab58d7dbb869120e1a069c1370a8e78dc29269adf4bc5195f1d8c381e97bf29",
+    "fit/split.json": "043c06988264c1a2cd97b91979fba64f8cd12f02212b6d61515c970a836dbafe",
+    "protocol.json": "65996a361565273c8776b06806d5bce7039b060463d93ea32bdea0fe4c7532e7"
+  },
+  "parent_r135": {
+    "dev/details.json.gz": "ec2df0426a8ea2092fbcb20c86ca46c8d08d5bc0c11c144942932310566ec2cc",
+    "dev/results.json": "30a6add92970abe20ebc59b43e2212a60a8bb9b8bf8accc897a6ddb38e6315a7",
+    "fit/model.json": "4b18b999d9db3b7b7755db8fdf7942dfd9e427df4c3afd4a49c7b527f6befa16",
+    "fit/sealed-fit.json": "9414c6171839803544e227314beffd60f1cafc6c66e61daeae737a5ea9d57395",
+    "fit/support-vectors.npz": "f2895c2ef221e79e02aaafd509c8b26c8c0911504d78b422f24f804d4b47d207",
+    "protocol.json": "db59754625e51bea693f89a5aa67957566c749b306befe246b42632e515c06f5"
+  },
+  "policies": {
+    "primary": "Exact inherited separate admission/rejection selection on the same 30 TRAIN calibration photographs; fresh logits. Retain original scores, geometry, corners, native ordering and suppression. No numerical cutoff transfer.",
+    "recording": "Store all primary threshold trials plus attempted/selected combined outcome. All model/policies/source/input identities sealed before DEV features are scored.",
+    "secondary_combined": "Same separately declared integration rule as R135: compose new rejection then new weak admission (confidence <=0.25), one calibration check with no lost baseline reference and no new unmatched image/anchor ID. Otherwise return full baseline. No joint grid, extra fit or old-model cascade."
+  },
+  "question": "Does adding surrounding original-image appearance to the same adequate/inadequate proposal supervision improve the linear verifier?",
+  "repository_base": "b6250592f7b49faf45755c7c0aed5df2b8a71674",
+  "schema": "proposal-context-r136-protocol-v1",
+  "scope": {
+    "deployment": "Measured optional research artifacts only; no automatic application-default, accepted-label, detector-weight or historical R100 manuscript change. Historical seed-46 retains its distinct detection/corner tradeoff.",
+    "limits": "Same-video reused DEV and detector-in-sample calibration remain adaptive development, not independent-recording validation, calibrated confidence or a future no-loss guarantee."
+  },
+  "status_at_definition": "Written before R136 feature extraction, fitting, calibration or DEV scoring. R134 matched R133 at 7 misses / 18 extras; R135 nonlinear policies returned 7 / 19. This adaptive continuation preserves both completed results and does not retune them.",
+  "timezone": "Asia/Hong_Kong",
+  "written_at_utc": "2026-12-26T07:09:23.295253+00:00"
+}

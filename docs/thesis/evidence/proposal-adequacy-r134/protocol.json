@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-26",
+  "execution": {
+    "controls": "Replay R127 baseline and lower-floor outputs exactly against R133. Retain both frozen R133 policy outputs as comparisons. Do not refit the R133 control.",
+    "evaluation": "One first DEV evaluation of both newly sealed policies; publish all gains/losses, totals, duplicate/other extras, 0/1/2known groups, empty scenes, endpoint availability and common errors, five/ten-pixel pair outcomes.",
+    "feature_or_hyperparameter_search": false,
+    "fit_before_dev": "Record source/input hashes, new model, all calibration trials and selected policies in a seal before DEV feature scores are computed. Stop on identity mismatch or nonconvergence; record failed attempts.",
+    "new_detector_forwards": 0,
+    "verifier_fit_calls": 1
+  },
+  "fixed_recipe": {
+    "consequence": "Added negatives change fitted scaler moments and automatically balanced class weights. This is an expanded-supervision/data intervention, not only a semantic change at fixed weights.",
+    "detector": "Same frozen R127 zero-added-rotation seed47 comparator and exact R133 post-suppression TRAIN export; no new detector forwards or updates. DEV uses the same authenticated saved arrays.",
+    "features": "Exact unchanged proposal_appearance_r133.py HOG feature implementation, feature versions and artifact schema; 1620 values, original RGB crop, Pillow L resize128x32 BILINEAR, nine bins, cells8x8, blocks2x2, L2-Hys, float64/255.",
+    "fit": "Exact R133 StandardScaler + LogisticRegression L2 C=1 lbfgs class_weight=balanced random_state=133 max_iter=2000 one thread. Refit once on the new selected data.",
+    "score": "Portable JSON linear margin; not calibrated correctness probability or a continuous IoU prediction.",
+    "split": "Exact R133 112 fit / 30 calibration whole-photograph IDs; no calibration-to-fit refit. The detector trained on both partitions."
+  },
+  "inputs": {
+    "DEV_raw_arrays_sha256": "a5794523bb2d4b34314b2c5bd2f2b236a0f9c1702fee39c2a7e68872f322cf0d",
+    "R116_manifest_sha256": "db723424819dbf91f7cd19bc3d3eaefbc391e05f2defe1e1734b63328515126d",
+    "candidate_checkpoint_sha256": "d229d6fc8fca7e2686d7783132e46481f300628087a67230b171d5592e81ed01",
+    "dev_fronts": 666,
+    "dev_images": 20,
+    "staging_sha256": "cf426fddc85e7f37763602f60b04f08beeda69efa39663cb4fd89ccb129547d5",
+    "train_fronts": 3998,
+    "train_images": 142
+  },
+  "parent": {
+    "dev_details_sha256": "a8e571e12f4ed81ce1e77f039fc72c8cc28ded013a8b2bd132dec2cbfc63dd3c",
+    "dev_results_sha256": "cfec2aab695ba55f1fc1111bd69e7bc7b4c85d1e935bea621aa48b294e20bcb7",
+    "export_plan_sha256": "5c302929c221b98a950405b911cd7f50656e699a74634dba8fe1f210648fbe3f",
+    "export_receipt_sha256": "0cc82dca8bf3bb1e8b24d55ef98de677cce7216f65ff9151a8d356e8209e8c29",
+    "fit_examples_sha256": "6db7aca9b55e0805f41ef159b11ab30a8d5d2121bfa55e089992a70cb768405e",
+    "fit_seal_sha256": "166495675d2d9fbe520b310b0ff8f4d6e9ecb6806f5c08414e223bfee29ade3e",
+    "input_manifest_sha256": "cab626ddb7aae40f79e4b5273de433a37200a9b56a36b7f055af5c46e852d7de",
+    "protocol_sha256": "a491b140f66695fde45aa6e82557b1a6b0a8338f0d3781aaabdc7b51e1ff1033",
+    "split_sha256": "043c06988264c1a2cd97b91979fba64f8cd12f02212b6d61515c970a836dbafe",
+    "train_proposals_sha256": "13278022becf53adadc1722663afe484413828d3bd1622920db894e02bb07564"
+  },
+  "policies": {
+    "admission": "Preserve baseline outputs, same original-score ordering/suppression; allow additions only if no baseline front is lost and zero newly unmatched image/anchor identities appear on calibration. Maximize recovered misses; higher threshold wins ties. Otherwise admit none.",
+    "calibration": "Use unchanged R133 select_threshold on the same30TRAIN calibration photographs and existing >0.25 baseline / >0.10 lower survivors. Calibrate fresh logits; do not reuse the old numeric cutoff.",
+    "independence": "Report admission and rejection separately. No cascade with R133 and no combined policy chosen after DEV.",
+    "rejection": "Act only on baseline outputs. Maximize removed extras on calibration while preserving every baseline-detected reference; lower threshold wins ties. Otherwise keep all. Invalid ROIs stay; actual descriptor errors are fatal."
+  },
+  "question": "Does including overlapping inadequate TRAIN proposals improve the fixed appearance helper while preserving true visible fragments?",
+  "references": [
+    "https://www.ecva.net/papers/eccv_2018/papers_ECCV/papers/Borui_Jiang_Acquisition_of_Localization_ECCV_2018_paper.pdf",
+    "https://proceedings.neurips.cc/paper/2020/file/f0bda020d2470f2e74990a07a607ebd9-Paper.pdf"
+  ],
+  "repository_base": "b6250592f7b49faf45755c7c0aed5df2b8a71674",
+  "schema": "proposal-adequacy-r134-protocol-v1",
+  "status_at_definition": "Written before R134 feature extraction, fitting, calibration or DEV scoring. R127/R129/R133 DEV outcomes and the parent TRAIN selection ledger were already known. This is an adaptive development continuation, not an independently blinded study.",
+  "stop_and_deployment": {
+    "deployment": "Optional measured research artifacts only. Do not change live defaults, accepted labels, detector weights or source-bound R100 manuscript.",
+    "limits": "Repeated same-video DEV and detector-in-sample calibration do not establish unseen-recording generalization, statistical superiority from666independent samples or a future no-loss guarantee.",
+    "stop": "Retain the first completed outcome, including adverse or null results. No threshold, feature, regularization, split, crop, label or candidate-floor changes after R134 DEV inspection. Any later hypothesis requires its own fixed protocol."
+  },
+  "success": {
+    "reference": "Further improvement is assessed against R133 rejection7misses/18totalextras, not merely the bare R1277/19.",
+    "seed46": "Historical seed46 remains10misses/15extras,570/583five-pixel and583/583ten-pixel pairs; R127/R133ten-pixel581/583 is a separate tradeoff. Do not call a R127 helper globally best from a detection-only comparison.",
+    "strict": "No R133-detected front lost; misses and total extras each no worse with at least one strictly smaller; no new empty-scene output; no loss of available endpoints or worsening of common endpoint errors; no regression of complete-pair success. Retain every identity change even if counts improve.",
+    "tradeoff": "If a count improves but a preservation condition fails, report the benefit and harm as a tradeoff, not unconditional improvement."
+  },
+  "supervision": {
+    "base": "Call the unchanged R133 selection rule and retain its complete per-proposal ledger.",
+    "expected_added_negative_rows": 403,
+    "expected_fit_class_counts": {
+      "0": 551,
+      "1": 3454
+    },
+    "expected_positive_known_corner_counts": {
+      "0": 109,
+      "1": 406,
+      "2": 2939
+    },
+    "ignored": "Keep61 repeated adequate representatives,7 multi-owner cases and52 invalid rows ignored. No duplicate-to-background relabeling.",
+    "meaning": "A negative means an inadequate proposal under the fixed visible-front target, not physical absence of cassette pixels. Near-threshold overlaps remain included; no post-hoc margin band.",
+    "only_change": "Copy ignored_partial_overlap rows to inadequate_overlap with label0. Such rows have valid positive-area geometry, positive intersection with at least one annotated front and maximum reference IoU<0.50. Preserve the original status.",
+    "order": "Native anchor order within sorted fit image IDs, exactly as R133.",
+    "other_negative": "All148 parent zero-intersection negatives remain distinct annotation-empty negatives.",
+    "positive": "All 3454 parent adequate positives retain the same image/anchor/reference identity, label1 and corner availability; tiny visible and zero-known-corner fronts remain eligible."
+  },
+  "timezone": "Asia/Hong_Kong",
+  "written_at_utc": "2026-12-26T06:48:58.370959+00:00"
+}
