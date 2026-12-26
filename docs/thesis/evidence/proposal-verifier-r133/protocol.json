@@ -1,0 +1,97 @@
+{
+  "schema": "proposal-verifier-r133-protocol-v1",
+  "date": "2026-12-26",
+  "timezone": "Asia/Hong_Kong",
+  "question": "Can a fixed low-capacity current-image appearance verifier distinguish useful weak front proposals and incorrect accepted outputs of the frozen R127 zero-added-rotation detector?",
+  "status_at_definition": "Written before verifier feature extraction, fitting, calibration, or DEV verifier scoring; earlier R127/R129 development errors were already known.",
+  "inputs": {
+    "repository_base": "bec1bc623b3f91f360e3eb2c011f834c781df070",
+    "return_archive_sha256": "c9b7a02b42a562cd2e5df04519498deaae038944a665669c28e116a93a84ee56",
+    "return_archive_bytes": 176138044,
+    "evidence_archive_sha256": "dca8d134d12203947f101a0f6abcc17ef1958975537f8fb93b2b95c46fc35a69",
+    "candidate_checkpoint_sha256": "d229d6fc8fca7e2686d7783132e46481f300628087a67230b171d5592e81ed01",
+    "staging_sha256": "cf426fddc85e7f37763602f60b04f08beeda69efa39663cb4fd89ccb129547d5",
+    "DEV_raw_arrays_sha256": "a5794523bb2d4b34314b2c5bd2f2b236a0f9c1702fee39c2a7e68872f322cf0d",
+    "R116_manifest_sha256": "db723424819dbf91f7cd19bc3d3eaefbc391e05f2defe1e1734b63328515126d",
+    "train_photos": 142,
+    "train_fronts": 3998,
+    "development_photos": 20,
+    "development_fronts": 666
+  },
+  "detector": {
+    "checkpoint": "R127 candidate final native EMA, seed 47, zero added training rotation",
+    "train_forwards": 142,
+    "optional_numerical_parity_forward": "one fixed first DEV image new_000007, geometry/score parity only, no verifier fitting",
+    "updates": 0,
+    "device": "CPU",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "ultralytics": "8.4.182",
+    "numpy": "2.4.6",
+    "opencv_python_headless": "5.0.0.93",
+    "pipeline": "Unfused eval FP32; existing native source hashes; original 1280x720 image; LetterBox 1280 auto stride32 scaleupFalse; RGB/255 tensor 1x3x736x1280; one2one native top300; map and clip through R75; existing strict postclip IoU>0.50 suppression.",
+    "baseline_score_strictly_greater_than": 0.25,
+    "candidate_score_strictly_greater_than": 0.10,
+    "DEV": "Replay authenticated saved R127 outputs; reproduce the complete R129 baseline/lower records before verifier scoring."
+  },
+  "split": {
+    "unit": "whole TRAIN photograph before any ROI extraction",
+    "rule": "Within each existing filename prefix new, old, frame, sort image IDs; first floor(0.8*n) fit, remaining images calibrate. No random scattering of adjacent new frames. No refit after calibration.",
+    "expected_fit_photos": 112,
+    "expected_calibration_photos": 30,
+    "limits": "Prefixes are not established independent recordings. The detector has trained on all TRAIN photographs; calibration is held out from the verifier only. TRAIN and reused DEV share a known video."
+  },
+  "training_examples": {
+    "universe": "Frozen detector postclip/suppression survivors at score>0.10 on fit photographs only.",
+    "positive": "Unique eligible reference at IoU>=0.50; retain its highest-IoU proposal, breaking ties by native anchor ID. All corner-availability groups are eligible.",
+    "background": "Positive-area proposal with zero rectangle intersection with every annotated front. These are annotation-relative background, not independently certified physical background.",
+    "ignore": "Other overlapping or inadequate proposals, multiple eligible references, repeated positive proposals, invalid or empty crops. Do not relabel duplicate objects as physical background.",
+    "balance": "Use all selected examples, with sklearn class_weight=balanced; no per-image crop leakage, extra mining round, augmentation, or resampling."
+  },
+  "verifier": {
+    "crop": "Clip box to image, floor upper-left and ceil lower-right; original RGB pixels only; no padding or inferred hidden extent.",
+    "grayscale": "Pillow convert L",
+    "resize": [128, 32],
+    "resampling": "Pillow BILINEAR",
+    "descriptor": "scikit-image 0.25.2 HOG",
+    "orientations": 9,
+    "pixels_per_cell": [8, 8],
+    "cells_per_block": [2, 2],
+    "block_norm": "L2-Hys",
+    "transform_sqrt": false,
+    "features": 1620,
+    "scaler": "StandardScaler fit on selected fit examples only",
+    "classifier": "scikit-learn 1.8.0 LogisticRegression, L2, C=1, lbfgs, max_iter=2000, class_weight=balanced, random_state=133",
+    "threshold_score": "Uncalibrated linear decision_function logit; any sigmoid value is a ranking score, not established probability of correctness.",
+    "failure": "If a fit class is absent, features are nonfinite, or optimization fails to converge, stop with an explicit non-fit result; do not change the recipe or fabricate an accuracy measurement."
+  },
+  "operating_policies": {
+    "primary_admission": {
+      "base": "Preserve every baseline record and its score/box/corners. Candidates are lower-floor final survivors absent from baseline, with detector score<=0.25 and a valid ROI.",
+      "rule": "Admit candidates with verifier logit>=t; apply the same suppression with original detector-score ordering and baseline priority. Never invent a box or corner.",
+      "calibration": "Evaluate unique finite weak-candidate logits plus an explicit admit-none policy on the 30 calibration photographs. Require no previously detected reference lost and zero newly added unmatched anchor identities. Maximize recovered baseline misses; tie-break with the higher threshold. If no policy recovers a miss under these conditions, admit none.",
+      "interpretation": "No observed extra in calibration is an empirical condition, not a future-error guarantee. Duplicates of already detected TRAIN fronts are not recovery successes."
+    },
+    "secondary_rejection": {
+      "base": "Only baseline final outputs; no weak additions or revival of previously suppressed boxes.",
+      "rule": "Remove valid-ROI outputs with verifier logit<t. Invalid-ROI outputs are retained unchanged and reported.",
+      "calibration": "Evaluate nextafter(u,+infinity) for each unique finite baseline logit plus keep-all. Require every baseline-detected reference remains detected. Maximize reduction of total extras; tie-break with the lower threshold. If no extra is removed without a lost reference, keep all.",
+      "interpretation": "Report separately from admission. Do not combine the two arms or select the more flattering DEV result as validation."
+    }
+  },
+  "evaluation": {
+    "primary": "Misses and total extras, with duplicate/other extras separated; all 666 R116 fronts remain in the denominator.",
+    "secondary": "Every gained/lost reference and added/removed output; 0/1/2-known-corner groups; all583 complete-pair opportunities; endpoint availability/common errors; empty images; invalid ROIs; fitting counts; CPU overhead.",
+    "matching": "Existing score-ordered one-to-one IoU>=0.50 evaluator, recomputed for every output arm; endpoint confidence>=0.50; unchanged original scores and geometry.",
+    "controls": "Baseline and unverified lower floor replayed exactly; sealed fit/calibration model and thresholds before DEV feature scores/outcomes are joined.",
+    "stop": "Publish first completed DEV result, including failures. No feature, regularization, split, threshold or candidate-floor revision after seeing verifier DEV outcomes in this pilot.",
+    "deployment": "Shadow research outputs only; no automatic model or application-default promotion."
+  },
+  "references": [
+    "https://www.ecva.net/papers/eccv_2018/papers_ECCV/papers/Bowen_Cheng_Revisiting_RCNN_On_ECCV_2018_paper.pdf",
+    "https://people.eecs.berkeley.edu/~efros/courses/AP06/Papers/dalal-cvpr-05.pdf",
+    "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shrivastava_Training_Region-Based_Object_CVPR_2016_paper.pdf",
+    "https://scikit-learn.org/stable/modules/classification_threshold.html",
+    "https://scikit-learn.org/stable/common_pitfalls.html"
+  ]
+}

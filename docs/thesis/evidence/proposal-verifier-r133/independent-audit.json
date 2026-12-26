@@ -1,0 +1,153 @@
+{
+  "DEV_scoring_started_at_utc": "2026-12-26T05:53:40.419368+00:00",
+  "all_changed_DEV_outputs": [
+    {
+      "anchor": 17078,
+      "category": "other",
+      "detector_score": 0.4059787392616272,
+      "greatest_overlap_reference": "new_000089/R042",
+      "image": "new_000089",
+      "logit": -8.455976530966486,
+      "maximum_reference_iou": 0.30419756029205675,
+      "prediction": {
+        "bbox_xyxy": [
+          578.7822875976562,
+          450.30963134765625,
+          658.953369140625,
+          475.4188537597656
+        ],
+        "class_id": 0,
+        "confidence": 0.4059787392616272,
+        "keypoints": [
+          [
+            580.3352661132812,
+            471.1795654296875,
+            0.6772565245628357
+          ],
+          [
+            654.3172607421875,
+            462.1581115722656,
+            0.24566923081874847
+          ]
+        ]
+      }
+    }
+  ],
+  "all_removed_calibration_outputs": [
+    {
+      "anchor": 14605,
+      "image": "new_000123",
+      "logit": -22.725344748715898
+    },
+    {
+      "anchor": 5986,
+      "image": "new_000133",
+      "logit": -7.350265013557285
+    }
+  ],
+  "binding": {
+    "development_details_sha256": "a8e571e12f4ed81ce1e77f039fc72c8cc28ded013a8b2bd132dec2cbfc63dd3c",
+    "development_results_sha256": "cfec2aab695ba55f1fc1111bd69e7bc7b4c85d1e935bea621aa48b294e20bcb7",
+    "model_sha256": "952c710c5fdd08f6cf25c607e684b564db0c713e25278b645395c60c27b7663e",
+    "protocol_sha256": "a491b140f66695fde45aa6e82557b1a6b0a8338f0d3781aaabdc7b51e1ff1033",
+    "seal_sha256": "166495675d2d9fbe520b310b0ff8f4d6e9ecb6806f5c08414e223bfee29ade3e"
+  },
+  "checks": {
+    "1218_available_endpoint_errors_unchanged": true,
+    "659_matched_identities_unchanged": true,
+    "765_unique_score_rows": true,
+    "DEV_payload_hashes_exact": true,
+    "R129_baseline_and_lower_payloads_exact": true,
+    "admission_corner_groups_recomputed": true,
+    "admission_detection_counts_recomputed": true,
+    "all162_original_and_label_hashes_exact": true,
+    "baseline_corner_groups_recomputed": true,
+    "baseline_detection_counts_recomputed": true,
+    "calibration_admission_has_no_safe_recovery": true,
+    "calibration_rejection_choice_matches_frozen_objective": true,
+    "calibration_selected_rejection_counts_recomputed": true,
+    "direct_policy_reconstruction_exact": true,
+    "eleven_sealed_source_files_exact": true,
+    "fit_calibration_photo_disjoint": true,
+    "heldout_calibration_crop_portable_logit_replayed": true,
+    "lower_corner_groups_recomputed": true,
+    "lower_detection_counts_recomputed": true,
+    "only_one_other_extra_removed": true,
+    "protocol_and_seal_bindings": true,
+    "public_data_manifest_exact": true,
+    "rejection_corner_groups_recomputed": true,
+    "rejection_detection_counts_recomputed": true,
+    "score_outcomes_match_independent_matching": true,
+    "seal_precedes_DEV_scoring": true,
+    "six_sealed_fit_artifacts_exact": true
+  },
+  "development_counts": {
+    "admission": {
+      "duplicate_fp": 1,
+      "empty_image_outputs": 0,
+      "fn": 7,
+      "fp": 19,
+      "gold_count": 666,
+      "other_fp": 18,
+      "prediction_count": 678,
+      "tp": 659
+    },
+    "baseline": {
+      "duplicate_fp": 1,
+      "empty_image_outputs": 0,
+      "fn": 7,
+      "fp": 19,
+      "gold_count": 666,
+      "other_fp": 18,
+      "prediction_count": 678,
+      "tp": 659
+    },
+    "lower": {
+      "duplicate_fp": 4,
+      "empty_image_outputs": 2,
+      "fn": 2,
+      "fp": 101,
+      "gold_count": 666,
+      "other_fp": 97,
+      "prediction_count": 765,
+      "tp": 664
+    },
+    "rejection": {
+      "duplicate_fp": 1,
+      "empty_image_outputs": 0,
+      "fn": 7,
+      "fp": 18,
+      "gold_count": 666,
+      "other_fp": 17,
+      "prediction_count": 677,
+      "tp": 659
+    }
+  },
+  "fit": {
+    "background_proposals": 148,
+    "images": 112,
+    "iterations": 47,
+    "positive_proposals": 3454
+  },
+  "heldout_portable_replay": {
+    "anchor": 8244,
+    "core_logit": 10.56939970455355,
+    "features": 1620,
+    "image": "frame_0383",
+    "independent_portable_logit": 10.56939970455355,
+    "maximum_absolute_delta": 1.7763568394002505e-15,
+    "recorded_logit": 10.569399704553549
+  },
+  "limits": [
+    "The sole DEV improvement is one removed annotation-defined other extra; seven misses remain.",
+    "Admission calibrated to abstain, so this run demonstrates no missed-front recovery.",
+    "Calibration held out photographs from verifier fitting only; the detector trained on all TRAIN photographs.",
+    "Reused DEV shares recording lineage with TRAIN; this is not independent-video generalization or a calibrated probability result.",
+    "An IoU-defined other extra is not by itself evidence that no cassette material is physically present."
+  ],
+  "model_or_application_promoted": false,
+  "schema": "r133-independent-result-audit-v1",
+  "scope": "Read-only source/input/output checks, independently reconstructed saved policies and greedy IoU matching, one held-out calibration ROI feature/logit replay; zero detector forwards, fitting calls, or threshold changes.",
+  "seal_at_utc": "2026-12-26T05:53:17.720580+00:00",
+  "status": "passed"
+}

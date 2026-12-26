@@ -1,5 +1,7 @@
 # R53: camera, image processing and prediction filtering
 
+**R133 update, 26 December 2026:** The [executed appearance helper](thesis/research-proposal-verifier-r133.md) uses the clean original RGB frame and existing original-coordinate proposals after full-image postprocessing. One numerical parity check and 142 frozen TRAIN forwards passed; the optional rejection adapter reproduced all twenty DEV output sets. It changes no capture/filter/robot behavior and is not enabled by default. Recorded helper timing is a CPU replay measurement, not a deployment guarantee.
+
 **R132 update, 24 December 2026:** The [R132 review](thesis/research-reviewed-fronts-r132.md) opens exact JPEG originals in the existing editor and keeps an explicit unassigned review workspace. No camera filter or live inference change occurs. Original image bytes remain pinned; the six known source photographs do not establish new-recording independence.
 
 **R131 update, 24 December 2026:** The [six-photo source screen](thesis/evidence/real-sample-r131/README.md) uses existing pinned upstream originals. Their image hashes are disjoint from current TRAIN/DEV, but distinct filenames, viewpoints and byte hashes do not establish independent recordings. No capture, camera filter, temporal persistence or live output change is added.
