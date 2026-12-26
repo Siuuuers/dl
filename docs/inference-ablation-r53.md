@@ -1,5 +1,7 @@
 # R53 inference comparisons
 
+**R133 update, 26 December 2026:** The [fixed HOG/linear verifier](thesis/research-proposal-verifier-r133.md) is now executed. On the R127 comparator, its TRAIN-calibrated rejection rule gives **7 misses / 18 extras**, versus **7 / 19**; only `new_000089/A17078` is removed, with every matched front and available endpoint error unchanged. Its separately evaluated admission rule abstains, so no misses are recovered. Retain the lower-floor control at **2 / 101**, the sealed TRAIN-only decisions and the reused-DEV limits. Existing application defaults stay unchanged.
+
 **R132 update, 24 December 2026:** The [R132 review](thesis/research-reviewed-fronts-r132.md) changes proposed supervision and editor support, with zero model forwards and no score/suppression change. Three falsely visible gripper points become unknown and one duplicate proposal is removed. These unused source labels did not train the current detector and cannot explain its existing errors. No recognition gain is measured.
 
 **R131 update, 24 December 2026:** The [focused coverage hypothesis](thesis/research-front-coverage-r131.md) retains score/suppression/model settings. R129 already establishes the lower-cutoff tradeoff; another cached replay is not required. Next qualify one coherent real-image treatment and compare it at a fixed operating point and declared budget. Source-label counts and coarse visual opportunities do not constitute a recognition result. No new detector forward occurs.

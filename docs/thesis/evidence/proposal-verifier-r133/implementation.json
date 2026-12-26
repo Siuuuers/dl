@@ -1,0 +1,55 @@
+{
+  "feature_source_sha256": "2020c038fc69806b28f3527fb25de7640340937f7789415161de170c515ce697",
+  "feature_spec": {
+    "crop": "clip float xyxy to image; floor minima, ceil maxima; no padding",
+    "feature_count": 1620,
+    "grayscale": "Pillow RGB.convert(L) before resizing",
+    "hog": {
+      "block_norm": "L2-Hys",
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "feature_vector": true,
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "transform_sqrt": false
+    },
+    "input": "original RGB Pillow image",
+    "input_scale": "uint8 L converted to float64 and divided by 255",
+    "resample": "Pillow BILINEAR",
+    "resize_wh": [
+      128,
+      32
+    ]
+  },
+  "fit_class_interpretation": "Adequate front proposals versus annotation-empty confusers; overlapping inadequate/localization examples and duplicates are ignored.",
+  "fit_spec": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "classifier": "LogisticRegression",
+    "fit_thread_limit": 1,
+    "max_iter": 2000,
+    "penalty": "l2",
+    "random_state": 133,
+    "scaler": "StandardScaler(with_mean=True, with_std=True), fit partition only",
+    "solver": "lbfgs"
+  },
+  "operating_score": "decision_function logit, not sigmoid threshold",
+  "pre_fit_integration_correction": "Exporter image records also include their exact PNG/JPEG filename; the identity check now compares that field as well. Initial check stopped before directory creation, feature extraction, fitting, or DEV scoring.",
+  "protocol_sha256": "a491b140f66695fde45aa6e82557b1a6b0a8338f0d3781aaabdc7b51e1ff1033",
+  "schema": "r133-implementation-binding-v1",
+  "scoring_source_sha256": {
+    "scripts/proposal_appearance_r133.py": "2020c038fc69806b28f3527fb25de7640340937f7789415161de170c515ce697",
+    "scripts/run_proposal_verifier_r133.py": "f81bb2ecaaec1fbbc295d89afa6447995bad4ddd4535faf3bf19edaca0de43ad"
+  },
+  "software_validation": {
+    "appearance_tests_passed": 6,
+    "operating_policy_tests_passed": 4,
+    "scope": "synthetic numerical/matching fixtures, not recognition measurements"
+  },
+  "state": "before real verifier fitting or DEV verifier scoring"
+}
