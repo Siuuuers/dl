@@ -1,0 +1,37 @@
+{
+  "schema": "r137-review-priority-protocol-v1",
+  "frozen_at_utc": "2026-12-26T08:20:48Z",
+  "scope": "Source-label review prioritization, not a recognition experiment or accepted training release.",
+  "source_commit": "47bc1bb3215bc0a4a476bde1c42f2256e0578549",
+  "upstream_commit": "9a6bf2432582af517d789c94eab2ac27e03a304b",
+  "source_sha256": {
+    "docs/additional-frame-intake-2026-11-07.json": "6754ce0994dfb4f2587117bd213df9896283f87b4dacf0d7a714562d41e8a8c6",
+    "data/reviews/additional-fronts-2026-11-27-r52/manifest.json": "9c65b8247018fe539aa6d79d4bca030856c208bcb15609249a5c59b37bf957f0",
+    "docs/thesis/evidence/real-sample-r131/selection.json": "82ff050b06a87056afaba9681555d094c04eb37253fb424b0e2f2923c23812dd"
+  },
+  "pool": "All 320 source images minus the 12 R52 and six R131 reviewed identities, yielding 302.",
+  "selection": {
+    "sample_size": 6,
+    "order": "Ascending numeric filename suffix",
+    "strata": "For j=0..5, ranks floor(j*N/6) through floor((j+1)*N/6)-1",
+    "within_stratum": "Largest authenticated raw source count of rows with fewer than two known corners",
+    "tie_break": "Smallest numeric filename suffix",
+    "substitution": "None after seeing selected pixels or review outcomes"
+  },
+  "required_checks": [
+    "Every source TXT matches the intake SHA-256 and object count",
+    "All 320 source counts reproduce the retained cohort aggregate",
+    "Every chosen identity lies in the 302-image eligible pool and its fixed stratum",
+    "Record raw total rows, each known-corner group, incomplete proportion and filename rank",
+    "Preserve all source annotations, including noncanonical unknown XY values, as unreviewed input"
+  ],
+  "excluded_inputs": ["DEV outcomes", "model scores", "image pixels", "manual selection from DEV resemblance"],
+  "interpretation_limits": [
+    "Unknown corners are annotation availability, not a measured occlusion fraction",
+    "Filename spread is not verified appearance diversity or recording independence",
+    "Maximum raw counts can prioritize dense, noisy or duplicate-containing source labels",
+    "Review every selected whole photograph before training qualification",
+    "This selection does not establish superiority to uniform sampling",
+    "No detector forward, fit, optimizer update, accepted label edit or application change"
+  ]
+}

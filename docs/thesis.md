@@ -4,6 +4,10 @@ Updated 26 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+The [R137 continuation](thesis/research-direction-r137.md) consolidates the next decision: keep the current full-image pipeline and qualify one real-data treatment before adding another inference component. Its exact saved-output replay remains **659 detections / 7 misses / 18 extras**. All seven misses have adequate dense geometry, including the two whose scores fall below the helper’s 0.10 input floor. The eighteen extras split geometrically into one duplicate, twelve positive-overlap outputs below the matching requirement, and five with no reference overlap. These relations do not establish physical background.
+
+R137 authenticates all 320 source label files and selects six previously unreviewed photographs from the remaining 302. They contain **251 raw source rows, including 54 incomplete-corner rows**, with no new pixel review or TRAIN admission. The four already complete unused candidates contain 161 fronts but only five incomplete-corner instances. The [evidence and queue](thesis/evidence/research-direction-r137/README.md) make data qualification concrete without claiming new recognition improvement. The two-arm proposal fixes optimizer budget and reports actual exposure. Corner changes remain secondary tradeoffs for a trained model. No new GPU notebook is needed for this completed audit and selection.
+
 Three follow-up inference-helper experiments are complete. **None improves on R133's seven misses / eighteen extras while preserving the detections and corners already available.** Each uses one classifier fit, a fixed TRAIN-only policy-selection rule, the unchanged detector exports and the same twenty development photographs. All first results, including harm, are retained.
 
 | Experiment and selected policy | Misses | Total extras | Decision relative to R133 rejection |
