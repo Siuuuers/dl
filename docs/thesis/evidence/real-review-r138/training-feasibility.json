@@ -1,0 +1,136 @@
+{
+  "schema": "r138-source-only-training-feasibility-v1",
+  "date_hkt": "2026-12-27",
+  "status": "source_only_no_native_execution",
+  "scope": {
+    "repository_edits": 0,
+    "model_forwards": 0,
+    "optimizer_updates": 0,
+    "package_installs": 0,
+    "remote_writes": 0,
+    "qualified_bank_frozen": false,
+    "sampler_implemented": false
+  },
+  "recommended_contrast": {
+    "control": "Accepted 142 TRAIN photographs, 142 slots per virtual pass.",
+    "treatment": "Same base schedule, substitute one slot per qualified new whole photograph per virtual pass.",
+    "qualified_bank_size": "k, not yet known or frozen",
+    "protect_existing_empty_photographs": 13,
+    "balanced_omission_pool_nonempty_photographs": 129,
+    "passes": 200,
+    "batch": 4,
+    "presentations_per_new_photo": 200,
+    "new_slot_fraction": "k / 142",
+    "new_presentations": "200 * k",
+    "old_presentations": "28400 - 200 * k",
+    "fixed_controls": [
+      "epoch173 initializer",
+      "seed47",
+      "current Pose26 architecture",
+      "beta-two QFL",
+      "zero added rotation",
+      "native optimizer and accumulation schedule",
+      "FP32",
+      "workers0",
+      "final native EMA checkpoint",
+      "fixed inference"
+    ],
+    "primary_outcomes": [
+      "misses",
+      "total extras including duplicates"
+    ],
+    "secondary_outcomes": [
+      "known-corner coverage",
+      "fixed-denominator complete-pair success",
+      "common-endpoint error",
+      "gained and lost reference identities"
+    ],
+    "zero_bank_action": "Do not run an empty treatment; separately qualify any prior candidates before use."
+  },
+  "arithmetic_only_budget": {
+    "batches_per_virtual_pass": 36,
+    "passes": 200,
+    "batches": 7200,
+    "image_presentations": 28400,
+    "warmup_batches": 108,
+    "optimizer_updates": 463,
+    "actual_native_verification_required": true
+  },
+  "implementation_hooks": {
+    "initialization": "initialization_r104.build_initialized_model(reference policy for both)",
+    "budget_and_native_trainer": "run_training_labels_r113.expected_budget and train.Trainer callbacks",
+    "sampler_pattern": "partial_front_sampling.PartialFrontSampling.install; substitutions; record_batch (older 137-photo/30-epoch code is not drop-in)",
+    "cache_identity": "run_partial_classification_r51.verify_loader",
+    "augmentation_observer": "rotation_trace_r127.install_rotation_trace; new zero/zero slot-aware comparator required",
+    "new_runner_needed": true
+  },
+  "gates_requiring_new_contract": [
+    "R127 hardcodes identical 142-photo role inventories",
+    "Inherited epoch_done requires each staged training identity once",
+    "R127 pair gate requires same image IDs",
+    "Rotation comparator is explicitly 5-degrees versus 0-degrees",
+    "Expanded-dataset native sampler must not be truncated; use one 142-identity base schedule and substitute only declared treatment slots"
+  ],
+  "pilot_required": [
+    "Explicitly consume every new photograph and label case; old 2/4-batch prefixes do not guarantee this",
+    "Verify complete source/cache coordinates and unknown-corner placeholders",
+    "Record transformed boxes, clipping, retained/dropped rows and corner availability",
+    "Check shared-slot input equality and declared treatment-slot stochastic controls",
+    "Observe finite loss/gradients and actual updates",
+    "Use a disposable complete 142-slot pass per arm to cover bank and estimate runtime including validation, then restart measured arms from shared initializer"
+  ],
+  "environment_observed": {
+    "torch": "absent",
+    "torchvision": "absent",
+    "ultralytics": "absent",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "albumentations": "absent",
+    "albucore": "absent",
+    "cv2": "absent"
+  },
+  "r127_prospective_package_pins": {
+    "ultralytics": "8.4.182",
+    "albumentations": "2.0.8",
+    "albucore": "0.0.24",
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "5.0.0.93",
+    "torch_torchvision": "preserve compatible installed pair and record actual versions"
+  },
+  "inputs": {
+    "reviewed_label_archive": {
+      "function": "audit_additional_front_pilot_r47_results.obtain_archive",
+      "file": "baomai-additional-front-pilot-r47-results.zip",
+      "bytes": 42395650,
+      "sha256": "fc8c40357c83831d17f88b0bb5a5ecd2e0cb1a8128be697e37e80620e4981023",
+      "commit": "dcb43d7ad061fc3a43f1392398bb8794d9d7168d"
+    },
+    "old_png_and_initializer": {
+      "function": "run_additional_front_pilot_r47.obtain_inputs",
+      "commit": "ea4ac955f2dfaf1add24c243599715f802eb41a7"
+    },
+    "supplementary_jpegs": "run_partial_classification_r51.obtain_supplementary via pinned R44 capsule",
+    "initializer_sha256": "e0aab1b377491700318e0b14cd4c558ec3c1684087a13b7dde2298ebdbf2847e",
+    "accepted_overlay": "data/reviews/training-fronts-2026-12-03-r113/manifest.json",
+    "new_required": "Qualified whole-photo bank manifest, original image identities/hashes/dimensions, complete revised TXT bytes/hashes, row mappings and review/hold status."
+  },
+  "resume_boundary": {
+    "public_runner": "Fresh measured arms; authenticated completed-arm artifact restoration only.",
+    "partial_optimizer_resume": false,
+    "historical_return_note": "R128 binds a private continuation overlay; r127_checkpoints.py, r127_resume_runner.py and r127_state.py are unavailable. Do not promise that path in new notebook."
+  },
+  "sources_sha256": {
+    "scripts/run_training_rotation_r127.py": "a7d14a5f1563ef926097b372d50cf31bdde67fd216119f578d4aabf40e27d6aa",
+    "scripts/run_training_labels_r113.py": "93c21fe0da79cc5430cd969ff5612928f584fcd59baedb0b818f5d94bee49d24",
+    "scripts/partial_front_sampling.py": "9f9bb65b0db543889d52ce1c6b8f4c87fbdf5094d784bd955d6f06d89a664d60",
+    "scripts/rotation_trace_r127.py": "feed19b6f6cbd9aaada02e9c7b18563f6fcf7d47c7496cc255faaf43e1eb4be9",
+    "scripts/initialization_r104.py": "50a49ff26172dbc58bb883498a02d0c9003834ef0ef16de435f677e0ff459b9f",
+    "scripts/run_partial_classification_r51.py": "382b51e48013ec82b30eb1a44175546ae30ce716bd75882646338ae8b48b0852",
+    "scripts/run_additional_front_pilot_r47.py": "8475e28cb113a59893f44c8420fdefeac722275f4a71f7b63a0dfbd93fe0879e",
+    "scripts/audit_additional_front_pilot_r47_results.py": "6d7a2d3ece42b9eb26a473437a8f8377474dee25d4b83c14a80cb04ab03d64d9",
+    "scripts/build_training_rotation_r127_notebook.py": "2c33ff3cb79ea025a95254846ef89321a88de9671db1032717b2f0479a27ef13",
+    "docs/thesis/research-direction-r137.md": "20375499087df771bb149bbc9dd868e0bf93b88d9adfd589eab257ee040a348c",
+    "docs/thesis/research-rotation-return-r128.md": "3a37112861a38f12b1b8c8679b2ba149e3451d80eff817828b06f99da9b58d7a"
+  }
+}
