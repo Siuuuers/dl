@@ -1,0 +1,128 @@
+{
+  "calibration": {
+    "accumulator_dtype": "float64",
+    "augmentations": false,
+    "backwards": 0,
+    "batch_size": 4,
+    "batch_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2
+    ],
+    "bn_momentum_during_calibration": 1.0,
+    "estimator": "weighted pooled mean and population second moment; n_b=N*H*W per layer; remove per-batch Bessel correction",
+    "execution_dtype": "float32",
+    "formula": "mu=sum(n_b*m_b)/sum(n_b); v=sum(n_b*(m_b^2+(n_b-1)/n_b*s_b^2))/sum(n_b)-mu^2",
+    "input_shape_per_image": [
+      3,
+      736,
+      1280
+    ],
+    "labels_read": false,
+    "limitations": [
+      "deeper-layer statistics measured under upstream batch normalization; not exact frozen-network fixed point",
+      "batch4 grouping is fixed and not optimized"
+    ],
+    "losses": 0,
+    "model_mode": "eval except all126 BatchNorm2d modules train; full raw forward visits both trained heads",
+    "moment_ledger": "save each batch and layer actual N*H*W, FP64-converted native FP32 mean/unbiased variance, final FP64 moments and FP32 output hashes",
+    "optimizer_updates": 0,
+    "order": "ascending image ID in authenticated R127 staging candidate train",
+    "passes": 1,
+    "persistent_changes": [
+      "BatchNorm2d.running_mean",
+      "BatchNorm2d.running_var"
+    ],
+    "preprocessing": "native R133 LetterBox(new_shape=(1280,1280),auto=True,stride=32,scaleup=False); RGB CHW FP32/255",
+    "restore": [
+      "counters",
+      "momenta",
+      "module flags",
+      "unrelated registered state",
+      "known native head caches"
+    ],
+    "split": "all142 accepted old TRAIN; exclude frame_0127 and all DEV",
+    "variance_guard": "FP64 shifted moments about the first batch mean; require v >= -64*eps64*(abs(second_shifted_moment)+mean_shift^2+1), clamp only tolerated tiny negatives to zero; record raw minimum and clamped count"
+  },
+  "calibration_sealed_before_candidate_DEV": true,
+  "checkpoint": "R127 zero-added-rotation final EMA; unfused FP32",
+  "checkpoint_sha256": "d229d6fc8fca7e2686d7783132e46481f300628087a67230b171d5592e81ed01",
+  "date": "2026-12-28",
+  "development_limitations": [
+    "reused20-image collection",
+    "shared source video with106TRAIN photos",
+    "not independent recording validation"
+  ],
+  "evaluation": {
+    "automatic_promotion": false,
+    "box_match_iou": 0.5,
+    "candidate_forwards": 20,
+    "complete_pairs": 583,
+    "corner_changes": "secondary tradeoffs; retain fixed denominators and common endpoints",
+    "fronts": 666,
+    "images": 20,
+    "known_endpoints": 1226,
+    "native_and_postclip_processing": "unchanged R129 primary / R94 fixed_suppression",
+    "no_helper": true,
+    "primary_head": "one2one",
+    "primary_success": "misses and total extras do not increase, at least one strictly decreases",
+    "reference": "R116",
+    "score_strictly_greater_than": 0.25,
+    "threshold_sweep": false,
+    "top_k": 300
+  },
+  "planned_forward_calls": 76,
+  "qualification": {
+    "all20_native_and_final_anchor_orders_exact": true,
+    "archived_details_sha256": "bf65007b3405f2b87ad2b657ec96fa3af8575c575417c41562dfc58c59f5c4bc",
+    "archived_summary_sha256": "f593fdeedd8f68ceb84d41378f9c2e5701746a4d94e6c169fa921b0e0ef71e80",
+    "baseline_forwards": 20,
+    "exact_input_tensors_and_admission_masks": true,
+    "same_unmodified_R133_parity_bounds": {
+      "decoded_coordinate_atol_px": 0.05,
+      "decoded_probability_atol": 0.0001
+    }
+  },
+  "question": "Does one fixed TRAIN-only population-moment refresh improve the frozen R127 development miss/extra vector?",
+  "relationship_to_R139": "independent mechanism on old checkpoint; does not change or block pending fixed real-data contrast",
+  "schema": "r140-train-bn-refresh-protocol-v1",
+  "sources": [
+    "https://arxiv.org/html/2105.07576v1",
+    "https://detectron2.readthedocs.io/en/v0.6/_modules/fvcore/nn/precise_bn.html"
+  ],
+  "staging_sha256": "cf426fddc85e7f37763602f60b04f08beeda69efa39663cb4fd89ccb129547d5",
+  "variant_count": 1
+}
