@@ -12,7 +12,9 @@ from copy import deepcopy
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -196,7 +198,12 @@ def trace_rows(folder):
             yield json.loads(line)
 
 
+def earlier_modes(mode):
+    return ("cpu-pilot",) if mode == "gpu-pilot" else ("cpu-pilot", "gpu-pilot") if mode == "train" else ()
+
+
 def verify_run(root, work, plan, role, mode="train", current=None):
+    import numpy as np
     folder = work / run_name(role, mode)
     result = read(folder / "receipt.json")
     budget = budget_for(mode, role)
@@ -213,6 +220,22 @@ def verify_run(root, work, plan, role, mode="train", current=None):
     need(result["model_forward_calls"]["train_model"] == budget["batches"], "Unexpected training forwards")
     if current is not None:
         need(result["runtime"] == current, "Runtime changed")
+    need(set(result["gates"]) == set(earlier_modes(mode)), "Required earlier gate receipts differ")
+    for earlier in earlier_modes(mode):
+        need(set(result["gates"][earlier]) == set(ROLES), "Earlier gate arm inventory differs")
+        for prior_role, checksum in result["gates"][earlier].items():
+            prior = read(checked(work / run_name(prior_role, earlier) / "receipt.json", checksum))
+            need(prior["source"] == plan["source"] and prior["staging_sha256"] == result["staging_sha256"] and
+                 prior["role"] == prior_role and prior["mode"] == earlier and prior["status"] == "pilot-complete",
+                 "Earlier gate identity differs")
+            if mode == "train" and earlier == "gpu-pilot":
+                need(prior["runtime"] == result["runtime"], "Measured runtime differs from GPU pilot")
+    source_visibility = {}
+    for entry in plan["roles"][role]:
+        if entry["split"] == "train":
+            raw = checked(work / "datasets" / role / entry["label"], entry["label_sha256"]).read_text()
+            rows = data.parse_pose_labels(raw, 1280, 720, entry["id"])
+            source_visibility[entry["id"]] = [[point[2] for point in row["keypoints"]] for row in rows]
     checked(folder / "consumed-batches.jsonl", result["consumed_batches_sha256"])
     validate_state(result["slot_sampling"], plan["slot_schedule"], role, complete_passes=budget["epochs"])
     seen, total, bank, last_private, batches = Counter(), 0, 0, None, 0
@@ -235,6 +258,8 @@ def verify_run(root, work, plan, role, mode="train", current=None):
                  (last_private is None or event["before"] == last_private), "Private RNG sequence differs")
             last_private = event["after"]
             retained, dropped = target["retained_source_rows_zero_based"], target["dropped_source_rows_zero_based"]
+            need(target["source_visibility"] == source_visibility[ids[offset]],
+                 "Observed source visibility differs from authenticated TXT row order")
             need(sorted(retained + dropped) == list(range(target["source_rows"])) and not set(retained) & set(dropped),
                  "Source-to-retained accounting differs")
             need(len(target["final_visibility"]) == row["labels_by_image"][ids[offset]]["cls"]["shape"][0] == len(retained),
@@ -251,6 +276,18 @@ def verify_run(root, work, plan, role, mode="train", current=None):
                 bank += 1
                 need(target["source_rows"] == 43 and target["final_targets"] is not None,
                      "New bank target coverage missing")
+                for key, tail in (("cls", [1]), ("bboxes", [4]), ("keypoints", [2, 3])):
+                    descriptor = row["labels_by_image"][BANK_ID][key]
+                    need(descriptor["dtype"] == "torch.float32" and descriptor["shape"] == [len(retained)] + tail,
+                         "Bank target dtype/shape differs from fixed native tensors")
+                    value = np.asarray(target["final_targets"][key], dtype=np.dtype(descriptor["dtype"].removeprefix("torch.")))
+                    if not retained:
+                        value = value.reshape(descriptor["shape"])
+                    need(list(value.shape) == descriptor["shape"] and np.isfinite(value).all() and
+                         frozen.digest(value.tobytes()) == descriptor["sha256"] == target["final_tensor_sha256"][key],
+                         "Numeric bank targets differ from their consumed tensor hash")
+                    if key == "keypoints":
+                        need(value[..., 2].tolist() == target["final_visibility"], "Numeric bank visibility differs")
         seen.update(ids)
         total += len(ids)
         batches += 1
@@ -286,13 +323,101 @@ def verify_pair(root, work, plan, current=None, mode="train"):
 
 def gate_hashes(root, work, plan, mode, current):
     gates = {}
-    for earlier in (("cpu-pilot",) if mode == "gpu-pilot" else ("cpu-pilot", "gpu-pilot") if mode == "train" else ()):
+    for earlier in earlier_modes(mode):
         verify_pair(root, work, plan, current=current if mode == "train" and earlier == "gpu-pilot" else None, mode=earlier)
         gates[earlier] = {role: sha(work / run_name(role, earlier) / "receipt.json") for role in ROLES}
     return gates
 
 
-def train(root, work, archive, role, mode="train"):
+class EpochBackup:
+    """Persist native saved epochs and immutable trace chunks; never restore optimization."""
+
+    def __init__(self, base, work, plan, role, mode):
+        self.folder = base.resolve() / PREFIX / plan["source"] / work.name / run_name(role, mode)
+        need(not self.folder.is_relative_to(work) and not self.folder.is_relative_to(ROOT),
+             "Backup must be outside the source and execution work directories")
+        need(not self.folder.exists(), "Existing epoch backup preserved; choose a fresh work/backup destination")
+        self.folder.mkdir(parents=True)
+        self.work, self.role, self.mode, self.source = work, role, mode, plan["source"]
+        self.offset, self.chunks, self.previous = 0, [], None
+        self.fixed = {}
+        for name in ("source-contract.json", "staging.json"):
+            source = work / name
+            shutil.copyfile(source, self.folder / name)
+            self.fixed[name] = {"bytes": source.stat().st_size, "sha256": sha(source)}
+            checked(self.folder / name, self.fixed[name]["sha256"])
+
+    @staticmethod
+    def atomic_bytes(path, content):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        with temporary.open("xb") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        need(sha(temporary) == frozen.digest(content), "Backup temporary bytes differ")
+        temporary.replace(path)
+
+    def saved_epoch(self, out, progress, trace, slot_state):
+        epoch = progress["epochs"][-1]
+        need(epoch == len(self.chunks) + 1, "Backup epoch sequence differs")
+        trace.flush()
+        trace_path = out / "consumed-batches.jsonl"
+        end = trace_path.stat().st_size
+        with trace_path.open("rb") as incoming:
+            incoming.seek(self.offset)
+            raw = incoming.read(end - self.offset)
+        rows = [json.loads(line) for line in raw.splitlines()]
+        need(len(rows) == 36 and [row["batch_index"] for row in rows] == list(range((epoch-1)*36, epoch*36)) and
+             all(row["epoch"] == epoch for row in rows), "Flushed backup chunk is not one complete native pass")
+        chunk_name = f"traces/epoch-{epoch:04d}.jsonl"
+        need(not (self.folder / chunk_name).exists(), "Existing immutable epoch trace chunk preserved")
+        self.atomic_bytes(self.folder / chunk_name, raw)
+        chunk = {"epoch": epoch, "file": chunk_name, "bytes": len(raw), "sha256": frozen.digest(raw),
+                 "source_byte_start": self.offset, "source_byte_end": end}
+        name = f"epoch-{epoch:04d}"
+        temporary, destination = self.folder / (name + ".tmp"), self.folder / name
+        need(not temporary.exists() and not destination.exists(), "Existing epoch generation preserved")
+        temporary.mkdir()
+        artifacts = {}
+        for source_name, target_name in (("fit/weights/last.pt", "native-epoch-last.pt"),
+                                         ("fit/results.csv", "results.csv"), ("fit/args.yaml", "args.yaml")):
+            source = out / source_name
+            checksum = sha(source)
+            shutil.copyfile(source, temporary / target_name)
+            checked(temporary / target_name, checksum)
+            artifacts[target_name] = {"bytes": source.stat().st_size, "sha256": checksum}
+        receipt = {"schema": "r139-saved-native-epoch-v1", "source": self.source,
+                   "role": self.role, "mode": self.mode, "epoch": epoch,
+                   "status": "native-validation-and-save-complete", "run_complete": False,
+                   "partial_optimizer_resume_supported": False, "training_receipt_so_far": deepcopy(progress),
+                   "slot_sampling": slot_state, "trace_chunk": chunk}
+        self.atomic_bytes(temporary / "epoch-receipt.json", encoded(receipt))
+        artifacts["epoch-receipt.json"] = {"bytes": (temporary / "epoch-receipt.json").stat().st_size,
+                                           "sha256": sha(temporary / "epoch-receipt.json")}
+        manifest = {"schema": "r139-epoch-backup-generation-v1", "source": self.source,
+                    "role": self.role, "mode": self.mode, "epoch": epoch, "files": artifacts,
+                    "fixed_files": self.fixed, "trace_chunk": chunk}
+        self.atomic_bytes(temporary / "manifest.json", encoded(manifest))
+        temporary.replace(destination)
+        latest = {"schema": "r139-latest-epoch-backup-v1", "source": self.source,
+                  "role": self.role, "mode": self.mode, "epoch": epoch, "generation": name,
+                  "generation_manifest_sha256": sha(destination / "manifest.json"),
+                  "trace_chunks": self.chunks + [chunk], "fixed_files": self.fixed,
+                  "checkpoint_phase": "native epoch save before any final checkpoint stripping",
+                  "partial_optimizer_resume_supported": False, "automatic_restore_supported": False}
+        self.atomic_bytes(self.folder / "latest.json", encoded(latest))
+        need(read(self.folder / "latest.json") == latest, "Committed backup index differs")
+        save(out / "backup-latest.json", {"directory": str(self.folder), **latest})
+        previous = self.previous
+        self.offset, self.chunks, self.previous = end, latest["trace_chunks"], destination
+        if previous is not None:
+            need(previous.parent == self.folder and previous.name == f"epoch-{epoch-1:04d}" and
+                 not previous.is_symlink(), "Unexpected previous backup generation")
+            shutil.rmtree(previous)
+
+
+def train(root, work, archive, role, mode="train", backup_dir=None):
     import torch
     from ultralytics.models.yolo.pose import PoseTrainer
     from ultralytics.utils import SETTINGS
@@ -323,6 +448,9 @@ def train(root, work, archive, role, mode="train"):
                 "model_forward_calls": {"train_model": 0, "ema_validation_model": 0},
                 "target_coverage": {"bank_presentations": 0, "all_new_source_rows_observed": False,
                                     "source_rows_per_bank_presentation": 43, "empty_presentations": 0}}
+    backup = EpochBackup(backup_dir, work, plan, role, mode) if backup_dir is not None else None
+    progress["backup"] = {"enabled": backup is not None, "directory": str(backup.folder) if backup else None,
+                          "partial_optimizer_resume_supported": False, "automatic_restore_supported": False}
     observation, targets, hooks = None, None, []
     expected = (work / run_name("reference", mode) / "consumed-batches.jsonl").open() if role == "candidate" else None
     started_at = time.monotonic()
@@ -456,6 +584,8 @@ def train(root, work, archive, role, mode="train"):
             need(self.last.is_file() and self.epoch + 1 == len(progress["epochs"]) + 1, "Saved epoch sequence differs")
             progress["epochs"].append(self.epoch + 1)
             record()
+            if backup is not None:
+                backup.saved_epoch(out, progress, trace, sampling.state())
 
         def fit_done(self, trainer):
             if mode != "train":
@@ -504,6 +634,17 @@ def train(root, work, archive, role, mode="train"):
     record()
     save(out / "receipt.json", progress)
     verify_run(root, work, plan, role, mode, current)
+    if backup is not None:
+        backup.atomic_bytes(backup.folder / "completed-run-receipt.json", (out / "receipt.json").read_bytes())
+        latest = read(backup.folder / "latest.json")
+        generation = read(backup.folder / latest["generation"] / "manifest.json")
+        backup.atomic_bytes(backup.folder / "completion.json", encoded({
+            "schema": "r139-epoch-backup-completion-v1", "source": plan["source"], "role": role, "mode": mode,
+            "completed_run_receipt_sha256": sha(out / "receipt.json"),
+            "latest_index_sha256": sha(backup.folder / "latest.json"),
+            "saved_epoch_checkpoint_sha256": generation["files"]["native-epoch-last.pt"]["sha256"],
+            "posttrain_checkpoint_sha256": progress["artifacts"]["fit/weights/last.pt"],
+            "partial_optimizer_resume_supported": False, "automatic_restore_supported": False}))
     print(role, mode, "verified:", progress["batches"], "batches,", progress["steps"], "updates", flush=True)
 
 
@@ -522,11 +663,13 @@ def evaluation_api():
     return namespace
 
 
-def run_pair(root, work, archive, *, mode):
+def run_pair(root, work, archive, *, mode, backup_dir=None):
     plan = data.verify_stage(root, work, archive)
     for role in ROLES:
         command = [sys.executable, "-B", str(Path(__file__).resolve()), mode, "--root", str(root),
                    "--work", str(work), "--archive", str(archive), "--role", role]
+        if backup_dir is not None:
+            command.extend(("--backup-dir", str(backup_dir)))
         with (work / (run_name(role, mode) + ".log")).open("a") as log:
             with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
                 for line in process.stdout:
@@ -541,7 +684,7 @@ def run_pair(root, work, archive, *, mode):
                     "planned_virtual_passes_per_arm": 200, "planned_updates_per_arm": 463,
                     "rough_seconds_per_arm": {role: value * 200 for role, value in timing.items()},
                     "rough_pair_hours": sum(timing.values()) * 200 / 3600,
-                    "limitation": "First-pass timing includes setup/cache and validation; a rough planning extrapolation, not a runtime guarantee."}
+                    "limitation": "First-pass timing includes setup/cache, validation and any enabled epoch backup; a rough planning extrapolation, not a runtime guarantee."}
         save(work / "runtime-estimate.json", estimate)
         print(json.dumps(estimate, indent=2), flush=True)
 
@@ -570,7 +713,7 @@ def package(root, work, archive, output):
     for mode in MODES:
         for role in ROLES:
             name = run_name(role, mode)
-            for relative in ("receipt.json", "progress.json", "consumed-batches.jsonl", "fit/args.yaml", "fit/results.csv"):
+            for relative in ("receipt.json", "progress.json", "backup-latest.json", "consumed-batches.jsonl", "fit/args.yaml", "fit/results.csv"):
                 if (work / name / relative).is_file():
                     selected[name + "/" + relative] = work / name / relative
             if (work / (name + ".log")).is_file():
@@ -584,6 +727,22 @@ def package(root, work, archive, output):
         selected["source/" + relative] = root / relative
     for relative in (data.PROTOCOL_PATH, data.BANK_PATH):
         selected["source/" + relative] = root / relative
+    for role in ROLES:
+        folder = work / "datasets" / role
+        if (folder / "data.yaml").is_file():
+            selected[f"datasets/{role}/data.yaml"] = folder / "data.yaml"
+        for path in sorted((folder / "labels").rglob("*.txt")):
+            need(not path.is_symlink(), "Dataset label symlink cannot enter the return")
+            selected[path.relative_to(work).as_posix()] = path
+    from initialization_r104 import TARGET_YAML, TARGET_YAML_SHA
+    selected["source/" + TARGET_YAML] = checked(root / TARGET_YAML, TARGET_YAML_SHA)
+    selected["source/data/manifest.json"] = root / "data/manifest.json"
+    for name, directory, manifest_sha in data.reference_specs():
+        manifest_path = checked(root / directory / "manifest.json", manifest_sha)
+        selected["source/" + directory + "/manifest.json"] = manifest_path
+        for entry in read(manifest_path)["files"].values():
+            path = directory + "/" + entry["path"]
+            selected["source/" + path] = checked(root / path, entry["sha256"])
     scope = {"schema": "r139-delivery-scope-v1", "experiment": EXPERIMENT, "validation": validation,
              "recognition_result": validation["evaluation"],
              "partial_optimizer_resume_supported": False,
@@ -625,6 +784,7 @@ def main():
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--inputs-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--backup-dir", type=Path)
     parser.add_argument("--source-revision")
     parser.add_argument("--script-sha256")
     parser.add_argument("--role", choices=ROLES, default="candidate")
@@ -646,9 +806,11 @@ def main():
     elif args.command == "verify":
         data.verify_stage(root, work, archive)
     elif args.command in MODES:
-        train(root, work, archive, args.role, args.command)
+        train(root, work, archive, args.role, args.command,
+              backup_dir=args.backup_dir.resolve() if args.backup_dir else None)
     elif args.command == "run-pair":
-        run_pair(root, work, archive, mode=args.mode)
+        run_pair(root, work, archive, mode=args.mode,
+                 backup_dir=args.backup_dir.resolve() if args.backup_dir else None)
     elif args.command == "verify-pair":
         verify_pair(root, work, data.verify_stage(root, work, archive), mode=args.mode)
     elif args.command == "evaluate":
