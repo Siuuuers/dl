@@ -22,7 +22,7 @@ put(2,s)
 put(1,'## 1. Mount Drive and verify the published source and overlay\n\nSeparate fixed paths allow restoration on a fresh VM. All previous R139 native evidence remains untouched.\n')
 s=get(4);s=replace(s,'    run(command("run-pair", "--mode", "cpu-pilot", "--archive", ARCHIVE, "--backup-dir", CHECKPOINT_BACKUP))','    restore_gates("cpu-pilot")\n    run(command("run-pair", "--mode", "cpu-pilot", "--archive", ARCHIVE, "--backup-dir", CHECKPOINT_BACKUP))');s=replace(s,'    retain_delivery("cpu-pilot")','    persist_gates("cpu-pilot")\n    retain_delivery("cpu-pilot")');put(4,s)
 s=get(6);s=replace(s,'    run(command("run-pair", "--mode", "gpu-pilot", "--archive", ARCHIVE, "--backup-dir", CHECKPOINT_BACKUP))','    restore_gates("gpu-pilot")\n    run(command("run-pair", "--mode", "gpu-pilot", "--archive", ARCHIVE, "--backup-dir", CHECKPOINT_BACKUP))');s=replace(s,'    retain_delivery("gpu-pilot")','    persist_gates("gpu-pilot")\n    retain_delivery("gpu-pilot")');put(6,s)
-put(7,'## 4. Validate exact GPU continuation, then start or continue the measured pair\n\nThe proof runs each role uninterrupted through four passes and separately restores epochs 1 and 3 in fresh processes. It verifies every consumed batch row and each training-state component. The candidate proof is a same-role comparison, not the final cross-role pairing test. It uses the exact 200-pass schedule and stops early only for proof. The original final evaluation gates remain unchanged. Set RUN_FULL_TRAINING to start the measured pair only once the proof passes. The same runtime signature and overlay hashes are mandatory on reconnect.\n')
+put(7,'## 4. Validate exact GPU continuation, then start or continue the measured pair\n\nThe proof runs each role uninterrupted through four passes and separately restores epochs 1 and 3 in fresh processes. It verifies every consumed batch row and each training-state component. The candidate proof is a same-role comparison, not the final cross-role pairing test. It uses the exact 200-pass schedule and stops early only for proof. The original final evaluation gates remain unchanged. Set RUN_FULL_TRAINING to start the measured pair only once the proof passes. The same runtime signature and overlay hashes are mandatory on reconnect. Complete durable proof branches are reused only when both original uninterrupted baselines exist; all comparisons are repeated.\n')
 put(8,'''RUN_FULL_TRAINING = True #@param {type:"boolean"}
 import itertools,uuid,fcntl
 
@@ -35,10 +35,43 @@ with evidence_guard("exact-continuation"), (BASE/"continuation.lock").open("a") 
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     marker=RECOVERY/"proof-passed.json"
     if not marker.exists():
-        proof=RECOVERY/"proof-attempts"/uuid.uuid4().hex
-        proof.mkdir(parents=True)
-        local=BASE/"proof-local"/proof.name
+        proof_root=RECOVERY/"proof-attempts"
+        proof_root.mkdir(exist_ok=True)
+        # Resume a durable proof only when both completed uninterrupted
+        # baselines are available. Never substitute a different baseline.
+        def pair_exists(directory,role,branch):
+            return ((directory/f"r139-proof-{role}-{branch}.json").is_file()
+                    and (directory/f"{role}-{branch}-consumed-batches.jsonl").is_file())
+        reusable=[p for p in proof_root.iterdir() if p.is_dir() and not p.is_symlink()
+                  and all(pair_exists(p,r,"baseline") for r in ("reference","candidate"))]
+        if len(reusable)>1:
+            raise RuntimeError("Multiple complete proof baselines; resolve explicitly without discarding evidence.")
+        proof=reusable[0] if reusable else proof_root/uuid.uuid4().hex
+        proof.mkdir(parents=True,exist_ok=True)
+        local=BASE/"proof-local"/proof.name/uuid.uuid4().hex
         local.mkdir(parents=True)
+        gpu_receipts={r:json.loads((WORK/("gpu-pilot-"+r)/"receipt.json").read_bytes())
+                      for r in ("reference","candidate")}
+        current_runtime=gpu_receipts["reference"]["runtime"]
+        assert gpu_receipts["candidate"]["runtime"]==current_runtime
+        gate_hashes={m:{r:hashlib.sha256((WORK/(m+"-"+r)/"receipt.json").read_bytes()).hexdigest()
+                        for r in ("reference","candidate")} for m in ("cpu-pilot","gpu-pilot")}
+        staging_hash=hashlib.sha256((WORK/"staging.json").read_bytes()).hexdigest()
+        schedule_hash=json.loads((WORK/"staging.json").read_bytes())["slot_schedule"]["sha256"]
+        def validate_reused(receipt,role,branch,trace):
+            identity=receipt["identity"]
+            expected_end={"baseline":4,"fork1":2,"fork3":4}[branch]
+            assert receipt["test"]==branch and receipt["epochs"]==list(range(1,expected_end+1))
+            assert identity["role"]==role and identity["source"]==SOURCE_COMMIT
+            assert identity["runtime"]==current_runtime and identity["overlay"]==continuation.hashes()
+            assert identity["gates"]==gate_hashes and identity["staging_sha256"]==staging_hash
+            assert identity["schedule"]==schedule_hash
+            with trace.open("rb") as f:
+                rows=0
+                for i,line in enumerate(f):
+                    assert json.loads(line)["batch_index"]==i
+                    rows+=1
+                assert rows==expected_end*36
         signatures=[]
         results={}
         for role in ("reference","candidate"):
@@ -47,6 +80,19 @@ with evidence_guard("exact-continuation"), (BASE/"continuation.lock").open("a") 
             receipts={}
             for branch in ("baseline","fork1","fork3"):
                 result_path=WORK/f"r139-proof-{role}-{branch}.json"
+                archived_receipt=proof/result_path.name
+                archived_trace=proof/f"{role}-{branch}-consumed-batches.jsonl"
+                if pair_exists(proof,role,branch):
+                    receipt=json.loads(archived_receipt.read_bytes())
+                    validate_reused(receipt,role,branch,archived_trace)
+                    receipts[branch]=receipt
+                    print("Reusing completed proof branch",role,branch,flush=True)
+                    continue
+                # A torn receipt/trace copy is not a completed proof. Keep it,
+                # but run the same proof branch again from the verified baseline.
+                for artifact in (archived_receipt,archived_trace):
+                    if artifact.exists():
+                        artifact.rename(artifact.with_name(artifact.name+".partial-"+uuid.uuid4().hex))
                 if result_path.exists(): result_path.rename(local/(result_path.name+".preserved"))
                 run(continuation_command(proof,role,"--test",branch))
                 receipts[branch]=json.loads(result_path.read_bytes())
@@ -56,6 +102,8 @@ with evidence_guard("exact-continuation"), (BASE/"continuation.lock").open("a") 
                 archived_trace=proof/f"{role}-{branch}-consumed-batches.jsonl"
                 shutil.copyfile(original_trace,archived_trace)
                 assert hashlib.sha256(original_trace.read_bytes()).digest()==hashlib.sha256(archived_trace.read_bytes()).digest()
+                assert json.loads(archived_receipt.read_bytes())==receipts[branch]
+                validate_reused(receipts[branch],role,branch,archived_trace)
             baseline=receipts["baseline"]
             assert baseline["epochs"]==[1,2,3,4]
             signatures.append(baseline["identity"]["runtime"])
@@ -67,7 +115,7 @@ with evidence_guard("exact-continuation"), (BASE/"continuation.lock").open("a") 
                 for key in (f"boundary-{saved}",f"pre-forward-{saved*36}",f"boundary-{end}"):
                     if restored["witness"][key]!=baseline["witness"][key]:
                         raise RuntimeError(f"State mismatch {role} {branch} {key}: "+str([k for k,v in restored["witness"][key].items() if baseline["witness"][key].get(k)!=v]))
-                with (local/(role+"-baseline")/"consumed-batches.jsonl").open("rb") as a, (local/(role+"-"+branch)/"consumed-batches.jsonl").open("rb") as b:
+                with (proof/f"{role}-baseline-consumed-batches.jsonl").open("rb") as a, (proof/f"{role}-{branch}-consumed-batches.jsonl").open("rb") as b:
                     for i,(x,y) in enumerate(itertools.zip_longest(itertools.islice(a,end*36),b)):
                         if x!=y: raise RuntimeError(f"Exact consumed input mismatch {role} {branch} batch {i}")
             results[role]={"proof_receipts":{b:hashlib.sha256((proof/f"r139-proof-{role}-{b}.json").read_bytes()).hexdigest() for b in receipts},"boundaries":[1,3],"input_mismatches":0}
