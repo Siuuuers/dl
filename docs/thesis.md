@@ -1,12 +1,22 @@
 # Embedding cassette recognition thesis
 
-Updated 27 December 2026, Asia/Hong_Kong.
+Updated 28 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
-The [R138 original-pixel review](thesis/research-reviewed-fronts-r138.md) now completes all six R137 photographs and 251 source rows. Its working copies retain 247 rows, amend 126 retained rows and remove four unsupported/duplicate proposals. Only `frame_0127` is a complete candidate: 43 fronts, 33 two-known and 10 one-known. Five whole photographs remain held for specific occupied-material questions, including pieces through gripper slots. The [exact ledger and audit](thesis/evidence/real-review-r138/README.md) preserve every source identity and all unresolved rows. No TRAIN/DEV label or model changes, native training execution or new recognition gain are claimed.
+### R139 executable real-data comparison
 
-The user confirms no new recording access and prioritizes measurable improvement; the uncertain-output interface is still undecided. A small real-data comparison remains the next focused hypothesis. R138 source inspection finds that the R127 notebook cannot simply accept extra images: a dedicated fixed-slot exposure contract and full native coverage pilot are needed. Equal epochs with a larger dataset would change compute. These working proposals and source-level design do not constitute a validated GPU notebook.
+The [R139 experiment](thesis/research-training-real-r139.md) fixes the sole complete R138 image, `frame_0127`, into one of 142 consumed image slots per pass and supplies a separate native runner plus [source-pinned Colab notebook](../notebooks/baomai_training_real_r139.ipynb). Both final CPU pilots execute 36 batches, 142 presentations, thirteen optimizer updates, native validation and checkpoint saving. The candidate retains all 43 new fronts and 76 known corners, with ten unknown slots preserved. Every shared input and all paired stochastic controls match. Local per-epoch checkpoint backups and independent original-pixel/target replays pass.
+
+The full comparison is prospective: 200 passes, 7,200 batches, 28,400 presentations and 463 expected updates per arm, with a fresh shared initializer and current model architecture/loss/inference. The notebook first requires full CPU/GPU coverage gates and reports measured GPU timing. No full arm or new fixed-operating-point recognition evaluation has run, and Drive behavior is not certified by local backups. No automatic partial-state restoration is implemented.
+
+This bank has ten one-known fronts, no zero-known fronts and no one-known box with shorter side at most twelve pixels. Its balanced reallocation reduces planned zero-known source presentations by 209 despite equal image/update budgets. Keep those limits, the one-seed scope, reused same-recording DEV and initializer-selection exposure explicit. The [evidence](thesis/evidence/training-real-r139/README.md) preserves both engineering versions; their identical input traces are not an independent seed replication. Historical R100 report content remains separately source-bound.
+
+### R138 review and previous recognition evidence
+
+The [R138 original-pixel review](thesis/research-reviewed-fronts-r138.md) completed all six R137 photographs and 251 source rows. Its working copies retain 247 rows, amend 126 retained rows and remove four unsupported/duplicate proposals. Only `frame_0127` is a complete candidate: 43 fronts, 33 two-known and 10 one-known. Five whole photographs remain held for specific occupied-material questions, including pieces through gripper slots. The [exact ledger and audit](thesis/evidence/real-review-r138/README.md) preserve every source identity and all unresolved rows. R138 itself made no accepted TRAIN/DEV label or model changes and executed no native training or recognition measurement; R139 above now qualifies the one complete image for its experimental sampler.
+
+The user confirms no new recording access and prioritizes measurable improvement; the uncertain-output interface is still undecided. The fixed real-data comparison is the current learning hypothesis. R138 source inspection established that the R127 notebook could not simply accept extra images: equal epochs with a larger dataset would change compute. R139 now supplies the dedicated fixed-slot runner, source-pinned notebook and actual CPU coverage. Full-resolution GPU validation remains a required next gate.
 
 The [R137 continuation](thesis/research-direction-r137.md) consolidates the next decision: keep the current full-image pipeline and qualify one real-data treatment before adding another inference component. Its exact saved-output replay remains **659 detections / 7 misses / 18 extras**. All seven misses have adequate dense geometry, including the two whose scores fall below the helper’s 0.10 input floor. The eighteen extras split geometrically into one duplicate, twelve positive-overlap outputs below the matching requirement, and five with no reference overlap. These relations do not establish physical background.
 
