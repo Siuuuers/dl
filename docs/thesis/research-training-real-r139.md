@@ -6,7 +6,7 @@
 
 The next learning experiment is now executable: substitute the sole complete R138 photograph, `frame_0127`, into one of 142 training-image slots per pass, and compare it with a fresh control at the same optimizer budget. The model architecture, loss, initialization, zero-added-rotation recipe, final-checkpoint selection and inference rules stay fixed.
 
-The actual CPU coverage pilot has passed in both arms. It exercises the native cassette-image loader, augmentation, loss, optimizer, validation and checkpoint save. A separately pinned Colab notebook runs the full-resolution GPU gate before the optional 200-pass comparison. **Neither full arm nor the new fixed-operating-point recognition evaluation has run here. R139 therefore supplies no new miss/extra result.**
+The actual CPU coverage pilot has passed in both arms. The returned [PR217 Colab evidence](evidence/training-real-r139/colab-results/README.md) now also contains successful paired CPU and full-resolution Tesla T4 GPU pilots. The [independent return audit](evidence/training-real-r139/colab-results/INDEPENDENT_AUDIT.md) verifies complete traces and target geometry. **Neither full arm nor the new fixed-operating-point recognition evaluation has completed. R139 therefore supplies no new miss/extra result.**
 
 The current recognition context remains the bare R127 output at seven misses/nineteen extras and the optional R133 rejection helper at seven/eighteen. R134–R136 did not improve on the latter without a detection penalty. These historical results motivate the data question; they do not replace R139's freshly trained control. The current application and historical R100 manuscript are not promoted or silently rewritten.
 
@@ -85,7 +85,7 @@ Native epoch monitoring uses the inherited 20-image/664-row validation dataset. 
 
 ## 4. Notebook and persistence
 
-The [Colab notebook](../../notebooks/baomai_training_real_r139.ipynb) pins an immutable published code commit and its local dependency hashes. It verifies source, source images, initializer, labels, native cache coordinates and the slot plan before training. Its actual sparse-checkout source path has been exercised locally; Colab authentication and a GPU session have not been exercised here.
+The [Colab notebook](../../notebooks/baomai_training_real_r139.ipynb) pins an immutable published code commit and its local dependency hashes. It verifies source, source images, initializer, labels, native cache coordinates and the slot plan before training. Its actual sparse-checkout source path was exercised locally. PR217 subsequently returned completed Colab CPU/GPU pilots and reported a mounted Drive session. Archived backup indices bind the consumed traces and source bytes; actual Drive checkpoint/generation bytes are absent from that ZIP, so their current contents are not independently reverified.
 
 Default Run all performs the paired full CPU coverage passes and then the paired full-resolution GPU passes at input size 1280. The GPU gate checks the same actual pairing and update conditions. It prints a rough time estimate from the complete first passes, including setup, native validation, checkpoint saving and the configured backup copy. CPU timing is not used to promise GPU duration.
 
@@ -93,7 +93,7 @@ After those gates pass, the single full-training checkbox starts the fresh match
 
 The notebook writes the latest completed native checkpoint and per-epoch evidence to its session folder in Drive. Trace chunks are retained, and checkpoint replacement occurs only after the next generation is verified. This preserves useful evidence across a runtime loss. It is not an implemented optimizer-continuation or completed-arm-restoration workflow. The final complete package uses the actual final checkpoints and fixed evaluation, while pilot and failure packages clearly identify their narrower scope.
 
-The finalized backup path ran during both real CPU pilots. Its [independent local audit](evidence/training-real-r139/epoch-backup-v2-audit.json) checks actual checkpoint bytes, complete 36-row trace chunks, generation manifests, the latest index, source/staging copies and completed receipts. Both backups pass. The [version comparison](evidence/training-real-r139/pilot-v1-v2-numerical-comparison.json) confirms identical full consumed traces, initial tensor hashes and optimizer update indices before and after hardening. It does not claim final weight-tensor equality. Drive behavior, GPU execution and interrupted optimizer restoration were not tested here.
+The finalized backup path ran during both real CPU pilots. Its [independent local audit](evidence/training-real-r139/epoch-backup-v2-audit.json) checks actual checkpoint bytes, complete 36-row trace chunks, generation manifests, the latest index, source/staging copies and completed receipts. Both backups pass. The [version comparison](evidence/training-real-r139/pilot-v1-v2-numerical-comparison.json) confirms identical full consumed traces, initial tensor hashes and optimizer update indices before and after hardening. It does not claim final weight-tensor equality. These are the original local persistence findings. PR217 subsequently adds actual GPU pilot receipts and archived Drive backup-index bindings, with the checkpoint-byte limitation above. Interrupted optimizer restoration remains unimplemented and untested.
 
 ## 5. How the eventual recognition result will be judged
 
@@ -117,3 +117,11 @@ The thesis already has a substantive progression: target definition, corrected a
 
 1. G. Ghiasi et al., “Simple Copy-Paste Is a Strong Data Augmentation Method for Instance Segmentation,” CVPR, 2021. [Primary manuscript](https://arxiv.org/abs/2012.07177). Supports a separate augmentation hypothesis, not this real-photo treatment's effectiveness.
 2. G. C. Cawley and N. L. C. Talbot, “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,” JMLR, 11:2079–2107, 2010. [Primary publication](https://www.jmlr.org/papers/v11/cawley10a.html). Supports distinguishing development selection from independent confirmation.
+
+## Returned Colab pilot audit, 28 December 2026
+
+The independent archive audit and native NumPy geometry replay reproduce all retained/dropped rows and final corner visibility. The full-resolution GPU reference retains 3,955 of 3,998 source rows; the candidate retains 3,988 of 4,031. Both drop the same 43 old source rows. All 43 new rows, 76 known corners and ten unknown slots survive. CPU pilots instead drop 36 old rows per arm. The audit identifies 31 shared drops, five CPU-only failures of the fixed two-pixel dimension gate, and twelve GPU-only drops caused by the different padded-canvas boundary. A fixed geometry-only canvas intervention reproduces that distinction. This explains target filtering, without measuring recognition harm or authorizing a recipe change.
+
+GPU elapsed times are 56.869863696 and 56.080161159 seconds per first pass. Repeating these times over 200 passes gives the notebook's rough 6.275-hour pair estimate. Setup and warmup make this an extrapolation rather than a steady-state measurement or bound. Peak allocated CUDA memory is 5,325,292,544 bytes per role.
+
+The [source-level continuation review](evidence/training-real-r139/colab-results/continuation-review.md) independently reproduces all 463 planned updates and confirms that normal epoch boundaries retain pending gradients. All 200 planned presentations of the new photograph fall within an optimizer-update window. Exact partial continuation remains a separate implementation question; it is not a new prerequisite for the existing fresh full comparison. Enable the existing notebook's full-training checkbox after its gates to execute the declared contrast.

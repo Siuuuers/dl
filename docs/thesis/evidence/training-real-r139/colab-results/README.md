@@ -28,3 +28,13 @@ The first-pass time extrapolation is 6.275 hours (about 6 h 17 min) for two 200-
 The Drive backup mechanism preserved epoch-one evidence; the released runner explicitly does not restore partial optimizer state or a completed arm lost with its VM. No 200-pass run, recognition comparison, or model promotion is claimed. Before a long resumable experiment, validate an exact fresh-process restart across an epoch boundary under the original recipe. Epoch one ends at global batch 35 with the last update at 34 and the next due at 41; preserve pending gradients and the optimizer cursor rather than flushing or resuming from native EMA weights alone. Compare transformed inputs and the subsequent slot substitution, live FP32 weights and gradients, full optimizer, scheduler, EMA, RNG and augmentation states, and committed trace positions against the uninterrupted pilot. Any new continuation implementation requires its own verified test and source identity.
 
 The inference thresholds and references remain frozen. One seed and one repeated reviewed photograph on reused development material cannot establish generalization or an accuracy gain from pilot completion alone.
+
+## Independent follow-up
+
+The [independent audit](INDEPENDENT_AUDIT.md) verifies all four complete pilot traces, source/target identities and full-resolution retention. The [continuation review](continuation-review.md) reproduces the planned update budget and explains why exact partial-state resume is optional engineering, rather than a new gate for the already supported fresh full comparison. Original return files above are preserved. Neither audit is a new recognition result.
+
+## Run the full comparison next
+
+Use the [same pinned notebook](https://colab.research.google.com/github/Siuuuers/dl/blob/da345b2b379b11a208340dc2cbf1949cfc833825/notebooks/baomai_training_real_r139.ipynb). In section **4. Optional: run the complete fixed comparison**, enable `RUN_FULL_TRAINING`, then run that cell and section 5. If the original runtime is gone, enable the setting and run all cells in a fresh compatible GPU session so the existing gates repeat first. The full arms start fresh; pilot weights are not their initializers.
+
+The complete successful delivery includes `baomai-training-real-r139-upload.zip` and a delivery record with recognition evaluation completed. Return the diagnostics too, including on failure. A pilot-only ZIP with `recognition_result: false` still does not answer the data-treatment hypothesis. No new notebook or additional approval round is required for this already authorized workflow.
