@@ -1,0 +1,13 @@
+# R139 exact continuation (experimental, fail closed)
+
+The first fresh R139 full run stopped after reference epoch 33. The native last checkpoint is an EMA-based export and cannot reconstruct the exact live optimization trajectory. Preserve it as evidence; **do not resume from it**. This companion notebook starts a new controlled pair from the same initializer.
+
+The original source, recipe, seed, fixed 142-slot schedule, pairing verifier and evaluation remain pinned to `ecac5cb40ffa6524807f665dabad4ed68c555c91`. The independently hashed overlay reuses the successful R127 continuation implementation and R124 Compose seed-marker adapter, adapting the observer and sampler to the fixed-slot R139 pipeline. It captures live FP32 model and EMA tensors, gradients, optimizer, scheduler/scaler, criterion, step cursor, global and augmentation RNG state, fixed-slot exposure, forward and target counters, and exact committed traces.
+
+The Colab notebook runs both original CPU/GPU pilots. It then runs an uninterrupted four-pass proof per role and independent process continuations for boundaries 1→2 and 3→4; compares every consumed record and each state component; only then can the 200-pass pair start. No GPU proof has been measured at publication. Changing GPU type or runtime fingerprint after the proof/first saved checkpoint is not allowed. A new runtime must match the recorded fingerprint. If state differs, preserve evidence and stop.
+
+The proof and recovery artifacts stay in a separate Google Drive folder. A ready marker is written only after archive bytes have been read back and hashed. Two verified partial generations are retained. The finalized verified arm is independently retained, with the original receipt and last checkpoint, for restoration after loss of a VM. Gate receipts and artifacts likewise survive VM replacement. The original native packaging and verification remain untouched; the companion proof receipt identifies the continuation overlay separately. Publish only diagnostic evidence, not recovery weights or raw images.
+
+Local checks: three standard-library tests (pinned anchors/compilation, completed-arm copy and tamper rejection, committed budget validation), plus compilation of all notebook code cells. No native Torch or GPU tests were performed locally. The exact Colab proof is the required acceptance gate before the measured run.
+
+Rebuild from the original notebook with `python scripts/r139_continuation/build_notebook.py`; copy the generated notebook to `notebooks/baomai_training_real_r139_resumable.ipynb`. Run `python -m unittest discover -s scripts/r139_continuation -p 'test_*.py'`.
