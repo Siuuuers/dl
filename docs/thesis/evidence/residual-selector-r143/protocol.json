@@ -1,0 +1,149 @@
+{
+  "schema": "r143-residual-selector-protocol-v1",
+  "study": "Residual admission supervision with a fixed linear selector",
+  "prospective_date": "2026-12-30 Asia/Hong_Kong",
+  "repository_base_commit": "0d13a3808bf06c4b4062218092d9b4829e594451",
+  "motivation": "R142's TRAIN-only census found only 14 useful, unambiguous fitting proposals eligible for admission. This prospective follow-up separates residual-population restriction from adding six adequate but unnecessary proposals as negatives.",
+  "prior_outcome_awareness": "R142 development results and TRAIN census were already known when this study was designed. The reused development set is not an untouched holdout.",
+  "inputs": {
+    "r142_protocol_sha256": "2b18ee90a130d77da15c5568925e8d7d907eda8903dfdb86ce8513e93e53c32e",
+    "train_manifest_sha256": "a9a7785b193381e0a1809bdb6d66b7ace7d810a96a993fd7b7ecab3a8ce90cd3",
+    "train_export_receipt_sha256": "497e398d821dc9e93cee83dea72fa177f6bdf80726b908d5f91c6898cdd2d0c4",
+    "train_proposals_sha256": "3ebeaf2c49391c7ce0eaf888b7a49c1c9fc5a8e0ce1796cf83baea9c587e197b",
+    "r142_sealed_fit_sha256": "51101e09b6d66e31ef96c0c02c167958d65794b591fc24f067691fb9ef443776",
+    "incremental_census_sha256": "4be364ef1741de7e3b6f8a2ce4064ba512c5f8517d0206d2ef2005c8dff9f737",
+    "inherited_bindings": "Authenticate the R142 fit seal, its split/example/model/policy files, complete TRAIN receipt outputs including plan, manifest labels, and the original R142 protocol. Development inputs, if needed, retain the R142 protocol hashes."
+  },
+  "frozen": {
+    "detector": "R139 candidate final-epoch EMA, exact cached R142 TRAIN export and R139 saved development outputs",
+    "new_detector_forwards": 0,
+    "detector_updates": 0,
+    "new_images_or_label_edits": 0,
+    "features": "Exact eight R142 features and support selection, no reference labels, image IDs, corner or minimum-size features",
+    "fitting_recipe": "Exact R142 StandardScaler and class-balanced LogisticRegression, C=1, L2, liblinear, seed47, tol1e-8, max_iter2000, one numerical thread",
+    "fitting_runtime": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0"
+    },
+    "runtime_policy": "Exact R142 protected-primary admission policy, >= margin threshold, >0.50 overlap conflict, unchanged scores/boxes/corners, no merged truncation",
+    "split": "Exact R142 113 fit / 30 calibration photographs. All trained the detector."
+  },
+  "eligibility": {
+    "source": "Already accepted alternate proposals with detector confidence strictly greater than 0.25",
+    "geometry": "Valid original-image box",
+    "primary_conflict": "Exclude from fitting and possible additions if IoU strictly greater than0.50 with any valid accepted primary box",
+    "inference_uses_reference_ownership": false
+  },
+  "arms": [
+    {
+      "id": "residual_original",
+      "role": "ablation",
+      "label": "A",
+      "cohort": "Select original R142 full-alternate-pool fitting representatives and labels first, then retain only eligible residual proposals. Never reselect representatives on the residual subset.",
+      "expected_positive": 14,
+      "expected_negative": 101,
+      "expected_total": 115,
+      "expected_contributing_photographs": 62,
+      "expected_positive_photographs": 10,
+      "score_meaning": "Residual adequacy ranking margin, not a calibrated probability"
+    },
+    {
+      "id": "residual_usefulness",
+      "role": "primary",
+      "label": "B",
+      "cohort": "All eligible fitting proposals with at most one IoU-eligible reference owner. Label by an isolated addition to the unchanged primary predictions using the fixed scorer.",
+      "positive": "deltaTP>=1, no lost baseline matched reference identity, deltaFP<=0",
+      "negative": "No useful incremental match. Includes inadequate localization and six uniquely owned adequate but unnecessary proposals.",
+      "expected_positive": 14,
+      "expected_negative": 107,
+      "expected_total": 121,
+      "expected_contributing_photographs": 62,
+      "expected_positive_photographs": 10,
+      "score_meaning": "Conditional incremental-usefulness ranking margin, not a calibrated probability"
+    }
+  ],
+  "cohort_guards": {
+    "recompute_from_train_labels_and_outputs": true,
+    "compare_all_134_census_rows": true,
+    "a_is_subset_of_b": true,
+    "common_115_targets_unchanged": true,
+    "positive_14_identities_unchanged": true,
+    "b_only_six_negatives": [
+      "new_000005/one2many/A10817",
+      "new_000017/one2many/A9040",
+      "new_000026/one2many/A10002",
+      "new_000030/one2many/A9846",
+      "new_000044/one2many/A14373",
+      "new_000049/one2many/A9211"
+    ],
+    "excluded_ambiguous_fit": "new_000006/one2many/A14854",
+    "ambiguous_interpretation": "A favorable isolated metric does not resolve multiple-reference ownership. This fitting exclusion is never an inference gate.",
+    "isolated_utility_limit": "Multiple individually useful additions can compete when applied together."
+  },
+  "fit_budget": {
+    "planned_classifier_fits": 2,
+    "fits_per_arm": 1,
+    "hyperparameter_search": false,
+    "calibration_outcomes_may_change_second_arm": false,
+    "failure_action": "Stop and preserve partial artifacts on fit or convergence failure. Do not silently retry a real fit or change the recipe."
+  },
+  "calibration": {
+    "inherited_procedure": "Exact R142 calibrate function, independently for each arm",
+    "photographs": 30,
+    "opportunities": "Twelve eligible proposals, three individually useful proposals in two photographs, known from the prior TRAIN-only census",
+    "thresholds": "All distinct finite margins of eligible alternate proposals plus explicit abstention. No hand-added threshold grid.",
+    "acceptance": [
+      "at least one newly detected reference",
+      "no lost baseline matched identity",
+      "no increase in total extras"
+    ],
+    "tie_break": [
+      "most recovered references",
+      "fewest total extras",
+      "highest threshold"
+    ],
+    "corners": "Report availability, common-endpoint errors, ownership changes and complete-pair counts as secondary outcomes, not an added veto.",
+    "failed_gate": "Fix abstention, do not score this arm on development",
+    "preserve_every_trial": true,
+    "between_arm_selection": false
+  },
+  "development": {
+    "primary_arm": "residual_usefulness",
+    "ablation_arm": "residual_original",
+    "entry_gate": "Only an arm with a calibration-selected useful fixed policy may be scored on development.",
+    "seal": "Both arm models, full calibration ledgers, policies and study implementation are sealed before any eligible-arm development read.",
+    "both_abstain": "Stop. Record zero new development feature/score/label reads and keep-primary identity by construction, without calling it a newly measured recognition result.",
+    "action": "At most one fixed evaluation per qualifying arm on authenticated R139 saved outputs",
+    "comparators": [
+      "R139 candidate primary",
+      "R139 candidate alternate",
+      "cached R142 fixed selector"
+    ],
+    "historical_context": [
+      "R127 primary",
+      "optional R133 rejection"
+    ],
+    "primary_reference": "r116",
+    "sensitivity_reference": "r111 on the same predictions",
+    "frames": 20,
+    "fronts": 666,
+    "known_endpoints": 1226,
+    "complete_pairs": 583,
+    "threshold_or_feature_retuning": false,
+    "automatic_application_promotion": false,
+    "no_winner_selection_on_development": true,
+    "recognition_success": "Fewer misses with no increase in total extras and no lost baseline reference identity relative to R139 primary. Report every secondary corner tradeoff.",
+    "limits": [
+      "reused development collection",
+      "same source video as part of TRAIN",
+      "detector-in-sample helper fitting and calibration",
+      "only 14 fitting positives",
+      "only three individual calibration opportunities in two photographs",
+      "one detector checkpoint",
+      "no unseen-recording claim"
+    ]
+  },
+  "outputs": "Retain protocol/source seals, exact cohorts and identity checks, per-arm models, all calibration scores/trials, all eligible fixed DEV results or an explicit no-DEV receipt, independent audit, thesis research note and compact user report.",
+  "stop_rule": "After the two fixed fits and allowed evaluations, retain all null/adverse outcomes. No third fit, revised feature set, relaxed threshold criterion or development sweep belongs to this study."
+}

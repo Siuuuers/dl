@@ -4,6 +4,12 @@ Updated 30 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R143 completed residual-supervision ablation
+
+The [R143 study](thesis/research-residual-selector-r143.md) completes two actual small-classifier fits on the same cached detector outputs, with zero new detector forwards. A restricts the original fitting examples to fourteen positives and 101 negatives that remain eligible for admission. B adds six adequate but unnecessary proposals as negatives. Both cohorts draw examples from 62 of the 113 fitting photographs, with positives in ten photographs. A fails calibration and receives no development scoring. B passes calibration, then gives **10 misses / 19 extras**, versus R139 primary **12 / 14** and published R142 **9 / 18**. Neither helper is adopted.
+
+B recovers `new_000010/R032` and `new_000058/R020` relative to primary, adds five extras and preserves all 1,217 primary endpoint errors. Relative to R142 it loses the two `new_000008/R033` and `R034` recoveries and their two available endpoints, while adding the R020 recovery. Five-/ten-pixel pairs remain 569/583 and 582/583. The supervised target changes the calibration ranking but its benefit does not transfer to development. Preserve the complete two-fit evidence, stop this fixed helper comparison and keep the historical R100 manuscript source-bound. No new notebook is pending for R143.
+
 ### R142 completed alternate-head selection study
 
 The [R142 helper experiment](thesis/research-head-selector-r142.md) completes the next study proposed in R141. One fixed eight-feature linear selector changes the R139 candidate from **12 misses / 14 total extras to 9 / 18**. It recovers `new_000008/R033`, `new_000008/R034` and `new_000010/R032`, without losing a previously detected reference. Seven added records create three new detections and four extras. One added alternate takes an existing R055 match in image 89, making the unchanged primary prediction a duplicate. Prediction preservation therefore does not guarantee preservation of prediction-to-reference ownership.

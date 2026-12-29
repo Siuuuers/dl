@@ -1,0 +1,100 @@
+{
+  "class_counts": {
+    "0": 107,
+    "1": 14
+  },
+  "classes": [
+    0,
+    1
+  ],
+  "coef": [
+    0.8070204682151527,
+    -0.2158322573351963,
+    1.0943630043794692,
+    0.22309049393269526,
+    0.38999943160818756,
+    0.2081316860082204,
+    0.8180407402898494,
+    0.13298995605288783
+  ],
+  "converged": true,
+  "feature_array_sha256_f64_le": "c14deb88fc1234cf9509bd393977dc4f6d167bb30156084f41bfb3297ec0da4c",
+  "feature_spec": {
+    "coordinates": "unchanged original-image clipped xyxy boxes",
+    "edge_formula": "min(xmin/W,ymin/H,(W-xmax)/W,(H-ymax)/H)",
+    "feature_count": 8,
+    "logit_clip": [
+      1e-06,
+      0.999999
+    ],
+    "names": [
+      "alternate_logit",
+      "support_logit",
+      "support_iou",
+      "support_score_times_iou",
+      "log_width_ratio",
+      "log_height_ratio",
+      "nearest_normalized_edge_distance",
+      "maximum_iou_with_primary_output"
+    ],
+    "no_primary_outputs": "maximum primary-output IoU 0",
+    "no_support": "support raw score 0 before clipped logit; IoU, product and log size ratios 0",
+    "ratio_formula": "log(max(alternate size,1e-6px)/max(support size,1e-6px))",
+    "reference_labels_used": false,
+    "support_choice": "maximum primary confidence times IoU; first native-pool row breaks ties",
+    "support_pool": "primary native top300, native order, without score filtering or suppression",
+    "support_requirement": "positive confidence-times-IoU; invalid or zero-area pool geometry excluded",
+    "unknown_corners_used": false
+  },
+  "fit_rows": 121,
+  "fit_spec": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "classifier": "LogisticRegression",
+    "dual": false,
+    "fit_intercept": true,
+    "fit_thread_limit": 1,
+    "intercept_scaling": 1.0,
+    "max_iter": 2000,
+    "penalty": "l2",
+    "random_state": 47,
+    "scaler": "StandardScaler(with_mean=True,with_std=True), fit photographs only",
+    "solver": "liblinear",
+    "tol": 1e-08
+  },
+  "intercept": -0.7664457795385646,
+  "iterations": [
+    8
+  ],
+  "label_array_sha256_i8": "5efd384b6c5cb08ab33a79cc10c692df120d1fbee22f5454a39ac45232840713",
+  "mean": [
+    -0.6275623699437138,
+    -0.5606587611190252,
+    0.56050333860831,
+    0.17204740215828027,
+    -0.08721575923000618,
+    -0.09039362615432396,
+    0.17388037838335976,
+    0.2188360186170938
+  ],
+  "portable_fit_margin_max_absolute_error": 0.0,
+  "r143_arm": "residual_usefulness",
+  "runtime_versions": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "scale": [
+    0.45940254043832945,
+    1.9773502559129965,
+    0.26417558510435346,
+    0.09186584584049148,
+    0.3798368254678758,
+    0.31932127428863016,
+    0.14431830203843404,
+    0.16422661021901563
+  ],
+  "schema": "head-selector-r142-v1",
+  "score_meaning": "regularized linear conditional incremental-usefulness margin; not an established probability"
+}
