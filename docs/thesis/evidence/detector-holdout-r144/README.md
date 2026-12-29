@@ -6,7 +6,7 @@
 
 This release fixes a prospective experiment and supplies executed CPU software evidence. It does **not** contain a completed 200-pass GPU detector, a thirty-photo heldout proposal census, a new helper or a recognition improvement. The accepted application settings and historical R100 manuscript remain unchanged.
 
-The [research note](../../research-detector-holdout-r144.md) explains the hypothesis, literature, exact split, expected budget and limitations. The [protocol](protocol.json) was fixed before any C prediction. The [notebook](../../../../notebooks/baomai_detector_holdout_r144.ipynb) runs the bounded GPU experiment and saves its evidence to Drive.
+The [research note](../../research-detector-holdout-r144.md) explains the hypothesis, literature, exact split, expected budget and limitations. The [protocol](protocol.json) was fixed before any C prediction. The [notebook](../../../../notebooks/baomai_detector_holdout_r144.ipynb) runs the bounded GPU experiment and saves its evidence to Drive. Its [release record](notebook-release.json) binds the generated file to the verified immutable source commit and records the local structure/compilation checks.
 
 ## Sources and experimental roles
 
