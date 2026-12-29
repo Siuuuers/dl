@@ -1,5 +1,7 @@
 # R141: the completed real-data comparison and the next focused question
 
+**R142 completion update, 30 December 2026:** The selector proposed below has now been [executed separately](research-head-selector-r142.md). Its fixed result is 12 misses / 14 extras to 9 / 18, with three recoveries and four added extras. It is not adopted. R141 itself remains the zero-forward audit described here.
+
 30 December 2026, Asia/Hong_Kong.
 
 ## Decision

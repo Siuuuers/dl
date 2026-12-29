@@ -15,7 +15,7 @@ R141 performs **zero new model forwards, backward passes, optimizer updates or c
 | `report-manifest.json` | HTML identity and original-image bindings |
 | `report-source-audit.json` | Original PNG byte checks, case inventory and twenty-image totals |
 | `report-control-audit.json` | Execution of actual inline report JavaScript against a parsed DOM, with 84,177 assertions |
-| `next-study.md` | Proposed TRAIN-calibrated selector feasibility study, explicitly unexecuted |
+| `next-study.md` | Original prospective selector specification; completed separately in [R142](../../research-head-selector-r142.md), with 12/14 to 9/18 and no adoption |
 
 The original compact PR219 derivative remains at `../training-real-r139/final-return/r139-final-verified-diagnostics.zip`. Its SHA-256 is `b5d50cb9cf71276a7313c23fe61803c9e224c1dbc6b2f30b6928dc4f6cc0704a`.
 
