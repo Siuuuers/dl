@@ -4,6 +4,14 @@ Updated 30 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R144 proposals from photographs excluded from detector training
+
+The [R144 study](thesis/research-detector-holdout-r144.md) fixes a new source/label-only split inside the existing 143-photo TRAIN union: 113 detector-fitting photographs with ten empty scenes, and thirty heldout photographs with three empty scenes. The earlier helper split placed all thirteen empties in helper calibration; reusing it as a detector split would remove every empty training example. This does not change or invalidate the earlier detector's full-data exposure record. The new groups contain 3,131 and 910 fronts, respectively, with no identical encoded or decoded photographs across roles.
+
+R144 uses the authenticated original generic initializer so the known cassette-training chain does not expose its heldout photographs. Its first completed native CPU gate consumes all 113 fitting photographs in 29 batches, performs ten updates and saves its checkpoint with zero validation forwards. Independent-process CPU continuation at 1→2 and 3→4 also passes, with identical consumed image/label tensors and fourteen FP32 state-component digests; the one-photograph native export check passes without annotation reads. The full-resolution GPU gates, fixed 200-pass detector fit and thirty-photo proposal census remain pending. The [new notebook](../notebooks/baomai_detector_holdout_r144.ipynb) supplies that bounded next run. It does not fit a helper, search thresholds or evaluate the twenty DEV photographs. Source-only audits and software checks are not recognition improvements.
+
+The census records isolated recovery usefulness, distinct reference/photograph support, ambiguity, extras and secondary corner consequences. Even sufficient support would only justify considering a later cross-fitting study using one common final detector for both compared helpers. Same-video dependence, the generic pretraining-corpus limit and the absence of a causal exposure comparison remain explicit. Current application settings and the historical R100 manuscript remain unchanged.
+
 ### R143 completed residual-supervision ablation
 
 The [R143 study](thesis/research-residual-selector-r143.md) completes two actual small-classifier fits on the same cached detector outputs, with zero new detector forwards. A restricts the original fitting examples to fourteen positives and 101 negatives that remain eligible for admission. B adds six adequate but unnecessary proposals as negatives. Both cohorts draw examples from 62 of the 113 fitting photographs, with positives in ten photographs. A fails calibration and receives no development scoring. B passes calibration, then gives **10 misses / 19 extras**, versus R139 primary **12 / 14** and published R142 **9 / 18**. Neither helper is adopted.
