@@ -1,0 +1,137 @@
+{
+  "CPU_continuation_proof": {
+    "boundaries": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "components_per_boundary": 14,
+    "native_FP16_resume": false,
+    "physical_runs": [
+      {
+        "new_empty_image_presentations": 40,
+        "new_image_presentations": 452,
+        "new_optimizer_updates": 18,
+        "new_training_forwards": 116,
+        "restored_prefix_passes_excluded": 0,
+        "run": "proof-cpu-baseline"
+      },
+      {
+        "new_empty_image_presentations": 10,
+        "new_image_presentations": 113,
+        "new_optimizer_updates": 4,
+        "new_training_forwards": 29,
+        "restored_prefix_passes_excluded": 1,
+        "run": "proof-cpu-fork1"
+      },
+      {
+        "new_empty_image_presentations": 10,
+        "new_image_presentations": 113,
+        "new_optimizer_updates": 2,
+        "new_training_forwards": 29,
+        "restored_prefix_passes_excluded": 3,
+        "run": "proof-cpu-fork3"
+      }
+    ],
+    "proof_receipt_sha256": "9e6c8c139e0b91ddf40246f5149846a88cf7240d3d8ca49f6203f9935f24ecbe",
+    "same_FP32_components": true,
+    "same_consumed_tensors": true,
+    "status": "passed"
+  },
+  "failure_comparison": {
+    "failed_attempt_is_a_passed_gate": false,
+    "same_consumed_image_and_label_trace": true,
+    "same_initial_constructed_state": true
+  },
+  "heldout_census_executed": false,
+  "limits": [
+    "These are CPU software checks, not a trained recognition result.",
+    "GPU execution and GPU exact continuation must pass separately in the selected Colab runtime.",
+    "The 30-photo census remains pending; same-video dependence remains.",
+    "Recorded tests and audit checks are not independent recognition trials."
+  ],
+  "measured_200_pass_detector_trained": false,
+  "physical_execution_totals_including_failed_CPU_attempt": {
+    "C_detector_forwards": 0,
+    "DEV_detector_forwards": 0,
+    "EMA_validation_forwards": 0,
+    "constructor_synthetic_stride_probes_included": false,
+    "optimizer_updates": 44,
+    "original_image_export_forwards": 1,
+    "source_empty_presentations": 80,
+    "training_image_batch_forwards": 232,
+    "training_image_presentations": 904
+  },
+  "preserved_failed_CPU_attempt": {
+    "batches": 29,
+    "failure": {
+      "message": "No module named 'polars'",
+      "type": "ModuleNotFoundError"
+    },
+    "images": 113,
+    "model_forward_calls": {
+      "ema_validation_model": 0,
+      "train_model": 29
+    },
+    "source_empty_presentations": 10,
+    "status": "failed-preserved",
+    "steps": 10
+  },
+  "protocol_sha256": "610f2129ee0db9c9fbd260864966596552139c27b7555be2ddf27370acaf8978",
+  "recognition_improvement_claimed": false,
+  "roles_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385",
+  "schema": "r144-release-validation-v1",
+  "smoke_export": {
+    "actual_forward_calls": 1,
+    "completed_images": 1,
+    "labels_read": false,
+    "mode": "smoke",
+    "model_state_unchanged": true,
+    "optimizer_updates": 0,
+    "status": "complete"
+  },
+  "source_files_sha256": {
+    "scripts/audit_detector_holdout_resume_r144.py": "838207379b71ebcfdf7581206004da3a5def4672c0b56d38414d0bf3480d3bcd",
+    "scripts/audit_detector_holdout_training_r144.py": "29fdda178aa4dc1bca13c6d4327d5844076c307748f8b6204c1e389fe4a9daad",
+    "scripts/build_detector_holdout_r144_notebook.py": "1395eb270b0c3020a01d6cdafacc66ac10316d5665e957cd4e028455e2eb2461",
+    "scripts/census_detector_holdout_r144.py": "39f034ea07bd4c6006d8789d60dcbe116e40a75042f534f99ccbfc2ada5173bb",
+    "scripts/detector_holdout_data_r144.py": "3ab45368fc07f1acf96f27ed7d6ccac691d0fd566ad22dc454b08d300fed4b35",
+    "scripts/detector_holdout_state_r144.py": "9f1147fdb63e1bbbb826a7fd7d259f4a22900e04590063c52199d037c294a277",
+    "scripts/export_detector_holdout_r144.py": "d907580921b1bffcdddb47ac03ed37a949241f6300c8994f8cb9b5dcb5bc2822",
+    "scripts/prepare_detector_holdout_r144.py": "00ba58343f3790de6389c212793ad8f6361ce529af8903747ec7421ba5e02ad4",
+    "scripts/train_detector_holdout_r144.py": "ca9e47475a741ff515a9df442794d72784b722f16e66af7c86fb8f67362bb0fc"
+  },
+  "status": "CPU_software_checks_passed_GPU_study_pending",
+  "successful_CPU_gate": {
+    "batches": 29,
+    "epochs": [
+      1
+    ],
+    "fixed_output": {
+      "epoch": 1,
+      "kind": "native-half-EMA",
+      "path": "fit/weights/last.pt",
+      "selection": "pilot/proof-only"
+    },
+    "images": 113,
+    "model_forward_calls": {
+      "ema_validation_model": 0,
+      "train_model": 29
+    },
+    "source_empty_presentations": 10,
+    "status": "pilot-complete",
+    "steps": 10,
+    "wall_seconds": 101.55582776099982
+  },
+  "tests": {
+    "actual_Colab_UI_or_GPU_execution": false,
+    "completed_delivery_fixture": 13,
+    "notebook_independent_review_checks": 11,
+    "source_and_census_contracts": 12
+  }
+}
