@@ -1,0 +1,35 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const dir=process.argv[2],tree=JSON.parse(fs.readFileSync(path.join(dir,'parsed-dom.json'),'utf8'));
+let checks=0;const need=(condition,message)=>{checks++;assert(condition,message);};
+const ids={},all=[],download=[];
+class Node{
+ constructor(tag,attrs={},text=''){this.tagName=tag;this.attrs={...attrs};this.children=[];this.listeners={};this._text=text;this.value=attrs.value||'';this.disabled=false;this.clientWidth=900;all.push(this);if(attrs.id)ids[attrs.id]=this;}
+ setAttribute(k,v){this.attrs[k]=String(v);if(k==='id')ids[v]=this;}
+ getAttribute(k){return Object.hasOwn(this.attrs,k)?this.attrs[k]:null;}
+ appendChild(n){this.children.push(n);return n;}
+ replaceChildren(...n){this.children=n;this._text='';}
+ set textContent(x){this._text=String(x);this.children=[];}
+ get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}
+ addEventListener(event,f){(this.listeners[event]??=[]).push(f);}
+ emit(event){for(const f of this.listeners[event]||[])f({target:this});}
+ click(){if(this.disabled)return;if(this.tagName==='a'&&this.download)download.push({href:this.href,name:this.download});this.emit('click');}
+ scrollIntoView(){}
+}
+function reconstruct(t){const n=new Node(t.tag,t.attrs,t.text);for(const c of t.children)n.appendChild(reconstruct(c));return n;}reconstruct(tree);
+const document={getElementById:id=>ids[id]||null,createElement:tag=>new Node(tag),createElementNS:(ns,tag)=>new Node(tag),querySelectorAll:q=>{need(q==='[data-image-link]','known selector');return all.filter(n=>Object.hasOwn(n.attrs,'data-image-link'));}};
+const window={listeners:{},addEventListener(event,f){(this.listeners[event]??=[]).push(f);}};
+const blobs=new Map(),URL={createObjectURL:b=>{const id='blob:test/'+blobs.size;blobs.set(id,b);return id;},revokeObjectURL:()=>{}};
+const context={document,window,Blob,URL,setTimeout:f=>f(),console};
+vm.runInNewContext(fs.readFileSync(path.join(dir,'inline.js'),'utf8'),context,{timeout:5000});
+const api=window.r141Audit,D=api.data;
+const num=(n,k)=>Number(n.getAttribute(k));
+function available(p){return p.length===3&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<1280&&p[1]>=0&&p[1]<720&&p[2]>=.5;}
+let views=0,boxes=0,points=0;
+function checkView(c,mode,full){views++;need(ids['original-image'].getAttribute('href')===D.images[c.image].data,'exact original URI');const vb=ids.scene.getAttribute('viewBox').split(' ').map(Number);need(JSON.stringify(vb)===JSON.stringify(full?[0,0,1280,720]:c.focus),'original-coordinate viewBox');let expected=[];if(mode==='labels')expected=D.references[c.image].map(r=>({rec:r,kind:'reference'}));if(mode==='reference'||mode==='candidate'){expected=D.predictions[mode][c.image].map(r=>({rec:r,kind:'prediction'}));if(c.kind==='front')expected.push({rec:c.target,kind:'reference'});}const groups=ids.overlays.children;need(groups.length===expected.length,'all and only requested records');for(let i=0;i<groups.length;i++){const g=groups[i],{rec,kind}=expected[i],b=rec.bbox_xyxy;need(g.getAttribute('data-kind')===kind,'record kind');const rs=g.children.filter(n=>n.tagName==='rect');need(rs.length===1,'one box per record');const r=rs[0];need(num(r,'x')===b[0]&&num(r,'y')===b[1]&&num(r,'width')===b[2]-b[0]&&num(r,'height')===b[3]-b[1],'exact original-pixel rectangle');boxes++;const cs=g.children.filter(n=>n.tagName==='circle');const expectedPoints=rec.keypoints.map((p,slot)=>({p,slot})).filter(v=>kind==='reference'?v.p[2]===2:available(v.p));need(cs.length===expectedPoints.length,'corner availability filter');cs.forEach((node,j)=>{const{p,slot}=expectedPoints[j];need(num(node,'cx')===p[0]&&num(node,'cy')===p[1]&&num(node,'data-slot')===slot,'exact available corner');points++;});}for(const name of ['original','labels','reference','candidate'])need(ids['mode-'+name].getAttribute('aria-pressed')===String(mode===name),'active mode accessibility');need(ids['full-image'].getAttribute('aria-pressed')===String(full),'focus accessibility');need(ids['case-title'].textContent===c.title,'correct title');need(ids['case-diagnosis'].textContent.length>20,'diagnosis rendered');}
+const expectedCounts={changed:6,'candidate-misses':12,'candidate-extras':14,'reference-extras':19};
+for(const[category,count]of Object.entries(expectedCounts)){ids['category-select'].value=category;ids['category-select'].emit('change');need(ids['case-select'].children.length===count,'complete category');const list=D.cases.filter(c=>c.categories.includes(category));for(const c of list){ids['case-select'].value=c.key;ids['case-select'].emit('change');for(const mode of ['original','labels','reference','candidate']){ids['mode-'+mode].click();if(api.state().full)ids['full-image'].click();checkView(c,mode,false);ids['full-image'].click();checkView(c,mode,true);}}ids['case-select'].value=list[0].key;ids['case-select'].emit('change');need(ids.previous.disabled,'first case boundary');ids.next.click();need(api.state().selected===list[1].key,'next handler');ids.previous.click();need(api.state().selected===list[0].key,'previous handler');ids['case-select'].value=list.at(-1).key;ids['case-select'].emit('change');need(ids.next.disabled,'last case boundary');}
+const imageButtons=all.filter(n=>Object.hasOwn(n.attrs,'data-image-link'));need(imageButtons.length===13,'image table links');for(const b of imageButtons){b.click();need(D.cases.find(c=>c.key===api.state().selected).image===b.getAttribute('data-image-link'),'image link navigation');}
+ids['image-shell'].clientWidth=360;for(const f of window.listeners.resize)f();{const state=api.state();checkView(D.cases.find(c=>c.key===state.selected),state.mode,state.full);}
+need(api.available([10,20,.5]),'inclusive corner-confidence boundary');need(!api.available([1280,20,1])&&!api.available([10,720,1]),'image coordinate upper boundary');need(!api.available([10,20,.49999])&&!api.available([NaN,20,1]),'unavailable corner exclusion');
+ids['download-data'].click();need(download.length===1,'one download handler');need(download[0].name==='cassette-real-data-r141-measured.json','download filename');
+(async()=>{const copy=JSON.parse(await blobs.get(download[0].href).text());need(copy.cases.length===47&&copy.per_image.length===20,'complete measured data');need(Object.values(copy.images).every(v=>!Object.hasOwn(v,'data')),'download excludes photograph bytes');need(JSON.stringify(copy.source_hashes)===JSON.stringify(D.source_hashes),'download source binding');const result={schema:'r141-report-executed-js-audit-v1',checks,case_view_combinations:views,rectangles_verified:boxes,available_points_verified:points,all_category_and_case_controls:true,previous_next_and_image_links:true,focus_full_toggle:true,resize_handler:true,measured_data_download:true,execution:'Actual inline JavaScript executed in Node against HTMLParser-derived DOM objects; this is not native browser rendering.',native_browser_rendering_verified:false};fs.writeFileSync(path.join(dir,'control-audit.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));})().catch(e=>{console.error(e);process.exit(1);});

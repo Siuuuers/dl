@@ -2,6 +2,8 @@
 
 28 December 2026, Asia/Hong_Kong.
 
+**Completed-return addendum, 30 December 2026:** [PR219](https://github.com/Siuuuers/dl/pull/219) completes both 200-pass arms and the frozen 40-forward evaluation. The [R141 audit and interpretation](research-real-return-r141.md) records primary one-to-one **10 misses / 19 total extras → 12 / 14**, two recovered fronts and four lost fronts. Five-pixel pair successes improve 564→569/583 while ten-pixel successes fall 583→582/583. The secondary head changes 5/26→5/27. This is a tradeoff with no model promotion. The separate continuation notebook proves same-role recovery at epochs 1 and 3 on its recorded runtime. The preparation and local CPU observations below are historical, not the current full-run status. No further training run is required to complete R139.
+
 ## Decision and execution scope
 
 The next learning experiment is now executable: substitute the sole complete R138 photograph, `frame_0127`, into one of 142 training-image slots per pass, and compare it with a fresh control at the same optimizer budget. The model architecture, loss, initialization, zero-added-rotation recipe, final-checkpoint selection and inference rules stay fixed.
