@@ -1,6 +1,8 @@
 # Proposed next study: alternate-head selection feasibility
 
-Status: **proposed and unexecuted**, 30 December 2026, Asia/Hong_Kong. R141 fitted no selector, selected no admission threshold and produced no fused recognition result. This document is a bounded design for the next implementation, not a run-ready notebook or an inference default.
+**Completion update:** The fixed follow-up is now executed in [R142](../../research-head-selector-r142.md): R139 candidate 12 misses / 14 extras becomes 9 / 18. It recovers three fronts but adds four extras and is not adopted. Export, helper fitting and sealed DEV evaluation are complete; no notebook is pending. The original prospective R141 text follows.
+
+Original R141 status: **proposed and unexecuted**, 30 December 2026, Asia/Hong_Kong. R141 fitted no selector, selected no admission threshold and produced no fused recognition result. This document is a bounded design for the next implementation, not a run-ready notebook or an inference default.
 
 ## Question
 

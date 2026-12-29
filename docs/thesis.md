@@ -4,6 +4,14 @@ Updated 30 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R142 completed alternate-head selection study
+
+The [R142 helper experiment](thesis/research-head-selector-r142.md) completes the next study proposed in R141. One fixed eight-feature linear selector changes the R139 candidate from **12 misses / 14 total extras to 9 / 18**. It recovers `new_000008/R033`, `new_000008/R034` and `new_000010/R032`, without losing a previously detected reference. Seven added records create three new detections and four extras. One added alternate takes an existing R055 match in image 89, making the unchanged primary prediction a duplicate. Prediction preservation therefore does not guarantee preservation of prediction-to-reference ownership.
+
+The study executes 144 frozen-detector CPU forwards, fits once on 113 photographs, calibrates on the original thirty helper-held-out photographs and seals its policy before one saved-output DEV evaluation. Calibration recovers one front with unchanged extras, **5/15 to 4/15**; that precision does not transfer to development. All 1,217 previous endpoint errors remain unchanged and two endpoints become available. Five-/ten-pixel pairs stay **569/583 and 582/583**. Both references use the same predictions. The 9/18 result fails the joint criterion and is not adopted; historical optional R133 remains 7/18.
+
+The post-fit census finds only **14 of 3,481 adequate fitting proposals** free of primary conflict, versus 101 of 148 inadequate proposals. The conflict-free count alone does not identify recoveries; the separate TRAIN-only single-addition census verifies that these fourteen each recover a distinct missed reference, while one additional metric-useful multiple-owner proposal remains excluded. Adequate localization and useful admission are different targets. Preserve this specific supervision limitation without claiming a proven cause or tuning another threshold on the development cases. The [sealed evidence and independent audit](thesis/evidence/head-selector-r142/README.md) retain the adverse result. No new notebook is needed for the completed experiment, and the R100 manuscript remains source-bound.
+
 ### R141 audit of the completed R139 comparison
 
 The [completed R139 return in PR219](https://github.com/Siuuuers/dl/pull/219) and [R141 audit](thesis/research-real-return-r141.md) replace the earlier pilot-only status. Both seed-47 arms completed 200 passes, 7,200 batches, 28,400 image presentations and 463 optimizer updates. The separate continuation overlay passed recorded independent-process, same-role checks at boundaries 1→2 and 3→4 on the same Tesla T4 runtime. The original native partial-resume flag remains false because that original implementation was not replaced. The overlay and its proof are recorded separately.
