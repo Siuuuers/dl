@@ -1,0 +1,22 @@
+{
+  "arm": "residual_original",
+  "automatic_application_promotion": false,
+  "calibration_sha256": "c8ba963f32209453f132859680a659671b0ed8a9d7af43f2a586677680785f90",
+  "development_scoring_authorized": false,
+  "model_sha256": "d6d956d132dc62b58c678a6b0d9cda38dc86d40a20e67c8e2b0b800a201ebe0c",
+  "policy_spec": {
+    "admission": "finite learned margin at least the fixed threshold",
+    "alternate_candidate_source": "already accepted native one2many outputs with confidence strictly above .25",
+    "conflict": "reject IoU strictly above .50 with any primary record or previously added record",
+    "maximum_output_count": 600,
+    "ordering": "descending learned margin, descending detector confidence, ascending native anchor",
+    "primary": "retain every original record in the original order, without modification",
+    "reference_labels_used": false,
+    "score_replacement": false,
+    "threshold_none": "abstain and return unchanged primary records"
+  },
+  "protocol_sha256": "963754937b70817da82c15cc27e933fb28d00ee5e9927525725ce419e58191cc",
+  "schema": "r143-fixed-admission-policy-v1",
+  "status": "abstain_keep_primary",
+  "threshold_logit": null
+}
