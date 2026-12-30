@@ -87,3 +87,33 @@ regression with zero forwards or optimizer updates. The unchanged
 scientific protocol, preserved failure and fresh source seal are recorded
 in [implementation-amendment-02.json](implementation-amendment-02.json) and
 [pre-execution-seal-02.json](pre-execution-seal-02.json).
+
+## Review of the executed-evidence summary
+
+The separate reviewer inspected the private summary generator without
+executing it. Its count check separates the two pilots, the four-pass
+baseline, and the one new pass in each restored fork. The successful
+local total is eight physical passes, 456 training forwards, 904 image
+presentations and 51 updates. The stored prefixes in the fork receipts
+are not additional executions.
+
+The review requested explicit binding of the stored pair receipt and the
+first-pass reproduction receipt to their actual inputs. It also requested
+fresh-process wording to distinguish repeated execution of the same
+trainer from an independently implemented numerical audit. These changes
+apply to the private evidence summarizer; they do not change the sealed
+runtime source or scientific protocol.
+
+The executing agent then completed both restart branches and generated
+[software-validation.json](software-validation.json) only after all
+receipt, component and trace checks passed. The local proof covers the
+candidate at 320 pixels. Both full-resolution GPU proofs and the C30
+comparison remain pending.
+
+The root's final artifact check verifies all 141 source-file identities,
+five run receipts, both recorded component/trace comparisons, and all 23
+local links in the new notes and evidence indexes. It independently
+recomputes the physical-work totals from the saved trajectories. This is
+file/record verification with zero model loads or forwards, not a second
+training execution. Its private receipt has SHA256
+`973fcdb94082b119710e18914b21ea87543e09a942f640081f2219151793f53e`.

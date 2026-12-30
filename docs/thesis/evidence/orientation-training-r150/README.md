@@ -15,7 +15,9 @@ exists and its complete source mapping is checked.
 ## Fixed comparison
 
 Both arms start from the same authenticated final R144 EMA with a **fresh
-optimizer and restarted head-loss schedule**. Each has 35 complete passes
+optimizer and restarted head-loss schedule**. The scheduler, scaler and
+native EMA tracker are also newly initialized; only the shared model
+weights are carried over. Each has 35 complete passes
 over F113: 3,955 image presentations, 1,995 batches and 76 optimizer
 updates. Batch two and nominal batch 64 are fixed. The final update is the
 last batch, with no leftover accumulated gradient.
@@ -80,6 +82,43 @@ post-native visibility, exporter/scorer source coverage, paired export
 runtimes, failed-export retry and durable completed-arm restoration. These
 static reviews remain distinct from executed proofs. A failed complete
 artifact never becomes a successful result merely because its file exists.
+
+## Completed local pilot execution
+
+Both CPU320 pilots complete successfully under the second source seal.
+They are software checks at a reduced input size, not recognition results
+or substitutes for the actual full-resolution GPU target gate.
+
+| Recorded quantity | Reference | Candidate |
+|---|---:|---:|
+| Complete fitting passes | 1 | 1 |
+| Source presentations | 113 | 113 |
+| Training forwards / complete dual-head forwards | 57 / 57 | 57 / 57 |
+| Optimizer updates | 13 | 13 |
+| EMA-validation, C and DEV forwards | 0 | 0 |
+| Local wall seconds | 384.68 | 383.18 |
+
+The pair verifier confirms identical loaded initializer state, source
+order and realized nonrotation draws across all 57 batches. The elapsed
+times describe this CPU execution and do not estimate Colab GPU speed.
+Independent-process continuation is a separate check with its own saved
+states and physical-work accounting.
+
+The candidate's fresh-process continuation proof now passes both **1 → 2**
+and **3 → 4** boundaries. All 14 recorded state components match at
+restoration and after continuation, and the reconstructed consumed traces
+are byte-identical to the uninterrupted prefixes. The proof physically
+executes six passes: four uninterrupted, then one new pass in each fork.
+With the two pilots, successful local execution totals **456 training
+forwards, 904 source presentations and 51 optimizer updates**. Restored
+prefixes are not counted again as new physical work.
+
+[software-validation.json](software-validation.json) binds the source,
+runtime, actual receipts, comparisons and preserved failures. These are
+checks of the same implementation in fresh processes. They are not an
+independently implemented trainer or a GPU reproduction. The notebook
+still requires full-resolution GPU pilots and both arms' same-runtime
+continuation proofs before measured training.
 
 ## Reproduction commands
 

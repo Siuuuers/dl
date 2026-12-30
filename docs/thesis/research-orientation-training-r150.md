@@ -37,6 +37,16 @@ binds the corrected capability check and observational dual-branch checks.
 Five focused synthetic tests and a zero-forward checkpoint regression pass.
 These checks do not establish recognition improvement.
 
+The [local execution receipt](evidence/orientation-training-r150/software-validation.json)
+also records successful paired CPU320 pilots and the candidate's
+fresh-process 1 → 2 and 3 → 4 continuation checks. All 14 saved state
+components and the consumed traces match the uninterrupted baseline at
+the declared comparison boundaries. The successful local work comprises
+eight physical pass equivalents, 456 training forwards, 904 source
+presentations and 51 updates, with zero C/DEV or EMA-validation forwards.
+The lower-resolution CPU result does not replace either arm's mandatory
+full-resolution GPU gates or establish a recognition gain.
+
 ## Why this experiment is worth one bounded run
 
 The evidence now supports a more specific question than a general search
@@ -83,6 +93,13 @@ transform. This avoids confusing an increased input-size setting with
 additional object resolution. Both arms share the increased background and
 feature-grid context of the larger canvas.
 
+The size has a direct geometric rationale: the original image diagonal is
+about 1468.6 pixels, and 1472 is the next multiple of the detector's
+32-pixel stride. A centered square at least as wide as that diagonal can
+contain the rotated original image. This canvas argument addresses image
+support; the separate native target checks still establish whether the
+actual label filtering and known-corner slots survive.
+
 The preparer renders 339 private views, but the native training dataset has
 only 113 source entries. A deterministic prefix selects the appropriate
 view without consuming an additional random draw or mutating the native
@@ -113,6 +130,9 @@ Both arms load the exact R144 final native EMA checkpoint, whose encoded
 SHA256 and loaded FP32 state digest are fixed. The optimizer, learning-rate
 schedule and criterion are then newly constructed. This is **fine-tuning
 from shared model weights**, not exact continuation of R144's optimizer.
+The native EMA tracker and scaler are also fresh. The R144 EMA supplies
+the initial model weights; its historical averaging and optimizer
+trajectories are not continued.
 
 The common AdamW recipe declares `lr0=0.0001`, `lrf=0.1` and three warm-up
 passes. These are schedule parameters; realized rates can differ across
