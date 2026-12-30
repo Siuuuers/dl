@@ -4,6 +4,17 @@ Updated 30 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+
+### R149 completed visual qualification and R150 bounded training protocol
+
+The [R149 visual review](thesis/research-rotation-visual-r149.md) covers the same eight F photographs, all 146 original front identities and all 438 transformed target/view cells at −20°, zero and +20°. All 278 known source endpoints retain correspondence; unknown slots remain unknown. No definite omitted front, duplicate or competing physical owner requiring a whole-photo hold was found. This is assistant review of approximate source-box enclosures, not human adjudication, exact silhouettes or visual certification of all F113 targets.
+
+The predeclared boundary subset has 25 fronts and 75 transformed records: 48 complete boxes, 27 partial records and 52 unsupported coordinate fields retained as null. IoU summaries use only 16 complete boxes per view. Existing source-box looseness and added rotation enclosure remain separate; not every nominal IoU worsens monotonically with rotation. Readings followed overlay inspection and are not blind independent annotations. R148 supplies all-F mechanical support; R149 supports exploratory extrapolation from the sampled pixels. No accepted annotation or application output group changes.
+
+The separate [R150 experiment](thesis/research-orientation-training-r150.md) fixes one paired warm-start screen from the same R144 final EMA: 35 complete F113 passes per arm, 3,955 presentations, 1,995 batches and 76 updates. Both preserve original scale on a 1472-square canvas with matching nuisance draws and fresh optimizer/criterion schedules. The candidate receives the fixed −20°/0°/+20° source-phase cycle; the reference always receives zero. Actual consumed full-resolution targets and same-runtime continuation must pass before measured training.
+
+The full GPU pair and recognition result remain pending. The prepared source-pinned notebook evaluates only both final models on original C30, with misses/total extras primary, the dominant scene and remaining 29 explicit, and a separate comparison with R144's 79/49 baseline. Full numeric decoder outputs are saved for later diagnosis. Five pixels remains a diagnostic checkpoint; corner availability and continuous errors are secondary. This is reused-footage developmental evidence, not independent-recording confirmation or an automatically adopted model. Local software checks and required Colab GPU gates are reported separately in the evidence. The historical rendered R100 manuscript remains unchanged.
+
 ### R148 completed training-target audit and clarified accuracy requirement
 
 The [R148 audit](thesis/research-rotation-targets-r148.md) executes the pinned native affine target stage for all 113 fitting photographs, 3,131 fronts and 5,676 known endpoints across 196 fixed conditions, with no camera-image read, model load, detector forward, training or C/DEV label parsing. On the centered 1280 × 736 rectangle, −20° drops 59 targets and removes 196 known endpoints; +20° drops 33 and removes 105. Centered zero loses none. All seven centered 1472-square views preserve every target and known endpoint. Scale/translation stress controls show that zero added rotation can also crop targets; their repeated occurrence totals are not estimates of training-event frequencies.
