@@ -1,11 +1,57 @@
 # Embedding cassette recognition thesis
 
-Updated 30 December 2026, Asia/Hong_Kong.
+Updated 31 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R151 completed orientation-training return
 
-### R149 completed visual qualification and R150 bounded training protocol
+The [R151 analysis](thesis/research-orientation-return-r151.md) records the
+returned R150 L4 experiment and diagnoses its saved outputs. Both arms
+complete the fixed 35-pass F113 warm-start. On all 30 original C photographs
+and 910 annotated fronts, primary misses / total extras change from
+**93 / 66** to **47 / 117**. The predeclared tilted photograph improves
+from 58 misses to 3, but the other 29 photographs change from 35 / 64 to
+44 / 113. The candidate therefore fails the joint-improvement rule and is
+not promoted. Historical R144's 79 / 49 remains a separate saved aggregate,
+without a new historical detector run.
+
+The net 46-match gain contains 65 gained and 19 lost reference identities.
+Duplicate extras decrease from 2 to 1 while other extras increase from
+64 to 116. This does not identify the regression as a duplication problem
+or establish that every other extra depicts physical background. The
+candidate's 37 misses among fronts with fewer than two known corners are
+37 of its 47 misses, while that group contains 138 of 910 references.
+This is an annotation-availability association, not a measured occlusion
+severity or proof that data quantity caused the errors.
+
+The completed saved-array decomposition assigns the candidate's 47 misses
+to 41 confidence-gated references, four postclip support losses and two
+references lacking adequate raw boxes. Top-300 selection, native selection
+and final ownership add no primary missed-reference category here.
+Zero-overlap primary extras increase from 39 to 82, all outside the dominant
+photograph. Their geometric category does not establish physical background.
+On the same 1,501 common primary endpoints, mean error increases from
+2.342 to 2.758 pixels. These findings support a supervision/discrimination
+diagnosis before any new threshold, suppression or architecture treatment.
+
+Primary available complete pairs increase from 718 to 762 of 772, but
+five-pixel pairs decrease from 646 to 635. Ten-pixel pairs increase from
+708 to 736. On the exact common set of 1,501 available endpoints, 611
+errors improve and 890 worsen. Keep availability, continuous accuracy and
+diagnostic radii distinct. Five pixels has no operational requirement.
+
+The finite augmentation mixture changes orientation, interpolation,
+positions and approximate transformed boxes together. Equal source
+exposure does not mean equal zero-angle exposure. The result rejects this
+candidate against the declared objective, without rejecting all rotation
+methods or proving that additional data are the only remedy. The current
+single-detector accepted-output interface remains. C30 is reused related
+footage and does not provide independent-recording confirmation. The
+historical source-bound rendered R100 manuscript remains unchanged.
+
+
+### R149 visual qualification and original R150 training protocol
 
 The [R149 visual review](thesis/research-rotation-visual-r149.md) covers the same eight F photographs, all 146 original front identities and all 438 transformed target/view cells at −20°, zero and +20°. All 278 known source endpoints retain correspondence; unknown slots remain unknown. No definite omitted front, duplicate or competing physical owner requiring a whole-photo hold was found. This is assistant review of approximate source-box enclosures, not human adjudication, exact silhouettes or visual certification of all F113 targets.
 
@@ -13,9 +59,9 @@ The predeclared boundary subset has 25 fronts and 75 transformed records: 48 com
 
 The separate [R150 experiment](thesis/research-orientation-training-r150.md) fixes one paired warm-start screen from the same R144 final EMA: 35 complete F113 passes per arm, 3,955 presentations, 1,995 batches and 76 updates. Both preserve original scale on a 1472-square canvas with matching nuisance draws and fresh optimizer/criterion schedules. The candidate receives the fixed −20°/0°/+20° source-phase cycle; the reference always receives zero. Actual consumed full-resolution targets and same-runtime continuation must pass before measured training.
 
-The full GPU pair and recognition result remain pending. The prepared source-pinned notebook evaluates only both final models on original C30, with misses/total extras primary, the dominant scene and remaining 29 explicit, and a separate comparison with R144's 79/49 baseline. Full numeric decoder outputs are saved for later diagnosis. Five pixels remains a diagnostic checkpoint; corner availability and continuous errors are secondary. This is reused-footage developmental evidence, not independent-recording confirmation or an automatically adopted model. Local software checks and required Colab GPU gates are reported separately in the evidence. The historical rendered R100 manuscript remains unchanged.
+The full GPU pair and original-view C30 comparison are now complete and reported in R151 above. The source-pinned notebook used fixed final models, misses/total extras as primary outcomes, the dominant/other-29 split and a separate historical R144 comparison. Full numeric decoder outputs support saved-output diagnosis. Local software checks and the subsequent Colab GPU evidence remain separately recorded.
 
-The [R150 local software checks](thesis/evidence/orientation-training-r150/software-validation.json) now pass: paired CPU320 pilots and the candidate's fresh-process restarts from passes one and three. Exact saved-state components and consumed traces match at both comparison boundaries. This validates the recorded CPU implementation; both arms' full-resolution GPU gates and the scientific comparison remain pending.
+The [R150 local software checks](thesis/evidence/orientation-training-r150/software-validation.json) passed before the returned GPU run: paired CPU320 pilots and the candidate's fresh-process restarts from passes one and three. Exact saved-state components and consumed traces match at both comparison boundaries. Those CPU checks remain distinct from the later same-runtime GPU gates and the scientific comparison.
 
 ### R148 completed training-target audit and clarified accuracy requirement
 

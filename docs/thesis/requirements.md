@@ -1,9 +1,23 @@
 # Final Year Project I report requirements
 
-Updated 30 December 2026, Asia/Hong_Kong.
+Updated 31 December 2026, Asia/Hong_Kong.
 
 
-**Current-status precedence:** [R149](research-rotation-visual-r149.md) completes the fixed eight-photo visual target review and qualifies one exploratory all-F113 treatment, with its sampled, approximate and assistant-reviewed limits explicit. [R150](research-orientation-training-r150.md) fixes the bounded paired warm-start and source-pinned notebook; the full GPU comparison and C30 recognition result remain pending. Preserve the R149 pre-render seal, all 584 original/transformed target cells, complete/partial numerical denominators and null fields. No precise silhouette, new label release, human agreement or recognition improvement follows from visual qualification.
+**Current-status precedence:** [R151](research-orientation-return-r151.md) records the completed R150 L4 pair, original-view C30 result and saved-output return analysis. Primary misses / total extras change from 93 / 66 to 47 / 117, so the joint-improvement criterion fails and no model is promoted. This completed status supersedes pending language in earlier preparation records. Preserve the frozen R149/R150 protocols, source seals and separate local software evidence.
+
+## R151 completed return and bounded diagnosis, 31 December 2026
+
+Keep all 30 photographs and 910 fronts in the principal comparison. The predeclared dominant photograph changes from 58 / 2 to 3 / 4, while the other 29 change from 35 / 64 to 44 / 113. Its 55-miss recovery is partly offset by nine more misses elsewhere. Do not say every other photograph worsens without the per-photo classification. Report gross reference-identity turnover of 65 gains and 19 losses. Keep historical R144's 79 / 49 separate from the contemporary paired contrast and avoid a new cross-runtime parity claim.
+
+Primary duplicate extras decrease from two to one while other extras increase from 64 to 116. Saved geometric overlap cannot establish semantic background or an omitted physical front. Preserve the fixed post hoc protocol, raw/score/native/final support stages, strict score rule, branch-specific decoding and exact clipped-coordinate parity. Any-support and maximum one-to-one capacity are reference-aware diagnostic bounds, not deployable recoveries. Do not select thresholds or per-image angles from references.
+
+Retain known-corner groups and all incomplete fronts. The candidate has 14 / 23, 23 / 115 and 10 / 772 misses in zero-, one- and two-known groups. Do not equate annotation availability with measured visibility, label error or data insufficiency. Primary endpoint availability gains 115 and loses 23. The 1,501 common errors contain 611 improvements and 890 regressions. Report paired continuous magnitudes separately from conditional pooled summaries and the historical 5/10-pixel bins. Five pixels remains diagnostic only.
+
+The return audit must distinguish authenticated stored bytes, replayed scoring and independently recomputed arithmetic from a rerun of GPU training or inspection of omitted optimization tensors. Each arm completes 35 measured passes, 1,995 batches, 3,955 presentations and 76 updates. Restored prefixes are not newly executed work. Segment wall time must not be called total training duration. Keep the two full-resolution GPU pilots, independent-process proofs, two CPU pilots and completed evaluation forwards distinct from measured training and any failed attempts.
+
+This finite treatment changes the orientation mixture, interpolation, positions and approximate enclosures together. Equal source exposure does not preserve zero-view frequency. It cannot isolate target ambiguity or establish data shortage as the cause. C30 remains reused related-footage development evidence. No third arm, longer horizon, new notebook, threshold policy, output group or automatic model adoption follows from the completed return. Keep the concise research narrative and the source-bound R100 rendered edition separate.
+
+**Earlier R149 qualification:** [R149](research-rotation-visual-r149.md) completed the fixed eight-photo visual target review and qualified one exploratory all-F113 treatment, with its sampled, approximate and assistant-reviewed limits explicit. Preserve the pre-render seal, all 584 original/transformed target cells, complete/partial numerical denominators and null fields. No precise silhouette, new label release, human agreement or recognition improvement follows from visual qualification.
 
 The completed [local software receipt](evidence/orientation-training-r150/software-validation.json) covers paired CPU320 pilots and candidate-only 1→2/3→4 fresh-process continuation. Preserve the distinction between physical work and restored prefixes, and between these CPU checks and the mandatory full-resolution GPU gates for both arms. No C30 recognition result follows from software verification.
 

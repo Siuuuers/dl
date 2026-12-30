@@ -2,14 +2,43 @@
 
 30 December 2026, Asia/Hong_Kong.
 
-## Research decision and current status
+## Completed return, 31 December 2026
+
+The full-resolution L4 pair has returned in [PR227](https://github.com/Siuuuers/dl/pull/227).
+The [Colab receipt](evidence/orientation-training-r150/colab-result-receipt.json)
+records both 35-pass arms, 1,995 batches and 76 optimizer updates per arm,
+the paired-consumption checks, same-runtime continuation proofs and both
+original-view C30 exports. The [R151 return analysis](research-orientation-return-r151.md)
+records the subsequent archive audit and saved-output diagnosis.
+
+Primary misses / total extras change from **93 / 66** in the contemporary
+zero-canvas reference to **47 / 117** in the rotation candidate. The dominant
+photograph changes from 58 / 2 to 3 / 4, while the other 29 change from
+35 / 64 to 44 / 113. The candidate gains 65 reference identities and loses
+19. It fails the predeclared joint-improvement criterion and is not promoted.
+Historical R144 remains a separate 79 / 49 comparison, without a new
+historical forward or cross-runtime parity claim.
+
+Available complete corner pairs increase from 718 to 762 of 772. The
+five-pixel diagnostic count falls from 646 to 635, while the ten-pixel count
+increases from 708 to 736. Of 1,501 commonly available primary endpoints,
+611 improve and 890 worsen. Availability gains therefore do not establish
+better localization on the shared population. Five pixels remains a
+descriptive accuracy bin, with no operational tolerance implied.
+
+The protocol, source seals and pre-execution evidence below remain intact.
+This result closes the planned training contrast. It does not authorize a
+third arm, an extended horizon or an outcome-selected inference rule.
+
+## Original pre-execution decision, 30 December 2026
 
 Prepare one paired training comparison: a fixed −20°/0°/+20° orientation
 treatment against matching zero-canvas fine-tuning. Both arms start from
 the same completed R144 detector and receive 35 complete passes over the
 same 113 fitting photographs. Evaluate their fixed final weights once on
-the original C30 images. **The full-resolution training comparison and its
-recognition results are pending.** Local software validation is recorded
+the original C30 images. The full-resolution comparison was pending when
+this protocol was sealed. Its completed return is summarized above.
+Local software validation is recorded
 separately in the [evidence directory](evidence/orientation-training-r150/README.md).
 
 This is the next bounded test of the measured failure pattern. It adds no

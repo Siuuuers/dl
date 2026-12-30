@@ -1,8 +1,14 @@
 # R150 evidence — paired orientation warm-start screen
 
-**The full 1472-pixel paired training and C30 recognition comparison are
-pending.** This directory fixes the experiment and records software
-validation separately from its future scientific result. The preceding
+**The full 1472-pixel L4 pair and C30 comparison are complete.** The
+[returned receipt](colab-result-receipt.json) records primary misses / total
+extras of **93 / 66** for the contemporary reference and **47 / 117** for
+the candidate. The fixed joint-improvement criterion fails and no model
+is promoted. Read the [R151 analysis](../../research-orientation-return-r151.md)
+and [return evidence](../orientation-return-r151/README.md) for the archive
+audit, saved-output diagnosis and limitations. This directory preserves
+the original protocol and local software validation separately from that
+scientific result. The preceding
 [R149 visual review](../rotation-visual-r149/README.md) is complete.
 
 Read [the research note](../../research-orientation-training-r150.md) for
@@ -35,7 +41,10 @@ qualification is an explicit extrapolation from eight photographs, not
 visual certification of every F113 transformed target. The targets remain
 approximate box enclosures.
 
-## Notebook use
+## Original notebook execution instructions
+
+The returned experiment is complete. These instructions reproduce the
+sealed R150 run. They are not a request for another training execution.
 
 1. Select **A100** when available, or **L4**. The notebook uses a fixed
    batch of two and performs an actual memory/runtime gate. It does not

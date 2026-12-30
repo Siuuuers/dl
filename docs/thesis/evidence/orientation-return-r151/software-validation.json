@@ -1,0 +1,41 @@
+{
+  "analysis_checks": {
+    "checkpoint_loads": 0,
+    "dense_arrays_authenticated": 120,
+    "images_decoded": 0,
+    "mapped_rows_exactly_verified": 26164,
+    "new_detector_forwards": 0,
+    "photo_arm_head_snapshots_exactly_replayed": 120,
+    "retained_scalar_iou_cross_checks": 182429,
+    "runtime": {
+      "numpy": "2.3.5",
+      "python": "3.12.16"
+    },
+    "threshold_search": false,
+    "training_updates": 0
+  },
+  "analysis_source_sha256": "232c02f6bf276bb67acc7f2d1c14b94625eeae5c499a0861061a6bce321c4317",
+  "focused_tests": {
+    "cases": [
+      "Maximum matching reassigns ownership and does not double-count shared anchors",
+      "Branch-specific box formats, FP32 unpadding and clipping, image-boundary endpoint availability",
+      "Strict score and inclusive IoU boundaries with support-stage miss partition",
+      "Invalid extras retained and zero-overlap owner/area-ratio left null"
+    ],
+    "command": "python -B -m unittest discover -s tests -p test_orientation_return_r151.py -v",
+    "failed": 0,
+    "passed": 4
+  },
+  "private_ledger_sha256": "0ba1fc90f482eb6a45ff85e5f9af6a70146dee74d09a2165de4260c1b2c26dfd",
+  "protocol_sha256": "df3d73c6da4ae6566e524794b0ba660bff81d0503c2c8b16c2a35fbaa393b081",
+  "public_privacy_check": {
+    "checked_C30_source_ids_and_filenames": 30,
+    "found_in_public_results": 0
+  },
+  "resolved_implementation_issue": "First partial replay detected integer scorer reason-map keys versus their JSON string-key representation. Canonical JSON comparison resolved serialization only; no scorer, gate, cohort, protocol or numerical rule changed.",
+  "results_sha256": "07a158cf785e7cf4fabaa1d8ba875ff294777d7aca1972dfd170e9cca3f87333",
+  "schema": "orientation-return-r151-software-validation-v1",
+  "scope": "This validates the completed saved-output diagnostic and targeted edge cases. It does not rerun training, infer from images, certify semantic completeness of labels or establish recording independence.",
+  "status": "passed",
+  "test_source_sha256": "da64938b688c9f82e9727b519e6316c7151e10622202eae9fd410077d155a7d5"
+}
