@@ -1,0 +1,187 @@
+{
+  "archive": {
+    "bytes": 102406090,
+    "inventory_members": 143,
+    "inventory_sha256": "46251cbd67a870a0632f014a533f6327f86d14057e496082856ed04731918556",
+    "members": 144,
+    "sha256": "100f2ffad7b3dbe6b2b4828e534c12157db9cb0ce226bf487ecc044fa8d11142"
+  },
+  "bindings": {
+    "evaluation_results_sha256": "6c3ff089ec4e92df2979356d08889821136f4cd39c5ec6f59d7822fe13445df5",
+    "private_results_sha256": "3b149257f82a0996ca8dba0813681a119d26e4a5bc866298636de7dfae65ba6f",
+    "r150_protocol_sha256": "e00df1e938c8502ce09867afda31926136ed3391ee6cf3a49058723c3eb4c02a",
+    "role_manifest_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385",
+    "staging_sha256": "8f85d94f8896208dc4f00a86b24c1b607a11aa638db233137f68f5453fa5509a"
+  },
+  "box_support": {
+    "identity_groups": [
+      "common_matched",
+      "newly_matched",
+      "lost_matched",
+      "neither_matched"
+    ],
+    "maximum_matching": "Stable reference order and anchor-index order; maximum-cardinality bipartite matching is a reference-aware diagnostic, not a deployment output. Compare cardinalities, not chosen identities, between stages.",
+    "miss_partition": [
+      "raw_box_geometry_absent",
+      "confidence_gate",
+      "primary_top300",
+      "native_selection",
+      "postclip_selection",
+      "final_assignment"
+    ],
+    "miss_partition_scope": "Classify every official missed reference by the first nested stage lacking any adequate box; final_assignment means final support exists but fixed ownership did not match this reference. Categories are support bottlenecks, not guaranteed recoveries or isolated causal effects.",
+    "per_stage": [
+      "references_with_any_support",
+      "maximum_reference_anchor_matching",
+      "support_minus_capacity",
+      "eligible_anchors",
+      "graph_edges",
+      "anchors_supporting_multiple_references"
+    ],
+    "score_support_summary": "For each reference, record maximum IoU among valid raw anchors and maximum score among adequate raw anchors; summarize for fixed identity groups and subgroups, with absent support counted separately.",
+    "stages_alternate": [
+      "raw_valid",
+      "object_score",
+      "native",
+      "final"
+    ],
+    "stages_primary": [
+      "raw_valid",
+      "object_score",
+      "primary_top300",
+      "native",
+      "final"
+    ]
+  },
+  "corners": {
+    "cohorts": [
+      "common_available",
+      "newly_available",
+      "lost_available"
+    ],
+    "complete_pair_checkpoints_px": [
+      5,
+      10
+    ],
+    "five_pixels": "Descriptive historical accuracy checkpoint only; not an application tolerance or model promotion veto.",
+    "no_new_raw_corner_capacity_study": true,
+    "paired_continuous_error": "Compare the same reference endpoint in both arms; report error before, error after and candidate-minus-reference delta.",
+    "secondary_only": true,
+    "unknown_corners": "Remain unknown; do not invent endpoints or equate unknown status with a proven occlusion mechanism."
+  },
+  "date": "2026-12-31",
+  "evaluation": {
+    "all_sources_retained": true,
+    "complete_pairs": 772,
+    "dominant_fronts": 60,
+    "dominant_image_sha256": "666bdac6bc39d2192ef430a28274ed2a042896cddee5b64e084f6fca2b5ab79a",
+    "fronts": 910,
+    "heads": [
+      "one2one",
+      "one2many"
+    ],
+    "known_corner_group_fronts": [
+      23,
+      115,
+      772
+    ],
+    "known_corner_groups": [
+      0,
+      1,
+      2
+    ],
+    "known_endpoints": 1659,
+    "other29_fronts": 850,
+    "photographs": 30,
+    "primary_head": "one2one",
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "subgroups": [
+      "all30",
+      "dominant",
+      "other29"
+    ]
+  },
+  "execution": {
+    "checkpoint_loading": false,
+    "image_decoding": false,
+    "new_detector_forwards": 0,
+    "notebook_required": false,
+    "per_image_angle_search": false,
+    "per_image_private": true,
+    "policy_selection": false,
+    "public_output": "Aggregates, bindings and source hashes only; no photograph names, reference IDs, predictions or coordinates.",
+    "threshold_search": false,
+    "training_updates": 0
+  },
+  "extras": {
+    "area_ratio": "Only for positive overlap. Best reference is greatest IoU, ties by reference index; this is an overlap relation, not a semantic ownership claim.",
+    "continuous_fields": [
+      "confidence",
+      "maximum_reference_iou",
+      "box_area_ratio_to_best_overlapping_reference"
+    ],
+    "partition": [
+      "invalid_geometry",
+      "duplicate",
+      "valid_other_zero_overlap",
+      "valid_other_positive_overlap_below_match"
+    ],
+    "partition_required_sum": "Every final extra belongs to exactly one class; class totals must equal official total extras in every image, arm, head and subgroup.",
+    "per_photo_joint_groups": [
+      "joint_improvement",
+      "joint_deterioration",
+      "tradeoff",
+      "unchanged"
+    ],
+    "semantic_limit": "Other extras are not automatically background. No omitted-label or object-part interpretation without pixel review."
+  },
+  "fixed_rules": {
+    "box_match_iou_greater_or_equal": 0.5,
+    "image_size": [
+      1280,
+      720
+    ],
+    "input_padding_y": 8,
+    "mapping": "Respect branch-specific decoded box layout; preserve FP32 arithmetic, unpad y by8, then clip boxes and points as R150 mapped_records. Verify equality against every saved native/final mapped record.",
+    "official_scorer": "Existing score-ordered greedy one-to-one ownership, including invalid mapped boxes as extras; no changed matching or acceptance policy.",
+    "point_availability": "Finite coordinates with 0<=x<1280, 0<=y<720 and confidence>=0.5; only source visibility2 is known.",
+    "point_confidence_greater_or_equal": 0.5,
+    "postclip_suppression_strict_iou": 0.5,
+    "primary_topk": 300,
+    "raw_dtype": "float32",
+    "raw_shape": [
+      1,
+      11,
+      19320
+    ],
+    "score_strictly_greater_than": 0.25
+  },
+  "question": "Which saved box geometry, score and output-selection stages distinguish recovered fronts, lost fronts and total-extra regressions, and how do common-reference corner errors change?",
+  "runtime_source_commit": "3df05f5e4fe732574672154dd7e1cdba0a4a53c9",
+  "schema": "orientation-return-r151-protocol-v1",
+  "scope": "Post hoc diagnostic of the completed R150 pair; compact published aggregate outcomes were already known. This is not a prospective training or model-selection protocol.",
+  "source_commit": "d564c39645b24cad1fe1a0878833f727591f4a46",
+  "status": "frozen-before-private-array-inspection",
+  "stopping_rule": "One authenticated fixed pass over120 saved dense head arrays plus final records. Stop on provenance, mapping, replay, partition or denominator mismatch. Resolve implementation defects without changing diagnostic rules. Retain every result and consider further training only after review.",
+  "summary_statistics": {
+    "continuous": [
+      "count",
+      "minimum",
+      "mean",
+      "median",
+      "p95",
+      "maximum"
+    ],
+    "no_independence_claim": "No statistical test treating910 fronts or1659 endpoints as independent recordings; C30 is reused developmental evidence from related footage.",
+    "paired_error_counts": [
+      "improved",
+      "unchanged",
+      "worsened"
+    ],
+    "quantile": "Linear interpolation at (n-1)*q; pool observations within the stated cohort, never average photograph quantiles."
+  },
+  "timezone": "Asia/Hong_Kong"
+}
