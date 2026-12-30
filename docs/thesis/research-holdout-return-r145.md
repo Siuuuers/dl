@@ -2,6 +2,8 @@
 
 30 December 2026, Asia/Hong_Kong.
 
+**Follow-up completion:** [R146](research-orientation-sensitivity-r146.md) now executes the separately declared fixed orientation panel. It finds primary corner-pair sensitivity across all six occupied F photographs, with native/canvas controls and no training or deployment change. The unexecuted next-study language below records the original R145 stage, which itself remains a zero-forward analysis.
+
 ## Decision
 
 The R144 experiment returned in [PR223](https://github.com/Siuuuers/dl/pull/223) is complete. Its proposal count initially looks encouraging: 52 unambiguous useful alternate proposals occur in six detector-excluded photographs. R145 reproduces that census from authenticated original files and finds that **46 of the 52 proposals belong to one photograph**. The larger count does not establish broad supervision for another helper.

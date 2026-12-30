@@ -1,0 +1,48 @@
+{
+  "comparison": "Import the exact corrected-label F photograph-median min/max from R145 orientation-posthoc.json; compare unrounded source photo medians, not individual edges, with this range. Include the already measured dominant-scene median as contextual scalar.",
+  "failure_policy": "If all320 cannot be accessed/authenticated, retain any partial recovery privately and run only the fixed reviewed-four branch, explicitly declaring incomplete raw-source coverage. Do not summarize an opportunistic fetched subset.",
+  "frozen_at_utc": "2026-12-30T06:55:55.933342+00:00",
+  "geometry": {
+    "angle": "degrees(atan2(720*(yR-yL),1280*(xR-xL)))",
+    "height_px": 720,
+    "invalid_angles": "Report malformed/invalid-schema rows separately; report nonpositive dx or known points outside source support, and exclude these from angle summaries without swapping endpoints or wrapping angles.",
+    "known_visibility": 2,
+    "positive_sign": "Clockwise in image coordinates; projected visible lower-edge slope, not camera roll.",
+    "quantiles": "Linear interpolation at (n-1)*p (Hyndman-Fan type 7); min,q1,median,q3,max,IQR.",
+    "unknown_angles": "Unavailable unless both corners known. Never impute zero.",
+    "unknown_visibility": 0,
+    "width_px": 1280
+  },
+  "inputs_sha256": {
+    "data/reviews/additional-fronts-2026-11-27-r52/manifest.json": "9c65b8247018fe539aa6d79d4bca030856c208bcb15609249a5c59b37bf957f0",
+    "docs/additional-frame-intake-2026-11-07.json": "6754ce0994dfb4f2587117bd213df9896283f87b4dacf0d7a714562d41e8a8c6",
+    "docs/thesis/evidence/holdout-return-r145/orientation-posthoc.json": "e17d059bead2b2ea67fe3d0ebd7322a7ae819bd24ac99e2a4e1b186cea3265d0",
+    "docs/thesis/evidence/real-review-r132/review-ledger.json": "866b58c0243c9646aad71af38fad9d1e18345cf9c3de52d49c3e7ac40a13b621",
+    "docs/thesis/evidence/real-review-r138/review-ledger.json": "fde95edc724f26eb21f82a9a075912dc74df0be0ecd573f463f41b5f0a46d377"
+  },
+  "limits": [
+    "Raw upstream annotations are unreviewed proposals, not verified cassette geometry.",
+    "Complete candidate labels are assistant-reviewed, not independently human-adjudicated.",
+    "Review holds remain whole-photo holds regardless of angle availability.",
+    "Neither different files nor source families establish independent recordings.",
+    "Observed source angles are not augmented training-exposure angles or camera roll.",
+    "No threshold, training angle distribution, selected training batch, data promotion or recognition claim follows from this census."
+  ],
+  "privacy": "Detailed source identities, source hashes and per-row angles remain private. Public per-photo results use anonymous sequential labels. Existing source manifests are hash-bound.",
+  "reports": [
+    "Every anonymous source photograph: role, review status, row/known/unknown/invalid counts, median and within-photo spread.",
+    "Whole pool, current F/C membership groups, unused pool and unused review-status groups: image counts, pooled rows, photo medians and outside-fit-range counts.",
+    "Separate fixed reviewed-four table and summary; do not merge alternative label versions into the raw pool denominator."
+  ],
+  "roles_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385",
+  "schema": "r147-source-orientation-protocol-v1",
+  "scope": "All 320 authenticated original source-label files plus the fixed four previously complete unused candidates in their latest reviewed label versions. No image/model/recognition output reads, new labels, training admission or training-batch selection.",
+  "selection": "Full source inventory; no angle, prediction, or outcome selects or excludes a photograph. Latest review status follows R52 then R132 then R138. Current F/C source membership is authenticated by image hash, excluding all six used pool identities when describing the unused subset. The reviewed bank is every annotation-complete prior candidate outside current F/C (expected four).",
+  "source_commit": "23a316587fba6332931c97062d587dd764abcc01",
+  "upstream": {
+    "commit": "9a6bf2432582af517d789c94eab2ac27e03a304b",
+    "expected_files": 320,
+    "label_directory": "box_in_basket/white_box_pose/labels",
+    "repository": "an94-doll/embedding_vision"
+  }
+}
