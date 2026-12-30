@@ -1,5 +1,7 @@
 # R144 detector-exclusion feasibility evidence
 
+**Completed return, 30 December 2026:** [R145](../../research-holdout-return-r145.md) authenticates the completed PR223 L4 run, fixed 200-pass trajectory and thirty-photo heldout census. Primary is 79 misses / 49 extras on 910 fronts; 46 of 52 unambiguous useful residuals come from one photograph. No helper is adopted. The preparation and pending-run language below records the state before this return and is historical.
+
 30 December 2026, Asia/Hong_Kong.
 
 ## What this release establishes
