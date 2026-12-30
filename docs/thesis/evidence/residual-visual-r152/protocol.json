@@ -1,0 +1,78 @@
+{
+  "authentication": {
+    "artifacts": "Record source hashes, private case-manifest hash, rendering script hash and render hashes. Publish aggregate counts and bindings only.",
+    "decoded_pixels": "Use r144-decoded-rgb-v1 NUL prefix, uint32 big-endian width/height and RGB bytes, then SHA256.",
+    "encoded_bytes": "Verify size and SHA256 for every required source photograph. Download only recorded immutable repository/commit/path or authenticated archive/member.",
+    "failed_download": "Stop on missing or mismatched source. Do not replace with another photograph or silently omit cases.",
+    "labels": "Verify all consumed source labels against role manifest."
+  },
+  "bindings": {
+    "r151_private_ledger_sha256": "0ba1fc90f482eb6a45ff85e5f9af6a70146dee74d09a2165de4260c1b2c26dfd",
+    "r151_results_sha256": "07a158cf785e7cf4fabaa1d8ba875ff294777d7aca1972dfd170e9cca3f87333",
+    "role_manifest_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385"
+  },
+  "cohort": {
+    "candidate_primary_zero_overlap_extras": 82,
+    "cross_model_output_identity": "Do not merge predictions across checkpoints or claim a common physical owner. Shared source pixels can generate multiple separately retained review records.",
+    "include_every_selected_record": true,
+    "lost_primary_reference_identities": 19,
+    "order": "Stable SHA256 ordering of canonical case keys with salt r152-review-order-v1, then V001 onwards. Source contexts are S01 onwards in stable source-ID order. Case keys and source identifiers remain private.",
+    "reference_primary_zero_overlap_extras": 39,
+    "source_photographs": "Every original C30 photograph containing at least one selected record, bound by its recorded encoded and decoded RGB hashes. No new footage.",
+    "total_case_records": 140
+  },
+  "date": "2026-12-31",
+  "limits": {
+    "no_label_changes": true,
+    "no_model_loads": true,
+    "no_model_promotion": true,
+    "no_negative_supervision_release": true,
+    "no_new_detector_forwards": true,
+    "no_reference_selected_inference_rule": true,
+    "no_threshold_search": true,
+    "no_training_updates": true,
+    "related_footage": "All selected cases belong to reused developmental C30. Counts of cases or fronts are not independent recordings.",
+    "review_agreement": "Additional assistant checks are not independent human certification or inter-annotator agreement."
+  },
+  "question": "What visible material and reference-support issues account for zero-overlap primary extras and references lost by the rotation candidate?",
+  "rendering": {
+    "case_crop": "Minimum160original-pixel width and height, expanded to include the complete selected box plus48pixels on each side, clipped to image bounds. Render with nearest-neighbor display magnification.",
+    "case_labels": "Anonymous case and source-context IDs only. Do not show model arm, confidence, outcome label or source filename on case sheets. Selection remains post hoc and paired overlays can anchor interpretation.",
+    "case_views": "Paired raw crop and exact overlay crop. Show the selected region, original reference boxes and only known endpoints. Prediction/reference coordinate values stay private.",
+    "cases_per_sheet": 8,
+    "empty_or_missing_fields": "Keep unknown corners unknown. No hidden extent or absent endpoint is invented.",
+    "lost_reference_overlay": "Original reference plus corresponding saved reference-arm matched output, and candidate best adequate raw box where available. Proposal confidence and origin are disclosed only in the private manifest. Raw proposals are diagnostic and must never be called accepted outputs.",
+    "pixel_source": "Original authenticated encoded image decoded to RGB with recorded width/height. No image generation, photometric alteration, reconstruction or geometry repair.",
+    "whole_photo_context": "All selected source photographs at native aspect ratio, with raw and reference-overlaid context."
+  },
+  "review_fields": {
+    "extra_region_support": [
+      "identifiable_visible_front_possible_reference_omission",
+      "nearby_visible_front_but_selected_box_on_other_material",
+      "clear_non_front_material_in_selected_region",
+      "unresolved"
+    ],
+    "lost_reference_support": [
+      "supported_identifiable_visible_front",
+      "visible_front_with_uncertain_reference_boundaries",
+      "reference_identity_not_visually_supported",
+      "unresolved"
+    ],
+    "material_descriptors": [
+      "cassette_front",
+      "cassette_top_back_or_side",
+      "rack_or_slot_edge",
+      "gripper",
+      "shadow_gap_or_background",
+      "mixed_or_indeterminate"
+    ],
+    "source_context_required": true,
+    "uncertainty": "Record ambiguous material, boundaries, visibility and competing interpretations explicitly. Categories are assistant judgments, not automatic ground truth."
+  },
+  "schema": "residual-visual-r152-protocol-v1",
+  "scope": "Post hoc assistant pixel review of selected R150 primary residuals. R151 aggregate and per-reference numerical results are known. This is not a blind human annotation exercise, model-selection test or new label release.",
+  "source_commit": "fdf890463fcb5dcadb01d254b26e091216865c2a",
+  "status": "frozen-before-new-pixel-inspection",
+  "stopping_rule": "Prepare the complete fixed cohort and review every case with its original context. Preserve unresolved records. Stop before changing labels, creating negative supervision or running a new model/training treatment. Any needed annotation decision is presented using concrete original-pixel evidence.",
+  "timezone": "Asia/Hong_Kong"
+}

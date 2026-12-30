@@ -1,8 +1,12 @@
 # Cassette vision Final Year Project I
 
-Updated 24 December 2026, Asia/Hong_Kong.
+Updated 31 December 2026, Asia/Hong_Kong.
 
-**Current status:** [R132](research-reviewed-fronts-r132.md) traces the cyan example to our saved row-8 annotation in C01 and provides concrete six-photo review files plus JPEG/review-folder editing. The 225 source rows become 224 working rows, with three complete candidates and three whole-photo holds. Three gripper-covered corners become unknown; one duplicate proposal is removed. Existing TRAIN/DEV and recognition results remain unchanged. The completed subset contains only three incomplete-corner fronts, so it is not a broad occlusion curriculum. [R131 / PR210](https://github.com/Siuuuers/dl/pull/210) retains the fixed source selection and preceding screen. The R100 manuscript remains its validated historical edition.
+**Current status:** [R152](research-residual-review-r152.md) completes original-pixel review of 121 zero-overlap extras and 19 lost reference identities: 119 extra records are judged non-front, two remain unresolved, and all 19 lost identities have visible support. The separately frozen [R153](research-score-frontier-r153.md) finds candidate global-cutoff states that improve all 30 totals, while no scalar cutoff can remove the other 29 regression. All exact intervals and independent checks are retained. These are developmental diagnostics; no cutoff/model or label change is adopted. The [R151 fixed-0.25 return](research-orientation-return-r151.md) remains 93/66→47/117 and fails its joint criterion. The source-bound R100 manuscript stays unchanged.
+
+Start with the [R152 evidence](evidence/residual-visual-r152/README.md), [R153 evidence and figure](evidence/score-frontier-r153/README.md), and [current requirements](requirements.md). Two private material-ownership questions remain for review. Testing the proposed rotation-frequency contrast would require a separately prepared GPU experiment; no notebook is needed for these completed studies.
+
+**Earlier R132 review milestone:** [R132](research-reviewed-fronts-r132.md) traces the cyan example to our saved row-8 annotation in C01 and provides concrete six-photo review files plus JPEG/review-folder editing. The 225 source rows become 224 working rows, with three complete candidates and three whole-photo holds. Three gripper-covered corners become unknown; one duplicate proposal is removed. Existing TRAIN/DEV and recognition results remain unchanged. The completed subset contains only three incomplete-corner fronts, so it is not a broad occlusion curriculum. [R131 / PR210](https://github.com/Siuuuers/dl/pull/210) retains the fixed source selection and preceding screen. The R100 manuscript remains its validated historical edition.
 
 ## R120 historical completed work: thin-source assignment comparison
 
