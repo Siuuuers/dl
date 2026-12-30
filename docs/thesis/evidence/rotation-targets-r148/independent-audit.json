@@ -1,0 +1,1393 @@
+{
+  "auditor_sha256": "f20049435bec84883c5714411364c9e9bbd91af65e4b8142571583e579a4bb8b",
+  "authenticated_inputs": {
+    "native_sources": {
+      "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+      "data/base.py": "4c8827598a093257a1e3218db2028f591dcd1d5ce68c63f8cdbf5741096b5f96",
+      "data/dataset.py": "a962f2535b9e322e211ac3df75907f77e649999df4375a834458a4548584ce5f",
+      "utils/instance.py": "ebc8b6337f4636c1457473c079d007693b3d8766c4891e2b5dd521c22c2e5527"
+    },
+    "r144_inputs_zip_sha256": "2eaa60c5cab5b1718381fc95e7fd59eaac08545c55fc73a9a0ddb3c6f3ef3693",
+    "r144_protocol_sha256": "610f2129ee0db9c9fbd260864966596552139c27b7555be2ddf27370acaf8978",
+    "r144_role_manifest_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385",
+    "sealed_files": {
+      "protocol.json": "93cd6ca3963e993a4ab93c7d6afc3729dfd635fba01a7d2c8b2657522fec6db3",
+      "scripts/audit_rotation_targets_r148.py": "604f44aa7f33a236f0489268cd102bb1ccab48f8539f84f2c36d3db8b2560518",
+      "tests/test_audit_rotation_targets_r148.py": "f5cc8590883335f304b2578feb6dbd656bd0b5bee7df43cbd2c53d07dbceba81"
+    },
+    "source_parser_sha256": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0"
+  },
+  "created_utc": "2026-12-30T08:02:59.086963+00:00",
+  "ideal_float64_vs_native_precision_filter_boundaries": {
+    "details": [
+      {
+        "changed_retention": true,
+        "condition": "R_cw+00_s100_x45_y45",
+        "ideal_float64_passed": false,
+        "independent_float32_passed": true,
+        "native_minus_ideal_retained": 1,
+        "photograph": "F043",
+        "predicate": "area_ratio_gt_0p10",
+        "row_in_photograph_zero_based": 21
+      },
+      {
+        "changed_retention": true,
+        "condition": "R_cw+00_s100_x50_y45",
+        "ideal_float64_passed": false,
+        "independent_float32_passed": true,
+        "native_minus_ideal_retained": 1,
+        "photograph": "F043",
+        "predicate": "area_ratio_gt_0p10",
+        "row_in_photograph_zero_based": 21
+      },
+      {
+        "changed_retention": true,
+        "condition": "R_cw+00_s100_x55_y45",
+        "ideal_float64_passed": false,
+        "independent_float32_passed": true,
+        "native_minus_ideal_retained": 1,
+        "photograph": "F043",
+        "predicate": "area_ratio_gt_0p10",
+        "row_in_photograph_zero_based": 21
+      },
+      {
+        "changed_retention": true,
+        "condition": "R_cw+00_s115_x45_y45",
+        "ideal_float64_passed": false,
+        "independent_float32_passed": true,
+        "native_minus_ideal_retained": 1,
+        "photograph": "F060",
+        "predicate": "area_ratio_gt_0p10",
+        "row_in_photograph_zero_based": 5
+      },
+      {
+        "changed_retention": false,
+        "condition": "R_cw+00_s115_x45_y50",
+        "ideal_float64_passed": true,
+        "independent_float32_passed": false,
+        "native_minus_ideal_retained": 0,
+        "photograph": "F017",
+        "predicate": "aspect_lt_100",
+        "row_in_photograph_zero_based": 4
+      },
+      {
+        "changed_retention": true,
+        "condition": "R_cw+00_s115_x50_y45",
+        "ideal_float64_passed": false,
+        "independent_float32_passed": true,
+        "native_minus_ideal_retained": 1,
+        "photograph": "F060",
+        "predicate": "area_ratio_gt_0p10",
+        "row_in_photograph_zero_based": 5
+      },
+      {
+        "changed_retention": false,
+        "condition": "R_cw+00_s115_x50_y50",
+        "ideal_float64_passed": true,
+        "independent_float32_passed": false,
+        "native_minus_ideal_retained": 0,
+        "photograph": "F017",
+        "predicate": "aspect_lt_100",
+        "row_in_photograph_zero_based": 4
+      },
+      {
+        "changed_retention": true,
+        "condition": "R_cw+00_s115_x55_y45",
+        "ideal_float64_passed": false,
+        "independent_float32_passed": true,
+        "native_minus_ideal_retained": 1,
+        "photograph": "F060",
+        "predicate": "area_ratio_gt_0p10",
+        "row_in_photograph_zero_based": 5
+      },
+      {
+        "changed_retention": false,
+        "condition": "R_cw+00_s115_x55_y50",
+        "ideal_float64_passed": true,
+        "independent_float32_passed": false,
+        "native_minus_ideal_retained": 0,
+        "photograph": "F017",
+        "predicate": "aspect_lt_100",
+        "row_in_photograph_zero_based": 4
+      }
+    ],
+    "explanation": "Strict filter predicates can change at a threshold after float32 rounding. All native decisions are independently reproduced with float32 contract arithmetic; ideal float64 differences are preserved here.",
+    "native_minus_ideal_retained_target_occurrences": 6,
+    "predicate_occurrences": 9,
+    "retention_occurrences": 6
+  },
+  "independent_source_census": {
+    "empty_photographs": 10,
+    "fronts": 3131,
+    "known_endpoints": 5676,
+    "label_members_parsed": 113,
+    "other_role_label_members_parsed": 0,
+    "photographs": 113,
+    "source_known_categories": {
+      "0": 113,
+      "1": 360,
+      "2": 2658
+    }
+  },
+  "limitations": [
+    "Both implementations use the same authenticated source annotations and the same declared native transformation contract.",
+    "The source and point semantics are not independently reannotated; no image is inspected and no rotated silhouette tightness is certified.",
+    "The audit verifies recorded file identities and the preanalysis declaration, not an external timestamp or a complete historical training replay.",
+    "Condition totals describe the completed ledger, not previous invocations that may have stopped at an input or import-path guard.",
+    "Native canvas availability includes x=width and y=height; it is not substituted for a half-open original-source support diagnostic used in prior experiments.",
+    "Float64 analytic geometry is compared with recorded float32 native geometry within 0.001 pixels; this is arithmetic tolerance, unrelated to the user's five-pixel diagnostic checkpoint.",
+    "The deterministic stress grid describes conditional outcomes, not event probabilities, training exposure frequencies, detection accuracy, or generalization."
+  ],
+  "maximum_absolute_errors": {
+    "analytic_area_ratio": 2.2510646531248568e-05,
+    "analytic_geometry_pixels": {
+      "clipped_boxes": 0.00024475210307173256,
+      "clipped_points": 0.0002268519485824072,
+      "matrix": 6.202622456186191e-05,
+      "raw_boxes": 0.00024475210307173256,
+      "raw_points": 0.0002268519485824072
+    },
+    "coordinate_tolerance_pixels": 0.001,
+    "independent_float32_geometry_pixels": {
+      "clipped_boxes": 0.000244140625,
+      "clipped_points": 0.000244140625,
+      "raw_boxes": 0.000244140625,
+      "raw_points": 0.000244140625
+    },
+    "maximum_area_ratio_allowance_from_coordinate_tolerance": 0.0006158809527883006,
+    "ratio_quantile_reaggregation": 0.0
+  },
+  "preanalysis_seal_sha256": "63f4f4fcf4079bb45f12868c8345bf8f9cd562e69f7d3f2c15546dc9c4ba98ba",
+  "private_evidence_receipts": {
+    "private-source-and-condition-ledger.json": {
+      "bytes": 7210829,
+      "sha256": "b8276672de31766a1e0ef741229dff64477c82759f2c612c3ca96ba26d28aecd"
+    },
+    "private-target-arrays.npz": {
+      "bytes": 35766337,
+      "sha256": "9fb28ac6d9e2ce289bd7e88e73628d2d70ac3fde824ae8be6eeb51c36254205e"
+    }
+  },
+  "protocol_sha256": "93cd6ca3963e993a4ab93c7d6afc3729dfd635fba01a7d2c8b2657522fec6db3",
+  "results_sha256": "5c172d679bca66e830b968cfb37ac658c1a9562c4930043913d30f576fff68fc",
+  "runtime": {
+    "numpy": "2.4.6",
+    "python": "3.13.5"
+  },
+  "schema": "r148-independent-target-audit-v1",
+  "scope": {
+    "detector_forwards": 0,
+    "models_loaded": 0,
+    "other_role_label_files_parsed": 0,
+    "source_images_read": 0,
+    "source_label_files_parsed": 113,
+    "training_updates": 0
+  },
+  "status": "passed",
+  "supplementary_endpoint_X_tie_check": {
+    "canvas_surviving_both_known_tie_occurrences": 0,
+    "per_condition": [
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-20_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-10_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw-05_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+00_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+05_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+10_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s085_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s100_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x45_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x45_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x45_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x50_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x50_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x55_y45",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x55_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "R_cw+20_s115_x55_y55",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw-20_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw-10_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw-05_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw+00_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw+05_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw+10_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      },
+      {
+        "canvas_surviving_both_known_ties": 0,
+        "condition": "L_cw+20_s100_x50_y50",
+        "raw_source_both_known_ties": 0,
+        "retained_both_known_ties": 0
+      }
+    ],
+    "purpose": "The sealed primary X-order metric counts strict reversals. This independent supplementary check separately counts exact ties without repairing slots.",
+    "raw_source_both_known_tie_occurrences": 0,
+    "retained_both_known_tie_occurrences": 0
+  },
+  "verification_counts": {
+    "centered_photograph_overlap_summaries": 1582,
+    "exact_individual_filter_predicates": true,
+    "exact_keep_masks": true,
+    "exact_known_endpoint_flags": true,
+    "exact_raw_X_order_flags": true,
+    "exact_source_to_result_category_transitions": true,
+    "exact_stage_separated_endpoint_counts": true,
+    "per_photograph_condition_summaries": 22148,
+    "point_condition_records": 1227352,
+    "stress_angle_occurrence_summaries": 7,
+    "target_condition_records": 613676,
+    "unique_conditions": 196
+  },
+  "verification_method": {
+    "discrete": "All per-target keep decisions and individual predicates agree exactly with the independent float32 replay. Availability/order flags agree with both ideal float64 and float32 calculations. Every per-photo count agrees exactly.",
+    "geometry": "Float64 analytic clockwise rotation component equations and a separate float32 contract replay; independent four-corner enclosure, inclusive clipping and native-contract filter equations.",
+    "imports": "Python standard library and NumPy only; primary analyzer and native computational functions are not imported.",
+    "overlaps": "Independent scalar unordered-pair IoU on analytic geometry for all 14 centered conditions and 113 photograph identities.",
+    "ratios": "Analytic target ratios must satisfy a bound propagated from the fixed pixel tolerance; quantiles are separately recomputed from the verified native float32 geometry by manual sorted interpolation.",
+    "source": "Fresh TXT parser; authenticate and open only the 113 selected F label members. Match native float32 input conversion independently."
+  }
+}

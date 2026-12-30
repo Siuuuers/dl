@@ -270,6 +270,14 @@ that local commit to exist on the remote repository.
 
 ## Minimal continuation and stopping rule
 
+**Subsequent status:** [R148](research-rotation-targets-r148.md) completes the
+numerical/native part of the target audit below. The no-crop centered canvas
+preserves all F targets and known endpoints, while ordinary rectangular
+conditions can change both. Exact visible-front tightness remains a separate
+pixel-review question. The user has explicitly confirmed that five pixels
+is diagnostic only; no operational tolerance or review-output interface is
+required.
+
 The diagnosis supports the following bounded sequence:
 
 1. **Use the completed coverage result to focus the next question.** The

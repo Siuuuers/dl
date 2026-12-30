@@ -1,0 +1,91 @@
+{
+  "schema": "rotation-target-audit-r148-v1",
+  "status": "fixed-before-source-target-analysis",
+  "question": "What target geometry, endpoint availability and target retention does the pinned native affine stage produce for the authenticated F113 annotations under fixed rotations and nuisance draws?",
+  "scope": {
+    "role": "detector_fit",
+    "photographs": 113,
+    "empty_photographs": 10,
+    "fronts": 3131,
+    "source_known_categories": {"0": 113, "1": 360, "2": 2658},
+    "known_endpoints": 5676,
+    "source_size_width_height": [1280, 720],
+    "allowed_reads": ["F113 source label bytes", "role and source hash metadata", "pinned native source code", "existing research protocols and annotation definitions"],
+    "excluded_actions": ["C or DEV source label parsing", "source image reading", "detector forward", "model or trainer construction", "dataset or loss construction", "weight access", "training", "threshold selection", "source admission", "notebook generation"]
+  },
+  "authenticated_inputs": {
+    "r144_inputs_zip_sha256": "2eaa60c5cab5b1718381fc95e7fd59eaac08545c55fc73a9a0ddb3c6f3ef3693",
+    "r144_role_manifest_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385",
+    "r144_protocol_sha256": "610f2129ee0db9c9fbd260864966596552139c27b7555be2ddf27370acaf8978",
+    "source_parser_sha256": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0",
+    "native_sources": {
+      "data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+      "data/base.py": "4c8827598a093257a1e3218db2028f591dcd1d5ce68c63f8cdbf5741096b5f96",
+      "data/dataset.py": "a962f2535b9e322e211ac3df75907f77e649999df4375a834458a4548584ce5f",
+      "utils/instance.py": "ebc8b6337f4636c1457473c079d007693b3d8766c4891e2b5dd521c22c2e5527"
+    }
+  },
+  "native_execution": {
+    "library": "ultralytics",
+    "version": "8.4.182",
+    "source_revision": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+    "methods": ["RandomPerspective.get_params", "RandomPerspective.apply_bboxes", "RandomPerspective.apply_keypoints", "RandomPerspective.box_candidates", "RandomPerspective.apply_instances", "Instances.clip"],
+    "parameter_draws": [0.0, 0.0, "negative_reported_clockwise_angle", "scale", 0.0, 0.0, "x_center_fraction", "y_center_fraction"],
+    "parameter_draw_count": 8,
+    "draw_patch_scope": "Only augment.random.uniform during get_params; verify call count and requested bounds.",
+    "dummy_image": "A blank 720 by 1280 image supplies dimensions only. No image warp or source image read.",
+    "prior_letterbox": false,
+    "batching": "All 3131 targets share source dimensions and the same condition. A numerical batch preserves photograph and row identities privately; it is not a simulated composite training image.",
+    "copy_inputs": true,
+    "source_availability": "Keep native visibility flags. Unknown coordinates may transform to nonzero values while availability remains zero.",
+    "canvas_support": "Native known endpoints are invalidated only for x<0, y<0, x>width or y>height; upper boundaries are included.",
+    "point_order": "Measure raw transformed X order for source rows with both endpoints known. Do not repair or swap audit outcomes. The fixed native horizontal-flip fixture uses flip_idx=[1,0]."
+  },
+  "conditions": {
+    "reported_clockwise_degrees": [-20, -10, -5, 0, 5, 10, 20],
+    "centered_suite": {
+      "canvases_width_height": [[1280, 736], [1472, 1472]],
+      "scale": 1.0,
+      "x_center_fraction": 0.5,
+      "y_center_fraction": 0.5,
+      "conditions": 14,
+      "purpose": "Compare centered native rectangular geometry with a large-canvas control. Neither canvas certifies semantic target tightness."
+    },
+    "rectangular_stress_suite": {
+      "canvas_width_height": [1280, 736],
+      "scales": [0.85, 1.0, 1.15],
+      "x_center_fractions": [0.45, 0.5, 0.55],
+      "y_center_fractions": [0.45, 0.5, 0.55],
+      "conditions": 189,
+      "purpose": "Deterministic nuisance stress grid with the same nonrotation draws for every angle. Counts are conditional stress observations, not training-exposure estimates."
+    },
+    "shared_conditions": 7,
+    "unique_native_condition_executions": 196,
+    "deduplication": "Execute each distinct condition once and retain both suite memberships."
+  },
+  "measurements": {
+    "target_filter": "Native width>2, height>2, clipped_area/(source_area*scale^2+1e-16)>0.10, aspect_ratio<100. Individual predicate failures overlap and are reported separately.",
+    "target_counts": ["retained", "dropped", "individual_failed_filter_predicates", "invalid_retained_boxes"],
+    "availability": ["source_known_endpoints", "known_endpoints_lost_to_canvas", "canvas_surviving_known_endpoints_lost_to_whole_target_filter", "retained_known_endpoints", "source_0_1_2_to_result_0_1_2_or_dropped_transitions", "unknown_to_known"],
+    "geometry": ["raw_transformed_both_known_X_order_violations_before_clipping", "unclipped_enclosure_area_over_source_area_times_scale_squared_quartiles", "photograph_equal_weight_summary_of_within_photograph_median_area_ratios"],
+    "centered_target_overlaps": "Within each photograph, count unordered target-box pairs with IoU>0.50 in original boxes, transformed clipped boxes before filtering, and retained transformed boxes. These are target overlaps, not predicted detections or extra detections.",
+    "identity": "Retain private source photograph, row, raw and clipped geometry, availability and keep decisions. Public outputs use anonymous F001 through F113 identifiers and aggregates."
+  },
+  "verification": {
+    "coordinate_absolute_tolerance_pixels": 0.001,
+    "five_pixel_interpretation": "Five pixels is a prior diagnostic accuracy checkpoint, not an acceptance tolerance or operational requirement.",
+    "focused_fixtures": ["zero angle native rectangle gives +8 vertical shift", "clockwise sign and independent coordinate formulas", "unknown visibility is never promoted", "inclusive native canvas boundary support", "strict native box candidate predicates", "native horizontal-flip coordinate and slot mapping", "same source AABB and lower endpoints can yield different rotated silhouette tight boxes"],
+    "native_internal_parity": "Compare native complete apply_instances results to staged native method outputs using private row identifiers.",
+    "source_accounting": "Require the fixed F113 census and verify selected source label hashes before executing conditions.",
+    "preanalysis_seal": "Record protocol, analyzer and focused-test SHA256 values before full source-target execution."
+  },
+  "interpretation_limits": [
+    "Affine arithmetic and native filtering can be audited from the existing source labels; arbitrary-angle tight visible-front target correctness is not identifiable from an AABB and two lower endpoints alone.",
+    "Enclosure area inflation is not automatically label error.",
+    "Canvas clipping of an enclosing rectangle does not establish visible material remaining in the image.",
+    "The narrow affine target audit does not execute or certify the complete original training augmentation pipeline.",
+    "No detection, corner-accuracy, or generalization improvement is measured.",
+    "The stress grid does not estimate the probability or frequency of actual training events.",
+    "No rotation setting, threshold, model architecture, new annotation admission, or user-facing output policy is selected by this audit."
+  ]
+}
