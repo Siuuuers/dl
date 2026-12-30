@@ -1,0 +1,118 @@
+{
+  "angle_definition": "degrees(atan2(right_y-left_y,right_x-left_x)) in original image pixels; clockwise-positive image y",
+  "dominant_scene": {
+    "F_photo_medians_equal": 0,
+    "F_photo_medians_strictly_above": 0,
+    "fronts": 60,
+    "measurable_C_photographs": 27,
+    "measurable_source_photographs": 130,
+    "nearest_F_photo": {
+      "absolute_median_gap_deg": 12.881501147210894,
+      "fronts": 46,
+      "orientation": {
+        "count": 31,
+        "iqr_deg": 1.1244330386220422,
+        "maximum_deg": 10.852916828438493,
+        "median_deg": 9.184895475687252,
+        "minimum_deg": 8.229391986699586,
+        "q1_deg": 8.840093058214613,
+        "q3_deg": 9.964526096836655
+      },
+      "unmeasurable_fronts": 15
+    },
+    "orientation": {
+      "count": 46,
+      "iqr_deg": 2.469609096960589,
+      "maximum_deg": 32.005385268156374,
+      "median_deg": 22.066396622898147,
+      "minimum_deg": 20.056385390719772,
+      "q1_deg": 21.19265424035012,
+      "q3_deg": 23.66226333731071
+    },
+    "signed_median_ascending_rank_among_all_measurable_source": 130,
+    "signed_median_ascending_rank_within_measurable_C": 27,
+    "unmeasurable_fronts": 14
+  },
+  "inputs_sha256": {
+    "capsule": "2eaa60c5cab5b1718381fc95e7fd59eaac08545c55fc73a9a0ddb3c6f3ef3693",
+    "census": "23a9860eaa5dcadad1967a95a0fac8e59a570b5e0aef613b6b6fdc9414cc8a69",
+    "roles": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385",
+    "script": "606423d155696bfecf041978b50425a1509a40550fe98e900bc1b1e8a5467a71"
+  },
+  "label_parser_sha256": "3f80bd09efbe97327b705ffe6ad3e662111f3e2bc71b69b51a9d38d7baa90ce0",
+  "limits": [
+    "Observed labels and correlated source photographs do not establish independent-recording support.",
+    "Only two-known-corner fronts have measured angles; unknown angles are omitted, never set to zero.",
+    "This post-hoc descriptor cannot establish that orientation caused the observed confidence failure.",
+    "Nearest annotated orientation is not equivalent visual appearance, pose, scale, lighting or training exposure.",
+    "No augmentation amplitude, runtime deskew, per-scene rule or recognition-improvement claim follows from this analysis."
+  ],
+  "nonpositive_dx_count": 0,
+  "quantile_method": "Linear interpolation at index (n-1)*p (Hyndman-Fan type 7); no circular unwrapping",
+  "roles": {
+    "detector_fit": {
+      "empty_photographs": 10,
+      "fronts": 3131,
+      "photograph_median_description": {
+        "count": 103,
+        "iqr_deg": 3.3872548823105904,
+        "maximum_deg": 9.184895475687252,
+        "median_deg": 0.057347098874991176,
+        "minimum_deg": -10.81983508587287,
+        "q1_deg": -0.7574895124630997,
+        "q3_deg": 2.6297653698474908
+      },
+      "photographs": 113,
+      "photographs_with_measurable_angles": 103,
+      "pooled_front_angle_description": {
+        "count": 2658,
+        "iqr_deg": 4.048656210030152,
+        "maximum_deg": 11.126069658690184,
+        "median_deg": 0.005817466468494957,
+        "minimum_deg": -18.434946072724582,
+        "q1_deg": -1.7700656544162932,
+        "q3_deg": 2.278590555613859
+      },
+      "unmeasurable_fronts": 473
+    },
+    "heldout": {
+      "empty_photographs": 3,
+      "fronts": 910,
+      "photograph_median_description": {
+        "count": 27,
+        "iqr_deg": 3.477630790447279,
+        "maximum_deg": 22.066396622898147,
+        "median_deg": 0.13799535464934698,
+        "minimum_deg": -9.768888475801791,
+        "q1_deg": -0.7541203516818326,
+        "q3_deg": 2.7235104387654467
+      },
+      "photographs": 30,
+      "photographs_with_measurable_angles": 27,
+      "pooled_front_angle_description": {
+        "count": 772,
+        "iqr_deg": 4.350659671540129,
+        "maximum_deg": 32.005385268156374,
+        "median_deg": 0.5537690835428817,
+        "minimum_deg": -15.451021127107854,
+        "q1_deg": -1.2950837992331676,
+        "q3_deg": 3.0555758723069615
+      },
+      "unmeasurable_fronts": 138
+    }
+  },
+  "schema": "r145-posthoc-source-orientation-v1",
+  "selection": "Dominant photograph by observed positive-proposal count; all source labels included in angle census",
+  "timing": "POST HOC after positive-support concentration, score diagnostics and original-image review",
+  "unit": "Visible projected lower-edge orientation, not camera roll or measured occlusion severity",
+  "work": {
+    "detector_fit_labels_read": 113,
+    "detector_forwards": 0,
+    "development_labels_read": 0,
+    "heldout_labels_read": 30,
+    "helper_fits": 0,
+    "source_labels_read": 143,
+    "threshold_search": false,
+    "training_setting_selected": false
+  }
+}
