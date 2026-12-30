@@ -1,6 +1,10 @@
 # Thesis evidence and reproduction
 
-## Current continuation: local support for weak current proposals
+## Current continuation: residual pixels and scalar feasibility
+
+[R152](residual-visual-r152/README.md) preserves the complete 140-record original-pixel review, aggregate assistant judgments and two unresolved regions without changing labels. [R153](score-frontier-r153/README.md) preserves the exact scalar-cutoff frontier, the candidate's aggregate feasibility and its other 29 obstruction, with independent reconstruction. [R151](orientation-return-r151/README.md) remains the authoritative completed fixed-cutoff training return. No new model or cutoff is adopted.
+
+## Earlier continuation: local support for weak current proposals
 
 The [R119 package](local-support-r119/README.md) records one frozen past-only local-patch admission rule after the user confirmed currently visible-front output and a camera mounted on a cassette-moving gripper. Full scoring gives **10/2/21**, against baseline **10/0/15**. All eight added final predictions are extras and no front is recovered. Keep the current detector settings. The package retains label-free candidates, all 33,589 point records, failed and ambiguous paths, independent numerical review and original-pixel diagnostics. It does not claim physical tracking identities, unseen-recording performance or a trained improvement. The [companion](../research-local-support-r119.md) explains the rejected rule and next mechanism question.
 

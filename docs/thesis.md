@@ -4,6 +4,47 @@ Updated 31 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R152–R153: residual material and scalar-cutoff feasibility
+
+The [R152 pixel review](thesis/research-residual-review-r152.md) checks all
+121 primary zero-overlap extras and all 19 reference identities lost by the
+R150 orientation candidate, using authenticated originals from 26
+photographs. It judges 39/39 reference extras and 80/82 candidate extras to
+fall on non-front material; two candidate regions remain unresolved. All
+19 lost identities have visible front support, with seven precise-boundary
+uncertainties retained. These are assistant judgments, not human-certified
+labels, a prevalence estimate or a new annotation release. Earlier user
+rulings retain their specific scope; the two new ownership questions do not
+reopen approved reference boxes.
+
+The separately frozen [R153 diagnostic](thesis/research-score-frontier-r153.md)
+enumerates one global scalar cutoff per saved primary model. The candidate
+has 60 attainable states jointly better than the contemporary all-30
+93/66 vector, over effective FP32 cutoffs
+`[0.3081683814525604, 0.36866652965545654)`. Twelve states also improve the
+separate historical 79/49 vector, over
+`[0.3302449584007263, 0.3436691164970398)`. These are reference-aware
+feasibility intervals, not adopted settings or independent improvements.
+The original fixed-0.25 R150/R151 result still fails its joint criterion.
+
+No scalar cutoff can restore the candidate's other-29 vector to the
+contemporary 35 misses / 64 extras bounds. At or above 0.25 it has at least
+44 misses; at or below 0.25 it has at least 113 extras. The exact verified
+score-prefix family establishes this obstruction, and all 8,763 aggregate
+states agree. The independent implementation reproduces every aggregate
+interval and all 60 original full scoring snapshots. Aggregate feasibility
+and a persistent other-scene regression are compatible findings.
+
+The resulting thesis account separates orientation sensitivity, training
+tradeoff, score feasibility, visible target identity and corner accuracy.
+It supplies substantive evidence without a new runtime component. A later
+training-only frequency contrast could replace half the nonzero rotated
+views with zero views, but remains a prospective mixture hypothesis,
+requiring a new paired GPU experiment. No new notebook is part of these
+completed studies. The two unresolved material regions are presented for
+concrete review; original labels, current inference, five-pixel descriptive
+checks and the source-bound R100 manuscript remain unchanged.
+
 ### R151 completed orientation-training return
 
 The [R151 analysis](thesis/research-orientation-return-r151.md) records the

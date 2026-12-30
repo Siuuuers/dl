@@ -1,0 +1,185 @@
+{
+  "bindings": {
+    "analyzer_sha256": "5d47e1317d1abe5f0273dc26e5e1c0078ba2a5b107eda848f6be61da9338d325",
+    "audit_private_sha256": "b1311d61eba5e522ec840792d2141e68cdf604f038de460c0f292fd040781df1",
+    "audit_script_sha256": "ae2de6cc51f71f88f2ef8e5b534862151f28c50d37255ea67557264d39b36b55",
+    "full_frontier_sha256": "777e749775ad77bd5518eb1612284fde639a96d3c182dc39298615fad3f89386",
+    "native_nms_sha256": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+    "private_ledger_sha256": "5de104659d11093e75ffc4aa3b689f356126058a50e17d93116bf1f2cd426cac",
+    "protocol_sha256": "c88018a32866d6ae3180ec2d8f2dcec1beb8e033dc7bd2acc5863eadcaf6d60b",
+    "results_sha256": "6d86aed1fb45b3d8b23d6fde9a087fc8ef8e63850c294f4aa287ba92b7c25a48"
+  },
+  "checks": {
+    "aggregate_interval_states": 8763,
+    "authenticated_return_members_read": 66,
+    "direct_global_cutoffs": 24,
+    "direct_photo_cutoff_checks": 720,
+    "exact_fixed025_full_snapshots": 60,
+    "feasibility_comparisons": 8,
+    "independently_mapped_saved_records": 21993,
+    "invalid_top300_records_verified_zero_overlap": 92,
+    "primary_dense_arrays": 60,
+    "production_boundary_receipts_observed": 17704,
+    "source_labels_authenticated": 30,
+    "synthetic_fixtures": {
+      "equal_score_group_atomic": true,
+      "greedy_owner_prefix": true,
+      "invalid_geometry_preserved": true,
+      "strict_score_equality": true,
+      "suppression_iou_equality_retained": true
+    },
+    "zero_cutoff_full_label_sequences": 60
+  },
+  "date": "2026-12-31",
+  "execution": {
+    "checkpoint_loads": 0,
+    "cutoffs_adopted": 0,
+    "detector_forwards": 0,
+    "image_decodes": 0,
+    "labels_modified": 0,
+    "training_updates": 0
+  },
+  "limits": [
+    "The 17,704 production boundary checks were not all repeated; independent direct checks cover zero, .25, one, feasibility edges and their previous FP32 values, plus the observed score tie.",
+    "The original archive-wide training audit is inherited. This audit authenticates each returned member it reads, not every archived file.",
+    "Invalid top300 interleaving is unrecorded; verified zero overlap prevents effects on valid suppression/ownership, while invalid score counts remain present.",
+    "Intervals describe effective FP32 cutoffs on the frozen top300 family, not calibrated or independently evaluated operating points.",
+    "No independent human label adjudication, model retraining or deployment test is claimed."
+  ],
+  "other29_obstruction_verified": true,
+  "results": {
+    "candidate": {
+      "feasible_intervals": {
+        "contemporary_primary_fixed025": {
+          "all30": [
+            {
+              "lower": 0.3081683814525604,
+              "lower_closed": true,
+              "upper": 0.36866652965545654,
+              "upper_closed": false
+            }
+          ],
+          "dominant": [
+            {
+              "lower": 0.32433924078941345,
+              "lower_closed": true,
+              "upper": 0.8156887888908386,
+              "upper_closed": false
+            }
+          ],
+          "other29": []
+        },
+        "historical_R144_primary_fixed025": {
+          "all30": [
+            {
+              "lower": 0.3302449584007263,
+              "lower_closed": true,
+              "upper": 0.3436691164970398,
+              "upper_closed": false
+            }
+          ]
+        }
+      },
+      "fixed025_counts": {
+        "all30": {
+          "duplicate_extras": 1,
+          "fronts": 910,
+          "invalid_extras": 0,
+          "matched": 863,
+          "misses": 47,
+          "other_extras": 116,
+          "outputs": 980,
+          "total_extras": 117
+        },
+        "dominant": {
+          "duplicate_extras": 0,
+          "fronts": 60,
+          "invalid_extras": 0,
+          "matched": 57,
+          "misses": 3,
+          "other_extras": 4,
+          "outputs": 61,
+          "total_extras": 4
+        },
+        "other29": {
+          "duplicate_extras": 1,
+          "fronts": 850,
+          "invalid_extras": 0,
+          "matched": 806,
+          "misses": 44,
+          "other_extras": 112,
+          "outputs": 919,
+          "total_extras": 113
+        }
+      },
+      "states": 4328,
+      "ties": {
+        "distinct_positive_output_scores": 4327,
+        "largest_equal_score_group": 2,
+        "positive_outputs": 4328,
+        "score_groups_with_multiple_outputs": 1
+      }
+    },
+    "reference": {
+      "feasible_intervals": {
+        "contemporary_primary_fixed025": {
+          "all30": [],
+          "dominant": [],
+          "other29": [
+            {
+              "lower": 0.2523770034313202,
+              "lower_closed": true,
+              "upper": 0.2658184766769409,
+              "upper_closed": false
+            }
+          ]
+        },
+        "historical_R144_primary_fixed025": {
+          "all30": []
+        }
+      },
+      "fixed025_counts": {
+        "all30": {
+          "duplicate_extras": 2,
+          "fronts": 910,
+          "invalid_extras": 0,
+          "matched": 817,
+          "misses": 93,
+          "other_extras": 64,
+          "outputs": 883,
+          "total_extras": 66
+        },
+        "dominant": {
+          "duplicate_extras": 0,
+          "fronts": 60,
+          "invalid_extras": 0,
+          "matched": 2,
+          "misses": 58,
+          "other_extras": 2,
+          "outputs": 4,
+          "total_extras": 2
+        },
+        "other29": {
+          "duplicate_extras": 2,
+          "fronts": 850,
+          "invalid_extras": 0,
+          "matched": 815,
+          "misses": 35,
+          "other_extras": 62,
+          "outputs": 879,
+          "total_extras": 64
+        }
+      },
+      "states": 4435,
+      "ties": {
+        "distinct_positive_output_scores": 4434,
+        "largest_equal_score_group": 1,
+        "positive_outputs": 4434,
+        "score_groups_with_multiple_outputs": 0
+      }
+    }
+  },
+  "schema": "r153-independent-audit-receipt-v1",
+  "scope": "Independent saved-array mapping, suppression, greedy ownership, exact .25 full snapshots, every aggregate frontier state and feasibility union; no inference or cutoff adoption.",
+  "status": "passed"
+}
