@@ -3,7 +3,25 @@
 Updated 30 December 2026, Asia/Hong_Kong.
 
 
-**Current-status precedence:** [R147](research-orientation-failure-r147.md) completes the dense-output diagnosis that R146 proposed. Primary five-pixel raw/joint/native/final capacities are 131/128/128/127 at zero, 76/60/60/50 at −20°, and 67/26/26/24 at +20°. The last view has 69 references without any adequate raw pair at five pixels, and 44 at ten pixels. These are reference-aware endpoint capacities, not detection recalls or a new inference policy. No new model run or notebook belongs to the completed cached phase. The separate 320-source census also completes: 314 outside current F/C and four reviewed unused candidates have no photograph-median extension beyond the exact F interval. Preserve raw/reviewed editions, unknown-angle rows, fourteen whole-photo holds and the individual-edge qualification. Audit transformed-target supervision before choosing one training treatment; preserve misses and total extras as the primary outcome and corner quality as secondary.
+**Current-status precedence:** [R148](research-rotation-targets-r148.md) completes the F113 native affine target audit across 196 fixed conditions. Preserve its preanalysis protocol, source/runtime hashes, nine fixtures, independent arithmetic review and private identity ledger. Centered rectangular −20/+20 views drop 59/33 targets and lose 196/105 known endpoints; the large centered canvas preserves every target and known endpoint at all seven angles. These are supervision measurements, not detection misses/extras or event-frequency estimates. No new model, training range, threshold, source admission or output group is adopted. Complete a separately declared F-only visual target audit before qualifying one bounded training treatment. The completed R148 phase requires no notebook or user decision; the rendered R100 manuscript remains unchanged.
+
+## User clarification, 30 December 2026
+
+Five pixels is an accuracy checkpoint for describing corner errors, with no
+operational meaning or required application tolerance. Preserve the reported
+five- and ten-pixel diagnostics for comparability; do not turn either into a
+deployment acceptance rule. Missed visible fronts and total extras remain the
+primary recognition outcomes, with corner availability and error reported
+separately. Numerical coordinate-transform checks require their own much
+tighter tolerance.
+
+Keep the current accepted-detection interface. A separate "needs review"
+group would expose uncertain proposals to a person for inspection; it is an
+optional human-review workflow, not a detector improvement or a current
+requirement. Do not add that output group during this investigation.
+
+
+**Earlier R147 status:** [R147](research-orientation-failure-r147.md) completes the dense-output diagnosis that R146 proposed. Primary five-pixel raw/joint/native/final capacities are 131/128/128/127 at zero, 76/60/60/50 at −20°, and 67/26/26/24 at +20°. The last view has 69 references without any adequate raw pair at five pixels, and 44 at ten pixels. These are reference-aware endpoint capacities, not detection recalls or a new inference policy. No new model run or notebook belongs to the completed cached phase. The separate 320-source census also completes: 314 outside current F/C and four reviewed unused candidates have no photograph-median extension beyond the exact F interval. Preserve raw/reviewed editions, unknown-angle rows, fourteen whole-photo holds and the individual-edge qualification. Audit transformed-target supervision before choosing one training treatment; preserve misses and total extras as the primary outcome and corner quality as secondary.
 
 ## R147 cached localization and score constraints, 30 December 2026
 

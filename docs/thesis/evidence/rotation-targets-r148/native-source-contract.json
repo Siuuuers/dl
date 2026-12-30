@@ -1,0 +1,67 @@
+{
+  "schema": "rotation-target-native-source-contract-r148-v1",
+  "status": "source-inspection-only",
+  "library": "ultralytics",
+  "version": "8.4.182",
+  "source_revision": "ee00414e1d86e111ab17fe2aa12a29452eb4b55d",
+  "source_sha256": {
+    "ultralytics/data/augment.py": "802333ea359def55e88f61d6726e35c29d28a6491110840a5e912ec1fafd1de3",
+    "ultralytics/data/base.py": "4c8827598a093257a1e3218db2028f591dcd1d5ce68c63f8cdbf5741096b5f96",
+    "ultralytics/data/dataset.py": "a962f2535b9e322e211ac3df75907f77e649999df4375a834458a4548584ce5f",
+    "ultralytics/utils/instance.py": "ebc8b6337f4636c1457473c079d007693b3d8766c4891e2b5dd521c22c2e5527",
+    "ultralytics/utils/loss.py": "f8db64a3093ef310b23cb83d587dd5c8aa3db20a27da94d95a62a734a6c055d2",
+    "ultralytics/utils/tal.py": "7fc3127e4b094247ccbbcf8af9829972295f96fc53027313ef51b076d27274cd",
+    "scripts/quality_focal_r61.py": "18105030962dead359ccab0aca74af050a184cd0544f1f510f0e0464343bca34"
+  },
+  "recorded_training_recipe": {
+    "degrees": 0,
+    "scale_half_range": 0.15,
+    "translation_half_range": 0.05,
+    "shear": 0,
+    "perspective": 0,
+    "imgsz": 1280,
+    "rect": true,
+    "batch": 4,
+    "training_padding": 0,
+    "stride": 32,
+    "horizontal_flip_probability": 0.5,
+    "vertical_flip_probability": 0,
+    "flip_idx": [1, 0],
+    "mosaic_mixup_cutmix_copy_paste": 0,
+    "multiscale": 0,
+    "hsv_h_s_v": [0.01, 0.2, 0.2],
+    "seed": 47,
+    "workers": 0
+  },
+  "training_geometry": {
+    "load_image": "Proportional longest-side resize to imgsz using INTER_LINEAR; ceil the other dimension.",
+    "source_size_width_height": [1280, 720],
+    "rectangle_output_width_height": [1280, 736],
+    "letterbox_before_random_perspective": false,
+    "zero_centered_unit_transform": "x'=x, y'=y+8; actual degrees=0 training still samples scale and translation.",
+    "matrix_order": "T @ S @ R @ P @ C",
+    "native_positive_angle": "counterclockwise in image display",
+    "reported_positive_angle": "clockwise, so native angle is negated",
+    "box_transform": "Transform four AABB corners, enclose with a new AABB, clip to canvas, then apply box_candidates.",
+    "box_filter": "width>2 and height>2 and clipped_area/(source_area*scale^2+1e-16)>0.10 and max(width/height,height/width)<100",
+    "keypoint_support": "Zero the availability flag for x<0, x>width, y<0, or y>height, then clip coordinates; the upper boundaries are included.",
+    "unknown_coordinates": "Coordinates in v=0 slots may become nonzero; flags remain authoritative.",
+    "horizontal_flip": "Reflect continuous x coordinates and swap entire endpoint records with flip_idx=[1,0].",
+    "mutation": "Native apply_instances mutates input boxes and endpoint availability; audit conditions require fresh copies."
+  },
+  "supervision": {
+    "project_entrypoint": "train_detector_holdout_r144.py calls make_criterion(self.model, 2)",
+    "criterion_contract": "quality_focal_r61.make_criterion requires E2ELoss with two PoseLoss26 branches and replaces classification BCE only.",
+    "coordinate_mask": "PoseLoss26.calculate_keypoints_loss uses gt_kpt[...,2]!=0; KeypointLoss masks coordinate contributions.",
+    "rle_mask": "calculate_rle_loss selects only kpt_mask entries.",
+    "availability_target": "bce_pose compares predicted availability against kpt_mask.float().",
+    "assignment": "PoseTaskAlignedAssigner computes visible-point OKS using gt_kpts[...,2]>0. With any visible point, pair overlap is (box IoU+OKS)/2; with none, it is box IoU.",
+    "implication": "A known-to-zero crop transition can change location, availability, assignment and soft classification supervision. A finite nonzero coordinate in a still-unknown slot is not a false known endpoint."
+  },
+  "limits": [
+    "This is an inspection of pinned source, not a new execution of a trainer, loss, assigner or detector.",
+    "The separate numerical audit executes the native affine target stage only, not the whole historical augmentation pipeline.",
+    "Five pixels is a diagnostic accuracy checkpoint only; it is not an application requirement or numerical transform tolerance.",
+    "No user-facing needs-review output group is introduced."
+  ]
+}

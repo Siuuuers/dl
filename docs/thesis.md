@@ -4,6 +4,16 @@ Updated 30 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R148 completed training-target audit and clarified accuracy requirement
+
+The [R148 audit](thesis/research-rotation-targets-r148.md) executes the pinned native affine target stage for all 113 fitting photographs, 3,131 fronts and 5,676 known endpoints across 196 fixed conditions, with no camera-image read, model load, detector forward, training or C/DEV label parsing. On the centered 1280 × 736 rectangle, −20° drops 59 targets and removes 196 known endpoints; +20° drops 33 and removes 105. Centered zero loses none. All seven centered 1472-square views preserve every target and known endpoint. Scale/translation stress controls show that zero added rotation can also crop targets; their repeated occurrence totals are not estimates of training-event frequencies.
+
+At ±20°, median enclosure area is approximately 2.183 times the scaled source-box area. On the large canvas, within-photo target pairs above IoU 0.50 change from one at zero to 187/188 at −20/+20. These are annotation geometry counts, not detector extras. A synthetic counterexample establishes that an AABB and two lower corners cannot determine every rotated tight visible-front box; it does not show that all enclosing-box augmentation is unusable. The native criterion also uses known-corner quality in assignment, so crop-induced availability changes can affect detection supervision. Neither mechanism is proved to cause the existing misses.
+
+Nine focused fixtures pass, and staged/full native results preserve retained identities and flags exactly with zero coordinate discrepancy. The separate independent arithmetic audit retains numerical boundary effects rather than silently changing the strict native filter. The next bounded step is an F-only visual target check before selecting one training-only treatment; no new training range or inference policy is adopted.
+
+The user explicitly clarified that **five pixels is a diagnostic accuracy checkpoint with no operational meaning or required tolerance**. Preserve continuous errors and the historical 5/10-pixel summaries while keeping misses and total extras primary. The accepted-detection interface stays in place; an optional human-facing "needs review" proposal group is not a current requirement. The completed R148 phase needs no notebook or user decision. The historical rendered R100 manuscript is unchanged.
+
 
 ### R147 completed dense-output diagnosis
 
