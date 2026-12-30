@@ -1,0 +1,62 @@
+{
+  "schema": "r147-cached-orientation-failure-protocol-v1",
+  "status": "fixed_before_first_r147_dense_numerical_analysis",
+  "relationship_to_prior_work": "Post hoc follow-up motivated by the completed R146 outcome; the decomposition, masks, radii and full panel are fixed before its first dense numerical scoring.",
+  "source": {
+    "r146_protocol_sha256": "37838664a7a728b73d3cad48b16e1a4b793a47f5b816f81786dd01c4d21fdfe9",
+    "r146_source_seal_sha256": "886a922538335410d7cc35b2aa92db0b568356fc37d708cc8b910ab99f4b3104",
+    "source": "Authenticated complete R146 saved run, source capsule and eight F labels; no new source selection or transformed inputs."
+  },
+  "panel": {
+    "photographs": 8,
+    "occupied_photographs": 6,
+    "empty_photographs": 2,
+    "all_fronts": 146,
+    "complete_reference_pairs": 136,
+    "views": ["original", "canvas_-20", "canvas_-10", "canvas_0", "canvas_10", "canvas_20"],
+    "heads": ["one2many", "one2one"],
+    "radii_original_pixels": [5, 10]
+  },
+  "geometry": {
+    "association": "Both ordered endpoints from the same decoded anchor must be within the fixed radius of both known reference endpoints. Maximum-cardinality one-to-one matching.",
+    "coordinates": "FP32 native-original unpadding matches R146; canvas endpoints are inverse-mapped in float64. Raw endpoints remain unclamped and must both be finite and inside original image support.",
+    "support": {"width": 1280, "height": 720, "upper_bounds_exclusive": true},
+    "unknown_reference_corners": "Excluded from the fixed complete-pair denominator; never imputed.",
+    "boxes": "No new box association or detection extra metric. All 146 fronts remain represented by the separate R146 enclosure-proxy results."
+  },
+  "fixed_masks": {
+    "geometry": "All stored decoded anchors with valid original-support ordered endpoint geometry; no object or point score gate.",
+    "object": "Geometry and object score strictly greater than 0.25; no point score gate.",
+    "points": "Geometry and both point scores at least 0.50; no object score gate.",
+    "joint": "Geometry, object score strictly greater than 0.25, and both point scores at least 0.50.",
+    "native": "Joint gate restricted to the recorded native accepted anchor IDs.",
+    "final": "Joint gate restricted to the recorded final accepted anchor IDs."
+  },
+  "measurements": [
+    "Maximum one-to-one pair coverage for all six masks, both radii, all views and heads.",
+    "Number of references with any candidate, graph edges and graph ambiguity; distinguish per-reference availability from simultaneous matching capacity.",
+    "Mutually exclusive per-reference support categories: geometry absent; neither score gate individually available; object gate only; point gate only; individual gates available on different anchors but no joint anchor; joint anchor available.",
+    "Pooled counts, each anonymous photograph and equal-photo mean fractions on occupied photographs; retain the two empty photographs with null pair fractions.",
+    "Native/final pair coverage must reproduce all published R146 stage/radius counts exactly."
+  ],
+  "interpretation": [
+    "Geometry-only coverage is a reference-aware diagnostic upper bound, potentially including chance matches among thousands of low-score anchors. It is not a deployable recovery rule.",
+    "Object and point gates can overlap and their attribution depends on ordering. Report individual and joint masks, without claiming an additive causal decomposition.",
+    "Reference labels determine geometric adequacy only in this diagnostic; no reference-selected threshold, rotation or predictor is adopted.",
+    "A good box with a low learned quality score is not necessarily miscalibrated object-presence probability; point quality and object confidence are distinct outputs.",
+    "R146 sources were detector fitting images. Rotated views and source families do not establish independent-video generalization.",
+    "Unpaired outputs under this corner metric are not detection extras; no new miss/extra improvement is claimed."
+  ],
+  "work_boundary": {
+    "new_model_forwards": 0,
+    "model_deserializations": 0,
+    "source_images_read": 0,
+    "source_label_files_read": 8,
+    "training_updates": 0,
+    "helper_fits": 0,
+    "threshold_searches": 0,
+    "DEV_scoring": 0,
+    "C_scoring": 0
+  },
+  "publication": "Only anonymous per-photo aggregates and source/result hashes enter Git. Source names, reference indices and anchor assignments stay in a private detailed ledger."
+}

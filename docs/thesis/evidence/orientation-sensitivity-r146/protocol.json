@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-30",
+  "decision": "Report every planned view. Support another bounded orientation treatment only if sensitivity recurs across multiple source photographs with credible endpoint changes; stop before long training if confined to one scene or enclosure/clipping artifacts. No best-angle fusion or adoption.",
+  "inference": {
+    "both_heads_postclip_suppression_iou_strictly_greater_than": 0.5,
+    "box_clip": "Relevant view raster bounds before existing postclip suppression; original control clips to1280x720 after inverseletterbox, canvas clips to1472x1472.",
+    "confidence_strictly_greater_than": 0.25,
+    "device": "cpu",
+    "heads": [
+      "one2many",
+      "one2one"
+    ],
+    "identity": "view/head/anchor; anchor numbers are not persistent cross-view object IDs.",
+    "interop_threads": 1,
+    "max_native_outputs": 300,
+    "model_eval": true,
+    "native_one2many_floor": 0.001,
+    "native_one2many_nms_iou": 0.7,
+    "one2many_postclip_prepass_iou": 0.7,
+    "precision": "FP32",
+    "primary_topk": 300,
+    "raw_keypoints": "Retain before clipping, inverse-map to original coordinates without clamping or slot reordering.",
+    "requires_grad": false,
+    "shared_forward_per_view": true,
+    "threads": 2,
+    "unfused": true
+  },
+  "inputs": {
+    "capsule_sha256": "2eaa60c5cab5b1718381fc95e7fd59eaac08545c55fc73a9a0ddb3c6f3ef3693",
+    "census_sha256": "23a9860eaa5dcadad1967a95a0fac8e59a570b5e0aef613b6b6fdc9414cc8a69",
+    "loaded_FP32_state_sha256": "208fbbe4e6f4ff5ad954efaceb4586e7de207a188b446fca4554b973acf9ab91",
+    "model_bytes": 106701518,
+    "model_sha256": "0cfddbd2ea6b75388875894ca74c28163521929c0fe773ed1a94d95f41ca74df",
+    "native_diagnostic_sha256": "ed7e06f295f906d8af3936e9d9d039e1c35295643c63a1a4e0ead4589e6d8ea7",
+    "roles_sha256": "6a9d6589c33fbd5b1ef03655758f6e0f797b815a84deffe16d92c03c055a5385"
+  },
+  "known_motivation": {
+    "F_photo_median_range_deg": [
+      -10.81983508587287,
+      9.184895475687252
+    ],
+    "R145_dominant_positive_proposals": 46,
+    "R145_total_positive_proposals": 52,
+    "dominant_known_edge_median_deg": 22.066396622898147,
+    "posthoc_hypothesis": true
+  },
+  "limitations": [
+    "F photos are detector-in-sample; perturbations do not create independent observations.",
+    "Same-video dependence and previously inspected C/DEV remain.",
+    "Known-corner metrics omit unknown angles/unknown pairs; no claims about all severe partial fronts.",
+    "Rotation, interpolation, boundary/context and head postprocessing can interact; no pure camera-roll causal claim.",
+    "R127 +/-5 versus0 training treatment remains separate and completed."
+  ],
+  "panel": {
+    "all_fronts_retained_for_proxy": true,
+    "empty_new_photographs": 2,
+    "no_outcome_based_replacements": true,
+    "occupied_minimum_two_known_fronts": 10,
+    "occupied_per_source_family": {
+      "frame": 2,
+      "new": 2,
+      "old": 2
+    },
+    "photographs": 8,
+    "ranking": "Ascending SHA256(UTF8(\"r146-orientation-panel-v1\") + literal NUL + UTF8(image_id)); ID tie break; no split/panel search.",
+    "source_role": "detector_fit"
+  },
+  "parent_commit": "84ad04bd3f207993496ef95199eabef01e036fd3",
+  "parity_gate": {
+    "coordinate_atol_px": 0.05,
+    "failure_action": "Preserve failed artifacts and stop before any transformed study forward; no post-outcome tolerance relaxation.",
+    "numerical_scope": "Saved primary top300 and accepted-head records only; full decoded hashes compared separately, with no numerical full-array tolerance claim if different.",
+    "photographs": 1,
+    "probability_atol": 0.0001,
+    "required_exact": "Image/tensor/state identities; primary top300 anchor order and accepted/final anchor and suppression identities for both heads.",
+    "source": "Previously authenticated R145 dominant C photograph, original view only; selected by fixed R144 positive-proposal count."
+  },
+  "primary_endpoint_metric": {
+    "assignment": "Deterministic maximum-cardinality one-to-one matching of eligible prediction/reference pair edges at each fixed radius; adjacency ordered by distance then stable index.",
+    "not_historical_box_metric": true,
+    "ordered_slots": true,
+    "pair_distance": "max(Euclidean error left, Euclidean error right)",
+    "prediction_eligibility": "Final score>0.25; both endpoint confidence>=0.5; finite inverse-mapped raw points; each point inside original0<=x<1280,0<=y<720.",
+    "radii_original_pixels": [
+      5,
+      10
+    ],
+    "reference_subset": "All two-known-corner fronts in selected occupied photographs, fixed across views.",
+    "report": "Matched complete-pair counts and fractions with fixed denominators, per-photo gains/losses versus canvas0, unmatched reference pairs, raw endpoint support/availability. Unpaired predictions are not called detection extras. Also report sixoccupied-photo paired changes and unweighted mean photo recall separately from pooledcounts. Errors amongpairs matchedat5/10 are conditional/truncated bythatmatchingradius, notunconditionalcornerquality."
+  },
+  "question": "Does the frozen R144 primary head show reproducible orientation sensitivity across multiple existing F-source photographs, and do endpoint and enclosure diagnostics agree?",
+  "retention": {
+    "all_attempts_preserved": true,
+    "full_decoded_arrays": "Private compressed arrays per view/head plus hashes, top300 and native/finalrecords.",
+    "private": "Modelbytes, images, source IDs/coordinates and full ledgers outside Git. Public aggregate tables, hashes, reproducible code and audit."
+  },
+  "schema": "r146-frozen-orientation-sensitivity-protocol-v1",
+  "scope": "Descriptive, in-sample perturbation sensitivity. No deployment policy or claimed unseen-recording improvement.",
+  "secondary_enclosure_proxy": {
+    "assignment": "Existing confidence-ordered greedy scorer, with fixed indices and duplicate accounting.",
+    "gold": "Transform all four original box corners, then take their axis-aligned enclosure; preserve unknown-keypoint flags.",
+    "label_status": "Geometric transformed-box proxy; not newly reviewed visible-front ground truth and not evidence of improved physical box localization.",
+    "matching_iou": 0.5,
+    "report": "All-view proxy matches/misses/duplicates/other unmatched outputs, original-coordinate corner availability/errors where attributable; empty-scene outputs separately."
+  },
+  "secondary_native_endpoint_stage": "Repeat fixed5/10 complete-pair coverage beforepostclip suppression to distinguish output-stage loss. Nativeone2many alreadyincludes itsordinaryNMS; thisisnotpre-NMSdensecoverage.",
+  "status_at_declaration": "R145 findings inspected; no R146 model deserialization or forward executed. Runtime package setup only.",
+  "timezone": "Asia/Hong_Kong",
+  "views": {
+    "affine": "xprime=736+cos(theta)*(x-640)-sin(theta)*(y-360); yprime=736+sin(theta)*(x-640)+cos(theta)*(y-360)",
+    "canvas_center": [
+      736.0,
+      736.0
+    ],
+    "canvas_clockwise_degrees": [
+      -20,
+      -10,
+      0,
+      10,
+      20
+    ],
+    "canvas_preprocessing": "Direct1472x1472 RGB CHW FP32 /255; no LetterBox resize",
+    "canvas_width_height": [
+      1472,
+      1472
+    ],
+    "control_limits": "Same-canvas zero controls padding/context/grid/shape; it does not isolate interpolation from rotation.",
+    "full_source_rectangle_inside_canvas_required": true,
+    "no_reference_specific_angle_selection": true,
+    "original_native": true,
+    "original_preprocessing": "Original R144 LetterBox1280 auto32 scaleupFalse ->736x1280; RGB CHW FP32 /255",
+    "padding_RGB": [
+      114,
+      114,
+      114
+    ],
+    "raster_interpolation": "OpenCV INTER_LINEAR; constant border114",
+    "resize": false,
+    "source_rotation_center": [
+      640.0,
+      360.0
+    ],
+    "source_width_height": [
+      1280,
+      720
+    ],
+    "zero_angle_integer_translation": [
+      96,
+      376
+    ]
+  },
+  "work_budget": {
+    "C_transformed_forwards": 0,
+    "DEV_forwards": 0,
+    "helper_fits": 0,
+    "model_promotion": false,
+    "optimizer_updates": 0,
+    "parity_forwards": 1,
+    "planned_total_model_forwards": 49,
+    "study_forwards": 48,
+    "threshold_searches": 0
+  }
+}
