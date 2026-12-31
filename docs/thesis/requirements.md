@@ -2,8 +2,23 @@
 
 Updated 31 December 2026, Asia/Hong_Kong.
 
+**Current-status precedence:** [R154](research-reference-amendment-r154.md) records the user's two material decisions and a separately versioned 911-front reference. The same saved primary outputs score 94/66 versus 48/117; the new front is missed and all original owners/corner records are unchanged. Preserve the original 910-front R150/R151 measurements and R153 intervals. No model, threshold, fitting admission or product review-output group is adopted.
 
-**Current-status precedence:** [R152](research-residual-review-r152.md) completes the fixed original-pixel review with two unresolved candidate regions retained. [R153](research-score-frontier-r153.md) completes a separately frozen scalar-cutoff feasibility diagnostic. These studies do not alter the R150/R151 fixed-0.25 contract, reference labels or failed joint-improvement result. No model, cutoff, negative-supervision release or product review-output group is adopted.
+## R154 reference amendment and unchanged-output replay, 31 December 2026
+
+Record the user's gripper-aperture decision as non-front material and the clipped rim as one separate identifiable visible front. The selected candidate review becomes 81 non-front records and one omission; together with the reference arm it is 120 non-front records and one omission. These are selected output records, not independent objects, a prevalence estimate or a complete inventory certification. Preserve the original R152 judgments as dated evidence.
+
+Keep the new visible extent separate from inferred physical size. The first existing green box and all eight original rows are unchanged byte for byte; append exactly one front only in the separate R154 evaluation edition. Both corners remain unknown because their actual physical junctions cannot be placed reliably. Keep 1,659 known endpoints, 772 complete pairs, original F113 membership and the immutable R144 source capsule. No negative-supervision release follows from the material decision.
+
+Freeze the annotation delta before amended scoring. Reproduce all 120 old snapshots and aggregates before evaluating the same accepted outputs under the new reference. Preserve strict score admission, matching/point thresholds, output order, all extras and both heads. Semantic confirmation must never force a prediction to become a true positive. Primary 94/66 versus 48/117 and other-29 36/64 versus 45/113 retain the earlier failed joint-improvement conclusion.
+
+Report all 27 Cartesian +/-2 pixel cases on nonclipped bounds plus the separately frozen peer box, including unchanged corner slots and clipped top. All 28 preserve counts and owners; this is finite sensitivity, not measured annotator variance or continuous robustness. Distinguish 108 additional production snapshots from the auditor's 112 recomputed affected snapshots including nominal. Preserve the exact original endpoint/pair records and the difference between user identity adjudication and assistant coordinate placement.
+
+Keep R153 intervals attached to 910 fronts: no amended scalar frontier is computed. Do not reuse an unreplayed 79/49 result as a 911-front comparison. R154 performs no new model run, training update or threshold search. Pixel inspection and zero-image-decode numerical replay have separate work accounting. The historical R100 rendered report remains source-bound. A later training-mixture experiment needs its own sealed reference binding and prospective outcomes.
+
+
+
+**Earlier R152–R153 status:** [R152](research-residual-review-r152.md) completes the fixed original-pixel review with two unresolved candidate regions retained. [R153](research-score-frontier-r153.md) completes a separately frozen scalar-cutoff feasibility diagnostic. These studies do not alter the R150/R151 fixed-0.25 contract, reference labels or failed joint-improvement result. No model, cutoff, negative-supervision release or product review-output group is adopted.
 
 ## R152–R153 residual review and exact scalar feasibility, 31 December 2026
 

@@ -1,6 +1,10 @@
 # Thesis evidence and reproduction
 
-## Current continuation: residual pixels and scalar feasibility
+## Current continuation: a versioned reference amendment
+
+[R154](reference-amendment-r154/README.md) records the two user material decisions, one appended visible front, all original rows unchanged, and a complete saved-output replay on a separate 911-front reference. Primary misses/extras are 94/66 versus 48/117. The independent implementation reproduces all historical and amended snapshots and all 28 fixed geometry cases; old owners and corner records do not change. The original 910-front evidence remains frozen.
+
+## Earlier continuation: residual pixels and scalar feasibility
 
 [R152](residual-visual-r152/README.md) preserves the complete 140-record original-pixel review, aggregate assistant judgments and two unresolved regions without changing labels. [R153](score-frontier-r153/README.md) preserves the exact scalar-cutoff frontier, the candidate's aggregate feasibility and its other 29 obstruction, with independent reconstruction. [R151](orientation-return-r151/README.md) remains the authoritative completed fixed-cutoff training return. No new model or cutoff is adopted.
 
