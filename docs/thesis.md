@@ -4,6 +4,16 @@ Updated 31 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
+### R155: a prepared reduction in rotation frequency, with no new result
+
+[R155](thesis/research-orientation-mixture-r155.md) prepares one fresh paired warm-start from the same R144 initializer. The full-frequency control repeats `[-20, 0, +20, -20, 0, +20]`; the reduced candidate repeats `[-20, 0, 0, 0, 0, +20]`, with the same source phase and 35 complete F113 passes. Each arm retains 3,955 presentations, 1,995 batches and 76 updates. The candidate replaces exactly half the control's nonzero-angle presentations with zero views, without adding an inference component.
+
+The release notebook pins published runtime `b53bde3c19ea8e852b00ce0bf0dbc342376201b5`. Its preparation checks cover the schedules, the sealed R154-C30-911 reference, 145 immutable source files and all six code cells. Shared-angle final image tensors and target descriptors must agree in the future native run. Static and synthetic checks do not establish that native pilots, continuation proofs or measured training will pass; those remain mandatory before any new recognition result.
+
+The primary outcome compares all-30 misses and total extras at the unchanged 0.25 cutoff, requiring neither to increase and at least one to decrease. A separate prospective preservation flag requires other-29 joint improvement without more dominant-photo misses. Historical R150 comparisons use the same amended reference and remain distinct from the fresh paired control. Both heads, identity turnover, corner availability and continuous paired errors remain reported; five pixels stays descriptive.
+
+This is one exploratory mixture contrast on reused related footage. Rotation, zero-view exposure, resampling, positions and approximate target enclosures change together. It cannot establish an optimal ratio, isolate a mechanism or confirm performance on a new recording. The completed R154 result below remains the latest measurement, and already supports writing the empirical thesis. The private reference package is saved separately; at preparation handoff, automatic approval review blocked its Google Drive upload pending explicit permission. Missing authenticated input stops the notebook before its gates. No model or output policy is adopted.
+
 ### R154: resolved ownership and a separate 911-front reference
 
 The user resolves both [R152 review](thesis/research-residual-review-r152.md) questions: the gripper-aperture patch is non-front material; the clipped upper rim belongs to a separate visible cassette front whose box must span its longer visible extent. [R154](thesis/research-reference-amendment-r154.md) appends one front in a separate reference edition, preserving all eight existing rows in that photograph and all other original labels. Two original-pixel inspections and a root review place nominal geometry; both actual lower corners remain unavailable. Neighboring geometry helps identify visible material without completing hidden extent.
