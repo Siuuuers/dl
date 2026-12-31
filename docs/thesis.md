@@ -4,7 +4,17 @@ Updated 31 December 2026, Asia/Hong_Kong.
 
 ## Current conclusion and report scope
 
-### R152–R153: residual material and scalar-cutoff feasibility
+### R154: resolved ownership and a separate 911-front reference
+
+The user resolves both [R152 review](thesis/research-residual-review-r152.md) questions: the gripper-aperture patch is non-front material; the clipped upper rim belongs to a separate visible cassette front whose box must span its longer visible extent. [R154](thesis/research-reference-amendment-r154.md) appends one front in a separate reference edition, preserving all eight existing rows in that photograph and all other original labels. Two original-pixel inspections and a root review place nominal geometry; both actual lower corners remain unavailable. Neighboring geometry helps identify visible material without completing hidden extent.
+
+On the new 911-front reference, unchanged primary outputs give **94 misses / 66 extras** for the zero-view reference and **48 / 117** for the rotation candidate. The added front remains unmatched in both heads of both arms. All existing matches, owners, endpoint errors and pair records remain unchanged. The other-29 primary result is now **36 / 64 versus 45 / 113**, on 851 fronts; the dominant 60-front photograph remains 58 / 2 versus 3 / 4. The rotation candidate still fails the joint criterion.
+
+All 28 frozen geometry cases preserve these outcomes. The independent implementation reproduces all 120 historical snapshots before amended scoring, all 120 amended snapshots and all 112 affected sensitivity snapshots, including nominal. The original 910-front R150/R151 result and R153 cutoff intervals stay attached to their historical reference. No amended frontier or unreplayed R144 comparison is inferred.
+
+The adjudicated review now has 120 non-front output records and one visible-front omission, with no unresolved material question among the two presented regions. This selected review is not a dataset-wide error-prevalence estimate or human coordinate-precision study. It demonstrates that confirming an omitted object and adequately detecting it are separate outcomes. Current inference, fitting membership, the descriptive five-pixel check and the source-bound R100 manuscript remain unchanged. A fresh rotation-frequency comparison is prospective improvement work; R154 itself needs no detector run.
+
+### Frozen R152–R153: residual material and scalar-cutoff feasibility
 
 The [R152 pixel review](thesis/research-residual-review-r152.md) checks all
 121 primary zero-overlap extras and all 19 reference identities lost by the
